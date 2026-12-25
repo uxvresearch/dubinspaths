@@ -6,6 +6,12 @@
   const FAMILIES = [
     { id: '2d', label: '2D', dim: 2, pages: [['clothoid.html', 'Continuous curvature (clothoids)']] },
     { id: '3d', label: '3D', dim: 3, pages: [['vana-owen.html', '3D Dubins, underwater (Vana–Owen)']] },
+    { id: 'waypoints', label: 'Circles and waypoints', pages: [
+      ['free-heading.html', 'Free final heading'],
+      ['dubins-interval.html', 'Heading intervals'],
+      ['path-to-circle.html', 'Path to a circle'],
+      ['three-point.html', 'Through three points'],
+    ] },
     { id: 'obstacles', label: 'Obstacles', pages: [['obstacles.html', 'Dubins among obstacles']] },
     { id: 'tours', label: 'Dubins TSP', pages: [
       ['dubins-tsp.html', 'Dubins TSP'],

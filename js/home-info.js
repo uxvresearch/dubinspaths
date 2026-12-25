@@ -14,6 +14,14 @@
       how: 'In a uniform, steady wind, the problem is equivalent to reaching a goal that moves opposite to the wind. For each of the six words, the travel time is found by a numerical root search.',
       params: 'airspeed 1; wind uniform and constant in time; root search step 0.05 time units',
     },
+    asymmetric: {
+      how: 'The minimum turn radii to the left and to the right differ. The six words are solved in closed form with the two radii, and the list is sorted by length.',
+      params: 'unit speed; left turn radius set by the slider; right turn radius twice that value',
+    },
+    multispeed: {
+      how: 'Each segment of a word has its own constant speed, with the straight segment at the maximum speed. Every combination of word and segment speeds is solved in closed form and sorted by travel time.',
+      params: 'maximum speed 1; minimum speed 0.3; turn radius at maximum speed set by the slider',
+    },
     'reeds-shepp': {
       how: 'The car may drive forward and in reverse. Candidate words with at most two reversals are computed from the Reeds–Shepp formulas and their symmetries, and are sorted by length.',
       params: 'speed +1 or −1; turn radius set by the slider',
