@@ -29,7 +29,8 @@
 
 const DubinsCore = (() => {
   const TWO_PI = 2 * Math.PI;
-  const mod2pi = (theta) => ((theta % TWO_PI) + TWO_PI) % TWO_PI;
+  // Round-off can give 2*pi for an angle that is zero.
+  const mod2pi = (theta) => { const a = ((theta % TWO_PI) + TWO_PI) % TWO_PI; return TWO_PI - a < 1e-6 ? 0 : a; };
 
   function candidates(alpha, beta, D) {
     const sa = Math.sin(alpha), ca = Math.cos(alpha);
@@ -41,8 +42,8 @@ const DubinsCore = (() => {
     {
       const tmp0 = D + sa - sb;
       const pSq = 2 + D * D - 2 * cab + 2 * D * (sa - sb);
-      if (pSq >= 0) {
-        const p = Math.sqrt(pSq);
+      if (pSq >= -1e-10) {
+        const p = Math.sqrt(Math.max(0, pSq));
         const tmp1 = Math.atan2(cb - ca, tmp0);
         const t = mod2pi(-alpha + tmp1);
         const q = mod2pi(beta - tmp1);
@@ -53,8 +54,8 @@ const DubinsCore = (() => {
     {
       const tmp0 = D - sa + sb;
       const pSq = 2 + D * D - 2 * cab + 2 * D * (sb - sa);
-      if (pSq >= 0) {
-        const p = Math.sqrt(pSq);
+      if (pSq >= -1e-10) {
+        const p = Math.sqrt(Math.max(0, pSq));
         const tmp1 = Math.atan2(ca - cb, tmp0);
         const t = mod2pi(alpha - tmp1);
         const q = mod2pi(-beta + tmp1);
@@ -64,8 +65,8 @@ const DubinsCore = (() => {
     // LSR
     {
       const pSq = -2 + D * D + 2 * cab + 2 * D * (sa + sb);
-      if (pSq >= 0) {
-        const p = Math.sqrt(pSq);
+      if (pSq >= -1e-10) {
+        const p = Math.sqrt(Math.max(0, pSq));
         const tmp2 = Math.atan2(-ca - cb, D + sa + sb) - Math.atan2(-2, p);
         const t = mod2pi(-alpha + tmp2);
         const q = mod2pi(-mod2pi(beta) + tmp2);
@@ -75,8 +76,8 @@ const DubinsCore = (() => {
     // RSL
     {
       const pSq = D * D - 2 + 2 * cab - 2 * D * (sa + sb);
-      if (pSq >= 0) {
-        const p = Math.sqrt(pSq);
+      if (pSq >= -1e-10) {
+        const p = Math.sqrt(Math.max(0, pSq));
         const tmp2 = Math.atan2(ca + cb, D - sa - sb) - Math.atan2(2, p);
         const t = mod2pi(alpha - tmp2);
         const q = mod2pi(beta - tmp2);
