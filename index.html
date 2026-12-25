@@ -44,6 +44,25 @@
 
 <main>
 
+  <h2>Interactive visualization</h2>
+  <p>Select a planner and check the candidate solutions to be shown. The shortest is drawn with a thick line. Drag the start and goal markers to move them, and drag the gray handles to change the headings.</p>
+  <div class="viz-wrap">
+    <div class="viz-layout">
+      <canvas id="canvas"></canvas>
+      <div class="controls">
+        <div class="control"><label for="planner">Planner</label><select id="planner"></select></div>
+        <div class="control"><label>Turning radius <span class="val" id="radius-val"></span></label><input type="range" id="radius" min="0.3" max="3" step="0.01" value="1.2"></div>
+        <div id="wind-controls">
+          <div class="control"><label>Wind speed / airspeed <span class="val" id="wind-speed-val"></span></label><input type="range" id="wind-speed" min="0" max="0.8" step="0.01" value="0.4"></div>
+          <div class="control"><label>Wind direction <span class="val" id="wind-dir-val"></span></label><input type="range" id="wind-dir" min="-180" max="180" step="1" value="0"></div>
+        </div>
+        <div class="readout" id="solutions"></div>
+        <div class="btn-row"><button class="btn" id="all-on">Show all</button><button class="btn" id="only-best">Shortest only</button></div>
+      </div>
+    </div>
+  </div>
+
+
   <h2>Planners</h2>
   <div class="grid">
     <a class="card" href="dubins-2d.html">
@@ -106,7 +125,11 @@
 <div style="margin:16px auto;text-align:center"><a href="https://mapmyvisitors.com/web/1ca8f" title="Visit tracker" target="_blank" rel="noopener"><img src="https://mapmyvisitors.com/map.png?d=fUvlu91DDUM05zu-YXgsbx-9x0_EHMPWky8WVrmj2K0&amp;cl=ffffff" alt="World map of site visitors" style="max-width:100%;height:auto"></a><div style="font-size:12px;opacity:.7">Visitor map by MapMyVisitors (receives your IP address)</div></div>
 <p style="text-align:center">This website was developed by Artur Wolek, <a href="https://uxvresearch.com" target="_blank" rel="noopener">UxV Applied Research L.L.C.</a></p>
 <p style="text-align:center">Please send suggestions to <a href="mailto:awolek@uxvresearch.com?subject=Dubins%20Paths%20suggestion">awolek@uxvresearch.com</a>.</p>
+<p style="text-align:center">AI disclosure: Claude Code was used to implement all aspects of this website.</p>
 </footer>
 
+<script src="js/dubins-core.js"></script>
+<script src="js/home-planners.js"></script>
+<script src="js/home-viz.js"></script>
 </body>
 </html>
