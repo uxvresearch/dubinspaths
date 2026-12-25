@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reachable sets | Dubins Paths Encyclopedia</title>
+<meta name="description" content="Animated sets of positions reachable within time t or at exactly time t by a Dubins car and related vehicle models.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261225zi">
+<style>
+  canvas#canvas { background: #0e1020; cursor: crosshair; }
+  .controls .radio { display: block; justify-content: flex-start; }
+  .controls select { font: inherit; padding: 4px; }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="site-nav">
+    <a class="brand" href="index.html"><span class="mark">&#9679;</span> Dubins Paths Encyclopedia</a>
+    <nav>
+      <a class="home" href="index.html">&#8962; Home</a>
+      <div class="menu"><button type="button" class="current">More &#9662;</button><div class="drop">
+        <a href="mindmap.html">All planners</a>
+        <a href="curves.html">Geometry of curves</a>
+        <a href="reachable-sets.html" class="current">Reachable sets</a>
+        <a href="submit.html">Submit a planner or comment</a>
+        <a href="about.html">About this site</a>
+      </div></div>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Reachable sets</h1>
+  <p class="lede">The positions that a vehicle can reach as time increases, with a free final heading.</p>
+</div>
+
+<main>
+
+  <h2>1. Definitions</h2>
+  <p>Consider a vehicle that starts at a given position and heading, moves at unit speed, and has a minimum turning radius. Two sets of positions are distinguished according to when a position is reached. The set <strong>within time t</strong> contains every position that can be reached at some time between 0 and t, or equivalently every position whose minimum travel time is at most t. The set <strong>at exactly time t</strong> contains the positions that the vehicle can occupy at time t.</p>
+  <p>A forward vehicle cannot stop or reverse, so the set at exactly time t is smaller than the set within time t. It is a thin crescent for small t. A vehicle that can reverse can use spare time by driving forward and back along the same arc, and the two sets are then the same.</p>
+
+  <h2>2. Animation</h2>
+  <p>The triangle (or dot, on the sphere) marks the start. The highlighted path is a minimum-time path to a point on the edge of the set within time t. Click or drag on the plane to choose the direction of that point. On the sphere, drag to rotate the view and click to choose the direction. Colors give the minimum travel time, and the thin bands are one time unit apart (half a time unit on the sphere).</p>
+
+  <div class="viz-wrap">
+    <div class="viz-layout">
+      <canvas id="canvas" aria-label="Animated reachable set"></canvas>
+      <div class="controls">
+        <div class="control">
+          <label for="model">Model</label>
+          <select id="model">
+            <option value="dubins">Dubins car</option>
+            <option value="rs">Reeds&ndash;Shepp car</option>
+            <option value="asym">Different left and right radii</option>
+            <option value="wind">Dubins car in uniform wind</option>
+            <option value="sphere">Dubins vehicle on a sphere</option>
+          </select>
+        </div>
+        <div class="btn-row"><button class="btn" id="play" type="button">Pause</button></div>
+        <div class="control">
+          <label for="t">Time t <span class="val" id="t-val">4.00</span></label>
+          <input type="range" id="t" min="0" max="10" step="0.01" value="4">
+        </div>
+        <div class="control">
+          <label class="radio"><input type="radio" name="mode" id="mode-within" checked> Within time t</label>
+          <label class="radio"><input type="radio" name="mode" id="mode-exact"> At exactly time t</label>
+          <span class="hint" id="mode-note"></span>
+        </div>
+        <div class="control" data-for="dubins rs wind">
+          <label for="r">Turning radius <span class="val" id="r-val">1.00</span></label>
+          <input type="range" id="r" min="0.5" max="2.5" step="0.05" value="1.00">
+        </div>
+        <div class="control" data-for="asym">
+          <label for="rl">Left radius <span class="val" id="rl-val">1.80</span></label>
+          <input type="range" id="rl" min="0.4" max="3" step="0.05" value="1.80">
+        </div>
+        <div class="control" data-for="asym">
+          <label for="rr">Right radius <span class="val" id="rr-val">0.80</span></label>
+          <input type="range" id="rr" min="0.4" max="3" step="0.05" value="0.80">
+        </div>
+        <div class="control" data-for="wind">
+          <label for="wind">Wind speed / airspeed <span class="val" id="wind-val">0.40</span></label>
+          <input type="range" id="wind" min="0" max="0.8" step="0.01" value="0.40">
+        </div>
+        <div class="control" data-for="wind">
+          <label for="wind-dir">Wind direction <span class="val" id="wind-dir-val">30</span></label>
+          <input type="range" id="wind-dir" min="-180" max="180" step="5" value="30">
+        </div>
+        <div class="control" data-for="sphere">
+          <label for="rs">Turn circle radius <span class="val" id="rs-val">0.35</span></label>
+          <input type="range" id="rs" min="0.1" max="0.5" step="0.01" value="0.35">
+        </div>
+        <div class="control">
+          <label for="phi">Path direction <span class="val" id="phi-val">35 deg</span></label>
+          <input type="range" id="phi" min="-180" max="180" step="1" value="35">
+        </div>
+        <div class="control">
+          <label class="radio"><input type="checkbox" id="fan" checked> Show paths in 24 directions</label>
+        </div>
+        <div class="readout">
+          <div>path: <span class="word" id="word-out">&ndash;</span></div>
+          <div class="len">travel time: <span id="len-out">&ndash;</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2>3. Computation</h2>
+  <p><strong>Within time t.</strong> With a free final heading, the minimum-time path of a forward vehicle to a point is a turn followed by a straight segment, or a turn followed by a turn in the opposite direction. The minimum time is computed from these paths at each point of a grid, and the set consists of the points where it does not exceed t. For the Reeds&ndash;Shepp car, the candidate paths also allow one initial arc followed by a reversal of the direction of motion.</p>
+  <p><strong>Exactly time t.</strong> The set is drawn as the union of the end points of turn&ndash;straight&ndash;turn and turn&ndash;turn&ndash;turn paths of length t.</p>
+  <p><strong>Wind.</strong> In a uniform wind, the set at exactly time t is the set without wind, shifted by the wind velocity multiplied by t. The minimum time to a point is the smallest t for which this shifted set contains the point.</p>
+  <p><strong>Sphere.</strong> Turns are arcs of a small circle of radius r on the unit sphere, and straight segments are replaced by great circle arcs. For r &le; 1/2 and a free final heading, the minimum-time path is a turn followed by a great circle arc or by an opposite turn (<a href="https://doi.org/10.1109/ICC61519.2023.10441900">Kumar et al.</a>).</p>
+
+  <h2>4. References</h2>
+  <ul class="refs">
+    <li><div class="meta">Dubins car</div><div class="cite">E. J. Cockayne and G. W. C. Hall, &ldquo;Plane motion of a particle subject to curvature constraints,&rdquo; <em>SIAM Journal on Control</em>, 13(1), 197&ndash;220, 1975. <a href="https://doi.org/10.1137/0313012">doi:10.1137/0313012</a></div></li>
+    <li><div class="meta">Reeds&ndash;Shepp car</div><div class="cite">P. Sou&egrave;res, J.-Y. Fourquet, and J.-P. Laumond, &ldquo;Set of reachable positions for a car,&rdquo; <em>IEEE Transactions on Automatic Control</em>, 39(8), 1626&ndash;1630, 1994. <a href="https://doi.org/10.1109/9.310037">doi:10.1109/9.310037</a></div></li>
+    <li><div class="meta">Different left and right radii</div><div class="cite">E. Bakolas and P. Tsiotras, &ldquo;Optimal synthesis of the asymmetric sinistral/dextral Markov&ndash;Dubins problem,&rdquo; <em>Journal of Optimization Theory and Applications</em>, 150(2), 233&ndash;250, 2011. <a href="https://doi.org/10.1007/s10957-011-9841-3">doi:10.1007/s10957-011-9841-3</a></div></li>
+    <li><div class="meta">Uniform wind (reachable sets with a prescribed final heading)</div><div class="cite">E. Bakolas and P. Tsiotras, &ldquo;Optimal synthesis of the Zermelo&ndash;Markov&ndash;Dubins problem in a constant drift field,&rdquo; <em>Journal of Optimization Theory and Applications</em>, 156(2), 469&ndash;492, 2013. <a href="https://doi.org/10.1007/s10957-012-0128-0">doi:10.1007/s10957-012-0128-0</a></div></li>
+  </ul>
+  <p>Other visualizations of Dubins car reachable sets (which include the final heading): <a href="https://github.com/pavelvasev/vr-dubins">vr-dubins</a> by P. Vasev, and the Wolfram Demonstration <a href="https://demonstrations.wolfram.com/3DReachabilitySetForADubinsCar/">3D Reachability Set for a Dubins Car</a>. The code on this page was written for this site.</p>
+
+  <h2>5. Code</h2>
+  <p>The Python file computes the minimum times and plots the two sets (plotting requires <code>matplotlib</code>).</p>
+  <div class="btn-row">
+    <a class="btn" href="code/reachable_sets.py" download>&darr; reachable_sets.py</a>
+    <a class="btn secondary" href="js/reachable-sets.js" download>&darr; reachable-sets.js</a>
+  </div>
+  <p>To draw a set on another HTML canvas, include <code>js/reachable-sets.js</code> and call the function below, where <code>toScreen</code> maps world coordinates to canvas coordinates and <code>pose</code> is the start configuration.</p>
+  <pre>ReachableSets.draw(ctx, {
+  model: {type: 'dubins', r: 1},   // or 'rs', 'asym' (rL, rR), 'wind' (r, wx, wy)
+  t: 4, mode: 'within',            // or 'exact'
+  pose: {x: 0, y: 0, th: 0},
+  toScreen: (x, y) => [320 + 40 * x, 320 - 40 * y]
+});</pre>
+
+</main>
+
+<footer class="site">
+  Dubins Paths Encyclopedia &middot; <a href="index.html">home</a> &middot; <a href="mindmap.html">extensions map</a>
+<div style="margin:16px auto;text-align:center"><a href="https://mapmyvisitors.com/web/1ca8f" title="Visit tracker" target="_blank" rel="noopener"><img data-src="https://mapmyvisitors.com/map.png?d=fUvlu91DDUM05zu-YXgsbx-9x0_EHMPWky8WVrmj2K0&amp;cl=ffffff" alt="World map of site visitors" style="max-width:100%;height:auto"><script>if (location.hostname.endsWith("dubinspaths.com") && !location.search.includes("embed")) document.currentScript.previousElementSibling.src = document.currentScript.previousElementSibling.dataset.src;</script></a><div style="font-size:12px;opacity:.7">Visitor map by MapMyVisitors (receives your IP address)</div></div>
+<p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code.</p>
+</footer>
+
+<script src="js/reachable-sets.js?v=20261225a"></script>
+<script src="js/reachable-sets-app.js?v=20261225a"></script>
+</body>
+</html>
