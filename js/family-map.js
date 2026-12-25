@@ -4,8 +4,8 @@
 (function () {
   const FAMILIES = [
     ['3D and sphere', [['dubins-airplane', 'Dubins airplane'], ['dubins-3d-curvature', '3D with bounded curvature'], ['chitsaz', 'Chitsaz and LaValle airplane'], ['vana-owen', 'Vana and Owen (Moll)'], ['gliding-dubins', 'Gliding'], ['dubins-sphere', 'Sphere']]],
-    ['Turning and speed', [['variable-speed', 'Variable speed'], ['multiradius', 'Multiple radii'], ['multispeed', 'Multiple speeds'], ['decaying-speed', 'Decaying speed'], ['asymmetric-dubins', 'Asymmetric turns']]],
-    ['Reverse and smoothness', [['reeds-shepp', 'Reeds and Shepp car'], ['clothoid', 'Clothoid paths']]],
+    ['Turning and speed', [['variable-speed', 'Variable speed'], ['multiradius', 'Multiple radii'], ['multispeed', 'Multiple speeds'], ['decaying-speed', 'Decaying speed'], ['asymmetric-dubins', 'Asymmetric turns'], ['weighted-dubins', 'Weighted turns']]],
+    ['Reverse and smoothness', [['reeds-shepp', 'Reeds and Shepp car'], ['clothoid', 'Clothoid paths'], ['diff-drive', 'Differential drive']]],
     ['Goals and waypoints', [['free-heading', 'Free final heading'], ['dubins-interval', 'Heading interval'], ['three-point', 'Three points'], ['path-to-circle', 'Path to a circle'], ['path-to-line', 'Path to a line'], ['moving-point', 'Moving-point rendezvous']]],
     ['Tours and teams', [['dubins-tsp', 'Dubins TSP'], ['dtspn', 'TSP with neighborhoods'], ['orbiting-dtsp', 'Orbiting TSP'], ['orienteering', 'Orienteering'], ['cooperative-timing', 'Cooperative timing']]],
     ['Environment', [['dubins-wind', 'Wind'], ['robust-dubins', 'Robust to disturbances'], ['obstacles', 'Obstacles']]],

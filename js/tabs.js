@@ -4,7 +4,7 @@
   // Entries ending in .html are planner pages shown in a frame. The 2D and 3D
   // tabs also list the planners of the front-page canvas, read from Planners.
   const FAMILIES = [
-    { id: '2d', label: '2D', dim: 2, pages: [['clothoid.html', 'Continuous curvature (clothoids)']] },
+    { id: '2d', label: '2D', dim: 2, pages: [['clothoid.html', 'Continuous curvature (clothoids)'], ['weighted-dubins.html', 'Weighted turns'], ['diff-drive.html', 'Differential drive']] },
     { id: '3d', label: '3D', dim: 3, pages: [['vana-owen.html', '3D Dubins, underwater (Moll, Vana–Owen)']] },
     { id: 'gliding', label: 'Gliding (engine out)', pages: [['gliding-dubins.html', 'Gliding Dubins paths, with asymmetric turns']] },
     { id: 'waypoints', label: 'Circles and waypoints', pages: [
@@ -29,6 +29,22 @@
   const frame = $('family-frame'), link = $('family-link'), planner = $('planner');
   planner.closest('.control').hidden = true;
 
+  // Full page of each planner drawn on the front-page canvas.
+  const PAGES = {
+    dubins: 'dubins-2d', wind: 'dubins-wind', asymmetric: 'asymmetric-dubins', multispeed: 'multispeed',
+    'reeds-shepp': 'reeds-shepp', 'robust-dubins': 'robust-dubins', multiradius: 'multiradius',
+    variable: 'variable-speed', decaying: 'decaying-speed', 'airplane-owen': 'dubins-airplane',
+    'curvature-pitch': 'dubins-3d-curvature', 'airplane-time': 'chitsaz', sphere: 'dubins-sphere',
+  };
+  // Section title of the selected planner, with a button to its full description.
+  const head = document.createElement('div'), title = document.createElement('h2'), read = document.createElement('a');
+  head.className = 'planner-head';
+  read.className = 'btn';
+  read.textContent = 'Read the full description \u2192';
+  head.append(title, read);
+  select.closest('.control').after(head);
+  link.closest('p').hidden = true;
+
   function fit() {
     const doc = frame.contentDocument;
     if (!doc || !doc.body) return;
@@ -41,6 +57,8 @@
 
   function load() {
     const isPage = select.value.endsWith('.html');
+    title.textContent = select.options[select.selectedIndex].text;
+    read.href = isPage ? select.value : PAGES[select.value] + '.html';
     canvasPanel.hidden = isPage;
     other.hidden = !isPage;
     if (isPage) {
