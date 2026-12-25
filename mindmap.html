@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Extensions map &mdash; Dubins Paths</title>
-<meta name="description" content="A map of the Dubins path family tree: reversible vehicles, 3D and spherical variants, multi-vehicle tours, curvature-continuous paths, and obstacles or wind, showing which are live and which are planned.">
+<meta name="description" content="Extensions of the Dubins path problem, including reversible, 3D, multi-vehicle, curvature-continuous, obstacle, and wind variants.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -45,24 +45,20 @@
   <span class="tag">roadmap</span>
   <h1>The Dubins path family</h1>
   <p class="lede">
-    Dubins' original 1957 result is the root of a much larger tree: relax
-    or add one assumption at a time &mdash; let the vehicle reverse, move
-    in 3D, visit many targets, stay smooth under a curvature-rate limit,
-    dodge obstacles &mdash; and you get a different, still-open planning
-    problem. This is the map this site intends to fill in.
+    Many planning problems are obtained from the Dubins (1957) problem by relaxing or adding an assumption (e.g., reverse motion, motion in 3D, or multiple targets). The map below shows the extensions that this site plans to cover.
   </p>
 </div>
 
 <main>
 
   <div class="legend">
-    <span class="swatch"><i style="background:var(--accent)"></i> live today</span>
+    <span class="swatch"><i style="background:var(--accent)"></i> available</span>
     <span class="swatch"><i style="background:var(--panel-raised); border:1px solid var(--accent2)"></i> category</span>
     <span class="swatch"><i style="background:var(--panel); border:1px solid var(--panel-border)"></i> planned extension</span>
   </div>
 
   <figure class="mindmap-fig">
-    <svg viewBox="0 0 1000 800" role="img" aria-label="Mind map: Dubins path (2D car, live) at the center, branching into five categories — Dimensionality, Multiple vehicles, Environment, Smoothness, Reversibility — each branching into specific planned extensions such as the Dubins airplane, Dubins on a sphere, Dubins TSP, cooperative timing, obstacles, wind drift, clothoid paths, and the Reeds–Shepp car.">
+    <svg viewBox="0 0 1000 800" role="img" aria-label="Mind map: Dubins path (2D car, available) at the center, branching into five categories — Dimensionality, Multiple vehicles, Environment, Smoothness, Reversibility — each branching into specific planned extensions such as the Dubins airplane, Dubins on a sphere, Dubins TSP, cooperative timing, obstacles, wind drift, clothoid paths, and the Reeds–Shepp car.">
 <line x1="500.0" y1="400.0" x2="500.0" y2="210.0" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.6"/>
 <line x1="500.0" y1="210.0" x2="375.2" y2="57.0" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.6"/>
 <line x1="500.0" y1="210.0" x2="624.8" y2="57.0" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.6"/>
@@ -79,7 +75,7 @@
 
 <rect x="385.0" y="371.0" width="230" height="58" rx="10" style="fill:var(--accent);stroke:none;stroke-width:1.2"/>
 <text x="500.0" y="395.0" text-anchor="middle" style="font:600 17px var(--font-display), serif;fill:#1a0c02">Dubins path</text>
-<text x="500.0" y="413.0" text-anchor="middle" style="font:500 11px var(--font-mono), monospace;fill:#3a1f08">2D car &mdash; live today</text>
+<text x="500.0" y="413.0" text-anchor="middle" style="font:500 11px var(--font-mono), monospace;fill:#3a1f08">2D car (available)</text>
 <rect x="405.0" y="187.0" width="190" height="46" rx="10" style="fill:var(--panel-raised);stroke:var(--accent2);stroke-width:1.2"/>
 <text x="500.0" y="215.0" text-anchor="middle" style="font:600 13px var(--font-body), sans-serif;fill:var(--accent2)">Dimensionality</text>
 <rect x="257.7" y="32.0" width="235" height="50" rx="10" style="fill:var(--panel);stroke:var(--panel-border);stroke-width:1.2"/>
@@ -115,18 +111,18 @@
 <text x="152.9" y="282.2" text-anchor="middle" style="font:500 12.5px var(--font-body), sans-serif;fill:var(--ink)">Reeds&ndash;Shepp car</text>
 <text x="152.9" y="300.2" text-anchor="middle" style="font:400 10.5px var(--font-mono), monospace;fill:var(--ink-faint)">forward + reverse gear</text>
     </svg>
-    <figcaption>Five ways to relax the original Dubins assumptions, and where each leads. Orange is live; outlined boxes are planned.</figcaption>
+    <figcaption>Five groups of extensions of the Dubins problem. Orange indicates an available page, and outlined boxes indicate categories and planned topics.</figcaption>
   </figure>
 
-  <h2>Reading the branches</h2>
+  <h2>Extension categories</h2>
   <div class="grid">
     <div class="card">
       <h3>Reversibility</h3>
-      <p>Let the vehicle back up. The <strong>Reeds&ndash;Shepp car</strong> (1990) adds a reverse gear, shortening many paths and adding more path words to the optimal set.</p>
+      <p>The <strong>Reeds&ndash;Shepp car</strong> (1990) allows reverse motion, which shortens many paths and adds path words to the candidate set.</p>
     </div>
     <div class="card">
       <h3>Dimensionality</h3>
-      <p>The <strong>Dubins airplane</strong> adds a bounded climb/descent rate; the shortest path splits into a 2D Dubins path plus an altitude profile. <strong>Dubins paths on a sphere</strong> replace straight lines with geodesics for global or orbital routing.</p>
+      <p>The <strong>Dubins airplane</strong> adds a bounded climb/descent rate; and the path is constructed from a 2D Dubins path and an altitude profile. <strong>Dubins paths on a sphere</strong> replace straight segments with great-circle arcs, with applications to global or orbital routing.</p>
     </div>
     <div class="card">
       <h3>Multiple vehicles</h3>
@@ -134,17 +130,16 @@
     </div>
     <div class="card">
       <h3>Smoothness</h3>
-      <p><strong>Clothoid (curvature-continuous) paths</strong> bound not just curvature but its rate of change &mdash; closer to what a real steering actuator can track.</p>
+      <p><strong>Clothoid (curvature-continuous) paths</strong> bound both the curvature and its rate of change, which is closer to the response of a steering actuator.</p>
     </div>
     <div class="card">
       <h3>Environment</h3>
-      <p>Real missions have <strong>obstacles</strong> to route around and <strong>wind or current drift</strong> that turns the problem into one posed in a moving reference frame.</p>
+      <p>Paths may need to avoid <strong>obstacles</strong>. With a uniform, steady <strong>wind or current</strong>, the problem can be posed in a moving reference frame.</p>
     </div>
   </div>
 
   <p>
-    Have a branch you'd like prioritized, or one missing entirely? The
-    planner pages will link back here as each one goes live.
+    Planner pages will be linked from this map as they become available.
   </p>
 
 </main>

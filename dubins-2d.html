@@ -39,16 +39,14 @@
 <div class="hero">
   <span class="tag">2D &middot; live</span>
   <h1>The Dubins car</h1>
-  <p class="lede">The shortest path between two configurations for a vehicle that moves forward at constant speed and cannot turn tighter than some fixed radius &mdash; Dubins' original 1957 result.</p>
+  <p class="lede">The shortest path between two configurations for a vehicle that moves forward at constant speed and cannot turn tighter than some fixed radius (Dubins, 1957).</p>
 </div>
 
 <main>
 
   <h2>1. The vehicle model</h2>
   <p>
-    A Dubins car is the simplest useful model of a vehicle that can't
-    turn on a dime: a point moving at constant unit speed, steered by a
-    bounded turn rate, that cannot move backward. Its configuration is a
+    A Dubins car is a simple model of a vehicle with a minimum turn radius. The vehicle is a point that moves forward at constant unit speed and is steered by a bounded turn rate. Its configuration is a
     point in <span class="mono">SE(2)</span>: position and heading,
     <span id="eq-state"></span>. The kinematics are
   </p>
@@ -57,24 +55,16 @@
     where <span id="eq-u"></span> is the steering input. Bounding
     <span id="eq-umax"></span> is the same as bounding how tightly the
     vehicle can turn: the minimum turning radius is
-    <span id="eq-radius"></span>. Every path the vehicle can fly is some
-    sequence of straight runs (<code>S</code>) and arcs of radius
+    <span id="eq-radius"></span>. The optimal paths are composed of straight runs (<code>S</code>) and arcs of radius
     <span id="eq-r2"></span> turned either left (<code>L</code>) or right
     (<code>R</code>).
   </p>
 
-  <h2>2. Why only six path types are ever optimal</h2>
+  <h2>2. The six candidate path types</h2>
   <p>
-    Dubins proved something much stronger than "some shortest path
-    exists": the shortest path between <em>any</em> two configurations
-    always has one of six specific forms, each at most three segments
-    long. Applying Pontryagin's Maximum Principle to this problem shows
-    the optimal control is bang-bang or singular on each segment &mdash;
-    meaning every optimal segment is either a straight line (singular
+    Dubins showed that a shortest path between <em>any</em> two configurations has one of six forms, each with at most three segments. Applying Pontryagin's Maximum Principle to this problem shows that the optimal control is bang-bang or singular on each segment. That is, each optimal segment is either a straight line (singular
     control, curvature zero) or a maximum-curvature arc (control saturated
-    at one extreme). A path with four or more segments can always be
-    shown to not be strictly shorter than one with three, which bounds
-    the search to:
+    at one extreme). A path with four or more segments is never strictly shorter than a path with at most three, and so the search is limited to the following words:
   </p>
   <table class="words">
     <thead><tr><th>Word</th><th>Segments</th><th>Family</th><th>Typical use</th></tr></thead>
@@ -88,9 +78,7 @@
     </tbody>
   </table>
   <p>
-    The shortest path overall is whichever of these six is both
-    geometrically feasible for the given start/goal pair and has the
-    smallest total length. See LaValle, <em>Planning Algorithms</em>,
+    The shortest path is the feasible candidate with the smallest total length for the given start and goal. See LaValle, <em>Planning Algorithms</em>,
     &sect;15.3, for the full Pontryagin argument, and Dubins (1957) for
     the original proof.
   </p>
@@ -111,15 +99,13 @@
   </p>
   <div id="eq-lsl"></div>
   <p>
-    with length <span id="eq-lsl-len"></span>. The other five words
-    follow the same pattern &mdash; closed-form, a few trig calls each,
-    no iteration. The full derivation for all six is in
+    with length <span id="eq-lsl-len"></span>. The other five words are also solved in closed form without iteration. The formulas for all six are implemented in
     <a href="code/dubins_2d.py">the downloadable reference code</a> below,
-    function‑for‑function.
+    .
   </p>
 
-  <h2>4. Try it</h2>
-  <p>Drag the <strong>start</strong> and <strong>goal</strong> markers to move them; drag the small handle at each marker's nose to change its heading.</p>
+  <h2>4. Interactive visualization</h2>
+  <p>Drag the <strong>start</strong> and <strong>goal</strong> markers to move them; drag the small handle at each marker to change its heading.</p>
 
   <div class="viz-wrap">
     <div class="viz-layout">
@@ -142,12 +128,9 @@
     </div>
   </div>
 
-  <h2>5. Download the code</h2>
+  <h2>5. Reference code</h2>
   <p>
-    A dependency-free Python reference implementation of everything on
-    this page: all six path words, the shortest-path selector, and a
-    path sampler for plotting or simulation. Numerically verified against
-    closed-form straight-line and pure-turn cases to under
+    The Python implementation has no required dependencies and includes the six path words, the shortest-path selection, and a path sampler for plotting or simulation. It was verified numerically against closed-form straight-line and pure-turn cases to within
     <span class="mono">1e-12</span>.
   </p>
   <div class="btn-row">
@@ -159,7 +142,7 @@
   <ul class="refs">
     <li>
       <div class="cite">L. E. Dubins, &ldquo;On Curves of Minimal Length with a Constraint on Average Curvature, and with Prescribed Initial and Terminal Positions and Tangents,&rdquo; <em>American Journal of Mathematics</em>, 79(3), pp. 497&ndash;516, 1957.</div>
-      <div class="meta">The original existence/characterization proof.</div>
+      <div class="meta">The original characterization of the shortest paths.</div>
       <details><summary>BibTeX</summary><pre>@article{dubins1957curves,
   title={On curves of minimal length with a constraint on average curvature, and with prescribed initial and terminal positions and tangents},
   author={Dubins, Lester E},
@@ -187,11 +170,11 @@
     </li>
     <li>
       <div class="cite">S. M. LaValle, <em>Planning Algorithms</em>, Cambridge University Press, 2006, &sect;15.3.</div>
-      <div class="meta">Free online: <a href="http://lavalle.pl/planning/" target="_blank" rel="noopener">lavalle.pl/planning</a>. The Pontryagin-principle argument for why only six words are ever optimal.</div>
+      <div class="meta">Free online: <a href="http://lavalle.pl/planning/" target="_blank" rel="noopener">lavalle.pl/planning</a>. Presents the argument, based on the Pontryagin principle, that only six words can be optimal.</div>
     </li>
     <li>
       <div class="cite">A. Walker, <em>dubins-curves</em> (C implementation), GitHub.</div>
-      <div class="meta"><a href="https://github.com/AndrewWalker/Dubins-Curves" target="_blank" rel="noopener">github.com/AndrewWalker/Dubins-Curves</a> &mdash; the reference C implementation this page's formulas were cross-checked against.</div>
+      <div class="meta"><a href="https://github.com/AndrewWalker/Dubins-Curves" target="_blank" rel="noopener">github.com/AndrewWalker/Dubins-Curves</a> (C implementation used to cross-check the formulas on this page).</div>
     </li>
   </ul>
 

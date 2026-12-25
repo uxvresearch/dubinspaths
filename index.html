@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dubins Paths</title>
-<meta name="description" content="An interactive reference for Dubins path planning: 2D and 3D curvature-constrained shortest paths, worked tutorials, live visualizers, downloadable code, and the papers behind each method.">
+<meta name="description" content="An interactive reference for Dubins path planning: 2D and 3D curvature-constrained shortest paths with tutorials, interactive visualizations, downloadable code, and references.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -35,14 +35,11 @@
 
 <div class="hero">
   <span class="tag">curvature-constrained path planning</span>
-  <h1>The shortest path a vehicle that can't turn on a dime can fly.</h1>
+  <h1>Shortest paths for vehicles with a minimum turn radius</h1>
   <p class="lede">
     A Dubins path is the shortest curve between two positions and headings
     for a vehicle moving forward at constant speed with a bounded turning
-    radius &mdash; a plane, a car, a torpedo, a fixed-wing drone. This site
-    works through the 2D theory and its 3D extensions the way you'd want a
-    textbook to: a derivation you can check, a visualizer you can drag
-    around, and code you can actually run.
+    radius (e.g., a car, a torpedo, or a fixed-wing aircraft). This site presents the 2D theory, with a tutorial, an interactive visualization, and downloadable code. Pages on 3D extensions are planned.
   </p>
 </div>
 
@@ -53,57 +50,54 @@
     <a class="card" href="dubins-2d.html">
       <span class="pill live">live</span>
       <h3>Dubins car (2D)</h3>
-      <p>The original 1957 result. Six path words &mdash; CSC and CCC &mdash; one of which is always shortest.</p>
+      <p>The original 1957 result. The shortest path is always one of six path words of the CSC or CCC type (C denotes a circular arc and S a straight segment).</p>
     </a>
     <a class="card disabled" href="#">
       <span class="pill soon">coming soon</span>
       <h3>Reeds&ndash;Shepp (2D)</h3>
-      <p>Same problem, but the vehicle can also reverse. Shorter paths, more path words.</p>
+      <p>The vehicle can also reverse, which can shorten the path and adds path words.</p>
     </a>
     <a class="card disabled" href="#">
       <span class="pill soon">coming soon</span>
       <h3>Dubins airplane (3D)</h3>
-      <p>Add a bounded climb/descent rate. Shortest path decomposes into a 2D Dubins path plus an altitude profile.</p>
+      <p>A bounded climb and descent rate is added, and the path is constructed from a 2D Dubins path and an altitude profile.</p>
     </a>
     <a class="card disabled" href="#">
       <span class="pill soon">coming soon</span>
       <h3>Dubins path on a sphere</h3>
-      <p>The great-circle analog: geodesics in place of straight lines, small circles in place of turns.</p>
+      <p>On a sphere, great-circle arcs replace straight segments and small-circle arcs replace turns.</p>
     </a>
   </div>
 
-  <h2>What's here</h2>
+  <h2>Contents</h2>
   <div class="grid">
     <div class="card">
-      <h3>Tutorials, not just demos</h3>
-      <p>Every planner page works the problem from the vehicle model up: state space, admissible controls, the optimality argument, then the geometric construction &mdash; LaValle-style.</p>
+      <h3>Tutorials</h3>
+      <p>Each planner page presents the vehicle model, the state space and admissible controls, the optimality argument, and the geometric construction.</p>
     </div>
     <div class="card">
-      <h3>Drag-and-drop visualizers</h3>
-      <p>Move the start and goal, change the turning radius, and watch the shortest path and its path word update live.</p>
+      <h3>Interactive visualizations</h3>
+      <p>The start, goal, and turning radius can be changed, and the shortest path and its path word are updated immediately.</p>
     </div>
     <div class="card">
-      <h3>Code you can download</h3>
-      <p>Each planner's reference implementation is plain, dependency-light Python you can download and run directly.</p>
+      <h3>Downloadable code</h3>
+      <p>A Python reference implementation is provided for each available planner.</p>
     </div>
     <div class="card">
-      <h3>The actual papers</h3>
-      <p>Every method links back to the original source &mdash; Dubins, Reeds &amp; Shepp, Shkel &amp; Lumelsky, and the modern 3D extensions.</p>
+      <h3>References</h3>
+      <p>Each planner page lists the original sources for its method.</p>
     </div>
   </div>
 
-  <h2>Where this is going</h2>
+  <h2>Planned extensions</h2>
   <p>
-    The <a href="mindmap.html">extensions map</a> lays out the whole family
-    this site intends to cover &mdash; reversible vehicles, multi-vehicle
-    tours, obstacles, wind, curvature-continuous paths &mdash; and which
-    branches are live today.
+    The <a href="mindmap.html">extensions map</a> shows the planned topics (e.g., reversible vehicles, multi-vehicle tours, and obstacles) and indicates which are available.
   </p>
 
 </main>
 
 <footer class="site">
-  Dubins Paths &middot; an open reference for curvature-constrained path planning &middot;
+  Dubins Paths &middot; a reference for curvature-constrained path planning &middot;
   <a href="https://github.com/uxvresearch/dubinspaths" target="_blank" rel="noopener">source on GitHub</a>
 <div style="margin:16px auto;text-align:center"><a href="https://mapmyvisitors.com/web/1ca8f" title="Visit tracker" target="_blank" rel="noopener"><img src="https://mapmyvisitors.com/map.png?d=fUvlu91DDUM05zu-YXgsbx-9x0_EHMPWky8WVrmj2K0&amp;cl=ffffff" alt="World map of site visitors" style="max-width:100%;height:auto"></a><div style="font-size:12px;opacity:.7">Visitor map by MapMyVisitors (receives your IP address)</div></div>
 </footer>
