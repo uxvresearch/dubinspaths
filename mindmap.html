@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Extensions map &mdash; Dubins Paths</title>
+<meta name="description" content="A map of the Dubins path family tree: reversible vehicles, 3D and spherical variants, multi-vehicle tours, curvature-continuous paths, and obstacles or wind, showing which are live and which are planned.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .legend { display: flex; gap: 22px; flex-wrap: wrap; margin: 18px 0 28px; font-size: 0.85rem; color: var(--ink-dim); }
+  .legend .swatch { display: inline-flex; align-items: center; gap: 7px; }
+  .legend i { width: 13px; height: 13px; border-radius: 4px; display: inline-block; }
+  .mindmap-fig { margin: 0; }
+  .mindmap-fig svg { width: 100%; height: auto; display: block; color: var(--ink-faint); }
+  .mindmap-fig figcaption { color: var(--ink-faint); font-size: 0.85rem; margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="site-nav">
+    <a class="brand" href="index.html"><span class="mark">&#9679;</span> Dubins Paths</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="mindmap.html" class="current">Extensions map</a>
+      <select id="planner-jump" onchange="if(this.value) location.href=this.value;">
+        <option value="">Jump to a planner&hellip;</option>
+        <optgroup label="2D">
+          <option value="dubins-2d.html">Dubins car</option>
+          <option disabled>Reeds&ndash;Shepp (soon)</option>
+        </optgroup>
+        <optgroup label="3D">
+          <option disabled>Dubins airplane (soon)</option>
+          <option disabled>Dubins on a sphere (soon)</option>
+        </optgroup>
+      </select>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <span class="tag">roadmap</span>
+  <h1>The Dubins path family</h1>
+  <p class="lede">
+    Dubins' original 1957 result is the root of a much larger tree: relax
+    or add one assumption at a time &mdash; let the vehicle reverse, move
+    in 3D, visit many targets, stay smooth under a curvature-rate limit,
+    dodge obstacles &mdash; and you get a different, still-open planning
+    problem. This is the map this site intends to fill in.
+  </p>
+</div>
+
+<main>
+
+  <div class="legend">
+    <span class="swatch"><i style="background:var(--accent)"></i> live today</span>
+    <span class="swatch"><i style="background:var(--panel-raised); border:1px solid var(--accent2)"></i> category</span>
+    <span class="swatch"><i style="background:var(--panel); border:1px solid var(--panel-border)"></i> planned extension</span>
+  </div>
+
+  <figure class="mindmap-fig">
+    <svg viewBox="0 0 1000 800" role="img" aria-label="Mind map: Dubins path (2D car, live) at the center, branching into five categories — Dimensionality, Multiple vehicles, Environment, Smoothness, Reversibility — each branching into specific planned extensions such as the Dubins airplane, Dubins on a sphere, Dubins TSP, cooperative timing, obstacles, wind drift, clothoid paths, and the Reeds–Shepp car.">
+<line x1="500.0" y1="400.0" x2="500.0" y2="210.0" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.6"/>
+<line x1="500.0" y1="210.0" x2="375.2" y2="57.0" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.6"/>
+<line x1="500.0" y1="210.0" x2="624.8" y2="57.0" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.6"/>
+<line x1="500.0" y1="400.0" x2="680.7" y2="341.3" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.6"/>
+<line x1="680.7" y1="341.3" x2="787.6" y2="175.3" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.6"/>
+<line x1="680.7" y1="341.3" x2="864.8" y2="412.7" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.6"/>
+<line x1="500.0" y1="400.0" x2="611.7" y2="553.7" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.6"/>
+<line x1="611.7" y1="553.7" x2="802.6" y2="604.1" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.6"/>
+<line x1="611.7" y1="553.7" x2="600.6" y2="750.9" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.6"/>
+<line x1="500.0" y1="400.0" x2="388.3" y2="553.7" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.6"/>
+<line x1="388.3" y1="553.7" x2="285.5" y2="695.3" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.6"/>
+<line x1="500.0" y1="400.0" x2="319.3" y2="341.3" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.6"/>
+<line x1="319.3" y1="341.3" x2="152.9" y2="287.2" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.6"/>
+
+<rect x="385.0" y="371.0" width="230" height="58" rx="10" style="fill:var(--accent);stroke:none;stroke-width:1.2"/>
+<text x="500.0" y="395.0" text-anchor="middle" style="font:600 17px var(--font-display), serif;fill:#1a0c02">Dubins path</text>
+<text x="500.0" y="413.0" text-anchor="middle" style="font:500 11px var(--font-mono), monospace;fill:#3a1f08">2D car &mdash; live today</text>
+<rect x="405.0" y="187.0" width="190" height="46" rx="10" style="fill:var(--panel-raised);stroke:var(--accent2);stroke-width:1.2"/>
+<text x="500.0" y="215.0" text-anchor="middle" style="font:600 13px var(--font-body), sans-serif;fill:var(--accent2)">Dimensionality</text>
+<rect x="257.7" y="32.0" width="235" height="50" rx="10" style="fill:var(--panel);stroke:var(--panel-border);stroke-width:1.2"/>
+<text x="375.2" y="52.0" text-anchor="middle" style="font:500 12.5px var(--font-body), sans-serif;fill:var(--ink)">Dubins airplane</text>
+<text x="375.2" y="70.0" text-anchor="middle" style="font:400 10.5px var(--font-mono), monospace;fill:var(--ink-faint)">3D, climb-constrained</text>
+<rect x="507.3" y="32.0" width="235" height="50" rx="10" style="fill:var(--panel);stroke:var(--panel-border);stroke-width:1.2"/>
+<text x="624.8" y="52.0" text-anchor="middle" style="font:500 12.5px var(--font-body), sans-serif;fill:var(--ink)">Dubins on a sphere</text>
+<text x="624.8" y="70.0" text-anchor="middle" style="font:400 10.5px var(--font-mono), monospace;fill:var(--ink-faint)">great-circle analog</text>
+<rect x="585.7" y="318.3" width="190" height="46" rx="10" style="fill:var(--panel-raised);stroke:var(--accent2);stroke-width:1.2"/>
+<text x="680.7" y="346.3" text-anchor="middle" style="font:600 13px var(--font-body), sans-serif;fill:var(--accent2)">Multiple vehicles</text>
+<rect x="670.1" y="150.3" width="235" height="50" rx="10" style="fill:var(--panel);stroke:var(--panel-border);stroke-width:1.2"/>
+<text x="787.6" y="170.3" text-anchor="middle" style="font:500 12.5px var(--font-body), sans-serif;fill:var(--ink)">Dubins TSP</text>
+<text x="787.6" y="188.3" text-anchor="middle" style="font:400 10.5px var(--font-mono), monospace;fill:var(--ink-faint)">visit many targets</text>
+<rect x="747.3" y="387.7" width="235" height="50" rx="10" style="fill:var(--panel);stroke:var(--panel-border);stroke-width:1.2"/>
+<text x="864.8" y="407.7" text-anchor="middle" style="font:500 12.5px var(--font-body), sans-serif;fill:var(--ink)">Cooperative timing</text>
+<text x="864.8" y="425.7" text-anchor="middle" style="font:400 10.5px var(--font-mono), monospace;fill:var(--ink-faint)">simultaneous arrival</text>
+<rect x="516.7" y="530.7" width="190" height="46" rx="10" style="fill:var(--panel-raised);stroke:var(--accent2);stroke-width:1.2"/>
+<text x="611.7" y="558.7" text-anchor="middle" style="font:600 13px var(--font-body), sans-serif;fill:var(--accent2)">Environment</text>
+<rect x="685.1" y="579.1" width="235" height="50" rx="10" style="fill:var(--panel);stroke:var(--panel-border);stroke-width:1.2"/>
+<text x="802.6" y="599.1" text-anchor="middle" style="font:500 12.5px var(--font-body), sans-serif;fill:var(--ink)">Obstacles</text>
+<text x="802.6" y="617.1" text-anchor="middle" style="font:400 10.5px var(--font-mono), monospace;fill:var(--ink-faint)">no-fly zones</text>
+<rect x="483.1" y="725.9" width="235" height="50" rx="10" style="fill:var(--panel);stroke:var(--panel-border);stroke-width:1.2"/>
+<text x="600.6" y="745.9" text-anchor="middle" style="font:500 12.5px var(--font-body), sans-serif;fill:var(--ink)">Wind / drift</text>
+<text x="600.6" y="763.9" text-anchor="middle" style="font:400 10.5px var(--font-mono), monospace;fill:var(--ink-faint)">moving reference frame</text>
+<rect x="293.3" y="530.7" width="190" height="46" rx="10" style="fill:var(--panel-raised);stroke:var(--accent2);stroke-width:1.2"/>
+<text x="388.3" y="558.7" text-anchor="middle" style="font:600 13px var(--font-body), sans-serif;fill:var(--accent2)">Smoothness</text>
+<rect x="168.0" y="670.3" width="235" height="50" rx="10" style="fill:var(--panel);stroke:var(--panel-border);stroke-width:1.2"/>
+<text x="285.5" y="690.3" text-anchor="middle" style="font:500 12.5px var(--font-body), sans-serif;fill:var(--ink)">Clothoid paths</text>
+<text x="285.5" y="708.3" text-anchor="middle" style="font:400 10.5px var(--font-mono), monospace;fill:var(--ink-faint)">curvature-continuous</text>
+<rect x="224.3" y="318.3" width="190" height="46" rx="10" style="fill:var(--panel-raised);stroke:var(--accent2);stroke-width:1.2"/>
+<text x="319.3" y="346.3" text-anchor="middle" style="font:600 13px var(--font-body), sans-serif;fill:var(--accent2)">Reversibility</text>
+<rect x="35.4" y="262.2" width="235" height="50" rx="10" style="fill:var(--panel);stroke:var(--panel-border);stroke-width:1.2"/>
+<text x="152.9" y="282.2" text-anchor="middle" style="font:500 12.5px var(--font-body), sans-serif;fill:var(--ink)">Reeds&ndash;Shepp car</text>
+<text x="152.9" y="300.2" text-anchor="middle" style="font:400 10.5px var(--font-mono), monospace;fill:var(--ink-faint)">forward + reverse gear</text>
+    </svg>
+    <figcaption>Five ways to relax the original Dubins assumptions, and where each leads. Orange is live; outlined boxes are planned.</figcaption>
+  </figure>
+
+  <h2>Reading the branches</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Reversibility</h3>
+      <p>Let the vehicle back up. The <strong>Reeds&ndash;Shepp car</strong> (1990) adds a reverse gear, shortening many paths and adding more path words to the optimal set.</p>
+    </div>
+    <div class="card">
+      <h3>Dimensionality</h3>
+      <p>The <strong>Dubins airplane</strong> adds a bounded climb/descent rate; the shortest path splits into a 2D Dubins path plus an altitude profile. <strong>Dubins paths on a sphere</strong> replace straight lines with geodesics for global or orbital routing.</p>
+    </div>
+    <div class="card">
+      <h3>Multiple vehicles</h3>
+      <p>The <strong>Dubins traveling salesman problem</strong> asks for the shortest tour visiting many targets; <strong>cooperative timing</strong> asks several vehicles to arrive together.</p>
+    </div>
+    <div class="card">
+      <h3>Smoothness</h3>
+      <p><strong>Clothoid (curvature-continuous) paths</strong> bound not just curvature but its rate of change &mdash; closer to what a real steering actuator can track.</p>
+    </div>
+    <div class="card">
+      <h3>Environment</h3>
+      <p>Real missions have <strong>obstacles</strong> to route around and <strong>wind or current drift</strong> that turns the problem into one posed in a moving reference frame.</p>
+    </div>
+  </div>
+
+  <p>
+    Have a branch you'd like prioritized, or one missing entirely? The
+    planner pages will link back here as each one goes live.
+  </p>
+
+</main>
+
+<footer class="site">
+  Dubins Paths &middot; <a href="index.html">home</a> &middot; <a href="dubins-2d.html">Dubins car</a>
+</footer>
+
+</body>
+</html>

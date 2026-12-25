@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dubins car (2D) &mdash; Dubins Paths</title>
+<meta name="description" content="Tutorial and interactive visualizer for the 2D Dubins car: the shortest path for a forward-only vehicle with a bounded turning radius, with draggable start/goal, downloadable Python code, and the original references.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="site-nav">
+    <a class="brand" href="index.html"><span class="mark">&#9679;</span> Dubins Paths</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="mindmap.html">Extensions map</a>
+      <select id="planner-jump" onchange="if(this.value) location.href=this.value;">
+        <option value="">Jump to a planner&hellip;</option>
+        <optgroup label="2D">
+          <option value="dubins-2d.html" selected>Dubins car</option>
+          <option disabled>Reeds&ndash;Shepp (soon)</option>
+        </optgroup>
+        <optgroup label="3D">
+          <option disabled>Dubins airplane (soon)</option>
+          <option disabled>Dubins on a sphere (soon)</option>
+        </optgroup>
+      </select>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <span class="tag">2D &middot; live</span>
+  <h1>The Dubins car</h1>
+  <p class="lede">The shortest path between two configurations for a vehicle that moves forward at constant speed and cannot turn tighter than some fixed radius &mdash; Dubins' original 1957 result.</p>
+</div>
+
+<main>
+
+  <h2>1. The vehicle model</h2>
+  <p>
+    A Dubins car is the simplest useful model of a vehicle that can't
+    turn on a dime: a point moving at constant unit speed, steered by a
+    bounded turn rate, that cannot move backward. Its configuration is a
+    point in <span class="mono">SE(2)</span>: position and heading,
+    <span id="eq-state"></span>. The kinematics are
+  </p>
+  <div id="eq-dynamics"></div>
+  <p>
+    where <span id="eq-u"></span> is the steering input. Bounding
+    <span id="eq-umax"></span> is the same as bounding how tightly the
+    vehicle can turn: the minimum turning radius is
+    <span id="eq-radius"></span>. Every path the vehicle can fly is some
+    sequence of straight runs (<code>S</code>) and arcs of radius
+    <span id="eq-r2"></span> turned either left (<code>L</code>) or right
+    (<code>R</code>).
+  </p>
+
+  <h2>2. Why only six path types are ever optimal</h2>
+  <p>
+    Dubins proved something much stronger than "some shortest path
+    exists": the shortest path between <em>any</em> two configurations
+    always has one of six specific forms, each at most three segments
+    long. Applying Pontryagin's Maximum Principle to this problem shows
+    the optimal control is bang-bang or singular on each segment &mdash;
+    meaning every optimal segment is either a straight line (singular
+    control, curvature zero) or a maximum-curvature arc (control saturated
+    at one extreme). A path with four or more segments can always be
+    shown to not be strictly shorter than one with three, which bounds
+    the search to:
+  </p>
+  <table class="words">
+    <thead><tr><th>Word</th><th>Segments</th><th>Family</th><th>Typical use</th></tr></thead>
+    <tbody>
+      <tr><td class="word">LSL</td><td>turn&ndash;straight&ndash;turn</td><td>CSC</td><td>far-apart, same-side headings</td></tr>
+      <tr><td class="word">RSR</td><td>turn&ndash;straight&ndash;turn</td><td>CSC</td><td>far-apart, same-side headings</td></tr>
+      <tr><td class="word">LSR</td><td>turn&ndash;straight&ndash;turn</td><td>CSC</td><td>opposite-side headings</td></tr>
+      <tr><td class="word">RSL</td><td>turn&ndash;straight&ndash;turn</td><td>CSC</td><td>opposite-side headings</td></tr>
+      <tr><td class="word">RLR</td><td>turn&ndash;turn&ndash;turn</td><td>CCC</td><td>close together, nearly opposed headings</td></tr>
+      <tr><td class="word">LRL</td><td>turn&ndash;turn&ndash;turn</td><td>CCC</td><td>close together, nearly opposed headings</td></tr>
+    </tbody>
+  </table>
+  <p>
+    The shortest path overall is whichever of these six is both
+    geometrically feasible for the given start/goal pair and has the
+    smallest total length. See LaValle, <em>Planning Algorithms</em>,
+    &sect;15.3, for the full Pontryagin argument, and Dubins (1957) for
+    the original proof.
+  </p>
+
+  <h2>3. The closed-form solution</h2>
+  <p>
+    Normalize the problem by the turning radius <span id="eq-r3"></span>:
+    place the start at the origin facing along <span id="eq-xaxis"></span>
+    and measure the goal's bearing <span id="eq-theta0"></span> from the
+    start. Then
+  </p>
+  <div id="eq-normalize"></div>
+  <p>
+    are the start and goal heading relative to that bearing, and
+    <span id="eq-Ddef"></span> is the normalized distance between them.
+    Every path word reduces to solving for three segment parameters
+    <span id="eq-tpq"></span>. For <code>LSL</code>, for instance:
+  </p>
+  <div id="eq-lsl"></div>
+  <p>
+    with length <span id="eq-lsl-len"></span>. The other five words
+    follow the same pattern &mdash; closed-form, a few trig calls each,
+    no iteration. The full derivation for all six is in
+    <a href="code/dubins_2d.py">the downloadable reference code</a> below,
+    function‑for‑function.
+  </p>
+
+  <h2>4. Try it</h2>
+  <p>Drag the <strong>start</strong> and <strong>goal</strong> markers to move them; drag the small handle at each marker's nose to change its heading.</p>
+
+  <div class="viz-wrap">
+    <div class="viz-layout">
+      <canvas id="canvas"></canvas>
+      <div class="controls">
+        <div class="control">
+          <label>Turning radius <span class="val" id="radius-val">1.20</span></label>
+          <input type="range" id="radius" min="0.3" max="3" step="0.01" value="1.2">
+        </div>
+        <div class="readout">
+          <div>shortest word: <span class="word" id="word-out">&ndash;</span></div>
+          <div class="len">length: <span id="len-out">&ndash;</span></div>
+          <div id="seg-out" style="margin-top:6px;color:var(--ink-faint);"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn secondary" id="reset-btn">Reset configuration</button>
+        </div>
+        <p class="hint">Length is in units of the turning radius; the canvas spans &plusmn;6 world units at radius 1.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>5. Download the code</h2>
+  <p>
+    A dependency-free Python reference implementation of everything on
+    this page: all six path words, the shortest-path selector, and a
+    path sampler for plotting or simulation. Numerically verified against
+    closed-form straight-line and pure-turn cases to under
+    <span class="mono">1e-12</span>.
+  </p>
+  <div class="btn-row">
+    <a class="btn" href="code/dubins_2d.py" download>&darr; dubins_2d.py</a>
+    <a class="btn secondary" href="code/dubins_2d.py">View source</a>
+  </div>
+
+  <h2>6. References</h2>
+  <ul class="refs">
+    <li>
+      <div class="cite">L. E. Dubins, &ldquo;On Curves of Minimal Length with a Constraint on Average Curvature, and with Prescribed Initial and Terminal Positions and Tangents,&rdquo; <em>American Journal of Mathematics</em>, 79(3), pp. 497&ndash;516, 1957.</div>
+      <div class="meta">The original existence/characterization proof.</div>
+      <details><summary>BibTeX</summary><pre>@article{dubins1957curves,
+  title={On curves of minimal length with a constraint on average curvature, and with prescribed initial and terminal positions and tangents},
+  author={Dubins, Lester E},
+  journal={American Journal of Mathematics},
+  volume={79},
+  number={3},
+  pages={497--516},
+  year={1957},
+  publisher={JSTOR}
+}</pre></details>
+    </li>
+    <li>
+      <div class="cite">A. M. Shkel and V. Lumelsky, &ldquo;Classification of the Dubins set,&rdquo; <em>Robotics and Autonomous Systems</em>, 34(4), pp. 179&ndash;202, 2001.</div>
+      <div class="meta">The closed-form parametrization used on this page and in the downloadable code.</div>
+      <details><summary>BibTeX</summary><pre>@article{shkel2001classification,
+  title={Classification of the Dubins set},
+  author={Shkel, Andrei M and Lumelsky, Vladimir},
+  journal={Robotics and Autonomous Systems},
+  volume={34},
+  number={4},
+  pages={179--202},
+  year={2001},
+  publisher={Elsevier}
+}</pre></details>
+    </li>
+    <li>
+      <div class="cite">S. M. LaValle, <em>Planning Algorithms</em>, Cambridge University Press, 2006, &sect;15.3.</div>
+      <div class="meta">Free online: <a href="http://lavalle.pl/planning/" target="_blank" rel="noopener">lavalle.pl/planning</a>. The Pontryagin-principle argument for why only six words are ever optimal.</div>
+    </li>
+    <li>
+      <div class="cite">A. Walker, <em>dubins-curves</em> (C implementation), GitHub.</div>
+      <div class="meta"><a href="https://github.com/AndrewWalker/Dubins-Curves" target="_blank" rel="noopener">github.com/AndrewWalker/Dubins-Curves</a> &mdash; the reference C implementation this page's formulas were cross-checked against.</div>
+    </li>
+  </ul>
+
+</main>
+
+<footer class="site">
+  Dubins Paths &middot; <a href="index.html">home</a> &middot; <a href="mindmap.html">extensions map</a>
+</footer>
+
+<script src="js/dubins-core.js"></script>
+<script src="js/dubins2d-app.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const eqs = {
+      'eq-state': '(x,y,\\theta)',
+      'eq-dynamics': '\\dot x = \\cos\\theta,\\qquad \\dot y = \\sin\\theta,\\qquad \\dot\\theta = u',
+      'eq-u': 'u',
+      'eq-umax': '|u|\\le u_{\\max}',
+      'eq-radius': 'r = 1/u_{\\max}',
+      'eq-r2': 'r',
+      'eq-r3': 'r',
+      'eq-xaxis': '+x',
+      'eq-theta0': '\\theta_0',
+      'eq-normalize': '\\alpha = \\theta_{\\text{start}} - \\theta_0,\\qquad \\beta = \\theta_{\\text{goal}} - \\theta_0',
+      'eq-Ddef': 'D = \\lVert p_{\\text{goal}} - p_{\\text{start}}\\rVert / r',
+      'eq-tpq': '(t,p,q)',
+      'eq-lsl': 'p=\\sqrt{2+D^2-2\\cos(\\alpha-\\beta)+2D(\\sin\\alpha-\\sin\\beta)},\\\\[4pt] t=\\mathrm{mod}_{2\\pi}\\!\\big(\\mathrm{atan2}(\\cos\\beta-\\cos\\alpha,\\,D+\\sin\\alpha-\\sin\\beta)-\\alpha\\big),\\\\[4pt] q=\\mathrm{mod}_{2\\pi}\\!\\big(\\beta-\\mathrm{atan2}(\\cos\\beta-\\cos\\alpha,\\,D+\\sin\\alpha-\\sin\\beta)\\big)',
+      'eq-lsl-len': 'L_{LSL} = (t+p+q)\\,r',
+    };
+    for (const [id, tex] of Object.entries(eqs)) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      const display = el.tagName === 'DIV';
+      katex.render(tex, el, { throwOnError: false, displayMode: display });
+    }
+  });
+</script>
+</body>
+</html>

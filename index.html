@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dubins Paths</title>
+<meta name="description" content="An interactive reference for Dubins path planning: 2D and 3D curvature-constrained shortest paths, worked tutorials, live visualizers, downloadable code, and the papers behind each method.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="site-nav">
+    <a class="brand" href="index.html"><span class="mark">&#9679;</span> Dubins Paths</a>
+    <nav>
+      <a href="index.html" class="current">Home</a>
+      <a href="mindmap.html">Extensions map</a>
+      <select id="planner-jump" onchange="if(this.value) location.href=this.value;">
+        <option value="">Jump to a planner&hellip;</option>
+        <optgroup label="2D">
+          <option value="dubins-2d.html">Dubins car</option>
+          <option disabled>Reeds&ndash;Shepp (soon)</option>
+        </optgroup>
+        <optgroup label="3D">
+          <option disabled>Dubins airplane (soon)</option>
+          <option disabled>Dubins on a sphere (soon)</option>
+        </optgroup>
+      </select>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <span class="tag">curvature-constrained path planning</span>
+  <h1>The shortest path a vehicle that can't turn on a dime can fly.</h1>
+  <p class="lede">
+    A Dubins path is the shortest curve between two positions and headings
+    for a vehicle moving forward at constant speed with a bounded turning
+    radius &mdash; a plane, a car, a torpedo, a fixed-wing drone. This site
+    works through the 2D theory and its 3D extensions the way you'd want a
+    textbook to: a derivation you can check, a visualizer you can drag
+    around, and code you can actually run.
+  </p>
+</div>
+
+<main>
+
+  <h2>Planners</h2>
+  <div class="grid">
+    <a class="card" href="dubins-2d.html">
+      <span class="pill live">live</span>
+      <h3>Dubins car (2D)</h3>
+      <p>The original 1957 result. Six path words &mdash; CSC and CCC &mdash; one of which is always shortest.</p>
+    </a>
+    <a class="card disabled" href="#">
+      <span class="pill soon">coming soon</span>
+      <h3>Reeds&ndash;Shepp (2D)</h3>
+      <p>Same problem, but the vehicle can also reverse. Shorter paths, more path words.</p>
+    </a>
+    <a class="card disabled" href="#">
+      <span class="pill soon">coming soon</span>
+      <h3>Dubins airplane (3D)</h3>
+      <p>Add a bounded climb/descent rate. Shortest path decomposes into a 2D Dubins path plus an altitude profile.</p>
+    </a>
+    <a class="card disabled" href="#">
+      <span class="pill soon">coming soon</span>
+      <h3>Dubins path on a sphere</h3>
+      <p>The great-circle analog: geodesics in place of straight lines, small circles in place of turns.</p>
+    </a>
+  </div>
+
+  <h2>What's here</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Tutorials, not just demos</h3>
+      <p>Every planner page works the problem from the vehicle model up: state space, admissible controls, the optimality argument, then the geometric construction &mdash; LaValle-style.</p>
+    </div>
+    <div class="card">
+      <h3>Drag-and-drop visualizers</h3>
+      <p>Move the start and goal, change the turning radius, and watch the shortest path and its path word update live.</p>
+    </div>
+    <div class="card">
+      <h3>Code you can download</h3>
+      <p>Each planner's reference implementation is plain, dependency-light Python you can download and run directly.</p>
+    </div>
+    <div class="card">
+      <h3>The actual papers</h3>
+      <p>Every method links back to the original source &mdash; Dubins, Reeds &amp; Shepp, Shkel &amp; Lumelsky, and the modern 3D extensions.</p>
+    </div>
+  </div>
+
+  <h2>Where this is going</h2>
+  <p>
+    The <a href="mindmap.html">extensions map</a> lays out the whole family
+    this site intends to cover &mdash; reversible vehicles, multi-vehicle
+    tours, obstacles, wind, curvature-continuous paths &mdash; and which
+    branches are live today.
+  </p>
+
+</main>
+
+<footer class="site">
+  Dubins Paths &middot; an open reference for curvature-constrained path planning &middot;
+  <a href="https://github.com/" target="_blank" rel="noopener">source on GitHub</a>
+</footer>
+
+</body>
+</html>
