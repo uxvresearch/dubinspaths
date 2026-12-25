@@ -64,7 +64,7 @@
       const lab = document.createElement('label'), box = document.createElement('input'), txt = document.createElement('span');
       box.type = 'checkbox'; box.checked = !hidden.has(s.word);
       box.addEventListener('change', () => { box.checked ? hidden.delete(s.word) : hidden.add(s.word); draw(); });
-      txt.textContent = ' ' + s.word + ': ' + s.cost.toFixed(2) + (i === 0 ? ' (shortest)' : '');
+      txt.textContent = ' ' + s.word + ': ' + s.cost.toFixed(2) + (i === 0 ? ' (' + (window.Planners[sel.value].bestLabel || 'shortest') + ')' : '');
       txt.style.color = colorOf(s.word); txt.style.fontWeight = i === 0 ? '600' : '400';
       lab.style.display = 'block';
       lab.append(box, txt); list.append(lab);
