@@ -1,53 +1,139 @@
-// Interactive map of the Dubins path families: a family expands into its
-// planners, and the center (or the back button) returns to all families.
+// Zoomable tree of the Dubins path families. Selecting a family grows its
+// branch and moves the view toward it; the root returns to all families.
 
 (function () {
+  // [page, method, authors and year of the reference on that page]
   const FAMILIES = [
-    ['3D and sphere', [['dubins-airplane', 'Dubins airplane'], ['dubins-3d-curvature', '3D with bounded curvature'], ['chitsaz', 'Chitsaz and LaValle airplane'], ['vana-owen', 'Vana and Owen (Moll)'], ['gliding-dubins', 'Gliding'], ['dubins-sphere', 'Sphere']]],
-    ['Turning and speed', [['variable-speed', 'Variable speed'], ['multiradius', 'Multiple radii'], ['multispeed', 'Multiple speeds'], ['decaying-speed', 'Decaying speed'], ['asymmetric-dubins', 'Asymmetric turns'], ['weighted-dubins', 'Weighted turns']]],
-    ['Reverse and smoothness', [['reeds-shepp', 'Reeds and Shepp car'], ['clothoid', 'Clothoid paths'], ['diff-drive', 'Differential drive']]],
-    ['Goals and waypoints', [['free-heading', 'Free final heading'], ['dubins-interval', 'Heading interval'], ['three-point', 'Three points'], ['path-to-circle', 'Path to a circle'], ['path-to-line', 'Path to a line'], ['moving-point', 'Moving-point rendezvous']]],
-    ['Tours and teams', [['dubins-tsp', 'Dubins TSP'], ['dtspn', 'TSP with neighborhoods'], ['orbiting-dtsp', 'Orbiting TSP'], ['orienteering', 'Orienteering'], ['cooperative-timing', 'Cooperative timing']]],
-    ['Environment', [['dubins-wind', 'Wind'], ['robust-dubins', 'Robust to disturbances'], ['obstacles', 'Obstacles']]],
+    ['3D and sphere', [
+      ['dubins-airplane', 'Dubins airplane with climb limit', 'Owen, Beard, and McLain, 2015'],
+      ['dubins-3d-curvature', '3D path with curvature and pitch limits', 'Váňa et al., 2020'],
+      ['chitsaz', 'Time-optimal Dubins airplane', 'Chitsaz and LaValle, 2007'],
+      ['vana-owen', '3D paths for underwater vehicles', 'Moll, 2024'],
+      ['gliding-dubins', 'Gliding after loss of thrust', 'Atkins et al., 2006'],
+      ['dubins-sphere', 'Dubins vehicle on a sphere', 'Kumar et al., 2025']]],
+    ['Turning and speed', [
+      ['variable-speed', 'Time-optimal variable speed', 'Wolek, Cliff, and Woolsey, 2016'],
+      ['multiradius', 'Multiple turn radii', 'Kučerová et al., 2020'],
+      ['multispeed', 'Multispeed motion model', 'Wilson et al., 2025'],
+      ['decaying-speed', 'Decaying speed, maximum kinetic energy', 'Wolek et al., 2025'],
+      ['asymmetric-dubins', 'Different left and right radii', 'Bakolas and Tsiotras, 2011'],
+      ['weighted-dubins', 'Weighted turn costs', 'Kumar et al., 2023']]],
+    ['Reverse and smoothness', [
+      ['reeds-shepp', 'Forward and reverse motion', 'Reeds and Shepp, 1990'],
+      ['clothoid', 'Continuous curvature with clothoids', 'Fraichard and Scheuer, 2004'],
+      ['diff-drive', 'Differential drive, time-optimal', 'Balkcom and Mason, 2002']]],
+    ['Goals and waypoints', [
+      ['free-heading', 'Free final heading', 'Bui et al., 1994'],
+      ['dubins-interval', 'Heading intervals', 'Váňa and Faigl, 2018'],
+      ['three-point', 'Through three points', 'Chen and Shima, 2019'],
+      ['path-to-circle', 'Shortest path to a circle', 'Manyam et al., 2019'],
+      ['path-to-line', 'Shortest path to a line', 'Hota and Ghose, 2009'],
+      ['moving-point', 'Rendezvous with a moving point', 'Manyam et al., 2019']]],
+    ['Tours', [
+      ['dubins-tsp', 'Dubins traveling salesman problem', 'Le Ny et al., 2012'],
+      ['dtspn', 'TSP with neighborhoods', 'Isaacs and Hespanha, 2013'],
+      ['orbiting-dtsp', 'Orbiting Dubins TSP', 'Wolek et al., 2021'],
+      ['orienteering', 'Dubins orienteering', 'Pěnička et al., 2017']]],
+    ['Timing and length', [
+      ['cooperative-timing', 'Cooperative timing by path elongation', 'Chen, Wang, and Shi, 2023']]],
+    ['Wind and obstacles', [
+      ['dubins-wind', 'Minimum time in uniform wind', 'Techy and Woolsey, 2009'],
+      ['robust-dubins', 'Feasible paths under disturbances', 'Wolek and Woolsey, 2015'],
+      ['obstacles', 'Sampling-based planning (RRT*)', 'Karaman and Frazzoli, 2011']]],
   ];
   const map = document.getElementById('family-map'), back = document.getElementById('map-back');
   const SVG = 'http://www.w3.org/2000/svg';
-
-  function node(text, x, y, cls, action) {
-    const el = document.createElement(typeof action === 'string' ? 'a' : 'button');
-    if (typeof action === 'string') el.href = action;
-    else { el.type = 'button'; el.addEventListener('click', action); }
-    el.className = 'fm-node ' + cls;
-    el.textContent = text;
-    el.dataset.x = x; el.dataset.y = y;
-    el.style.left = '50%'; el.style.top = '50%';
+  const make = (tag, attrs, parent) => {
+    const el = document.createElementNS(SVG, tag);
+    Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+    if (parent) parent.append(el);
     return el;
-  }
+  };
 
-  function show(index) {
-    const family = FAMILIES[index];
-    const items = family ? family[1] : FAMILIES;
-    const lines = document.createElementNS(SVG, 'svg');
-    lines.setAttribute('viewBox', '0 0 100 100');
-    lines.setAttribute('preserveAspectRatio', 'none');
-    const center = family ? node(family[0], 50, 50, 'fm-center', () => show())
-      : node('Dubins path', 50, 50, 'fm-center', 'dubins-2d.html');
-    const children = items.map((item, i) => {
-      const a = -Math.PI / 2 + i * 2 * Math.PI / items.length + (items.length === 2 ? Math.PI / 2 : 0);
-      const x = 50 + 36 * Math.cos(a), y = 50 + 40 * Math.sin(a);
-      const line = document.createElementNS(SVG, 'line');
-      Object.entries({ x1: 50, y1: 50, x2: x, y2: y }).forEach(([k, v]) => line.setAttribute(k, v));
-      lines.append(line);
-      return family ? node(item[1], x, y, 'fm-leaf', item[0] + '.html')
-        : node(item[0] + ' (' + item[1].length + ')', x, y, 'fm-family', () => show(i));
+  // Narrow screens: the same tree as an indented list.
+  if (window.matchMedia('(max-width: 760px)').matches) {
+    map.classList.add('fm-list');
+    FAMILIES.forEach(([name, leaves]) => {
+      const d = document.createElement('details'), s = document.createElement('summary'), ul = document.createElement('ul');
+      s.textContent = name + ' (' + leaves.length + ')';
+      leaves.forEach(([page, method, who]) => {
+        const li = document.createElement('li'), a = document.createElement('a');
+        a.href = page + '.html'; a.textContent = method;
+        li.append(a, ' (' + who + ')');
+        ul.append(li);
+      });
+      d.append(s, ul);
+      map.append(d);
     });
-    map.replaceChildren(lines, center, ...children);
-    back.hidden = !family;
-    map.getBoundingClientRect();  // apply the start position before moving
-    children.concat(center).forEach((el) => { el.style.left = el.dataset.x + '%'; el.style.top = el.dataset.y + '%'; });
-    map.classList.remove('fm-in'); map.getBoundingClientRect(); map.classList.add('fm-in');
+    return;
   }
 
-  back.addEventListener('click', () => show());
-  show();
+  const svg = make('svg', { role: 'group', 'aria-label': 'Tree of Dubins path families' }, map);
+  const links = make('g', {}, svg), nodes = make('g', {}, svg);
+  const curve = (x1, y1, x2, y2) => 'M' + x1 + ' ' + y1 + ' C' + (x1 + 40) + ' ' + y1 + ' ' + (x2 - 40) + ' ' + y2 + ' ' + x2 + ' ' + y2;
+
+  function box(x, y, w, h, lines, cls, action) {
+    const g = make(typeof action === 'string' ? 'a' : 'g', { class: 'fm-node ' + cls }, nodes);
+    if (typeof action === 'string') g.setAttribute('href', action);
+    else {
+      g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button');
+      g.addEventListener('click', action);
+      g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); action(); } });
+    }
+    make('rect', { x, y: y - h / 2, width: w, height: h, rx: 10 }, g);
+    lines.forEach((text, i) => {
+      make('text', { x: x + w / 2, y: y + 6 + (i - (lines.length - 1) / 2) * 23, class: i ? 'fm-who' : '' }, g).textContent = text;
+    });
+    return g;
+  }
+
+  const GAP = 86, mid = (FAMILIES.length - 1) * GAP / 2;
+  let open = -1, view = null, frame = 0;
+  const families = FAMILIES.map(([name, leaves], i) => {
+    const y = i * GAP;
+    const trunk = make('path', { d: curve(170, mid, 230, y) }, links);
+    const branch = make('g', { class: 'fm-branch' }, svg);
+    leaves.forEach(([page, method, who], j) => {
+      const ly = y + (j - (leaves.length - 1) / 2) * 70;
+      make('path', { d: curve(480, y, 560, ly) }, branch);
+      const g = box(560, ly, 430, 58, [method, who], 'fm-leaf', page + '.html');
+      branch.append(g);
+    });
+    const node = box(230, y, 250, 56, [name], 'fm-family', () => show(open === i ? -1 : i));
+    return { y, leaves, trunk, branch, node };
+  });
+  box(0, mid, 170, 64, ['Dubins path'], 'fm-root', () => show(-1));
+
+  // Ease the viewBox from the current view to the target.
+  function zoom(target) {
+    cancelAnimationFrame(frame);
+    if (!view) { view = target; svg.setAttribute('viewBox', view.join(' ')); return; }
+    const from = view.slice(), t0 = performance.now();
+    const step = (now) => {
+      const u = Math.min((now - t0) / 650, 1), e = u * u * (3 - 2 * u);
+      view = from.map((v, k) => v + e * (target[k] - v));
+      svg.setAttribute('viewBox', view.join(' '));
+      if (u < 1) frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+  }
+
+  function show(i) {
+    open = i;
+    families.forEach((f, k) => {
+      f.branch.classList.toggle('fm-shown', k === i);
+      f.node.classList.toggle('fm-open', k === i);
+      f.trunk.classList.toggle('fm-open', k === i);
+      f.node.classList.toggle('fm-dim', i >= 0 && k !== i);
+      f.node.setAttribute('aria-expanded', k === i);
+    });
+    back.hidden = i < 0;
+    if (i < 0) { zoom([-60, -50, 600, 2 * mid + 100]); return; }
+    const f = families[i], half = Math.max(f.leaves.length * 35 + 30, 210);
+    const top = Math.min(f.y - half, mid - 50), bottom = Math.max(f.y + half, mid + 50);
+    zoom([-10, top, 1010, bottom - top]);
+  }
+
+  back.addEventListener('click', () => show(-1));
+  show(-1);
 })();
