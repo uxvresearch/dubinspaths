@@ -50,23 +50,40 @@
     return el;
   };
 
-  // Narrow screens: the same tree as an indented list.
-  if (window.matchMedia('(max-width: 760px)').matches) {
-    map.classList.add('fm-list');
-    FAMILIES.forEach(([name, leaves]) => {
-      const d = document.createElement('details'), s = document.createElement('summary'), ul = document.createElement('ul');
-      s.textContent = name + ' (' + leaves.length + ')';
-      leaves.forEach(([page, method, who]) => {
-        const li = document.createElement('li'), a = document.createElement('a');
-        a.href = page + '.html'; a.textContent = method;
-        li.append(a, ' (' + who + ')');
-        ul.append(li);
-      });
-      d.append(s, ul);
-      map.append(d);
+  // The same tree as an indented list, on request and on narrow screens.
+  const list = document.createElement('div'), toggle = document.createElement('button');
+  list.className = 'fm-list';
+  FAMILIES.forEach(([name, leaves]) => {
+    const d = document.createElement('details'), s = document.createElement('summary'), ul = document.createElement('ul');
+    s.textContent = name + ' (' + leaves.length + ')';
+    leaves.forEach(([page, method, who]) => {
+      const li = document.createElement('li'), a = document.createElement('a');
+      a.href = page + '.html'; a.textContent = method;
+      li.append(a, ' (' + who + ')');
+      ul.append(li);
     });
-    return;
+    d.open = true;
+    d.append(s, ul);
+    list.append(d);
+  });
+  map.after(list);
+  const narrow = window.matchMedia('(max-width: 760px)').matches;
+  toggle.type = 'button';
+  toggle.className = 'btn secondary';
+  toggle.hidden = narrow;
+  back.before(toggle);
+  function setList(on) {
+    map.hidden = on;
+    list.hidden = !on;
+    toggle.textContent = on ? 'Back to the interactive map' : 'View as a list';
+    if (on) back.hidden = true;
   }
+  toggle.addEventListener('click', () => {
+    const on = !map.hidden;
+    history.replaceState(null, '', on ? '#list' : location.pathname);
+    setList(on);
+    if (!on) show(-1);
+  });
 
   const svg = make('svg', { role: 'group', 'aria-label': 'Tree of Dubins path families' }, map);
   const links = make('g', {}, svg), nodes = make('g', {}, svg);
@@ -136,4 +153,5 @@
 
   back.addEventListener('click', () => show(-1));
   show(-1);
+  setList(narrow || location.hash === '#list');
 })();
