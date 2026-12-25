@@ -17,7 +17,7 @@
     ] },
     { id: 'obstacles', label: 'Obstacles', pages: [['obstacles.html', 'Dubins among obstacles'], ['tangent-graph.html', 'Tangent graph'], ['state-lattice.html', 'State lattice']] },
     { id: 'tours', label: 'Dubins TSP', pages: [
-      ['dubins-tsp.html', 'Dubins TSP'],
+      ['dubins-tsp.html', 'Dubins TSP'], ['multi-tsp.html', 'Multi-vehicle TSP'],
       ['dtspn.html', 'Dubins TSP with neighborhoods'],
       ['orienteering.html', 'Dubins orienteering'],
       ['orbiting-dtsp.html', 'Orbiting Dubins TSP'],

@@ -31,6 +31,7 @@
       ['moving-point', 'Rendezvous with a moving point', 'Manyam et al., 2019']]],
     ['Tours', [
       ['dubins-tsp', 'Dubins traveling salesman problem', 'Le Ny et al., 2012'],
+      ['multi-tsp', 'Multi-vehicle Dubins TSP', 'Nayak and Rathinam, 2023'],
       ['dtspn', 'TSP with neighborhoods', 'Isaacs and Hespanha, 2013'],
       ['orbiting-dtsp', 'Orbiting Dubins TSP', 'Wolek et al., 2021'],
       ['orienteering', 'Dubins orienteering', 'Pěnička et al., 2017']]],
