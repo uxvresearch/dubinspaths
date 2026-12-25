@@ -26,6 +26,7 @@
           <option value="robust-dubins.html">Robust Dubins (2D)</option>
           <option value="multiradius.html">Multi-radius Dubins</option>
           <option value="variable-speed.html">Variable-speed Dubins</option>
+          <option value="decaying-speed.html">Decaying-speed Dubins</option>
         </optgroup>
         <optgroup label="3D">
           <option value="chitsaz.html">Dubins airplane (time-optimal)</option>
@@ -98,6 +99,10 @@
     <div class="meta">Author&rsquo;s C++ library (MIT License): <a href="https://github.com/robotics-uncc/VariableSpeedDubins" target="_blank" rel="noopener">github.com/robotics-uncc/VariableSpeedDubins</a></div></li>
   </ul>
   </div>
+  <div class="hint" data-ref="decaying" hidden>
+    <strong>Reference</strong>
+    A. Wolek, D. Casbeer, I. E. Weintraub, and A. Von Moll, &ldquo;Maximum kinetic energy paths for a decaying-speed Dubins vehicle,&rdquo; AIAA SciTech Forum, 2025. <a href="https://doi.org/10.2514/6.2025-1351">doi:10.2514/6.2025-1351</a><br><strong>Code:</strong> <a href="code/decaying_speed.py">code/decaying_speed.py</a> (an independent Python implementation of the method in the paper)
+  </div>
   <p class="hint" data-ref="dubins"><strong>Reference:</strong> L. E. Dubins, &ldquo;On curves of minimal length with a constraint on average curvature, and with prescribed initial and terminal positions and tangents,&rdquo; <em>American Journal of Mathematics</em>, 79(3), 497&ndash;516, 1957. <a href="https://doi.org/10.2307/2372560">doi:10.2307/2372560</a></p>
   <p class="hint" data-ref="wind" hidden><strong>Reference:</strong> T. G. McGee, S. Spry, and J. K. Hedrick, &ldquo;Optimal path planning in a constant wind with a bounded turning rate,&rdquo; AIAA Guidance, Navigation, and Control Conference, 2005. <a href="https://doi.org/10.2514/6.2005-6186">doi:10.2514/6.2005-6186</a><br>L. Techy and C. A. Woolsey, &ldquo;Minimum-time path planning for unmanned aerial vehicles in steady uniform winds,&rdquo; <em>Journal of Guidance, Control, and Dynamics</em>, 2009. <a href="https://doi.org/10.2514/1.44580">doi:10.2514/1.44580</a></p>
 
@@ -133,6 +138,10 @@
     <a class="card" href="variable-speed.html">
       <h3>Variable-speed Dubins</h3>
       <p>A Dubins car whose speed varies between a positive minimum and a maximum, so that minimum-time paths may include turns at minimum speed.</p>
+    </a>
+    <a class="card" href="decaying-speed.html">
+      <h3>Decaying-speed Dubins</h3>
+      <p>Paths that reach a goal position and heading with the largest speed, for a Dubins vehicle that slows down faster while turning.</p>
     </a>
     <a class="card" href="chitsaz.html">
       <h3>Dubins airplane (time-optimal)</h3>
@@ -182,6 +191,7 @@
 <script src="js/robust-dubins.js"></script>
 <script src="js/multiradius.js"></script>
 <script src="js/variable-speed.js"></script>
+<script src="js/decaying-speed.js"></script>
 <script src="js/home-viz.js"></script>
 </body>
 </html>
