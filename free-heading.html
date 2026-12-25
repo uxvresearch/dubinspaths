@@ -6,7 +6,7 @@
 <title>Dubins paths with free final heading | Dubins Paths Encyclopedia</title>
 <meta name="description" content="Shortest curvature-bounded paths to a point with a free final heading, with an interactive visualization, Python code, and references.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261225zi">
+<link rel="stylesheet" href="css/style.css?v=20261226ph">
 </head>
 <body>
 
@@ -39,7 +39,7 @@
   <p>where \(s\) is the arc length, \((x, y)\) is the position, \(\theta\) is the heading, \(u\) is the curvature, and \(\rho\) is the minimum turning radius. The initial position and heading are given. The vehicle must reach a goal position, and the heading on arrival is free.</p>
 
   <h2>2. Method</h2>
-  <p>The synthesis of Bui, Sou&egrave;res, Boissonnat, and Laumond shows that only two forms of path are needed. A CS path is a circular arc followed by a line segment (LS or RS). A CC path is an arc followed by an arc in the opposite direction (LR or RL), in which the second arc is longer than half of a circle. A single arc and a single line are special cases.</p>
+  <p>The synthesis of Bui, Boissonnat, Sou&egrave;res, and Laumond shows that only two forms of path are needed. A CS path is a circular arc followed by a line segment (LS or RS). A CC path is an arc followed by an arc in the opposite direction (LR or RL), in which the second arc is longer than half of a circle. A single arc and a single line are special cases.</p>
   <p>Both forms have a closed-form construction from the turning circles. For a CS path, the line is tangent to the first turning circle and passes through the goal. For a CC path, the center of the second circle is at a distance \(2\rho\) from the center of the first and \(\rho\) from the goal. All such paths are computed, and the shortest is selected.</p>
 
   <h2>3. Interactive visualization</h2>
@@ -81,7 +81,7 @@
       </div>
     </div>
   </div>
-  <p class="hint"><strong>Reference:</strong> X.-N. Bui, P. Sou&egrave;res, J.-D. Boissonnat, and J.-P. Laumond, &ldquo;Shortest path synthesis for Dubins non-holonomic robot,&rdquo; <em>Proceedings of the IEEE International Conference on Robotics and Automation</em>, 1994, pp. 2&ndash;7. <a href="https://doi.org/10.1109/ROBOT.1994.351019">doi:10.1109/ROBOT.1994.351019</a> (<a href="https://inria.hal.science/inria-00074519/document">open-access research report</a>)</p>
+  <p class="hint"><strong>Reference:</strong> X.-N. Bui, J.-D. Boissonnat, P. Sou&egrave;res, and J.-P. Laumond, &ldquo;Shortest path synthesis for Dubins non-holonomic robot,&rdquo; <em>Proceedings of the IEEE International Conference on Robotics and Automation</em>, 1994, pp. 2&ndash;7. <a href="https://doi.org/10.1109/ROBOT.1994.351019">doi:10.1109/ROBOT.1994.351019</a> (<a href="https://inria.hal.science/inria-00074519/document">open-access research report</a>)</p>
 
   <h3>Length against final heading</h3>
   <p>The gray curve is the length of the Dubins path to the goal position as a function of the final heading. The dashed orange line is the free-heading length, and the dot marks the final heading of that path.</p>
@@ -105,7 +105,7 @@
 <script src="js/embed.js?v=20261225zv"></script>
 <script src="js/dubins-core.js?v=20261225q"></script>
 <script src="js/planar-viz.js?v=20261225q"></script>
-<script src="js/free-heading.js?v=20261225q"></script>
+<script src="js/free-heading.js?v=20261226q"></script>
 <script src="js/free-heading-app.js?v=20261225q"></script>
 <script src="js/math.js?v=20261225zt"></script>
 </body>
