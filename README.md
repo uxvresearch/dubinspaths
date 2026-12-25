@@ -21,6 +21,7 @@ Website: https://dubinspaths.com
 - `clothoid.html`: continuous-curvature paths (2D)
 - `dubins-tsp.html`: Dubins TSP
 - `orbiting-dtsp.html`: orbiting Dubins TSP
+- `obstacles.html`: paths among obstacles
 - `implementations.html`: implementations in planning software
 - `mindmap.html`: planned extensions
 - `js/`: path computations and visualizations

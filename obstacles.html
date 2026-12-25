@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dubins Paths Among Obstacles | Dubins Paths</title>
+<meta name="description" content="Dubins paths among circular obstacles with RRT, RRT*, Informed RRT*, and Hybrid A*, with an interactive visualization, Python code, and references.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261225b">
+</head>
+<body>
+
+<header class="site">
+  <div class="site-nav">
+    <a class="brand" href="index.html"><span class="mark">&#9679;</span> Dubins Paths</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="mindmap.html">Extensions map</a>
+      <a href="implementations.html">Implementations</a>
+      <select id="planner-jump" onchange="if(this.value) location.href=this.value;">
+        <option value="">Jump to a planner&hellip;</option>
+        <optgroup label="2D">
+          <option value="dubins-2d.html">Dubins car</option>
+          <option value="dubins-wind.html">Convected Dubins (wind)</option>
+          <option value="reeds-shepp.html">Reeds–Shepp (2D)</option>
+          <option value="robust-dubins.html">Robust Dubins (2D)</option>
+          <option value="multiradius.html">Multi-radius Dubins</option>
+          <option value="variable-speed.html">Variable-speed Dubins</option>
+          <option value="decaying-speed.html">Decaying-speed Dubins</option>
+          <option value="obstacles.html" selected>Dubins among obstacles</option>
+          <option value="clothoid.html">Continuous curvature (clothoids)</option>
+        </optgroup>
+        <optgroup label="3D">
+          <option value="chitsaz.html">Dubins airplane (time-optimal)</option>
+          <option value="dubins-sphere.html">Dubins on a sphere</option>
+          <option value="dubins-airplane.html">Dubins airplane (Owen, Beard, McLain)</option>
+          <option value="dubins-3d-curvature.html">3D curvature and pitch (Váňa et al.)</option>
+        </optgroup>
+      </select>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Dubins paths among obstacles</h1>
+  <p class="lede">Paths with a bounded turning radius that avoid circular obstacles.</p>
+</div>
+
+<main>
+
+  <h2>1. The model</h2>
+  <p>Consider a Dubins car that moves forward at unit speed with minimum turning radius r:</p>
+  <p class="mono">dx/dt = cos &theta;, &nbsp; dy/dt = sin &theta;, &nbsp; d&theta;/dt = u, &nbsp; |u| &le; 1/r</p>
+  <p>where (x, y) is the position, &theta; is the heading, and u is the turn rate. The path must connect the start pose to the goal pose, remain in the square |x|, |y| &le; 6, and remain at least a distance &rho;<sub>i</sub> + c from the center of each circular obstacle i, where &rho;<sub>i</sub> is the obstacle radius and c is a clearance. In general, the obstacle-free <a href="dubins-2d.html">Dubins path</a> violates these constraints. Computing a shortest path of bounded curvature among polygonal obstacles is NP-hard (Reif and Wang, 1998). The planners on this page return feasible paths that are not guaranteed to be the shortest.</p>
+
+  <h2>2. Methods</h2>
+  <p>All four planners build paths from arcs of radius r and straight segments. A segment is checked against a circular obstacle by computing the exact distance from the obstacle center to the arc or line segment, and so the collision check does not depend on a sampling resolution.</p>
+  <h3>Sampling-based planners</h3>
+  <p><strong>RRT</strong> (LaValle and Kuffner, 2001) grows a tree of poses from the start. A random pose is drawn (the goal pose with probability 0.05), the tree node with the shortest Dubins path to that pose is selected, and the path is followed for at most a distance &eta;. The end pose is added to the tree if the segment is free of collisions. A Dubins connection from the new node to the goal is then attempted.</p>
+  <p><strong>RRT*</strong> (Karaman and Frazzoli, 2011) also chooses the parent of each new node to give the smallest cost from the start, and reconnects nearby nodes through the new node when doing so lowers their cost. This implementation uses the k-nearest variant with k = &lceil;2e ln n&rceil;, where n is the number of nodes, and ranks neighbors by Dubins length. Connections use the shortest collision-free Dubins word. Karaman and Frazzoli (2010) extended RRT* to systems with differential constraints, including the Dubins vehicle. No optimality guarantee is claimed for this simplified implementation.</p>
+  <p><strong>Informed RRT*</strong> (Gammell et al., 2014) restricts sampling, after a first path of length L has been found, to the ellipse with foci at the start and goal positions and major axis L (headings are sampled uniformly). Since a Dubins path is no shorter than the straight line, a path that leaves the ellipse cannot be shorter than L.</p>
+  <h3>Search-based planner</h3>
+  <p><strong>Hybrid A*</strong> (Dolgov et al., 2010) is an A* search over arcs of length 0.4 (left, straight, right) in which each cell of a grid in (x, y, &theta;) keeps one continuous pose. The cell size is 0.25 length units, with 72 heading intervals. The heuristic is the larger of the obstacle-free Dubins length and the shortest eight-connected grid distance among the obstacles. An exact Dubins connection to the goal is attempted at every tenth expansion and near the goal. This page differs from the paper in that the vehicle moves only forward, the obstacle proximity cost and path smoothing are omitted, and the search continues after the first connection until no open node has a smaller cost estimate. The grid heuristic and the cell pruning do not guarantee a shortest path.</p>
+
+  <h2>3. Interactive visualization</h2>
+  <p>Drag the <strong>start</strong> and <strong>goal</strong> markers to move them, and drag the small handle at each marker to change its heading. Obstacles can be dragged, and a selected obstacle can be resized or removed. The orange curve is the best path found and the blue curves are the search tree.</p>
+
+  <div class="viz-wrap">
+    <div class="viz-layout">
+      <canvas id="canvas"></canvas>
+      <div class="controls">
+        <div class="control">
+          <label for="method">Planner</label>
+          <select id="method">
+            <option value="rrt">RRT</option>
+            <option value="rrtstar" selected>RRT*</option>
+            <option value="informed">Informed RRT*</option>
+            <option value="hybrid">Hybrid A*</option>
+          </select>
+        </div>
+        <div class="control">
+          <label>Turning radius <span class="val" id="radius-val"></span></label>
+          <input type="range" id="radius" min="0.3" max="2" step="0.05" value="1">
+        </div>
+        <div class="control">
+          <label>Clearance c <span class="val" id="clearance-val"></span></label>
+          <input type="range" id="clearance" min="0" max="0.5" step="0.05" value="0.1">
+        </div>
+        <div class="control">
+          <label>Iterations <span class="val" id="iterations-val"></span></label>
+          <input type="range" id="iterations" min="100" max="4000" step="100" value="1500">
+        </div>
+        <div class="control">
+          <label>Maximum extension &eta; <span class="val" id="eta-val"></span></label>
+          <input type="range" id="eta" min="0.5" max="6" step="0.1" value="2.5">
+        </div>
+        <div class="control">
+          <label>Selected obstacle radius <span class="val" id="obs-radius-val"></span></label>
+          <input type="range" id="obs-radius" min="0.3" max="2.5" step="0.05" value="1">
+        </div>
+        <div class="btn-row">
+          <button class="btn secondary" id="add-btn">Add obstacle</button>
+          <button class="btn secondary" id="remove-btn">Remove selected</button>
+        </div>
+        <div class="control">
+          <label><input type="checkbox" id="show-tree" checked> Show search tree</label>
+        </div>
+        <div class="readout">
+          <div>path: <span class="word" id="word-out">&ndash;</span></div>
+          <div class="len">length: <span id="len-out">&ndash;</span></div>
+          <div id="seg-out" style="margin-top:6px;color:var(--ink-faint);"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn secondary" id="seed-btn">New random seed (<span id="seed-val">1</span>)</button>
+          <button class="btn secondary" id="reset-btn">Reset</button>
+        </div>
+        <p class="hint">The canvas spans &plusmn;6 length units. The light ring around each obstacle shows the clearance.</p>
+      </div>
+    </div>
+  </div>
+  <p class="hint"><strong>References:</strong> S. Karaman and E. Frazzoli, &ldquo;Sampling-based algorithms for optimal motion planning,&rdquo; <em>The International Journal of Robotics Research</em>, vol. 30, no. 7, pp. 846&ndash;894, 2011. <a href="https://doi.org/10.1177/0278364911406761">doi:10.1177/0278364911406761</a><br>D. Dolgov, S. Thrun, M. Montemerlo, and J. Diebel, &ldquo;Path planning for autonomous vehicles in unknown semi-structured environments,&rdquo; <em>The International Journal of Robotics Research</em>, vol. 29, no. 5, pp. 485&ndash;501, 2010. <a href="https://doi.org/10.1177/0278364909359210">doi:10.1177/0278364909359210</a><br>Code: the authors of the first paper released a C library at ares.lids.mit.edu/software (not reachable when checked; third-party copy without a license file at <a href="https://github.com/hmaalej/rrtstar">github.com/hmaalej/rrtstar</a>). A maintained implementation of RRT, RRT*, and Informed RRT* with Dubins state spaces is available in <a href="https://github.com/ompl/ompl">OMPL</a> (C++, BSD-3-Clause). No code release by the authors of the second paper was found.</p>
+
+  <h3>Path length against iteration</h3>
+  <p>The plot shows the length of the best path found by the selected sampling-based planner as the number of iterations increases. It begins at the iteration at which the first path is found.</p>
+  <canvas id="chart" style="width:100%;height:170px;border:1px solid var(--panel-border);"></canvas>
+
+  <h2>4. Reference code</h2>
+  <p><strong>Library (recommended):</strong> <a href="https://github.com/ompl/ompl">github.com/ompl/ompl</a> (C++, BSD-3-Clause). The Python file below was written for this site from the papers.</p>
+  <p>The Python implementation requires <code>dubins_2d.py</code> in the same directory. In 100 random worlds with six circular obstacles (JavaScript version of the page, 1,500 iterations), RRT, RRT*, and Informed RRT* each found a path in 87 cases and Hybrid A* in 88 cases. All of these paths cleared the inflated obstacles when sampled every 0.005 length units and reached the goal position to within 1e-14. In the 87 cases solved by all four planners, the mean path lengths were 9.80 (RRT), 9.32 (RRT*), 9.09 (Informed RRT*), and 9.04 (Hybrid A*) length units.</p>
+  <div class="btn-row">
+    <a class="btn" href="code/obstacles.py" download>&darr; obstacles.py</a>
+    <a class="btn secondary" href="code/dubins_2d.py" download>&darr; dubins_2d.py</a>
+  </div>
+
+  <h2>5. Other methods</h2>
+  <p>The following works address bounded-curvature paths among obstacles and are not implemented here.</p>
+  <ul class="refs">
+    <li><div class="cite">P. Jacobs and J. Canny, &ldquo;Planning smooth paths for mobile robots,&rdquo; IEEE International Conference on Robotics and Automation, pp. 2&ndash;7, 1989. <a href="https://doi.org/10.1109/ROBOT.1989.99959">doi:10.1109/ROBOT.1989.99959</a></div>
+    <div class="meta">A graph search over canonical trajectories that computes an approximate path among polygonal obstacles.</div></li>
+    <li><div class="cite">J.-D. Boissonnat and S. Lazard, &ldquo;A polynomial-time algorithm for computing shortest paths of bounded curvature amidst moderate obstacles,&rdquo; <em>International Journal of Computational Geometry &amp; Applications</em>, vol. 13, no. 3, pp. 189&ndash;229, 2003. <a href="https://doi.org/10.1142/S0218195903001128">doi:10.1142/S0218195903001128</a></div>
+    <div class="meta">Exact shortest paths for a restricted class of obstacles whose boundaries have bounded curvature.</div></li>
+    <li><div class="cite">J. Backer and D. Kirkpatrick, &ldquo;Finding curvature-constrained paths that avoid polygonal obstacles,&rdquo; Symposium on Computational Geometry, 2007. <a href="https://doi.org/10.1145/1247069.1247080">doi:10.1145/1247069.1247080</a></div>
+    <div class="meta">An algorithm that returns a feasible path in a polygonal domain whenever one exists.</div></li>
+    <li><div class="cite">Y. Li, Z. Littlefield, and K. E. Bekris, &ldquo;Asymptotically optimal sampling-based kinodynamic planning,&rdquo; <em>The International Journal of Robotics Research</em>, vol. 35, no. 5, pp. 528&ndash;564, 2016. <a href="https://doi.org/10.1177/0278364915614386">doi:10.1177/0278364915614386</a></div>
+    <div class="meta">Stable sparse RRT (SST), which does not require a steering function. Code: <a href="https://github.com/ompl/ompl">OMPL</a> includes an SST planner.</div></li>
+    <li><div class="cite">T. Fraichard and A. Scheuer, &ldquo;From Reeds and Shepp&rsquo;s to continuous-curvature paths,&rdquo; <em>IEEE Transactions on Robotics</em>, vol. 20, no. 6, pp. 1025&ndash;1035, 2004. <a href="https://doi.org/10.1109/TRO.2004.833789">doi:10.1109/TRO.2004.833789</a></div>
+    <div class="meta">A steering method with continuous curvature that may be used within obstacle-avoiding planners.</div></li>
+  </ul>
+  <p>The following repositories are written by others (not the authors of the papers above):</p>
+  <ul>
+    <li><a href="https://github.com/karlkurzer/path_planner">github.com/karlkurzer/path_planner</a>: Hybrid A* in C++ (BSD-3-Clause)</li>
+    <li><a href="https://github.com/AtsushiSakai/PythonRobotics">github.com/AtsushiSakai/PythonRobotics</a>: Python examples of Hybrid A* and of RRT* with Dubins steering (MIT)</li>
+  </ul>
+
+  <h2>6. References</h2>
+  <ul class="refs">
+    <li><div class="cite">S. M. LaValle and J. J. Kuffner, &ldquo;Randomized kinodynamic planning,&rdquo; <em>The International Journal of Robotics Research</em>, vol. 20, no. 5, pp. 378&ndash;400, 2001. <a href="https://doi.org/10.1177/02783640122067453">doi:10.1177/02783640122067453</a></div></li>
+    <li><div class="cite">S. Karaman and E. Frazzoli, &ldquo;Optimal kinodynamic motion planning using incremental sampling-based methods,&rdquo; 49th IEEE Conference on Decision and Control, pp. 7681&ndash;7687, 2010. <a href="https://doi.org/10.1109/CDC.2010.5717430">doi:10.1109/CDC.2010.5717430</a></div></li>
+    <li><div class="cite">S. Karaman and E. Frazzoli, &ldquo;Sampling-based algorithms for optimal motion planning,&rdquo; <em>The International Journal of Robotics Research</em>, vol. 30, no. 7, pp. 846&ndash;894, 2011. <a href="https://doi.org/10.1177/0278364911406761">doi:10.1177/0278364911406761</a></div></li>
+    <li><div class="cite">D. Dolgov, S. Thrun, M. Montemerlo, and J. Diebel, &ldquo;Path planning for autonomous vehicles in unknown semi-structured environments,&rdquo; <em>The International Journal of Robotics Research</em>, vol. 29, no. 5, pp. 485&ndash;501, 2010. <a href="https://doi.org/10.1177/0278364909359210">doi:10.1177/0278364909359210</a></div></li>
+    <li><div class="cite">J. D. Gammell, S. S. Srinivasa, and T. D. Barfoot, &ldquo;Informed RRT*: Optimal sampling-based path planning focused via direct sampling of an admissible ellipsoidal heuristic,&rdquo; IEEE/RSJ International Conference on Intelligent Robots and Systems, pp. 2997&ndash;3004, 2014. <a href="https://doi.org/10.1109/IROS.2014.6942976">doi:10.1109/IROS.2014.6942976</a></div></li>
+    <li><div class="cite">J. H. Reif and H. Wang, &ldquo;The complexity of the two dimensional curvature-constrained shortest-path problem,&rdquo; in <em>Robotics: The Algorithmic Perspective</em>, pp. 59&ndash;68, 1998. <a href="https://doi.org/10.1201/9781439863886-10">doi:10.1201/9781439863886-10</a></div></li>
+  </ul>
+
+</main>
+
+<footer class="site">
+  Dubins Paths &middot; <a href="index.html">home</a> &middot; <a href="mindmap.html">extensions map</a>
+<div style="margin:16px auto;text-align:center"><a href="https://mapmyvisitors.com/web/1ca8f" title="Visit tracker" target="_blank" rel="noopener"><img data-src="https://mapmyvisitors.com/map.png?d=fUvlu91DDUM05zu-YXgsbx-9x0_EHMPWky8WVrmj2K0&amp;cl=ffffff" alt="World map of site visitors" style="max-width:100%;height:auto"><script>if (location.hostname.endsWith("dubinspaths.com")) document.currentScript.previousElementSibling.src = document.currentScript.previousElementSibling.dataset.src;</script></a><div style="font-size:12px;opacity:.7">Visitor map by MapMyVisitors (receives your IP address)</div></div>
+<p style="text-align:center">This website was developed by Artur Wolek, <a href="https://uxvresearch.com" target="_blank" rel="noopener">UxV Applied Research L.L.C.</a></p>
+<p style="text-align:center">Please send suggestions to <a href="mailto:awolek@uxvresearch.com?subject=Dubins%20Paths%20suggestion">awolek@uxvresearch.com</a>.</p>
+<p style="text-align:center">AI disclosure: Claude Code was used to implement all aspects of this website.</p>
+</footer>
+
+<script src="js/dubins-core.js?v=20261225b"></script>
+<script src="js/obstacles.js?v=20261225b"></script>
+<script src="js/obstacles-app.js?v=20261225b"></script>
+</body>
+</html>
