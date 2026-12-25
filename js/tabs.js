@@ -61,6 +61,11 @@
     read.href = isPage ? select.value : PAGES[select.value] + '.html';
     canvasPanel.hidden = isPage;
     other.hidden = !isPage;
+    reach.hidden = isPage;
+    if (!isPage) {
+      reachFrame.title = 'Reachable set of ' + title.textContent;
+      reachFrame.src = PAGES[select.value] + '.html?reach';
+    }
     if (isPage) {
       link.href = select.value;
       frame.title = select.options[select.selectedIndex].text;
@@ -72,6 +77,14 @@
     }
   }
   select.addEventListener('change', load);
+
+  // Reachable set of the selected planner, below its reference.
+  const reach = document.createElement('div'), reachTitle = document.createElement('h3'), reachFrame = document.createElement('iframe');
+  reachTitle.textContent = 'Reachable set';
+  reachFrame.scrolling = 'no';
+  reachFrame.style.cssText = 'display:block;width:100%;height:620px;border:0';
+  reach.append(reachTitle, reachFrame);
+  [...document.querySelectorAll('[data-ref]')].pop().after(reach);
 
   function show(family) {
     bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.id === family.id));

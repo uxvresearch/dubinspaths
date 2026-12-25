@@ -1,5 +1,26 @@
 // With ?embed in the address, a planner page shows only its visualizer and the
 // text next to it, for use inside the tabs of the front page.
+// With ?reach, the page shows only its reachable set, for use below the
+// visualizer of the front page.
+(function () {
+  if (!/[?&]reach\b/.test(location.search)) return;
+  const main = document.querySelector('main'), box = main && main.querySelector('.reach-embed, .reach-3d');
+  if (!box) return;
+  document.querySelectorAll('header.site, .hero, footer.site').forEach(e => { e.style.display = 'none'; });
+  const keep = new Set([box]);
+  for (let e = box.previousElementSibling; e && !/^H[23]$/.test(e.tagName) && !e.classList.contains('viz-wrap') && !e.classList.contains('hint'); e = e.previousElementSibling) {
+    e.innerHTML = e.innerHTML.replace('The vehicle parameters are taken from the sliders above.', '');
+    keep.add(e);
+  }
+  [...main.children].forEach(e => { if (!keep.has(e)) e.style.display = 'none'; });
+  main.style.margin = '0';
+  main.style.padding = '0 2px';
+  document.body.style.minHeight = '0';
+  if (window.frameElement) {
+    new ResizeObserver(() => { window.frameElement.style.height = Math.ceil(main.getBoundingClientRect().bottom) + 48 + 'px'; }).observe(main);
+  }
+})();
+
 (function () {
   if (!/[?&]embed\b/.test(location.search)) return;
   const hide = e => { e.style.display = 'none'; };
