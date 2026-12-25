@@ -451,3 +451,6 @@ select, textarea, input[type=text] { background-color: var(--panel); }
 #family-map[hidden], .fm-list[hidden] { display: none; }
 /* Reachable-set panel on the planner pages. */
 .reach-canvas { width: 100%; max-width: max(320px, calc(100vh - 260px)); aspect-ratio: 1; justify-self: center; border: 1px solid var(--panel-border); }
+/* Phone width: the tagline goes below the title, and the plot column may shrink. */
+@media (max-width: 760px) { .brand { flex-wrap: wrap; white-space: normal; } .brand::after { flex-basis: 100%; } }
+@media (max-width: 680px) { .viz-layout { grid-template-columns: minmax(0, 1fr); } .controls select { max-width: 100%; } }
