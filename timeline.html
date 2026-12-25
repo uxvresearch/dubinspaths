@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Timeline | Dubins Paths Encyclopedia</title>
+<meta name="description" content="A timeline of selected papers on Dubins paths and related planners.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261225l">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="site-nav">
+    <a class="brand" href="index.html"><span class="mark">&#9679;</span> Dubins Paths Encyclopedia</a>
+    <nav>
+      <a class="home" href="index.html">&#8962; Home</a>
+      <div class="menu"><button type="button">2D paths &#9662;</button><div class="drop">
+        <a href="dubins-2d.html">Dubins car</a>
+        <a href="dubins-wind.html">Convected Dubins (wind)</a>
+        <a href="reeds-shepp.html">Reeds–Shepp</a>
+        <a href="robust-dubins.html">Robust Dubins</a>
+        <a href="multiradius.html">Multi-radius</a>
+        <a href="variable-speed.html">Variable speed</a>
+        <a href="decaying-speed.html">Decaying speed</a>
+        <a href="clothoid.html">Continuous curvature</a>
+        <a href="asymmetric-dubins.html">Asymmetric turns</a>
+        <a href="multispeed.html">Multispeed</a>
+      </div></div>
+      <div class="menu"><button type="button">3D paths &#9662;</button><div class="drop">
+        <a href="dubins-airplane.html">Airplane (Owen, Beard, McLain)</a>
+        <a href="chitsaz.html">Airplane, time-optimal</a>
+        <a href="dubins-3d-curvature.html">Curvature and pitch (Váňa et al.)</a>
+        <a href="vana-owen.html">Underwater (Vana–Owen)</a>
+        <a href="dubins-sphere.html">On a sphere</a>
+      </div></div>
+      <div class="menu"><button type="button">Waypoints &#9662;</button><div class="drop">
+        <a href="free-heading.html">Free final heading</a>
+        <a href="dubins-interval.html">Heading intervals</a>
+        <a href="path-to-circle.html">Path to a circle</a>
+        <a href="three-point.html">Through three points</a>
+      </div></div>
+      <div class="menu"><button type="button">Tours and obstacles &#9662;</button><div class="drop">
+        <a href="obstacles.html">Among obstacles</a>
+        <a href="dubins-tsp.html">Dubins TSP</a>
+        <a href="orbiting-dtsp.html">Orbiting Dubins TSP</a>
+        <a href="cooperative-timing.html">Cooperative timing</a>
+      </div></div>
+      <div class="menu"><button type="button" class="current">More &#9662;</button><div class="drop">
+        <a href="mindmap.html">Extensions map</a>
+        <a href="timeline.html" class="current">Timeline</a>
+        <a href="implementations.html">Implementations</a>
+        <a href="submit.html">Submit a planner</a>
+      </div></div>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Timeline</h1>
+  <p class="lede">A selection of papers on Dubins paths and related planners. Select an entry to show the reference.</p>
+</div>
+
+<main>
+  <ol class="timeline">
+    <li><span class="year">1957</span><details><summary>Shortest forward paths with bounded curvature</summary><p>L. E. Dubins, &ldquo;On curves of minimal length with a constraint on average curvature, and with prescribed initial and terminal positions and tangents,&rdquo; <em>American Journal of Mathematics</em>, 79(3), 497&ndash;516, 1957. <a href="https://doi.org/10.2307/2372560">doi:10.2307/2372560</a></p><p><a href="dubins-2d.html">Open the interactive planner</a></p></details></li>
+    <li><span class="year">1990</span><details><summary>A car that also drives in reverse</summary><p>J. A. Reeds and L. A. Shepp, &ldquo;Optimal paths for a car that goes both forwards and backwards,&rdquo; <em>Pacific Journal of Mathematics</em>, vol. 145, no. 2, pp. 367&ndash;393, 1990. <a href="https://doi.org/10.2140/pjm.1990.145.367">doi:10.2140/pjm.1990.145.367</a></p><p><a href="reeds-shepp.html">Open the interactive planner</a></p></details></li>
+    <li><span class="year">1994</span><details><summary>Shortest path synthesis, including a free final heading</summary><p>X.-N. Bui, P. Sou&egrave;res, J.-D. Boissonnat, and J.-P. Laumond, &ldquo;Shortest path synthesis for Dubins non-holonomic robot,&rdquo; <em>Proceedings of the IEEE International Conference on Robotics and Automation</em>, 1994, pp. 2&ndash;7. <a href="https://doi.org/10.1109/ROBOT.1994.351019">doi:10.1109/ROBOT.1994.351019</a></p><p><a href="free-heading.html">Open the interactive planner</a></p></details></li>
+    <li><span class="year">2001</span><details><summary>Sampling-based planning with vehicle dynamics (RRT)</summary><p>S. M. LaValle and J. J. Kuffner, &ldquo;Randomized kinodynamic planning,&rdquo; <em>The International Journal of Robotics Research</em>, vol. 20, no. 5, pp. 378&ndash;400, 2001. <a href="https://doi.org/10.1177/02783640122067453">doi:10.1177/02783640122067453</a></p><p><a href="obstacles.html">Open the interactive planner</a></p></details></li>
+    <li><span class="year">2003</span><details><summary>Shortest paths among a class of obstacles</summary><p>J.-D. Boissonnat and S. Lazard, &ldquo;A polynomial-time algorithm for computing shortest paths of bounded curvature amidst moderate obstacles,&rdquo; <em>International Journal of Computational Geometry &amp; Applications</em>, vol. 13, no. 3, pp. 189&ndash;229, 2003. <a href="https://doi.org/10.1142/S0218195903001128">doi:10.1142/S0218195903001128</a></p><p><a href="obstacles.html">Open the interactive planner</a></p></details></li>
+    <li><span class="year">2004</span><details><summary>Paths with continuous curvature</summary><p>T. Fraichard and A. Scheuer, &ldquo;From Reeds and Shepp&rsquo;s to continuous-curvature paths,&rdquo; <em>IEEE Transactions on Robotics</em>, vol. 20, no. 6, pp. 1025&ndash;1035, 2004. <a href="https://doi.org/10.1109/TRO.2004.833789">doi:10.1109/TRO.2004.833789</a></p><p><a href="clothoid.html">Open the interactive planner</a></p></details></li>
+    <li><span class="year">2005</span><details><summary>Simultaneous arrival of several vehicles</summary><p>T. W. McLain and R. W. Beard, &ldquo;Coordination variables, coordination functions, and cooperative timing missions,&rdquo; <em>Journal of Guidance, Control, and Dynamics</em>, vol. 28, no. 1, pp. 150&ndash;161, 2005. <a href="https://doi.org/10.2514/1.5791">doi:10.2514/1.5791</a></p><p><a href="cooperative-timing.html">Open the interactive planner</a></p></details></li>
+    <li><span class="year">2005</span><details><summary>Tours of many targets with a Dubins vehicle</summary><p>K. Savla, E. Frazzoli, and F. Bullo, &ldquo;On the point-to-point and traveling salesperson problems for Dubins&rsquo; vehicle,&rdquo; American Control Conference, 2005. <a href="https://doi.org/10.1109/acc.2005.1470055">doi:10.1109/acc.2005.1470055</a></p><p><a href="dubins-tsp.html">Open the interactive planner</a></p></details></li>
+    <li><span class="year">2005</span><details><summary>Paths in a constant wind</summary><p>T. G. McGee, S. Spry, and J. K. Hedrick, &ldquo;Optimal path planning in a constant wind with a bounded turning rate,&rdquo; AIAA Guidance, Navigation, and Control Conference, 2005. <a href="https://doi.org/10.2514/6.2005-6186">doi:10.2514/6.2005-6186</a></p><p><a href="dubins-wind.html">Open the interactive planner</a></p></details></li>
+    <li><span class="year">2007</span><details><summary>Time-optimal paths for a Dubins airplane</summary><p>H. Chitsaz and S. M. LaValle, &ldquo;Time-optimal paths for a Dubins airplane,&rdquo; 46th IEEE Conference on Decision and Control, 2007, pp. 2379&ndash;2384. <a href="https://doi.org/10.1109/cdc.2007.4434966">doi:10.1109/cdc.2007.4434966</a></p><p><a href="chitsaz.html">Open the interactive planner</a></p></details></li>
+    <li><span class="year">2009</span><details><summary>Minimum-time paths in steady uniform wind</summary><p>L. Techy and C. A. Woolsey, &ldquo;Minimum-time path planning for unmanned aerial vehicles in steady uniform winds,&rdquo; <em>Journal of Guidance, Control, and Dynamics</em>, 2009. <a href="https://doi.org/10.2514/1.44580">doi:10.2514/1.44580</a></p><p><a href="dubins-wind.html">Open the interactive planner</a></p></details></li>
+    <li><span class="year">2011</span><details><summary>Asymptotically optimal sampling-based planning (RRT*)</summary><p>S. Karaman and E. Frazzoli, &ldquo;Sampling-based algorithms for optimal motion planning,&rdquo; <em>The International Journal of Robotics Research</em>, vol. 30, no. 7, pp. 846&ndash;894, 2011. <a href="https://doi.org/10.1177/0278364911406761">doi:10.1177/0278364911406761</a></p><p><a href="obstacles.html">Open the interactive planner</a></p></details></li>
+    <li><span class="year">2011</span><details><summary>Different left and right turning radii</summary><p>E. Bakolas and P. Tsiotras, &ldquo;Optimal synthesis of the asymmetric sinistral/dextral Markov&ndash;Dubins problem,&rdquo; <em>Journal of Optimization Theory and Applications</em>, vol. 150, no. 2, pp. 233&ndash;250, 2011. <a href="https://doi.org/10.1007/s10957-011-9841-3">doi:10.1007/s10957-011-9841-3</a></p><p><a href="asymmetric-dubins.html">Open the interactive planner</a></p></details></li>
+    <li><span class="year">2015</span><details><summary>Dubins airplane paths for fixed-wing aircraft</summary><p>M. Owen, R. W. Beard, and T. W. McLain, &ldquo;Implementing Dubins airplane paths on fixed-wing UAVs,&rdquo; in <em>Handbook of Unmanned Aerial Vehicles</em>, Springer, Dordrecht, 2015, pp. 1677&ndash;1701. <a href="https://doi.org/10.1007/978-90-481-9707-1_120">doi:10.1007/978-90-481-9707-1_120</a></p><p><a href="dubins-airplane.html">Open the interactive planner</a></p></details></li>
+    <li><span class="year">2015</span><details><summary>Paths that remain feasible under velocity disturbances</summary><p>A. Wolek and C. Woolsey, &ldquo;Feasible Dubins paths in presence of unknown, unsteady velocity disturbances,&rdquo; <em>Journal of Guidance, Control, and Dynamics</em>, vol. 38, no. 4, pp. 782&ndash;787, 2015. <a href="https://doi.org/10.2514/1.G000629">doi:10.2514/1.G000629</a></p><p><a href="robust-dubins.html">Open the interactive planner</a></p></details></li>
+    <li><span class="year">2016</span><details><summary>Time-optimal paths with variable speed</summary><p>A. Wolek, E. M. Cliff, and C. A. Woolsey, &ldquo;Time-Optimal Path Planning for a Kinematic Car with Variable Speed,&rdquo; <em>Journal of Guidance, Control, and Dynamics</em>, 39(10), 2374&ndash;2390, 2016. <a href="https://doi.org/10.2514/1.G001317">doi:10.2514/1.G001317</a></p><p><a href="variable-speed.html">Open the interactive planner</a></p></details></li>
+    <li><span class="year">2018</span><details><summary>Headings restricted to intervals</summary><p>P. V&aacute;&#328;a and J. Faigl, &ldquo;Optimal solution of the generalized Dubins interval problem,&rdquo; <em>Robotics: Science and Systems XIV</em>, 2018. <a href="https://doi.org/10.15607/rss.2018.xiv.035">doi:10.15607/rss.2018.xiv.035</a></p><p><a href="dubins-interval.html">Open the interactive planner</a></p></details></li>
+    <li><span class="year">2019</span><details><summary>Shortest paths through three points</summary><p>Z. Chen and T. Shima, &ldquo;Shortest Dubins paths through three points,&rdquo; <em>Automatica</em>, vol. 105, pp. 368&ndash;375, 2019. <a href="https://doi.org/10.1016/j.automatica.2019.04.007">doi:10.1016/j.automatica.2019.04.007</a></p><p><a href="three-point.html">Open the interactive planner</a></p></details></li>
+    <li><span class="year">2019</span><details><summary>Shortest path to a circle</summary><p>S. G. Manyam, D. Casbeer, A. L. Von Moll, and Z. Fuchs, &ldquo;Shortest Dubins path to a circle,&rdquo; <em>AIAA Scitech 2019 Forum</em>, 2019. <a href="https://doi.org/10.2514/6.2019-0919">doi:10.2514/6.2019-0919</a></p><p><a href="path-to-circle.html">Open the interactive planner</a></p></details></li>
+    <li><span class="year">2020</span><details><summary>3D paths with bounded curvature and pitch angle</summary><p>P. V&aacute;&#328;a, A. Alves Neto, J. Faigl, and D. G. Macharet, &ldquo;Minimal 3D Dubins path with bounded curvature and pitch angle,&rdquo; in <em>IEEE International Conference on Robotics and Automation (ICRA)</em>, 2020, pp. 8497&ndash;8503. <a href="https://doi.org/10.1109/ICRA40945.2020.9197084">doi:10.1109/ICRA40945.2020.9197084</a></p><p><a href="dubins-3d-curvature.html">Open the interactive planner</a></p></details></li>
+    <li><span class="year">2021</span><details><summary>Tours that inspect each target along a circular arc</summary><p>A. Wolek, J. McMahon, B. R. Dzikowicz, and B. H. Houston, &ldquo;The Orbiting Dubins Traveling Salesman Problem,&rdquo; <em>Autonomous Robots</em>, 45(1), 31&ndash;49, 2021. <a href="https://doi.org/10.1007/s10514-020-09946-5">doi:10.1007/s10514-020-09946-5</a></p><p><a href="orbiting-dtsp.html">Open the interactive planner</a></p></details></li>
+    <li><span class="year">2023</span><details><summary>Dubins paths on a sphere</summary><p>S. Darbha, A. Pavan, K. R. Rajagopal, S. Rathinam, D. W. Casbeer, and S. G. Manyam, &ldquo;Optimal geodesic curvature constrained Dubins&rsquo; paths on a sphere,&rdquo; <em>Journal of Optimization Theory and Applications</em>, vol. 197, no. 3, pp. 966&ndash;992, 2023. <a href="https://doi.org/10.1007/s10957-023-02206-3">doi:10.1007/s10957-023-02206-3</a></p><p><a href="dubins-sphere.html">Open the interactive planner</a></p></details></li>
+    <li><span class="year">2024</span><details><summary>3D Dubins paths for underwater vehicles</summary><p>M. Moll, &ldquo;3D Dubins paths for underwater vehicles,&rdquo; OCEANS 2024, Halifax, NS, Canada, 2024. <a href="https://doi.org/10.1109/OCEANS55160.2024.10754581">doi:10.1109/OCEANS55160.2024.10754581</a></p><p><a href="vana-owen.html">Open the interactive planner</a></p></details></li>
+    <li><span class="year">2025</span><details><summary>A speed that decreases faster while turning</summary><p><strong>Reference</strong>
+    A. Wolek, D. Casbeer, I. E. Weintraub, and A. Von Moll, &ldquo;Maximum kinetic energy paths for a decaying-speed Dubins vehicle,&rdquo; AIAA SciTech Forum, 2025. <a href="https://doi.org/10.2514/6.2025-1351">doi:10.2514/6.2025-1351</a></p><p><a href="decaying-speed.html">Open the interactive planner</a></p></details></li>
+    <li><span class="year">2025</span><details><summary>A different speed on each segment</summary><p>J. P. Wilson, S. Gupta, and T. A. Wettergren, &ldquo;Generalized multispeed Dubins motion model,&rdquo; <em>IEEE Transactions on Robotics</em>, vol. 41, pp. 2861&ndash;2878, 2025. <a href="https://doi.org/10.1109/TRO.2025.3554436">doi:10.1109/TRO.2025.3554436</a></p><p><a href="multispeed.html">Open the interactive planner</a></p></details></li>
+  </ol>
+  <p class="hint">The list is not complete. Suggestions can be sent through the <a href="submit.html">submission page</a>.</p>
+</main>
+
+<footer class="site">
+  Dubins Paths Encyclopedia &middot; <a href="index.html">home</a> &middot; <a href="mindmap.html">extensions map</a>
+<div style="margin:16px auto;text-align:center"><a href="https://mapmyvisitors.com/web/1ca8f" title="Visit tracker" target="_blank" rel="noopener"><img data-src="https://mapmyvisitors.com/map.png?d=fUvlu91DDUM05zu-YXgsbx-9x0_EHMPWky8WVrmj2K0&amp;cl=ffffff" alt="World map of site visitors" style="max-width:100%;height:auto"><script>if (location.hostname.endsWith("dubinspaths.com")) document.currentScript.previousElementSibling.src = document.currentScript.previousElementSibling.dataset.src;</script></a><div style="font-size:12px;opacity:.7">Visitor map by MapMyVisitors (receives your IP address)</div></div>
+<p style="text-align:center">This website was developed by Artur Wolek.</p>
+<p style="text-align:center">Please send suggestions to <a href="mailto:awolek@charlotte.edu?subject=Dubins%20Paths%20suggestion">awolek@charlotte.edu</a>.</p>
+<p style="text-align:center">AI disclosure: Claude Code was used to implement all aspects of this website.</p>
+</footer>
+
+</body>
+</html>
