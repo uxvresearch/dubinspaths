@@ -436,3 +436,7 @@ body :not(h1):not(h1 *):not(h2):not(h2 *):not(.tagline):not(.curve-label):not(sv
   #family-map svg { display: none; }
   .fm-node { position: static; transform: none; max-width: none; }
 }
+/* Title of the selected planner on the front page. */
+.planner-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 10px 0; }
+.planner-head h2 { margin: 0; border: none; padding: 0; }
+.planner-head a.btn { background: var(--accent); color: #fff; font-weight: 700; }
