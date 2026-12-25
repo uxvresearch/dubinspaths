@@ -59,7 +59,7 @@
 
   function readout() {
     if (!main) {
-      $('type-out').textContent = 'no path returned';
+      $('type-out').textContent = 'no path found';
       for (const id of ['len-out', 'rad-out']) $(id).textContent = '';
       return;
     }
