@@ -9,6 +9,8 @@ Website: https://dubinspaths.com
 - `index.html`: scope, interactive visualization, and planner index
 - `dubins-2d.html`: Dubins car (2D)
 - `dubins-wind.html`: convected Dubins (uniform wind)
+- `reeds-shepp.html`: Reeds-Shepp car (2D)
+- `robust-dubins.html`: robust Dubins (bounded disturbance)
 - `implementations.html`: implementations in planning software
 - `mindmap.html`: planned extensions
 - `js/`: path computations and visualizations
