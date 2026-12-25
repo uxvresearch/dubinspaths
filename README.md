@@ -22,6 +22,7 @@ Website: https://dubinspaths.com
 - `dubins-tsp.html`: Dubins TSP
 - `orbiting-dtsp.html`: orbiting Dubins TSP
 - `obstacles.html`: paths among obstacles
+- `cooperative-timing.html`: simultaneous arrival
 - `implementations.html`: implementations in planning software
 - `mindmap.html`: planned extensions
 - `js/`: path computations and visualizations
