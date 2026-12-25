@@ -14,6 +14,7 @@ Website: https://dubinspaths.com
 - `multiradius.html`: multi-radius Dubins (2D)
 - `chitsaz.html`: time-optimal Dubins airplane (3D)
 - `dubins-sphere.html`: Dubins paths on a sphere
+- `variable-speed.html`: variable-speed Dubins (2D)
 - `implementations.html`: implementations in planning software
 - `mindmap.html`: planned extensions
 - `js/`: path computations and visualizations

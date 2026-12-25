@@ -25,6 +25,7 @@
           <option value="reeds-shepp.html">Reeds–Shepp (2D)</option>
           <option value="robust-dubins.html">Robust Dubins (2D)</option>
           <option value="multiradius.html">Multi-radius Dubins</option>
+          <option value="variable-speed.html">Variable-speed Dubins</option>
         </optgroup>
         <optgroup label="3D">
           <option value="chitsaz.html">Dubins airplane (time-optimal)</option>
@@ -90,6 +91,13 @@
     <div class="meta"><a href="https://comrob.fel.cvut.cz/papers/sac20dubins.pdf" target="_blank" rel="noopener">Authors&rsquo; PDF</a> &middot; <a href="https://github.com/comrob/AcceleratedDubins.jl" target="_blank" rel="noopener">Authors&rsquo; Julia code</a> (BSD-2-Clause license)</div></li>
   </ul>
   </div>
+  <div class="hint" data-ref="variable" hidden>
+    <strong>Reference</strong>
+    <ul class="refs">
+    <li><div class="cite">A. Wolek, E. M. Cliff, and C. A. Woolsey, &ldquo;Time-Optimal Path Planning for a Kinematic Car with Variable Speed,&rdquo; <em>Journal of Guidance, Control, and Dynamics</em>, 39(10), 2374&ndash;2390, 2016. <a href="https://doi.org/10.2514/1.G001317">doi:10.2514/1.G001317</a></div>
+    <div class="meta">Author&rsquo;s C++ library (MIT License): <a href="https://github.com/robotics-uncc/VariableSpeedDubins" target="_blank" rel="noopener">github.com/robotics-uncc/VariableSpeedDubins</a></div></li>
+  </ul>
+  </div>
   <p class="hint" data-ref="dubins"><strong>Reference:</strong> L. E. Dubins, &ldquo;On curves of minimal length with a constraint on average curvature, and with prescribed initial and terminal positions and tangents,&rdquo; <em>American Journal of Mathematics</em>, 79(3), 497&ndash;516, 1957. <a href="https://doi.org/10.2307/2372560">doi:10.2307/2372560</a></p>
   <p class="hint" data-ref="wind" hidden><strong>Reference:</strong> T. G. McGee, S. Spry, and J. K. Hedrick, &ldquo;Optimal path planning in a constant wind with a bounded turning rate,&rdquo; AIAA Guidance, Navigation, and Control Conference, 2005. <a href="https://doi.org/10.2514/6.2005-6186">doi:10.2514/6.2005-6186</a><br>L. Techy and C. A. Woolsey, &ldquo;Minimum-time path planning for unmanned aerial vehicles in steady uniform winds,&rdquo; <em>Journal of Guidance, Control, and Dynamics</em>, 2009. <a href="https://doi.org/10.2514/1.44580">doi:10.2514/1.44580</a></p>
 
@@ -121,6 +129,10 @@
     <a class="card" href="dubins-sphere.html">
       <h3>Dubins on a sphere</h3>
       <p>Shortest paths for a vehicle on a sphere with a bounded geodesic curvature.</p>
+    </a>
+    <a class="card" href="variable-speed.html">
+      <h3>Variable-speed Dubins</h3>
+      <p>A Dubins car whose speed varies between a positive minimum and a maximum, so that minimum-time paths may include turns at minimum speed.</p>
     </a>
     <a class="card" href="chitsaz.html">
       <h3>Dubins airplane (time-optimal)</h3>
@@ -169,6 +181,7 @@
 <script src="js/reeds-shepp.js"></script>
 <script src="js/robust-dubins.js"></script>
 <script src="js/multiradius.js"></script>
+<script src="js/variable-speed.js"></script>
 <script src="js/home-viz.js"></script>
 </body>
 </html>
