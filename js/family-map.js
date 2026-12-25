@@ -35,7 +35,8 @@
       ['orbiting-dtsp', 'Orbiting Dubins TSP', 'Wolek et al., 2021'],
       ['orienteering', 'Dubins orienteering', 'Pěnička et al., 2017']]],
     ['Timing and length', [
-      ['cooperative-timing', 'Cooperative timing by path elongation', 'Chen, Wang, and Shi, 2023']]],
+      ['cooperative-timing', 'Cooperative timing by path elongation', 'Chen, Wang, and Shi, 2023'],
+      ['prescribed-length', 'Paths of a prescribed length', 'Chen, Wang, and Shi, 2023']]],
     ['Wind and obstacles', [
       ['dubins-wind', 'Minimum time in uniform wind', 'Techy and Woolsey, 2009'],
       ['robust-dubins', 'Feasible paths under disturbances', 'Wolek and Woolsey, 2015'],

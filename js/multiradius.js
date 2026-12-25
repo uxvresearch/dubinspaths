@@ -23,8 +23,11 @@
     const dx = (g.x - s3 * r2 * Math.sin(g.th)) - (s.x - s1 * r1 * Math.sin(s.th));
     const dy = (g.y + s3 * r2 * Math.cos(g.th)) - (s.y + s1 * r1 * Math.cos(s.th));
     const k = s3 * r2 - s1 * r1, sq = dx * dx + dy * dy - k * k;
-    if (sq < 0) return null;
-    const l = Math.sqrt(sq), psi = Math.atan2(dy, dx) - Math.atan2(k, l);
+    const scale = Math.max(r1, r2) ** 2;
+    if (sq < -1e-10 * scale) return null;      // allow for round-off
+    const l = Math.sqrt(Math.max(sq, 0));
+    // dx = dy = 0 means that both turns are on one circle
+    const psi = dx * dx + dy * dy < 1e-16 * scale ? s.th : Math.atan2(dy, dx) - Math.atan2(k, l);
     return [r1 * wrap(s1 * (psi - s.th)), l, r2 * wrap(s3 * (g.th - psi))];
   }
 

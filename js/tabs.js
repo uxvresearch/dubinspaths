@@ -12,7 +12,7 @@
       ['dubins-interval.html', 'Heading intervals'],
       ['path-to-circle.html', 'Path to a circle'],
       ['path-to-line.html', 'Path to a line'],
-      ['moving-point.html', 'Rendezvous with a moving point'],
+      ['moving-point.html', 'Rendezvous with a moving point'], ['prescribed-length.html', 'Prescribed length'],
       ['three-point.html', 'Through three points'],
     ] },
     { id: 'obstacles', label: 'Obstacles', pages: [['obstacles.html', 'Dubins among obstacles']] },

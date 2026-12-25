@@ -128,6 +128,18 @@ const Dubins3DCurvature = (() => {
     }
     const ref = referenceSearch(p0, p1, rmin, gmin, gmax);
     if (ref && (!out[ref.word] || ref.length < out[ref.word].length)) out[ref.word] = ref;
+    // Level flight needs no vertical curvature, so the radius can be rmin (m = 1).
+    if (Math.max(Math.abs(p1.z - p0.z), Math.abs(p0.pitch), Math.abs(p1.pitch)) < 1e-9) {
+      const options = horizontalWords(p0, p1, rmin);
+      const word = Object.keys(options).reduce((a, b) => options[b].length < options[a].length ? b : a);
+      const { segs, length: h } = options[word];
+      if (h > 0) {
+        // A shorter result would be round-off.
+        for (const w of Object.keys(out)) if (out[w].length <= h) delete out[w];
+        out[word] = { word, vword: 'S', m: 1, rh: rmin, rv: Infinity, hsegs: segs,
+                      horizontal: h, vsegs: [['S', h, rmin]], length: h };
+      }
+    }
     return Object.values(out).sort((a, b) => a.length - b.length);
   }
 

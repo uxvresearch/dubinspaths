@@ -103,23 +103,69 @@ const CoopTiming = (() => {
     return null;
   }
 
+  const TIE = 1e-6;      // word lengths closer than this are treated as equal
+  const turnDiff = (a) => a - TWO_PI * Math.round(a / TWO_PI);
+  const samePose = (p0, p1) => Math.hypot(p1.x - p0.x, p1.y - p0.y) < 1e-9 && Math.abs(turnDiff(p1.th - p0.th)) < 1e-9;
+
+  // Dubins words, including the degenerate cases. The general formulas are
+  // ill-conditioned if a turning circle of the goal coincides with the circle
+  // of the same direction at the start (one arc) or touches the circle of the
+  // opposite direction (two arcs). These two words are set from the geometry.
+  function wordsAll(p0, p1, r) {
+    const words = dubinsWords(p0, p1, r);
+    for (const [s, turn, other] of [[1, 'L', 'R'], [-1, 'R', 'L']]) {
+      const c1 = center(p0, s, r), same = center(p1, s, r), opp = center(p1, -s, r);
+      if (Math.hypot(same.x - c1.x, same.y - c1.y) < 1e-9 * r) {
+        const angle = mod2pi(s * (p1.th - p0.th));
+        words[turn + 'S' + turn] = [[turn, angle * r, r], ['S', 0, r], [turn, 0, r]];
+      }
+      if (Math.abs(Math.hypot(opp.x - c1.x, opp.y - c1.y) - 2 * r) < 1e-9 * r) {
+        // heading at the point where the two circles touch
+        const h = Math.atan2(opp.y - c1.y, opp.x - c1.x) + s * Math.PI / 2;
+        const [a, b] = [mod2pi(s * (h - p0.th)), mod2pi(-s * (p1.th - h))].map((v) => (v > TWO_PI - TIE ? 0 : v));
+        words[turn + 'S' + other] = [[turn, a * r, r], ['S', 0, r], [other, b * r, r]];
+      }
+    }
+    return words;
+  }
+
+  // {lm, word, reason, l1, l2}. reason is "gap" if lengths in (l1, l2) are
+  // missing. Otherwise l1 and l2 are null and reason names the condition of
+  // Theorem 1 (Chen, Wang, and Shi) that applies.
+  function classify(p0, p1, r) {
+    if (samePose(p0, p1)) return { lm: 0, word: '', reason: 'gap', l1: 0, l2: TWO_PI * r };
+    const words = wordsAll(p0, p1, r);
+    let word = '', lm = Infinity;
+    for (const [w, segs] of Object.entries(words)) {
+      if (pathLength(segs) < lm) { word = w; lm = pathLength(segs); }
+    }
+    const every = (reason) => ({ lm, word, reason, l1: null, l2: null });
+
+    // Several words can have the shortest length. Each of them is tested.
+    for (const [name, segs] of Object.entries(words)) {
+      if (pathLength(segs) > lm + TIE) continue;
+      const a = segs[0][1], m = segs[1][1], b = segs[2][1];
+      if (Math.max(a, b) >= Math.PI * r - 1e-9) return every('turn');
+      if (name[1] !== 'S' && m >= Math.PI * r - 1e-9) return every('ccc');
+      if (name[1] === 'S' && m >= 4 * r - 1e-9) return every('straight');
+    }
+    for (const s of [1, -1]) {
+      const c1 = center(p0, s, r), c2 = center(p1, s, r);
+      if (Math.hypot(c2.x - c1.x, c2.y - c1.y) >= 4 * r - 1e-9) return every('circles');
+    }
+
+    const l1 = Math.max(...[1, -1].map((s) => shortCCC(p0, p1, r, s)).filter(Boolean).map(pathLength));
+    const longer = Object.values(words).map(pathLength).filter((v) => v > lm + TIE);
+    const l2 = Math.min(lm + TWO_PI * r, ...longer);
+    if (l2 <= l1 + 1e-9) return every('order');
+    return { lm, word, reason: 'gap', l1, l2 };
+  }
+
   // Lengths in [lm, l1] or [l2, inf) are reachable (Chen, Wang, and Shi,
   // Theorem 1). l1 and l2 are null when every length >= lm is reachable.
   function reachableLengths(p0, p1, r) {
-    const best = shortest(p0, p1, r);
-    const free = { lm: best.length, l1: null, l2: null };
-    const [a, m, b] = best.segs;
-    if (Math.max(a[1], b[1]) >= Math.PI * r) return free;
-    if (best.word[1] !== 'S' || m[1] >= 4 * r) return free;
-    for (const sigma of [1, -1]) {
-      const c1 = center(p0, sigma, r), c2 = center(p1, sigma, r);
-      if (Math.hypot(c2.x - c1.x, c2.y - c1.y) >= 4 * r) return free;
-    }
-    const l1 = Math.max(...[1, -1].map((sg) => shortCCC(p0, p1, r, sg)).filter(Boolean).map(pathLength));
-    const others = Object.entries(dubinsWords(p0, p1, r))
-      .filter(([w]) => w !== best.word).map(([, q]) => pathLength(q));
-    const l2 = Math.min(best.length + TWO_PI * r, ...others);
-    return l1 < l2 ? { lm: best.length, l1, l2 } : free;
+    const { lm, l1, l2 } = classify(p0, p1, r);
+    return { lm, l1, l2 };
   }
 
   // insert the segments `add` at distance `at` along the path
@@ -265,6 +311,10 @@ const CoopTiming = (() => {
   }
 
   function elongateExact(p0, p1, r, target) {
+    if (samePose(p0, p1)) {                  // one circle of circumference `target`
+      if (target < 1e-9) return [];
+      return target >= TWO_PI * r - 1e-9 ? [['L', target, target / TWO_PI]] : null;
+    }
     const base = shortest(p0, p1, r);
     if (target < base.length - 1e-9) return null;
     if (target < base.length + 1e-9) return base.segs;
@@ -370,7 +420,7 @@ const CoopTiming = (() => {
     return null;
   }
 
-  return { plan, reachableLengths, shortest, dubinsWords, shortCCC, pathLength, advance, endPose, poseAt, ELONGATE };
+  return { plan, classify, wordsAll, samePose, reachableLengths, shortest, dubinsWords, shortCCC, pathLength, advance, endPose, poseAt, ELONGATE };
 })();
 
 if (typeof module !== 'undefined') module.exports = CoopTiming;

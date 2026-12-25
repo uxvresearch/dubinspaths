@@ -135,9 +135,26 @@
     return tpq ? { f: (tpq[0] + tpq[1] + tpq[2]) * r - T, tpq } : null;
   }
 
+  // One arc that reaches the goal, or null. L(T) jumps at such a time, so the
+  // sign test below can miss it.
+  function singleArc() {
+    const s = state.start, g = state.goal, r = state.r;
+    let best = null;
+    for (const [sigma, word] of [[1, 'LSL'], [-1, 'RSR']]) {
+      const a = DubinsCore.mod2pi(sigma * (g.th - s.th));
+      const x = s.x + sigma * r * (Math.sin(g.th) - Math.sin(s.th)) + state.wx * r * a;
+      const y = s.y - sigma * r * (Math.cos(g.th) - Math.cos(s.th)) + state.wy * r * a;
+      if (a > 0 && Math.hypot(x - g.x, y - g.y) < 1e-9 * r && (!best || r * a < best.length)) {
+        best = { word, length: r * a, tpq: [a, 0, 0] };
+      }
+    }
+    return best;
+  }
+
   function convectedPath() {
     const s = state.start, g = state.goal, step = 0.05;
     const words = ['LSL', 'RSR', 'LSR', 'RSL', 'RLR', 'LRL'];
+    const arc = singleArc();
     const Tmax = (Math.hypot(g.x - s.x, g.y - s.y) + 8 * Math.PI * state.r) / (1 - Math.hypot(state.wx, state.wy));
     const prev = {};
     words.forEach(k => { const a = wordRes(0, k); prev[k] = a ? a.f : null; });
@@ -155,9 +172,9 @@
         const e = wordRes(hi, k);
         if (e && Math.abs(e.f) < 1e-6 && (!best || hi < best.length)) best = { word: k, length: hi, tpq: e.tpq };
       }
-      if (best) return best;
+      if (best) return arc && arc.length < best.length ? arc : best;
     }
-    return null;
+    return arc;
   }
 
   // Ground position = air-relative position + wind * elapsed time.

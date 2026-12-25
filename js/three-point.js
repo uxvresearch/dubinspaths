@@ -10,6 +10,20 @@ const ThreePoint = (() => {
   const TAU = 2 * Math.PI;
   const { GRID, WORDS, words, minimize } = PathToCircle;
 
+  // Headings at mid if it lies on a turning circle of the start or goal.
+  function arcHeadings(p0, mid, p1, r) {
+    const out = [];
+    for (const { x, y, th } of [p0, p1]) {
+      for (const s of [1, -1]) {
+        const cx = x - s * r * Math.sin(th), cy = y + s * r * Math.cos(th);
+        if (Math.abs(Math.hypot(mid.x - cx, mid.y - cy) - r) < 1e-9 * r) {
+          out.push(Math.atan2(mid.y - cy, mid.x - cx) + s * Math.PI / 2);
+        }
+      }
+    }
+    return out;
+  }
+
   // The best path of each pair of words, sorted by length. p0, p1: {x, y, th};
   // mid: {x, y}.
   function candidates(p0, mid, p1, r) {
@@ -26,7 +40,12 @@ const ThreePoint = (() => {
           const a = words(p0, pose(th), r)[w1], b = words(pose(th), p1, r)[w2];
           return a && b ? a.length + b.length : Infinity;
         };
-        const best = minimize(values, f);
+        let best = minimize(values, f);
+        // An isolated minimum at these headings is missed by the sampling.
+        for (const th of arcHeadings(p0, mid, p1, r)) {
+          const value = f(th);
+          if (value < Infinity && (!best || value < best.value - 1e-9)) best = { x: th, value };
+        }
         if (!best) continue;
         const m = pose(best.x);
         out.push({
