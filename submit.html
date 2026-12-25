@@ -56,16 +56,12 @@
 </div>
 
 <main>
-  <p>If you have published a path planner that is related to the Dubins problem, fill in the form below. Submissions are reviewed by hand and may be added in a future update. The paper title is the only required field.</p>
+  <p>If you have published a path planner that is related to the Dubins problem, fill in the form below. Submissions are reviewed by hand and may be added in a future update. Only the paper or method field is required.</p>
   <p>The form creates a message in your own email program, and the website does not store what you type. You can also email <a href="mailto:awolek@uxvresearch.com?subject=Dubins%20Paths%20planner%20submission">awolek@uxvresearch.com</a> directly.</p>
   <form id="submit-form" style="max-width:38em">
-    <p><label for="title">Paper title (required)</label><br><input id="title" type="text" required style="width:100%;font:inherit;padding:6px"></p>
-    <p><label for="authors">Authors (optional)</label><br><input id="authors" type="text" style="width:100%;font:inherit;padding:6px"></p>
-    <p><label for="link">DOI or link to the paper (optional)</label><br><input id="link" type="text" style="width:100%;font:inherit;padding:6px"></p>
-    <p><label for="code">GitHub or other code link (optional)</label><br><input id="code" type="text" style="width:100%;font:inherit;padding:6px"></p>
+    <p><label for="contact">Contact information (optional; e.g., name and email)</label><br><textarea id="contact" rows="2" style="width:100%;font:inherit;padding:6px"></textarea></p>
+    <p><label for="paper">Paper or method (required; e.g., article citation or website)</label><br><textarea id="paper" rows="3" required style="width:100%;font:inherit;padding:6px"></textarea></p>
     <p><label for="notes">Notes (optional)</label><br><textarea id="notes" rows="4" style="width:100%;font:inherit;padding:6px"></textarea></p>
-    <p><label for="name">Your name (optional)</label><br><input id="name" type="text" autocomplete="name" style="width:100%;font:inherit;padding:6px"></p>
-    <p><label for="email">Your contact email (optional)</label><br><input id="email" type="email" autocomplete="email" style="width:100%;font:inherit;padding:6px"></p>
     <div class="btn-row"><button class="btn" type="submit">Create email</button><button class="btn" type="button" id="copy">Copy text instead</button></div>
     <p class="hint" id="status" aria-live="polite"></p>
   </form>
@@ -79,6 +75,6 @@
 <p style="text-align:center">AI disclosure: Claude Code was used to implement all aspects of this website.</p>
 </footer>
 
-<script src="js/submit.js?v=20261225f"></script>
+<script src="js/submit.js?v=20261225h"></script>
 </body>
 </html>
