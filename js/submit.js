@@ -3,11 +3,8 @@
 (function () {
   const $ = id => document.getElementById(id);
   const TO = 'awolek@uxvresearch.com';
-  const FIELDS = [
-    ['title', 'Paper title'], ['authors', 'Authors'], ['link', 'DOI or link to the paper'],
-    ['code', 'Code repository'], ['notes', 'Notes'], ['name', 'Name'], ['email', 'Contact email'],
-  ];
-  const subject = () => 'Dubins Paths planner submission: ' + $('title').value.trim();
+  const FIELDS = [['paper', 'Paper or method'], ['notes', 'Notes'], ['contact', 'Contact information']];
+  const subject = () => 'Dubins Paths planner submission: ' + $('paper').value.trim().split('\n')[0].slice(0, 80);
   const body = () => FIELDS.map(([id, label]) => [label, $(id).value.trim()])
     .filter(([, v]) => v).map(([label, v]) => label + ': ' + v).join('\n');
 
