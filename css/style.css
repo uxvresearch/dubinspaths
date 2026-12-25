@@ -402,7 +402,7 @@ button.btn { background: var(--panel-raised); color: var(--ink); border: 1px sol
 @keyframes curve-pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 /* One text size for all running text, including references, notes, and controls. Headings keep their size. */
-body :not(h1):not(h1 *):not(h2):not(h2 *):not(.tagline):not(.curve-label):not(svg):not(svg *):not(sup):not(sub) {
+body :not(h1):not(h1 *):not(h2):not(h2 *):not(.tagline):not(.curve-label):not(svg):not(svg *):not(sup):not(sub):not(.katex):not(.katex *) {
   font-size: 17px !important;
 }
 
