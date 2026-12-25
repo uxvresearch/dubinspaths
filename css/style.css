@@ -389,3 +389,5 @@ button.btn { background: var(--panel-raised); color: var(--ink); border: 1px sol
 .timeline .year { font-weight: 700; }
 .timeline summary { cursor: pointer; }
 .timeline details p { font-size: 0.9rem; margin: 0.4em 0; }
+
+[hidden] { display: none !important; }
