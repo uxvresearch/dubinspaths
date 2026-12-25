@@ -1,48 +1,13 @@
-/* ============================================================
-   Dubins Paths — shared stylesheet
-   Design idea: a navigation chart / blueprint. Dark ink-blue
-   "chart" background with a faint grid, warm orange for the
-   flown path itself, teal for configuration markers.
-   ============================================================ */
-
+/* Dubins Paths: shared stylesheet */
 :root {
-  --bg: #0b1626;
-  --bg-grid: rgba(220, 234, 255, 0.055);
-  --ink: #e7edf6;
-  --ink-dim: #93a6c2;
-  --ink-faint: #5d7190;
-  --panel: #101f35;
-  --panel-raised: #142540;
-  --panel-border: rgba(220, 234, 255, 0.12);
-  --accent: #e8792f;        /* flown path */
-  --accent-dim: rgba(232, 121, 47, 0.16);
-  --accent2: #3fc1be;       /* start / goal markers */
-  --accent2-dim: rgba(63, 193, 190, 0.16);
-  --danger: #e2574c;
-  --ok: #52b788;
-  --radius: 10px;
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
-  color-scheme: dark;
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg: #eef2f8;
-    --bg-grid: rgba(19, 35, 64, 0.07);
-    --ink: #132340;
-    --ink-dim: #4a5b76;
-    --ink-faint: #8392aa;
-    --panel: #ffffff;
-    --panel-raised: #f7f9fc;
-    --panel-border: rgba(19, 35, 64, 0.12);
-    --accent: #d9622b;
-    --accent-dim: rgba(217, 98, 43, 0.1);
-    --accent2: #15807e;
-    --accent2-dim: rgba(21, 128, 126, 0.1);
-    color-scheme: light;
-  }
+  --bg: #ffffff; --bg-grid: transparent; --ink: #1c1c1c; --ink-dim: #444444; --ink-faint: #6b6b6b;
+  --panel: #ffffff; --panel-raised: #f4f4f4; --panel-border: #cccccc;
+  --accent: #a4450f; --accent-dim: #f3f3f3; --accent2: #0b5394; --accent2-dim: #b7cbe0;
+  --ok: #2e6b30; --radius: 2px;
+  --font-display: 'Source Serif 4', 'Source Serif Pro', Charter, Georgia, serif;
+  --font-body: 'Source Serif 4', 'Source Serif Pro', Charter, Georgia, serif;
+  --font-mono: ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }
@@ -373,3 +338,23 @@ footer.site a { color: var(--ink-faint); }
 
 /* ---------- katex spacing nicety ---------- */
 .katex-display { margin: 1em 0; overflow-x: auto; overflow-y: hidden; }
+
+/* ---------- plain academic layout ---------- */
+body { background-image: none; font-size: 17px; }
+header.site { position: static; backdrop-filter: none; background: var(--bg); border-bottom: 2px solid var(--ink); }
+.brand .mark, .tag { display: none; }
+.hero { padding-top: 28px; padding-bottom: 0; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.35rem; border-bottom: 1px solid var(--panel-border); padding-bottom: 4px; }
+h3 { color: var(--ink); }
+.grid { display: block; margin: 12px 0; }
+.card { border: 0; border-bottom: 1px solid var(--panel-border); border-radius: 0; padding: 10px 0; gap: 2px; }
+.card:hover { transform: none; }
+.card h3 { color: var(--accent2); }
+.card.disabled h3 { color: var(--ink); }
+.card .pill { display: none; }
+.card.disabled h3::after { content: " (planned)"; font-weight: 400; color: var(--ink-faint); }
+.viz-wrap, .readout, canvas#canvas { border-radius: 2px; }
+button.btn, a.btn { border-radius: 2px; font-weight: 400; }
+a.btn { display: inline-block; border: 1px solid var(--panel-border); padding: 6px 12px; text-decoration: none; }
+button.btn { background: var(--panel-raised); color: var(--ink); border: 1px solid var(--panel-border); }
