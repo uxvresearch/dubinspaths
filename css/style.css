@@ -449,3 +449,5 @@ canvas { background-color: var(--panel); }
 #curve-canvas { background-color: #0e1020; }
 select, textarea, input[type=text] { background-color: var(--panel); }
 #family-map[hidden], .fm-list[hidden] { display: none; }
+/* Reachable-set panel on the planner pages. */
+.reach-canvas { width: 100%; max-width: max(320px, calc(100vh - 260px)); aspect-ratio: 1; justify-self: center; border: 1px solid var(--panel-border); }
