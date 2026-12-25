@@ -23,6 +23,7 @@ Website: https://dubinspaths.com
 - `orbiting-dtsp.html`: orbiting Dubins TSP
 - `obstacles.html`: paths among obstacles
 - `cooperative-timing.html`: simultaneous arrival
+- `vana-owen.html`: 3D paths (Vana-Owen)
 - `implementations.html`: implementations in planning software
 - `mindmap.html`: planned extensions
 - `js/`: path computations and visualizations
