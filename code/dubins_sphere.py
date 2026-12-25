@@ -6,7 +6,6 @@
 # Reference:
 #   D. P. Kumar, S. Darbha, S. G. Manyam, and D. Casbeer, “A new approach to motion planning in
 #     3D for a Dubins vehicle: Special case on a sphere,” preprint, 2025. arXiv:2504.01215
-#     Authors’ code: DeepakPrakashKumar/Motion-planning-on-sphere (Python)
 #
 # Code by the authors of the paper:
 #   https://github.com/DeepakPrakashKumar/Motion-planning-on-sphere

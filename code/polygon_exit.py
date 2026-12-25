@@ -4,7 +4,7 @@
 # against the original reference before use.
 #
 # Reference:
-#   I. E. Weintraub, A. Von Moll, D. Casbeer, S. G. Manyam, M. Pachter, C. Taylor, and M.
+#   I. E. Weintraub, A. Von Moll, D. Casbeer, S. G. Manyam, M. Pachter, C. Taylor, and T.
 #     Chapman, “Min-time escape of a Dubins car from a polygon,” American Control Conference,
 #     2025. doi:10.23919/ACC63710.2025.11107564
 
@@ -12,7 +12,7 @@
 Minimum time for a Dubins car to leave a convex polygon.
 
 Method: I. E. Weintraub, A. Von Moll, D. Casbeer, S. G. Manyam, M. Pachter,
-C. Taylor, and M. Chapman, "Min-Time Escape of a Dubins Car from a Polygon,"
+C. Taylor, and T. Chapman, "Min-Time Escape of a Dubins Car from a Polygon,"
 American Control Conference, 2025. https://arxiv.org/abs/2410.01589.
 
 Each edge line has a closed-form solution (turn toward the outward normal of

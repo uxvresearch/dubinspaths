@@ -4,7 +4,7 @@
 # against the original reference before use.
 #
 # Reference:
-#   X.-N. Bui, P. Souères, J.-D. Boissonnat, and J.-P. Laumond, “Shortest path synthesis for
+#   X.-N. Bui, J.-D. Boissonnat, P. Souères, and J.-P. Laumond, “Shortest path synthesis for
 #     Dubins non-holonomic robot,” Proceedings of the IEEE International Conference on Robotics
 #     and Automation, 1994, pp. 2–7. doi:10.1109/ROBOT.1994.351019
 #
@@ -16,7 +16,7 @@ Shortest forward path with bounded curvature from a pose to a point when the
 final heading is free.
 
 The candidate types (LS, RS, LR, RL) follow the synthesis of X.-N. Bui,
-P. Soueres, J.-D. Boissonnat, and J.-P. Laumond, "Shortest path synthesis for
+J.-D. Boissonnat, P. Soueres, and J.-P. Laumond, "Shortest path synthesis for
 Dubins non-holonomic robot," IEEE ICRA, 1994.
 
 A pose is (x, y, heading). A segment is (letter, length).

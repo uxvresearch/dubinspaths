@@ -6,7 +6,7 @@
 # Reference:
 #   A. Wolek, J. McMahon, B. R. Dzikowicz, and B. H. Houston, “The Orbiting Dubins Traveling
 #     Salesman Problem,” Autonomous Robots, 45(1), 31–49, 2021.
-#     doi:10.1007/s10514-020-09946-5Authors’ code (C++): github.com/robotics-uncc/ODTSP
+#     doi:10.1007/s10514-020-09946-5
 #
 # Code by the authors of the paper:
 #   https://github.com/robotics-uncc/ODTSP

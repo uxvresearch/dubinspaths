@@ -4,9 +4,10 @@
 # against the original reference before use.
 #
 # Reference:
-#   D. P. Kumar, S. Darbha, S. G. Manyam, and D. W. Casbeer, “A novel model for 3D motion
+#   D. P. Kumar, S. Darbha, S. G. Manyam, and D. W. Casbeer, “A novel model for 3-D motion
 #     planning for a generalized Dubins vehicle with pitch and yaw rate constraints,” IEEE
-#     Transactions on Robotics, 2026. arXiv:2509.24143
+#     Transactions on Robotics, vol. 42, pp. 2786–2805, 2026. doi:10.1109/tro.2026.3707233
+#     (preprint: arXiv:2509.24143)
 #
 # Code by the authors of the paper:
 #   https://github.com/DeepakPrakashKumar/3D-Motion-Planning-for-Generalized-Dubins-with-Pitch-Yaw-constraints
@@ -15,9 +16,9 @@
 3D paths for a vehicle with separate pitch and yaw rate limits.
 
 Method: D. P. Kumar, S. Darbha, S. G. Manyam, and D. W. Casbeer, "A Novel
-Model for 3D Motion Planning for a Generalized Dubins Vehicle with Pitch and
-Yaw Rate Constraints," IEEE Transactions on Robotics, 2026.
-https://arxiv.org/abs/2509.24143. The authors' code (Apache 2.0) is at
+Model for 3-D Motion Planning for a Generalized Dubins Vehicle with Pitch and
+Yaw Rate Constraints," IEEE Transactions on Robotics, 42, 2786-2805, 2026.
+https://doi.org/10.1109/tro.2026.3707233 (preprint https://arxiv.org/abs/2509.24143). The authors' code (Apache 2.0) is at
 https://github.com/DeepakPrakashKumar/3D-Motion-Planning-for-Generalized-Dubins-with-Pitch-Yaw-constraints
 and is the recommended implementation. This file was written for
 dubinspaths.com. The surface geometry follows the paper and that code, which
