@@ -75,6 +75,27 @@
       <div id="curve-labels" aria-live="polite"></div>
     </div>
   </div>
+
+  <h2>Role in Dubins path planning</h2>
+  <p><strong>Circles and straight lines.</strong> Dubins showed that the shortest forward path with bounded curvature consists of circular arcs of the minimum radius and straight segments.</p>
+  <p><strong>Trochoids.</strong> In a steady, uniform wind, a turn at constant rate is a trochoid in the ground frame. Techy and Woolsey used this property to compute minimum-time paths. McGee, Spry, and Hedrick treated the same problem as interception of a moving target in the air frame.</p>
+  <p><strong>Clothoids and Fermat spirals.</strong> The curvature of a Dubins path jumps between segments, which a vehicle with a finite steering rate cannot follow exactly. Fraichard and Scheuer inserted clothoid arcs to make the curvature continuous, and Lekkas et al. used Fermat spirals for the same purpose. Bertolazzi and Frego computed a single clothoid that joins two positions and headings.</p>
+  <p><strong>Helices.</strong> In three dimensions, full turns of a helix add the path length needed to gain or lose altitude (Owen, Beard, and McLain; Chitsaz and LaValle).</p>
+  <p><strong>Circles on a sphere.</strong> On a sphere, the turns are arcs of small circles and the straight segments are arcs of great circles (Darbha et al.).</p>
+  <p>The remaining curves in the gallery (e.g., the rose and the Lissajous curve) are shown for their geometry. We do not describe a role for them in Dubins path planning.</p>
+
+  <h2>References</h2>
+  <ul class="refs">
+    <li>L. E. Dubins, &ldquo;On curves of minimal length with a constraint on average curvature, and with prescribed initial and terminal positions and tangents,&rdquo; <em>American Journal of Mathematics</em>, 79(3), 497&ndash;516, 1957. <a href="https://doi.org/10.2307/2372560">doi:10.2307/2372560</a></li>
+    <li>T. G. McGee, S. Spry, and J. K. Hedrick, &ldquo;Optimal path planning in a constant wind with a bounded turning rate,&rdquo; AIAA Guidance, Navigation, and Control Conference, 2005. <a href="https://doi.org/10.2514/6.2005-6186">doi:10.2514/6.2005-6186</a></li>
+    <li>L. Techy and C. A. Woolsey, &ldquo;Minimum-time path planning for unmanned aerial vehicles in steady uniform winds,&rdquo; <em>Journal of Guidance, Control, and Dynamics</em>, 2009. <a href="https://doi.org/10.2514/1.44580">doi:10.2514/1.44580</a></li>
+    <li>T. Fraichard and A. Scheuer, &ldquo;From Reeds and Shepp&rsquo;s to continuous-curvature paths,&rdquo; <em>IEEE Transactions on Robotics</em>, vol. 20, no. 6, pp. 1025&ndash;1035, 2004. <a href="https://doi.org/10.1109/TRO.2004.833789">doi:10.1109/TRO.2004.833789</a></li>
+    <li>E. Bertolazzi and M. Frego, &ldquo;G<sup>1</sup> fitting with clothoids,&rdquo; <em>Mathematical Methods in the Applied Sciences</em>, vol. 38, no. 5, pp. 881&ndash;897, 2015. <a href="https://doi.org/10.1002/mma.3114">doi:10.1002/mma.3114</a></li>
+    <li>A. M. Lekkas, A. R. Dahl, M. Breivik, and T. I. Fossen, &ldquo;Continuous-curvature path generation using Fermat&rsquo;s spiral,&rdquo; <em>Modeling, Identification and Control</em>, vol. 34, no. 4, pp. 183&ndash;198, 2013. <a href="https://doi.org/10.4173/mic.2013.4.3">doi:10.4173/mic.2013.4.3</a></li>
+    <li>M. Owen, R. W. Beard, and T. W. McLain, &ldquo;Implementing Dubins airplane paths on fixed-wing UAVs,&rdquo; in <em>Handbook of Unmanned Aerial Vehicles</em>, Springer, Dordrecht, 2015, pp. 1677&ndash;1701. <a href="https://doi.org/10.1007/978-90-481-9707-1_120">doi:10.1007/978-90-481-9707-1_120</a></li>
+    <li>H. Chitsaz and S. M. LaValle, &ldquo;Time-optimal paths for a Dubins airplane,&rdquo; 46th IEEE Conference on Decision and Control, 2007, pp. 2379&ndash;2384. <a href="https://doi.org/10.1109/cdc.2007.4434966">doi:10.1109/cdc.2007.4434966</a></li>
+    <li>S. Darbha, A. Pavan, K. R. Rajagopal, S. Rathinam, D. W. Casbeer, and S. G. Manyam, &ldquo;Optimal geodesic curvature constrained Dubins&rsquo; paths on a sphere,&rdquo; <em>Journal of Optimization Theory and Applications</em>, vol. 197, no. 3, pp. 966&ndash;992, 2023. <a href="https://doi.org/10.1007/s10957-023-02206-3">doi:10.1007/s10957-023-02206-3</a></li>
+  </ul>
 </main>
 
 <footer class="site">
