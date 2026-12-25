@@ -6,11 +6,8 @@
 <title>Dubins car (2D) | Dubins Paths Encyclopedia</title>
 <meta name="description" content="Tutorial and interactive visualizer for the 2D Dubins car: the shortest path for a forward-only vehicle with a bounded turning radius, with draggable start/goal, downloadable Python code, and the original references.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261225zn">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
-<script src="js/embed.js?v=20261225zq"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="css/style.css?v=20261225tx">
+<script src="js/embed.js?v=20261225zv"></script>
 </head>
 <body>
 
@@ -40,16 +37,16 @@
   <h2>1. The vehicle model</h2>
   <p>
     A Dubins car is a simple model of a vehicle with a minimum turn radius. The vehicle is a point that moves forward at constant unit speed and is steered by a bounded turn rate. Its configuration is a
-    point in <span class="mono">SE(2)</span>: position and heading,
-    <span id="eq-state"></span>. The kinematics are
+    point in \(\mathrm{SE}(2)\): position and heading,
+    \((x,y,\theta)\). The kinematics are
   </p>
-  <div id="eq-dynamics"></div>
+  <p>$$\dot x = \cos\theta,\qquad \dot y = \sin\theta,\qquad \dot\theta = u$$</p>
   <p>
-    where <span id="eq-u"></span> is the steering input. Bounding
-    <span id="eq-umax"></span> is the same as bounding how tightly the
+    where \(u\) is the steering input. Bounding
+    \(|u|\le u_{\max}\) is the same as bounding how tightly the
     vehicle can turn: the minimum turning radius is
-    <span id="eq-radius"></span>. The optimal paths are composed of straight runs (<code>S</code>) and arcs of radius
-    <span id="eq-r2"></span> turned either left (<code>L</code>) or right
+    \(r = 1/u_{\max}\). The optimal paths are composed of straight runs (<code>S</code>) and arcs of radius
+    \(r\) turned either left (<code>L</code>) or right
     (<code>R</code>).
   </p>
 
@@ -77,21 +74,21 @@
 
   <h2>3. The closed-form solution</h2>
   <p>
-    Normalize the problem by the turning radius <span id="eq-r3"></span>:
-    place the start at the origin facing along <span id="eq-xaxis"></span>
-    and measure the goal's bearing <span id="eq-theta0"></span> from the
+    Normalize the problem by the turning radius \(r\):
+    place the start at the origin facing along \(+x\)
+    and measure the goal's bearing \(\theta_0\) from the
     start. Then
   </p>
-  <div id="eq-normalize"></div>
+  <p>$$\alpha = \theta_{\text{start}} - \theta_0,\qquad \beta = \theta_{\text{goal}} - \theta_0$$</p>
   <p>
     are the start and goal heading relative to that bearing, and
-    <span id="eq-Ddef"></span> is the normalized distance between them.
+    \(D = \lVert p_{\text{goal}} - p_{\text{start}}\rVert / r\) is the normalized distance between them.
     Every path word reduces to solving for three segment parameters
-    <span id="eq-tpq"></span>. For <code>LSL</code>, for instance:
+    \((t,p,q)\). For <code>LSL</code>, for instance:
   </p>
-  <div id="eq-lsl"></div>
+  <p>$$\begin{gathered} p=\sqrt{2+D^2-2\cos(\alpha-\beta)+2D(\sin\alpha-\sin\beta)},\\[4pt] t=\mathrm{mod}_{2\pi}\!\big(\mathrm{atan2}(\cos\beta-\cos\alpha,\,D+\sin\alpha-\sin\beta)-\alpha\big),\\[4pt] q=\mathrm{mod}_{2\pi}\!\big(\beta-\mathrm{atan2}(\cos\beta-\cos\alpha,\,D+\sin\alpha-\sin\beta)\big) \end{gathered}$$</p>
   <p>
-    with length <span id="eq-lsl-len"></span>. The other five words are also solved in closed form without iteration. The formulas for all six are implemented in
+    with length \(L_{LSL} = (t+p+q)\,r\). The other five words are also solved in closed form without iteration. The formulas for all six are implemented in
     <a href="code/dubins_2d.py">the downloadable reference code</a> below.
   </p>
 
@@ -114,7 +111,7 @@
         <div class="btn-row">
           <button class="btn secondary" id="reset-btn">Reset configuration</button>
         </div>
-        <p class="hint">Length is in units of the turning radius; the canvas spans &plusmn;6 world units at radius 1.</p>
+        <p class="hint">Length is in units of the turning radius; the canvas spans \(\pm 6\) world units at radius 1.</p>
       </div>
     </div>
   </div>
@@ -138,38 +135,13 @@
 <footer class="site">
   Dubins Paths Encyclopedia &middot; <a href="index.html">home</a> &middot; <a href="mindmap.html">extensions map</a>
 <div style="margin:16px auto;text-align:center"><a href="https://mapmyvisitors.com/web/1ca8f" title="Visit tracker" target="_blank" rel="noopener"><img data-src="https://mapmyvisitors.com/map.png?d=fUvlu91DDUM05zu-YXgsbx-9x0_EHMPWky8WVrmj2K0&amp;cl=ffffff" alt="World map of site visitors" style="max-width:100%;height:auto"><script>if (location.hostname.endsWith("dubinspaths.com")) document.currentScript.previousElementSibling.src = document.currentScript.previousElementSibling.dataset.src;</script></a><div style="font-size:12px;opacity:.7">Visitor map by MapMyVisitors (receives your IP address)</div></div>
-<p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code.</p>
+<p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
 </footer>
 
 <script src="js/dubins-core.js?v=20261225q"></script>
 <script src="js/dubins2d-app.js?v=20261225q"></script>
 <script src="js/reachable-sets.js?v=20261225a"></script>
 <script src="js/reach-embed.js?v=20261225a"></script>
-<script>
-  document.addEventListener('DOMContentLoaded', function () {
-    const eqs = {
-      'eq-state': '(x,y,\\theta)',
-      'eq-dynamics': '\\dot x = \\cos\\theta,\\qquad \\dot y = \\sin\\theta,\\qquad \\dot\\theta = u',
-      'eq-u': 'u',
-      'eq-umax': '|u|\\le u_{\\max}',
-      'eq-radius': 'r = 1/u_{\\max}',
-      'eq-r2': 'r',
-      'eq-r3': 'r',
-      'eq-xaxis': '+x',
-      'eq-theta0': '\\theta_0',
-      'eq-normalize': '\\alpha = \\theta_{\\text{start}} - \\theta_0,\\qquad \\beta = \\theta_{\\text{goal}} - \\theta_0',
-      'eq-Ddef': 'D = \\lVert p_{\\text{goal}} - p_{\\text{start}}\\rVert / r',
-      'eq-tpq': '(t,p,q)',
-      'eq-lsl': 'p=\\sqrt{2+D^2-2\\cos(\\alpha-\\beta)+2D(\\sin\\alpha-\\sin\\beta)},\\\\[4pt] t=\\mathrm{mod}_{2\\pi}\\!\\big(\\mathrm{atan2}(\\cos\\beta-\\cos\\alpha,\\,D+\\sin\\alpha-\\sin\\beta)-\\alpha\\big),\\\\[4pt] q=\\mathrm{mod}_{2\\pi}\\!\\big(\\beta-\\mathrm{atan2}(\\cos\\beta-\\cos\\alpha,\\,D+\\sin\\alpha-\\sin\\beta)\\big)',
-      'eq-lsl-len': 'L_{LSL} = (t+p+q)\\,r',
-    };
-    for (const [id, tex] of Object.entries(eqs)) {
-      const el = document.getElementById(id);
-      if (!el) continue;
-      const display = el.tagName === 'DIV';
-      katex.render(tex, el, { throwOnError: false, displayMode: display });
-    }
-  });
-</script>
+<script src="js/math.js?v=20261225zt"></script>
 </body>
 </html>

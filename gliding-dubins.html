@@ -7,9 +7,6 @@
 <meta name="description" content="Gliding Dubins paths to a runway after a loss of thrust, with unequal left and right turning radii, an interactive visualization, code, and references.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20261225zi">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 </head>
 <body>
 
@@ -37,14 +34,14 @@
 <main>
 
   <h2>1. The model</h2>
-  <p>Consider an aircraft at constant airspeed in still air with position (x, y), altitude h, and heading &psi;. The flight path angle is set by the glide, and so altitude can only decrease. With &sigma; denoting the horizontal distance traveled,</p>
-  <p class="mono">dx/d&sigma; = cos &psi;, &nbsp; dy/d&sigma; = sin &psi;, &nbsp; d&psi;/d&sigma; = u, &nbsp; dh/d&sigma; = &minus;1/(k(u) E)</p>
-  <p>where u is the path curvature, E is the glide ratio in straight flight, and k(u) is a factor equal to 1 in straight flight, k<sub>L</sub> &le; 1 in a left turn, and k<sub>R</sub> &le; 1 in a right turn. The curvature satisfies &minus;1/R<sub>R</sub> &le; u &le; 1/R<sub>L</sub>, where R<sub>L</sub> and R<sub>R</sub> are the minimum left and right turning radii. A path with straight length S, left arc length T<sub>L</sub>, and right arc length T<sub>R</sub> therefore loses the altitude</p>
-  <p class="mono">&Delta;h = S/E + T<sub>L</sub>/(k<sub>L</sub> E) + T<sub>R</sub>/(k<sub>R</sub> E)</p>
-  <p>If the lift-to-drag ratio in a steady turn with bank angle &phi; equals that in straight flight and the flight path angle is small, then k = cos &phi;. The default value 0.87 corresponds to &phi; = 30 deg. The radii and factors are set independently on this page, and so an asymmetry (e.g., from asymmetric drag) may be represented by unequal values.</p>
+  <p>Consider an aircraft at constant airspeed in still air with position \((x, y)\), altitude \(h\), and heading \(\psi\). The flight path angle is set by the glide, and so altitude can only decrease. With \(\sigma\) denoting the horizontal distance traveled,</p>
+  <p>$$ \frac{dx}{d\sigma} = \cos\psi, \quad \frac{dy}{d\sigma} = \sin\psi, \quad \frac{d\psi}{d\sigma} = u, \quad \frac{dh}{d\sigma} = -\frac{1}{k(u)\,E} $$</p>
+  <p>where \(u\) is the path curvature, \(E\) is the glide ratio in straight flight, and \(k(u)\) is a factor equal to 1 in straight flight, \(k_L \le 1\) in a left turn, and \(k_R \le 1\) in a right turn. The curvature satisfies \(-1/R_R \le u \le 1/R_L\), where \(R_L\) and \(R_R\) are the minimum left and right turning radii. A path with straight length \(S\), left arc length \(T_L\), and right arc length \(T_R\) therefore loses the altitude</p>
+  <p>$$ \Delta h = \frac{S}{E} + \frac{T_L}{k_L E} + \frac{T_R}{k_R E} $$</p>
+  <p>If the lift-to-drag ratio in a steady turn with bank angle \(\phi\) equals that in straight flight and the flight path angle is small, then \(k = \cos\phi\). The default value 0.87 corresponds to \(\phi = 30\) deg. The radii and factors are set independently on this page, and so an asymmetry (e.g., from asymmetric drag) may be represented by unequal values.</p>
 
   <h2>2. Method</h2>
-  <p>The goal is the runway threshold at the origin with landing heading along +x and altitude zero. The path ends with a straight final approach of length d along the runway centerline. Before the final approach, a three-segment planar path (LSL, RSR, LSR, RSL, RLR, or LRL) with radii R<sub>L</sub> and R<sub>R</sub> leads from the start to the point a distance d short of the threshold. The least altitude loss over these six words and the allowed values of d determines whether the runway is within reach.</p>
+  <p>The goal is the runway threshold at the origin with landing heading along \(+x\) and altitude zero. The path ends with a straight final approach of length \(d\) along the runway centerline. Before the final approach, a three-segment planar path (LSL, RSR, LSR, RSL, RLR, or LRL) with radii \(R_L\) and \(R_R\) leads from the start to the point a distance \(d\) short of the threshold. The least altitude loss over these six words and the allowed values of \(d\) determines whether the runway is within reach.</p>
   <p>Any excess altitude is removed by lengthening the path. For each word, the following steps are applied in order:</p>
   <ol>
     <li>The final approach is lengthened until the altitude loss equals the start altitude.</li>
@@ -81,11 +78,11 @@
         <div class="readout" id="readout" style="white-space:pre-line;"></div>
         <div class="hint" id="message"></div>
         <div class="control">
-          <label><span>Start x</span> <span class="val" id="x-val"></span></label>
+          <label><span>Start \(x\)</span> <span class="val" id="x-val"></span></label>
           <input type="range" id="x" data-key="x" data-unit="" min="-2000" max="2000" step="10" value="-600">
         </div>
         <div class="control">
-          <label><span>Start y</span> <span class="val" id="y-val"></span></label>
+          <label><span>Start \(y\)</span> <span class="val" id="y-val"></span></label>
           <input type="range" id="y" data-key="y" data-unit="" min="-2000" max="2000" step="10" value="500">
         </div>
         <div class="control">
@@ -97,7 +94,7 @@
           <input type="range" id="h" data-key="h" data-unit="" min="20" max="600" step="5" value="250">
         </div>
         <div class="control">
-          <label><span>Glide ratio, straight (E)</span> <span class="val" id="e-val"></span></label>
+          <label><span>Glide ratio, straight (\(E\))</span> <span class="val" id="e-val"></span></label>
           <input type="range" id="e" data-key="e" data-unit="" min="4" max="20" step="0.5" value="10">
         </div>
         <div class="control">
@@ -127,14 +124,14 @@
         <div class="btn-row">
           <button class="btn secondary" id="reset-btn">Reset</button>
         </div>
-        <p class="hint">Fixed values: the runway threshold is at the origin at altitude zero, with landing heading along +x. Lengths and altitudes share one unit (e.g., meters), and the three axes have equal scale. The plot labeled pitch angle shows the flight path angle, with dashed lines at the straight and steeper turning glide angles.</p>
+        <p class="hint">Fixed values: the runway threshold is at the origin at altitude zero, with landing heading along \(+x\). Lengths and altitudes share one unit (e.g., meters), and the three axes have equal scale. The plot labeled pitch angle shows the flight path angle, with dashed lines at the straight and steeper turning glide angles.</p>
       </div>
     </div>
   </div>
   <p class="hint"><strong>Reference:</strong> E. M. Atkins, I. A. Portillo, and M. J. Strube, &ldquo;Emergency flight planning applied to total loss of thrust,&rdquo; <em>Journal of Aircraft</em>, vol. 43, no. 4, pp. 1205&ndash;1216, 2006. <a href="https://doi.org/10.2514/1.18816">doi:10.2514/1.18816</a>.<br><strong>Code:</strong> <a href="https://github.com/tekaslan/GGS-ACLM">tekaslan/GGS-ACLM</a> (GPL-3.0) (related planner by Tekaslan and Atkins). The <a href="code/gliding_dubins.py">Python implementation of this page</a> is by this site.</p>
 
   <h3>Reachable set</h3>
-  <p>The set below contains the positions that the aircraft can occupy after losing a given altitude, with the final heading free and no runway constraint. Coordinates are relative to the start, with x along the initial heading, and the set at the full start altitude is the ground footprint. It is computed numerically from sampled planar paths of types CSC and CCC (with added circles). The vehicle parameters are taken from the sliders above.</p>
+  <p>The set below contains the positions that the aircraft can occupy after losing a given altitude, with the final heading free and no runway constraint. Coordinates are relative to the start, with \(x\) along the initial heading, and the set at the full start altitude is the ground footprint. It is computed numerically from sampled planar paths of types CSC and CCC (with added circles). The vehicle parameters are taken from the sliders above.</p>
   <div class="reach-3d" data-model="gliding"></div>
 
   <h2>4. Reference code</h2>
@@ -150,14 +147,15 @@
 <footer class="site">
   Dubins Paths Encyclopedia &middot; <a href="index.html">home</a> &middot; <a href="mindmap.html">extensions map</a>
 <div style="margin:16px auto;text-align:center"><a href="https://mapmyvisitors.com/web/1ca8f" title="Visit tracker" target="_blank" rel="noopener"><img data-src="https://mapmyvisitors.com/map.png?d=fUvlu91DDUM05zu-YXgsbx-9x0_EHMPWky8WVrmj2K0&amp;cl=ffffff" alt="World map of site visitors" style="max-width:100%;height:auto"><script>if (location.hostname.endsWith("dubinspaths.com") && !location.search.includes("embed")) document.currentScript.previousElementSibling.src = document.currentScript.previousElementSibling.dataset.src;</script></a><div style="font-size:12px;opacity:.7">Visitor map by MapMyVisitors (receives your IP address)</div></div>
-<p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code.</p>
+<p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
 </footer>
 
-<script src="js/embed.js?v=20261225zq"></script>
+<script src="js/embed.js?v=20261225zv"></script>
 <script src="js/asymmetric-dubins.js?v=20261225q"></script>
 <script src="js/gliding-dubins.js?v=20261225q"></script>
 <script src="js/dubins3d-view.js?v=20261225q"></script>
 <script src="js/gliding-dubins-app.js?v=20261225q"></script>
 <script src="js/reach-embed-3d.js?v=20261225r"></script>
+<script src="js/math.js?v=20261225zt"></script>
 </body>
 </html>

@@ -34,7 +34,7 @@
 <main>
 
   <h2>1. The problem</h2>
-  <p>Consider a Dubins car with minimum turning radius r, a depot, and a set of targets, each with a score. The car starts and ends at the depot with a fixed heading, and the tour length may not exceed a budget. The goal is to choose the targets, their order, and the headings that maximize the total score. An example is an aircraft with limited endurance that cannot visit every site.</p>
+  <p>Consider a Dubins car with minimum turning radius \(r\), a depot, and a set of targets, each with a score. The car starts and ends at the depot with a fixed heading, and the tour length may not exceed a budget. The goal is to choose the targets, their order, and the headings that maximize the total score. An example is an aircraft with limited endurance that cannot visit every site.</p>
 
   <h2>2. Method</h2>
   <p>Each target is assigned 8 headings. A dynamic program over the sets of visited targets finds the best tour over these headings. Among tours with the same score, the shortest is returned. The result is exact for the sampled headings but not for continuous headings, and the computation grows exponentially with the number of targets. P&#283;ni&#269;ka et al. (2017) introduced the Dubins orienteering problem; the method on this page is not taken from that paper.</p>
@@ -47,7 +47,7 @@
       <canvas id="canvas"></canvas>
       <div class="controls">
 <div class="control">
-<label><span>Minimum turning radius r</span> <span class="val" id="radius-val"></span></label>
+<label><span>Minimum turning radius \(r\)</span> <span class="val" id="radius-val"></span></label>
 <input type="range" id="radius" min="0.3" max="2" step="0.05" value="1">
 </div>
 <div class="control">
@@ -75,14 +75,15 @@
 <footer class="site">
   Dubins Paths Encyclopedia &middot; <a href="index.html">home</a> &middot; <a href="mindmap.html">extensions map</a>
 <div style="margin:16px auto;text-align:center"><a href="https://mapmyvisitors.com/web/1ca8f" title="Visit tracker" target="_blank" rel="noopener"><img data-src="https://mapmyvisitors.com/map.png?d=fUvlu91DDUM05zu-YXgsbx-9x0_EHMPWky8WVrmj2K0&amp;cl=ffffff" alt="World map of site visitors" style="max-width:100%;height:auto"><script>if (location.hostname.endsWith("dubinspaths.com") && !location.search.includes("embed")) document.currentScript.previousElementSibling.src = document.currentScript.previousElementSibling.dataset.src;</script></a><div style="font-size:12px;opacity:.7">Visitor map by MapMyVisitors (receives your IP address)</div></div>
-<p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code.</p>
+<p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
 </footer>
 
-<script src="js/embed.js?v=20261225zq"></script>
+<script src="js/embed.js?v=20261225zv"></script>
 <script src="js/dubins-core.js?v=20261225q"></script>
 <script src="js/path-to-circle.js?v=20261225q"></script>
 <script src="js/dtspn.js?v=20261225s"></script>
 <script src="js/orienteering.js?v=20261225t"></script>
 <script src="js/orienteering-app.js?v=20261225t"></script>
+<script src="js/math.js?v=20261225zt"></script>
 </body>
 </html>

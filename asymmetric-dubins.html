@@ -6,7 +6,7 @@
 <title>Asymmetric turning radii | Dubins Paths Encyclopedia</title>
 <meta name="description" content="Shortest paths for a forward vehicle whose minimum turning radius differs between left and right turns, with an interactive visualization, Python code, and references.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261225zn">
+<link rel="stylesheet" href="css/style.css?v=20261225tx">
 </head>
 <body>
 
@@ -35,27 +35,27 @@
 
   <h2>1. The model</h2>
   <p>Consider a vehicle that moves forward at unit speed in the plane,</p>
-  <p class="mono">dx/ds = cos &theta;, &nbsp; dy/ds = sin &theta;, &nbsp; d&theta;/ds = u, &nbsp; &minus;1/r<sub>R</sub> &le; u &le; 1/r<sub>L</sub></p>
-  <p>where s is the arc length, (x, y) is the position, &theta; is the heading, u is the signed curvature, and r<sub>L</sub> and r<sub>R</sub> are the minimum turning radii for left and right turns. The objective is the shortest path between two poses. Such an asymmetry can arise from a biased steering linkage or from a damaged control surface on a small uncrewed aircraft. The classical Dubins car is the case r<sub>L</sub> = r<sub>R</sub>.</p>
+  <p>$$dx/ds = \cos\theta, \quad dy/ds = \sin\theta, \quad d\theta/ds = u, \quad -1/r_R \le u \le 1/r_L$$</p>
+  <p>where \(s\) is the arc length, \((x, y)\) is the position, \(\theta\) is the heading, \(u\) is the signed curvature, and \(r_L\) and \(r_R\) are the minimum turning radii for left and right turns. The objective is the shortest path between two poses. Such an asymmetry can arise from a biased steering linkage or from a damaged control surface on a small uncrewed aircraft. The classical Dubins car is the case \(r_L = r_R\).</p>
 
   <h2>2. Method</h2>
-  <p>Bakolas and Tsiotras showed that a shortest path belongs to the same six families as in the Dubins problem (LSL, RSR, LSR, RSL, RLR, and LRL), where each L arc has radius r<sub>L</sub> and each R arc has radius r<sub>R</sub>. The synthesis (i.e., which family is shortest for a given goal) differs from the symmetric case.</p>
+  <p>Bakolas and Tsiotras showed that a shortest path belongs to the same six families as in the Dubins problem (LSL, RSR, LSR, RSL, RLR, and LRL), where each L arc has radius \(r_L\) and each R arc has radius \(r_R\). The synthesis (i.e., which family is shortest for a given goal) differs from the symmetric case.</p>
   <p>Here, each family is solved in closed form. A signed radius is assigned to each segment (positive for L and negative for R). For CSC paths, the straight segment is tangent to the two turning circles. For CCC paths, the middle circle is tangent to the two outer circles, and both of its possible positions are evaluated before the shortest feasible candidate is selected. The regions of optimality derived in the paper are not used.</p>
 
   <h2>3. Interactive visualization</h2>
-  <p>Drag the <strong>start</strong> and <strong>goal</strong> markers to move them, and drag the small handle at each marker to change its heading. The selected path is orange, and the dashed gray path is the Dubins path that uses r<sub>L</sub> for both turn directions.</p>
-  <p class="hint">All CSC and CCC candidates are computed from circle tangency conditions, and the shortest one is selected. Fixed values: unit speed, a canvas of &plusmn;6 length units, and defaults of r<sub>L</sub> = 1 and r<sub>R</sub> = 2.</p>
+  <p>Drag the <strong>start</strong> and <strong>goal</strong> markers to move them, and drag the small handle at each marker to change its heading. The selected path is orange, and the dashed gray path is the Dubins path that uses \(r_L\) for both turn directions.</p>
+  <p class="hint">All CSC and CCC candidates are computed from circle tangency conditions, and the shortest one is selected. Fixed values: unit speed, a canvas of \(\pm 6\) length units, and defaults of \(r_L = 1\) and \(r_R = 2\).</p>
 
   <div class="viz-wrap">
     <div class="viz-layout">
       <canvas id="canvas"></canvas>
       <div class="controls">
         <div class="control">
-          <label><span>Left turning radius r<sub>L</sub></span> <span class="val" id="radius-val"></span></label>
+          <label><span>Left turning radius \(r_L\)</span> <span class="val" id="radius-val"></span></label>
           <input type="range" id="radius" data-key="r" min="0.3" max="3" step="0.01" value="1">
         </div>
         <div class="control">
-          <label><span>Right turning radius r<sub>R</sub></span> <span class="val" id="radius-r-val"></span></label>
+          <label><span>Right turning radius \(r_R\)</span> <span class="val" id="radius-r-val"></span></label>
           <input type="range" id="radius-r" data-key="rR" min="0.3" max="3" step="0.01" value="2">
         </div>
         <div class="control">
@@ -68,7 +68,7 @@
           <div>path word: <span class="word" id="word-out">&ndash;</span></div>
           <div class="len">path length: <span id="len-out">&ndash;</span></div>
           <div id="seg-out" style="margin-top:6px;color:var(--ink-faint);"></div>
-          <div style="margin-top:6px;">Dubins with r<sub>L</sub>: <span id="dubins-out">&ndash;</span></div>
+          <div style="margin-top:6px;">Dubins with \(r_L\): <span id="dubins-out">&ndash;</span></div>
         </div>
         <div class="control">
           <label>Candidate paths (select one)</label>
@@ -97,15 +97,16 @@
 <footer class="site">
   Dubins Paths Encyclopedia &middot; <a href="index.html">home</a> &middot; <a href="mindmap.html">extensions map</a>
 <div style="margin:16px auto;text-align:center"><a href="https://mapmyvisitors.com/web/1ca8f" title="Visit tracker" target="_blank" rel="noopener"><img data-src="https://mapmyvisitors.com/map.png?d=fUvlu91DDUM05zu-YXgsbx-9x0_EHMPWky8WVrmj2K0&amp;cl=ffffff" alt="World map of site visitors" style="max-width:100%;height:auto"><script>if (location.hostname.endsWith("dubinspaths.com") && !location.search.includes("embed")) document.currentScript.previousElementSibling.src = document.currentScript.previousElementSibling.dataset.src;</script></a><div style="font-size:12px;opacity:.7">Visitor map by MapMyVisitors (receives your IP address)</div></div>
-<p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code.</p>
+<p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
 </footer>
 
-<script src="js/embed.js?v=20261225zq"></script>
+<script src="js/embed.js?v=20261225zv"></script>
 <script src="js/dubins-core.js?v=20261225q"></script>
 <script src="js/planar-viz.js?v=20261225q"></script>
 <script src="js/asymmetric-dubins.js?v=20261225q"></script>
 <script src="js/asymmetric-dubins-app.js?v=20261225q"></script>
 <script src="js/reachable-sets.js?v=20261225a"></script>
 <script src="js/reach-embed.js?v=20261225a"></script>
+<script src="js/math.js?v=20261225zt"></script>
 </body>
 </html>

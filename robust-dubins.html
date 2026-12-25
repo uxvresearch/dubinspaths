@@ -7,10 +7,7 @@
 <meta name="description" content="Dubins paths with an inflated turn radius that remain feasible under a bounded velocity disturbance, with an interactive visualization, Python code, and references.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20261225zn">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
-<script src="js/embed.js?v=20261225zq"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="js/embed.js?v=20261225zv"></script>
 </head>
 <body>
 
@@ -38,32 +35,32 @@
 <main>
 
   <h2>1. The model</h2>
-  <p>Consider a vehicle with unit airspeed and minimum turning radius R<sub>0</sub> (turn rate limit 1/R<sub>0</sub>) subject to an unknown velocity disturbance (e.g., a wind gust) with components (w<sub>x</sub>, w<sub>y</sub>):</p>
-  <p class="mono">dx/dt = cos &psi; + w<sub>x</sub>, &nbsp; dy/dt = sin &psi; + w<sub>y</sub>, &nbsp; d&psi;/dt = u, &nbsp; |u| &le; 1/R<sub>0</sub></p>
-  <p>where (x, y) is the position, &psi; is the heading, and u is the turn rate. The disturbance speed is at most &epsilon;, where &epsilon; &lt; 1 is a known bound (the ratio of the maximum disturbance speed to the airspeed).</p>
+  <p>Consider a vehicle with unit airspeed and minimum turning radius \(R_0\) (turn rate limit \(1/R_0\)) subject to an unknown velocity disturbance (e.g., a wind gust) with components \((w_x, w_y)\):</p>
+  <p>$$dx/dt = \cos\psi + w_x, \quad dy/dt = \sin\psi + w_y, \quad d\psi/dt = u, \quad |u| \le 1/R_0$$</p>
+  <p>where \((x, y)\) is the position, \(\psi\) is the heading, and \(u\) is the turn rate. The disturbance speed is at most \(\epsilon\), where \(\epsilon &lt; 1\) is a known bound (the ratio of the maximum disturbance speed to the airspeed).</p>
 
   <h2>2. Method</h2>
-  <p>A Dubins path planned with the turn radius R<sub>0</sub> cannot, in general, be followed in the presence of a disturbance because the required turn rate can exceed the limit. Instead, the path is planned with the larger radius (Eq. (4) of the reference)</p>
-  <p class="mono">R<sub>0</sub>&prime; = R<sub>0</sub> (1 + &epsilon;)<sup>2</sup></p>
-  <p>and the shortest of the six Dubins words is selected. The planned path uses only the bound &epsilon; and not the direction of the disturbance.</p>
-  <p>The bound can be checked for a constant disturbance w. Let t be the unit tangent of the path, &kappa; its curvature, c = t &middot; w, and q = (c<sup>2</sup> + 1 &minus; |w|<sup>2</sup>)<sup>1/2</sup>. To stay on the path, the air-relative velocity st &minus; w must have unit magnitude, and so the ground speed is s = c + q. Differentiating the heading of the air-relative velocity gives the required turn rate</p>
-  <p class="mono">u = &kappa; s<sup>2</sup> / q</p>
-  <p>When the disturbance is aligned with the motion and has magnitude &epsilon;, the values are q = 1 and s = 1 + &epsilon;. On an arc of radius R<sub>0</sub>&prime;, the required turn rate is then (1 + &epsilon;)<sup>2</sup>/R<sub>0</sub>&prime; = 1/R<sub>0</sub>, which equals the limit.</p>
-  <p>Exact path following requires knowledge of the disturbance. In practice, a feedback path-following law is used. Closed-loop Monte Carlo simulations in the reference suggest that planning with R<sub>0</sub>&prime; gives near-minimum mean final cross-track error for steady disturbances and may be conservative for unsteady disturbances. The reference also treats a known steady wind combined with an unknown disturbance, in which case the same radius is used in the air-relative frame (see <a href="dubins-wind.html">convected Dubins paths</a>).</p>
+  <p>A Dubins path planned with the turn radius \(R_0\) cannot, in general, be followed in the presence of a disturbance because the required turn rate can exceed the limit. Instead, the path is planned with the larger radius (Eq. (4) of the reference)</p>
+  <p>$$R_0' = R_0 (1 + \epsilon)^2$$</p>
+  <p>and the shortest of the six Dubins words is selected. The planned path uses only the bound \(\epsilon\) and not the direction of the disturbance.</p>
+  <p>The bound can be checked for a constant disturbance \(w\). Let \(t\) be the unit tangent of the path, \(\kappa\) its curvature, \(c = t \cdot w\), and \(q = (c^2 + 1 - |w|^2)^{1/2}\). To stay on the path, the air-relative velocity \(st - w\) must have unit magnitude, and so the ground speed is \(s = c + q\). Differentiating the heading of the air-relative velocity gives the required turn rate</p>
+  <p>$$u = \kappa s^2 / q$$</p>
+  <p>When the disturbance is aligned with the motion and has magnitude \(\epsilon\), the values are \(q = 1\) and \(s = 1 + \epsilon\). On an arc of radius \(R_0'\), the required turn rate is then \((1 + \epsilon)^2/R_0' = 1/R_0\), which equals the limit.</p>
+  <p>Exact path following requires knowledge of the disturbance. In practice, a feedback path-following law is used. Closed-loop Monte Carlo simulations in the reference suggest that planning with \(R_0'\) gives near-minimum mean final cross-track error for steady disturbances and may be conservative for unsteady disturbances. The reference also treats a known steady wind combined with an unknown disturbance, in which case the same radius is used in the air-relative frame (see <a href="dubins-wind.html">convected Dubins paths</a>).</p>
 
   <h2>3. Interactive visualization</h2>
-  <p>Drag the <strong>start</strong> and <strong>goal</strong> markers to move them, and drag the small handle at each marker to change its heading. The orange path is planned with R<sub>0</sub>&prime; and the gray path with R<sub>0</sub>. The arrows show a constant disturbance of magnitude &epsilon;.</p>
+  <p>Drag the <strong>start</strong> and <strong>goal</strong> markers to move them, and drag the small handle at each marker to change its heading. The orange path is planned with \(R_0'\) and the gray path with \(R_0\). The arrows show a constant disturbance of magnitude \(\epsilon\).</p>
 
   <div class="viz-wrap">
     <div class="viz-layout">
       <canvas id="canvas"></canvas>
       <div class="controls">
         <div class="control">
-          <label><span>Nominal turning radius R<sub>0</sub></span> <span class="val" id="radius-val"></span></label>
+          <label><span>Nominal turning radius \(R_0\)</span> <span class="val" id="radius-val"></span></label>
           <input type="range" id="radius" data-key="r" min="0.3" max="2" step="0.01" value="0.9">
         </div>
         <div class="control">
-          <label>Disturbance bound &epsilon; <span class="val" id="wind-speed-val"></span></label>
+          <label><span>Disturbance bound \(\epsilon\)</span> <span class="val" id="wind-speed-val"></span></label>
           <input type="range" id="wind-speed" data-key="windSpeed" min="0" max="0.8" step="0.01" value="0.4">
         </div>
         <div class="control">
@@ -91,7 +88,7 @@
         <div class="btn-row">
           <button class="btn secondary" id="reset-btn">Reset configuration</button>
         </div>
-        <p class="hint">The airspeed is one, and the canvas spans &plusmn;6 length units. The disturbance direction is measured counterclockwise from the positive x axis and does not change the planned path.</p>
+        <p class="hint">The airspeed is one, and the canvas spans \(\pm 6\) length units. The disturbance direction is measured counterclockwise from the positive \(x\) axis and does not change the planned path.</p>
       </div>
     </div>
   </div>
@@ -103,7 +100,7 @@
   </ul>
 
   <h3>Required turn rate</h3>
-  <p>The plot shows the turn rate required to follow each path in the constant disturbance, divided by the limit 1/R<sub>0</sub>, for the gray (nominal radius) and orange (selected, inflated radius) paths. Values above the dashed line exceed the limit.</p>
+  <p>The plot shows the turn rate required to follow each path in the constant disturbance, divided by the limit \(1/R_0\), for the gray (nominal radius) and orange (selected, inflated radius) paths. Values above the dashed line exceed the limit.</p>
   <canvas id="chart" style="width:100%;height:200px;border:1px solid var(--panel-border);"></canvas>
 
   <h3>Reachable set</h3>
@@ -122,7 +119,7 @@
 <footer class="site">
   Dubins Paths Encyclopedia &middot; <a href="index.html">home</a> &middot; <a href="mindmap.html">extensions map</a>
 <div style="margin:16px auto;text-align:center"><a href="https://mapmyvisitors.com/web/1ca8f" title="Visit tracker" target="_blank" rel="noopener"><img data-src="https://mapmyvisitors.com/map.png?d=fUvlu91DDUM05zu-YXgsbx-9x0_EHMPWky8WVrmj2K0&amp;cl=ffffff" alt="World map of site visitors" style="max-width:100%;height:auto"><script>if (location.hostname.endsWith("dubinspaths.com")) document.currentScript.previousElementSibling.src = document.currentScript.previousElementSibling.dataset.src;</script></a><div style="font-size:12px;opacity:.7">Visitor map by MapMyVisitors (receives your IP address)</div></div>
-<p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code.</p>
+<p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
 </footer>
 
 <script src="js/dubins-core.js?v=20261225q"></script>
@@ -131,5 +128,6 @@
 <script src="js/robust-dubins-app.js?v=20261225q"></script>
 <script src="js/reachable-sets.js?v=20261225a"></script>
 <script src="js/reach-embed.js?v=20261225a"></script>
+<script src="js/math.js?v=20261225zt"></script>
 </body>
 </html>

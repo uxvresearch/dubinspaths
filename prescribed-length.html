@@ -34,23 +34,23 @@
 <main>
 
   <h2>1. The problem</h2>
-  <p>Consider a single Dubins car with minimum turning radius r, a start configuration (position and heading), and a goal configuration. The objective is a path from the start to the goal with length L, where L is given. At constant speed, this is equivalent to arrival at a given time. The shortest (Dubins) path has length &#8467;<sub>m</sub>, so no path exists for L &lt; &#8467;<sub>m</sub>. A longer path does not exist for every L. The related problem of several vehicles that arrive together is treated on the <a href="cooperative-timing.html">cooperative timing</a> page.</p>
+  <p>Consider a single Dubins car with minimum turning radius \(r\), a start configuration (position and heading), and a goal configuration. The objective is a path from the start to the goal with length \(L\), where \(L\) is given. At constant speed, this is equivalent to arrival at a given time. The shortest (Dubins) path has length \(\ell_m\), so no path exists for \(L \lt \ell_m\). A longer path does not exist for every \(L\). The related problem of several vehicles that arrive together is treated on the <a href="cooperative-timing.html">cooperative timing</a> page.</p>
 
   <h2>2. Attainable lengths</h2>
-  <p>Chen, Wang, and Shi show that every length of at least &#8467;<sub>m</sub> is attainable, except possibly if the shortest path is a turn, straight, turn (CSC) path and all of the following hold:</p>
+  <p>Chen, Wang, and Shi show that every length of at least \(\ell_m\) is attainable, except possibly if the shortest path is a turn, straight, turn (CSC) path and all of the following hold:</p>
   <ul>
-    <li>both turns are less than &pi;,</li>
-    <li>the straight segment is shorter than 4r, and</li>
-    <li>for the left turning circles of the start and the goal, the centers are closer than 4r, and the same is true for the right turning circles.</li>
+    <li>both turns are less than \(\pi\),</li>
+    <li>the straight segment is shorter than \(4r\), and</li>
+    <li>for the left turning circles of the start and the goal, the centers are closer than \(4r\), and the same is true for the right turning circles.</li>
   </ul>
   <p>In that case the attainable lengths are</p>
-  <p class="mono">[&#8467;<sub>m</sub>, &#8467;<sub>1</sub>] &cup; [&#8467;<sub>2</sub>, &infin;)</p>
-  <p>where &#8467;<sub>1</sub> is the longer of the two three-turn (CCC) paths whose middle arc is less than &pi;, and &#8467;<sub>2</sub> is the smallest of &#8467;<sub>m</sub> + 2&pi;r, the lengths of the other CSC paths, and the lengths of the CCC paths whose middle arc exceeds &pi;. If &#8467;<sub>1</sub> &ge; &#8467;<sub>2</sub>, every length of at least &#8467;<sub>m</sub> is attainable.</p>
-  <p>Two cases are handled separately on this page. If the start and the goal are identical, the attainable lengths are zero and all lengths of at least 2&pi;r, because the total curvature of a closed curve is at least 2&pi;. If several Dubins paths have the shortest length, the conditions above are tested for each of them.</p>
-  <p>For example, let the goal lie straight ahead of the start at the distance 1.5r. The attainable lengths are approximately [1.500r, 1.538r] and [7.783r, &infin;). A path slightly longer than the straight one exists, but a path of length 4r does not.</p>
+  <p>$$ [\ell_m, \ell_1] \cup [\ell_2, \infty) $$</p>
+  <p>where \(\ell_1\) is the longer of the two three-turn (CCC) paths whose middle arc is less than \(\pi\), and \(\ell_2\) is the smallest of \(\ell_m + 2\pi r\), the lengths of the other CSC paths, and the lengths of the CCC paths whose middle arc exceeds \(\pi\). If \(\ell_1 \ge \ell_2\), every length of at least \(\ell_m\) is attainable.</p>
+  <p>Two cases are handled separately on this page. If the start and the goal are identical, the attainable lengths are zero and all lengths of at least \(2\pi r\), because the total curvature of a closed curve is at least \(2\pi\). If several Dubins paths have the shortest length, the conditions above are tested for each of them.</p>
+  <p>For example, let the goal lie straight ahead of the start at the distance \(1.5r\). The attainable lengths are approximately \([1.500r, 1.538r]\) and \([7.783r, \infty)\). A path slightly longer than the straight one exists, but a path of length \(4r\) does not.</p>
 
   <h2>3. Interactive visualization</h2>
-  <p>Drag the <strong>start</strong> and <strong>goal</strong> markers to move them, and drag the gray handles to change their headings. In the bar below the figure, the green parts are attainable lengths and the red parts are not. The black mark is the selected length L, which is set with the slider or by selecting a point of the bar. The dashed curve is the shortest path.</p>
+  <p>Drag the <strong>start</strong> and <strong>goal</strong> markers to move them, and drag the gray handles to change their headings. In the bar below the figure, the green parts are attainable lengths and the red parts are not. The black mark is the selected length \(L\), which is set with the slider or by selecting a point of the bar. The dashed curve is the shortest path.</p>
 
   <div class="viz-wrap">
     <div class="viz-layout">
@@ -70,11 +70,11 @@
 </select>
 </div>
 <div class="control">
-<label><span>Path length L</span> <span class="val" id="length-val"></span></label>
+<label><span>Path length \(L\)</span> <span class="val" id="length-val"></span></label>
 <input type="range" id="length" min="0" max="1000" step="1" value="600">
 </div>
 <div class="control">
-<label><span>Minimum turning radius r</span> <span class="val" id="radius-val"></span></label>
+<label><span>Minimum turning radius \(r\)</span> <span class="val" id="radius-val"></span></label>
 <input type="range" id="radius" min="0.3" max="2.5" step="0.01" value="1">
 </div>
 <div class="readout">
@@ -100,13 +100,14 @@
 <footer class="site">
   Dubins Paths Encyclopedia &middot; <a href="index.html">home</a> &middot; <a href="mindmap.html">extensions map</a>
 <div style="margin:16px auto;text-align:center"><a href="https://mapmyvisitors.com/web/1ca8f" title="Visit tracker" target="_blank" rel="noopener"><img data-src="https://mapmyvisitors.com/map.png?d=fUvlu91DDUM05zu-YXgsbx-9x0_EHMPWky8WVrmj2K0&amp;cl=ffffff" alt="World map of site visitors" style="max-width:100%;height:auto"><script>if (location.hostname.endsWith("dubinspaths.com") && !location.search.includes("embed")) document.currentScript.previousElementSibling.src = document.currentScript.previousElementSibling.dataset.src;</script></a><div style="font-size:12px;opacity:.7">Visitor map by MapMyVisitors (receives your IP address)</div></div>
-<p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code.</p>
+<p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
 </footer>
 
-<script src="js/embed.js?v=20261225zq"></script>
+<script src="js/embed.js?v=20261225zv"></script>
 <script src="js/dubins-core.js?v=20261225z"></script>
 <script src="js/cooperative-timing.js?v=20261225zj"></script>
 <script src="js/prescribed-length.js?v=20261225zj"></script>
 <script src="js/prescribed-length-app.js?v=20261225zj"></script>
+<script src="js/math.js?v=20261225zt"></script>
 </body>
 </html>

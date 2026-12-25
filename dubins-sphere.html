@@ -6,7 +6,7 @@
 <title>Dubins on a sphere (3D) | Dubins Paths Encyclopedia</title>
 <meta name="description" content="Shortest paths with bounded geodesic curvature on the sphere, with an interactive visualization, Python code, and references.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261225zi">
+<link rel="stylesheet" href="css/style.css?v=20261225tx">
 </head>
 <body>
 
@@ -34,19 +34,19 @@
 <main>
 
   <h2>1. The model</h2>
-  <p>Consider a vehicle that moves at unit speed on the unit sphere. Let X be its position, T its unit tangent, and N = X &times; T. With arc length s as the independent variable, the equations of motion are (<a href="https://doi.org/10.1007/s10957-023-02206-3">Darbha et al.</a>; <a href="https://arxiv.org/abs/2203.16426">preprint</a> used for this page)</p>
-  <p class="mono">dX/ds = T, &nbsp; dT/ds = &minus;X + u<sub>g</sub>N, &nbsp; dN/ds = &minus;u<sub>g</sub>T, &nbsp; |u<sub>g</sub>| &le; U<sub>max</sub></p>
-  <p>where u<sub>g</sub> is the geodesic curvature, which is the control input. The problem is to find the shortest path between two configurations R = [X T N].</p>
+  <p>Consider a vehicle that moves at unit speed on the unit sphere. Let \(X\) be its position, \(T\) its unit tangent, and \(N = X \times T\). With arc length \(s\) as the independent variable, the equations of motion are (<a href="https://doi.org/10.1007/s10957-023-02206-3">Darbha et al.</a>; <a href="https://arxiv.org/abs/2203.16426">preprint</a> used for this page)</p>
+  <p>$$dX/ds = T, \quad dT/ds = -X + u_g N, \quad dN/ds = -u_g T, \quad |u_g| \le U_{\max}$$</p>
+  <p>where \(u_g\) is the geodesic curvature, which is the control input. The problem is to find the shortest path between two configurations \(R = [X\ T\ N]\).</p>
 
   <h2>2. Path types</h2>
-  <p>A turn with |u<sub>g</sub>| = U<sub>max</sub> is an arc of a small circle of radius r = 1/&radic;(1 + U<sub>max</sub>&sup2;), denoted C, and u<sub>g</sub> = 0 gives a great circle arc, denoted G. On this page, L and R denote turns to the left and right as seen from outside the sphere. The set of candidate types for a shortest path depends on r. Subpaths of the listed types are also candidates.</p>
+  <p>A turn with \(|u_g| = U_{\max}\) is an arc of a small circle of radius \(r = 1/\sqrt{1 + U_{\max}^2}\), denoted C, and \(u_g = 0\) gives a great circle arc, denoted G. On this page, L and R denote turns to the left and right as seen from outside the sphere. The set of candidate types for a shortest path depends on \(r\). Subpaths of the listed types are also candidates.</p>
   <ul>
-    <li>r &le; 1/2: CGC and CCC (Darbha et al.)</li>
-    <li>1/2 &lt; r &le; 1/&radic;2: CGC, CCC, and CCCC (Kumar et al.)</li>
-    <li>1/&radic;2 &lt; r &le; &radic;3/2: CGC, CCC, CCCC, and CCCCC (Kumar et al.)</li>
+    <li>\(r \le 1/2\): CGC and CCC (Darbha et al.)</li>
+    <li>\(1/2 \lt r \le 1/\sqrt{2}\): CGC, CCC, and CCCC (Kumar et al.)</li>
+    <li>\(1/\sqrt{2} \lt r \le \sqrt{3}/2\): CGC, CCC, CCCC, and CCCCC (Kumar et al.)</li>
   </ul>
-  <p>In CCCC and CCCCC paths, the middle arcs have equal angles greater than &pi;. For r &gt; 1/&radic;2, the candidates also include CC<sub>&pi;</sub>C, which is a CCC path with a middle angle of &pi;. Kumar et al. did not find an example in which a CCCCC path is shortest. A finite set of candidates for r &gt; &radic;3/2 is identified as an open problem in that paper, and the radius on this page is therefore limited to 0.86.</p>
-  <p>Each segment is a rotation of the frame about a fixed axis in the body frame: (&plusmn;&radic;(1 &minus; r&sup2;), 0, r) for a turn and (0, 0, 1) for a great circle arc. In this implementation, the arc angles of CGC and CCC paths are obtained in closed form from the product of the three rotation matrices. For CCCC and CCCCC paths, the common middle angle is the root of a scalar trigonometric equation that is solved numerically, after which the first and last angles follow in closed form. These computations were derived for this page from the model and the path types in the two papers.</p>
+  <p>In CCCC and CCCCC paths, the middle arcs have equal angles greater than \(\pi\). For \(r \gt 1/\sqrt{2}\), the candidates also include \(\mathrm{CC}_\pi\mathrm{C}\), which is a CCC path with a middle angle of \(\pi\). Kumar et al. did not find an example in which a CCCCC path is shortest. A finite set of candidates for \(r \gt \sqrt{3}/2\) is identified as an open problem in that paper, and the radius on this page is therefore limited to 0.86.</p>
+  <p>Each segment is a rotation of the frame about a fixed axis in the body frame: \((\pm\sqrt{1 - r^2}, 0, r)\) for a turn and \((0, 0, 1)\) for a great circle arc. In this implementation, the arc angles of CGC and CCC paths are obtained in closed form from the product of the three rotation matrices. For CCCC and CCCCC paths, the common middle angle is the root of a scalar trigonometric equation that is solved numerically, after which the first and last angles follow in closed form. These computations were derived for this page from the model and the path types in the two papers.</p>
 
   <h2>3. Interactive visualization</h2>
   <p>Drag the sphere to rotate the view. The sliders set the turn radius, the start heading, and the goal configuration. The start position is at zero latitude and longitude, and headings are measured counterclockwise from east. The selected candidate (by default, the shortest) is drawn thick with open circles at the switching points, and parts on the far side of the sphere are faint. Select Animate to move a vehicle along the selected path.</p>
@@ -56,7 +56,7 @@
       <canvas id="canvas"></canvas>
       <div class="controls">
         <div class="control">
-          <label>Turn radius r <span class="val" id="radius-val">0.40</span></label>
+          <label><span>Turn radius \(r\)</span> <span class="val" id="radius-val">0.40</span></label>
           <input type="range" id="radius" min="0.05" max="0.86" step="0.01" value="0.4">
         </div>
         <div class="control">
@@ -89,11 +89,11 @@
         </div>
         <div class="btn-row">
           <button class="btn" id="play-btn">Animate</button>
-          <button class="btn secondary" id="ex-cccc">CCCC example (r = 0.55)</button>
-          <button class="btn secondary" id="ex-pi">Middle arc near &pi; (r = 0.75)</button>
+          <button class="btn secondary" id="ex-cccc">CCCC example (\(r = 0.55\))</button>
+          <button class="btn secondary" id="ex-pi">Middle arc near \(\pi\) (\(r = 0.75\))</button>
           <button class="btn secondary" id="reset-btn">Reset configuration</button>
         </div>
-        <p class="hint">Lengths are in units of the sphere radius. The radius r is the radius of the small circle in three dimensions.</p>
+        <p class="hint">Lengths are in units of the sphere radius. The radius \(r\) is the radius of the small circle in three dimensions.</p>
       </div>
     </div>
   </div>
@@ -105,7 +105,7 @@
   </ul>
 
   <h3>Reachable set</h3>
-  <p>The set below contains the points of the sphere that can be reached from the start (zero latitude and longitude, heading east) within a path length T, with the final heading free. It is computed numerically by sampling paths of types CG and CCC. The turn radius is taken from the slider above.</p>
+  <p>The set below contains the points of the sphere that can be reached from the start (zero latitude and longitude, heading east) within a path length \(T\), with the final heading free. It is computed numerically by sampling paths of types CG and CCC. The turn radius is taken from the slider above.</p>
   <div class="reach-3d" data-model="sphere"></div>
 
   <h2>4. Reference code</h2>
@@ -120,12 +120,13 @@
 <footer class="site">
   Dubins Paths Encyclopedia &middot; <a href="index.html">home</a> &middot; <a href="mindmap.html">extensions map</a>
 <div style="margin:16px auto;text-align:center"><a href="https://mapmyvisitors.com/web/1ca8f" title="Visit tracker" target="_blank" rel="noopener"><img data-src="https://mapmyvisitors.com/map.png?d=fUvlu91DDUM05zu-YXgsbx-9x0_EHMPWky8WVrmj2K0&amp;cl=ffffff" alt="World map of site visitors" style="max-width:100%;height:auto"><script>if (location.hostname.endsWith("dubinspaths.com")) document.currentScript.previousElementSibling.src = document.currentScript.previousElementSibling.dataset.src;</script></a><div style="font-size:12px;opacity:.7">Visitor map by MapMyVisitors (receives your IP address)</div></div>
-<p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code.</p>
+<p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
 </footer>
 
-<script src="js/embed.js?v=20261225zq"></script>
+<script src="js/embed.js?v=20261225zv"></script>
 <script src="js/dubins-sphere.js?v=20261225q"></script>
 <script src="js/dubins-sphere-app.js?v=20261225q"></script>
 <script src="js/reach-embed-3d.js?v=20261225r"></script>
+<script src="js/math.js?v=20261225zt"></script>
 </body>
 </html>

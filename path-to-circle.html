@@ -34,14 +34,14 @@
 <main>
 
   <h2>1. The model</h2>
-  <p>Consider a Dubins car, i.e., a vehicle that moves forward with unit speed and turns with a radius of at least r,</p>
-  <p class="mono">dx/ds = cos &theta;, &nbsp; dy/ds = sin &theta;, &nbsp; d&theta;/ds = u, &nbsp; |u| &le; 1/r</p>
-  <p>where s is the arc length, (x, y) is the position, &theta; is the heading, and u is the curvature. The start configuration is given. The goal is a circle with center c and radius &rho;, and the vehicle must arrive at any point of the circle with its heading tangent to the circle, either counterclockwise (ccw) or clockwise (cw). An example is an aircraft that joins a circular holding pattern over a ground sensor. With &alpha; denoting the angle of the arrival point, the arrival position is c + &rho;(cos &alpha;, sin &alpha;) and the arrival heading is &alpha; &plusmn; 90&deg;.</p>
+  <p>Consider a Dubins car, i.e., a vehicle that moves forward with unit speed and turns with a radius of at least \(r\),</p>
+  <p>$$ \frac{dx}{ds} = \cos\theta, \quad \frac{dy}{ds} = \sin\theta, \quad \frac{d\theta}{ds} = u, \quad |u| \le 1/r $$</p>
+  <p>where \(s\) is the arc length, \((x, y)\) is the position, \(\theta\) is the heading, and \(u\) is the curvature. The start configuration is given. The goal is a circle with center \(c\) and radius \(\rho\), and the vehicle must arrive at any point of the circle with its heading tangent to the circle, either counterclockwise (ccw) or clockwise (cw). An example is an aircraft that joins a circular holding pattern over a ground sensor. With \(\alpha\) denoting the angle of the arrival point, the arrival position is \(c + \rho(\cos\alpha, \sin\alpha)\) and the arrival heading is \(\alpha \pm 90^\circ\).</p>
 
   <h2>2. Method</h2>
-  <p>For a fixed &alpha;, the problem is the usual Dubins problem, with the six words LSL, RSR, LSR, RSL, RLR, and LRL (L and R are left and right arcs of radius r, and S is a straight segment). Thus, the shortest path to the circle follows from minimizing over &alpha;. Manyam et al. studied the four words with a straight segment for &rho; = r, assuming that the start is more than 4r from every point of the circle.</p>
-  <p>When the final arc and the circle turn in opposite directions, a minimum with all three segments present has a straight segment that is in line with the center of the circle. In this case, the final arc angle &phi; satisfies cos &phi; = r/(r + &rho;), which gives &phi; = 60&deg; or 300&deg; for &rho; = r.</p>
-  <p>The closed-form solutions of that paper are not used here. For each word and direction, &alpha; is sampled at 720 values, and each local minimum is refined by a golden-section search (50 iterations). Very narrow minima that fall between samples could be missed.</p>
+  <p>For a fixed \(\alpha\), the problem is the usual Dubins problem, with the six words LSL, RSR, LSR, RSL, RLR, and LRL (L and R are left and right arcs of radius \(r\), and S is a straight segment). Thus, the shortest path to the circle follows from minimizing over \(\alpha\). Manyam et al. studied the four words with a straight segment for \(\rho = r\), assuming that the start is more than \(4r\) from every point of the circle.</p>
+  <p>When the final arc and the circle turn in opposite directions, a minimum with all three segments present has a straight segment that is in line with the center of the circle. In this case, the final arc angle \(\phi\) satisfies \(\cos\phi = r/(r + \rho)\), which gives \(\phi = 60^\circ\) or \(300^\circ\) for \(\rho = r\).</p>
+  <p>The closed-form solutions of that paper are not used here. For each word and direction, \(\alpha\) is sampled at 720 values, and each local minimum is refined by a golden-section search (50 iterations). Very narrow minima that fall between samples could be missed.</p>
 
   <h2>3. Interactive visualization</h2>
   <p>Drag the <strong>start</strong> marker to move it and drag its small handle to change the heading. Drag the <strong>circle</strong> marker to move the target circle. The shortest path is orange and the target circle is green. The plot below the references shows the length of the shortest path to each point of the circle.</p>
@@ -51,11 +51,11 @@
       <canvas id="canvas"></canvas>
       <div class="controls">
         <div class="control">
-          <label><span>Minimum turning radius r</span> <span class="val" id="radius-val"></span></label>
+          <label><span>Minimum turning radius \(r\)</span> <span class="val" id="radius-val"></span></label>
           <input type="range" id="radius" data-key="r" min="0.3" max="2.5" step="0.01" value="1">
         </div>
         <div class="control">
-          <label><span>Target circle radius &rho;</span> <span class="val" id="rho-val"></span></label>
+          <label><span>Target circle radius \(\rho\)</span> <span class="val" id="rho-val"></span></label>
           <input type="range" id="rho" data-key="rho" min="0.2" max="3" step="0.01" value="1.5">
         </div>
         <div class="control">
@@ -72,7 +72,7 @@
         <div class="readout">
           <div>path: <span class="word" id="word-out">&ndash;</span></div>
           <div class="len">path length: <span id="len-out">&ndash;</span></div>
-          <div>arrival angle &alpha;: <span id="angle-out">&ndash;</span></div>
+          <div>arrival angle \(\alpha\): <span id="angle-out">&ndash;</span></div>
           <div>final arc: <span id="arc-out">&ndash;</span></div>
           <div id="cond-out" style="margin-top:6px;color:var(--ink-faint);"></div>
         </div>
@@ -83,7 +83,7 @@
         <div class="btn-row">
           <button class="btn secondary" id="reset-btn">Reset configuration</button>
         </div>
-        <p class="hint">The canvas spans &plusmn;6 length units.</p>
+        <p class="hint">The canvas spans \(\pm 6\) length units.</p>
       </div>
     </div>
   </div>
@@ -104,12 +104,13 @@
 <footer class="site">
   Dubins Paths Encyclopedia &middot; <a href="index.html">home</a> &middot; <a href="mindmap.html">extensions map</a>
 <div style="margin:16px auto;text-align:center"><a href="https://mapmyvisitors.com/web/1ca8f" title="Visit tracker" target="_blank" rel="noopener"><img data-src="https://mapmyvisitors.com/map.png?d=fUvlu91DDUM05zu-YXgsbx-9x0_EHMPWky8WVrmj2K0&amp;cl=ffffff" alt="World map of site visitors" style="max-width:100%;height:auto"><script>if (location.hostname.endsWith("dubinspaths.com") && !location.search.includes("embed")) document.currentScript.previousElementSibling.src = document.currentScript.previousElementSibling.dataset.src;</script></a><div style="font-size:12px;opacity:.7">Visitor map by MapMyVisitors (receives your IP address)</div></div>
-<p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code.</p>
+<p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
 </footer>
 
-<script src="js/embed.js?v=20261225zq"></script>
+<script src="js/embed.js?v=20261225zv"></script>
 <script src="js/dubins-core.js?v=20261225q"></script>
 <script src="js/path-to-circle.js?v=20261225q"></script>
 <script src="js/path-to-circle-app.js?v=20261225q"></script>
+<script src="js/math.js?v=20261225zt"></script>
 </body>
 </html>

@@ -6,11 +6,8 @@
 <title>Decaying-speed Dubins (2D) | Dubins Paths Encyclopedia</title>
 <meta name="description" content="Maximum terminal speed paths for a Dubins vehicle with a decaying speed, with an interactive visualization, Python code, and references.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261225zn">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
-<script src="js/embed.js?v=20261225zq"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="css/style.css?v=20261225tx">
+<script src="js/embed.js?v=20261225zv"></script>
 </head>
 <body>
 
@@ -38,14 +35,14 @@
 <main>
 
   <h2>1. The model</h2>
-  <p>Consider a planar vehicle with position (x, y), heading &psi;, and speed v that evolve according to</p>
-  <p class="mono">dx/dt = v cos &psi;, &nbsp; dy/dt = v sin &psi;, &nbsp; d&psi;/dt = u, &nbsp; dv/dt = &minus;(k + &delta;|u|), &nbsp; |u| &le; u<sub>max</sub></p>
-  <p>where u is the turn-rate control, k &gt; 0 is the rate of speed decay in straight motion, and &delta; &ge; 0 describes the additional decay caused by turning. The speed is monotonically decreasing, and the vehicle comes to rest when v = 0. This model is referred to as the decaying-speed Dubins vehicle. One application is the approximation of gliding flight (e.g., to return to a runway after a loss of power).</p>
-  <p>The initial state is (0, 0, 0) with speed v<sub>0</sub>, and the terminal position and heading are prescribed. The objective is to maximize the kinetic energy at the terminal time, which is equivalent to maximizing the terminal speed. When &delta; = 0 the problem reduces to a minimum-time problem.</p>
+  <p>Consider a planar vehicle with position \((x, y)\), heading \(\psi\), and speed \(v\) that evolve according to</p>
+  <p>$$\begin{gathered} dx/dt = v \cos\psi, \quad dy/dt = v \sin\psi, \quad d\psi/dt = u, \\ dv/dt = -(k + \delta|u|), \quad |u| \le u_{\max} \end{gathered}$$</p>
+  <p>where \(u\) is the turn-rate control, \(k \gt 0\) is the rate of speed decay in straight motion, and \(\delta \ge 0\) describes the additional decay caused by turning. The speed is monotonically decreasing, and the vehicle comes to rest when \(v = 0\). This model is referred to as the decaying-speed Dubins vehicle. One application is the approximation of gliding flight (e.g., to return to a runway after a loss of power).</p>
+  <p>The initial state is \((0, 0, 0)\) with speed \(v_0\), and the terminal position and heading are prescribed. The objective is to maximize the kinetic energy at the terminal time, which is equivalent to maximizing the terminal speed. When \(\delta = 0\) the problem reduces to a minimum-time problem.</p>
 
   <h2>2. Method</h2>
-  <p>Pontryagin's minimum principle shows that the extremal controls are turns at the maximum rate (L or R) and straight segments (S). Along a maximum-rate turn the radius of curvature v/u<sub>max</sub> decreases with the speed, and the path is the involute of a circle with radius</p>
-  <p class="mono">a = (k + &delta; u<sub>max</sub>) / u<sub>max</sub><sup>2</sup></p>
+  <p>Pontryagin's minimum principle shows that the extremal controls are turns at the maximum rate (L or R) and straight segments (S). Along a maximum-rate turn the radius of curvature \(v/u_{\max}\) decreases with the speed, and the path is the involute of a circle with radius</p>
+  <p>$$a = (k + \delta\, u_{\max}) / u_{\max}^2$$</p>
   <p>That is, the turns are spirals that tighten as the vehicle slows down. The paper conjectures that the optimal paths are of the form turn-straight-turn (LSL, LSR, RSL, RSR) or turn-turn-turn (LRL, RLR). This conjecture has not been proven.</p>
   <p>The changes in position, heading, and speed along each segment have closed-form expressions. Thus, each path type is described by three parameters (turn angles and, for the first four types, the straight length) that must satisfy three terminal conditions. In the paper these parameters are found with a numerical optimization (MATLAB's <code>fmincon</code> with multiple initial guesses). Here, the terminal conditions are instead solved directly, by a one-dimensional root search for turn-straight-turn paths and a two-dimensional Newton iteration for turn-turn-turn paths. Each turn angle is limited to two revolutions, as in the paper.</p>
 
@@ -62,25 +59,25 @@
       <div>
         <canvas id="canvas"></canvas>
         <div style="height:10px;margin-top:6px;background:linear-gradient(90deg, rgb(68,1,84), rgb(59,82,139), rgb(33,145,140), rgb(94,201,98), rgb(222,190,20))"></div>
-        <div class="hint" style="display:flex;justify-content:space-between"><span>v = 0</span><span>speed along the selected path</span><span>v = v<sub>0</sub></span></div>
+        <div class="hint" style="display:flex;justify-content:space-between"><span>\(v = 0\)</span><span>speed along the selected path</span><span>\(v = v_0\)</span></div>
         <canvas id="speed-canvas" style="width:100%;height:220px;display:block"></canvas>
       </div>
       <div class="controls">
         <div class="control">
-          <label><span>Initial turn radius v0/u<sub>max</sub></span> <span class="val" id="radius-val">1.20</span></label>
+          <label><span>Initial turn radius \(v_0/u_{\max}\)</span> <span class="val" id="radius-val">1.20</span></label>
           <input type="range" id="radius" min="0.6" max="3" step="0.01" value="1.2">
         </div>
         <div class="control">
-          <label><span>Decay k / (u<sub>max</sub> v0)</span> <span class="val" id="kbar-val">0.020</span></label>
+          <label><span>Decay \(k / (u_{\max} v_0)\)</span> <span class="val" id="kbar-val">0.020</span></label>
           <input type="range" id="kbar" min="0.005" max="0.08" step="0.001" value="0.02">
         </div>
         <div class="control">
-          <label>Turn penalty &delta; / v0 <span class="val" id="dbar-val">0.060</span></label>
+          <label><span>Turn penalty \(\delta / v_0\)</span> <span class="val" id="dbar-val">0.060</span></label>
           <input type="range" id="dbar" min="0" max="0.15" step="0.001" value="0.06">
         </div>
         <div class="readout">
           <div>path type: <span class="word" id="word-out">&ndash;</span></div>
-          <div class="len">terminal speed v/v0: <span id="len-out">&ndash;</span></div>
+          <div class="len">terminal speed \(v/v_0\): <span id="len-out">&ndash;</span></div>
           <div id="seg-out" style="margin-top:6px;color:var(--ink-faint);"></div>
         </div>
         <div id="cand-list" style="display:flex;flex-direction:column;gap:4px"></div>
@@ -95,7 +92,7 @@
         <div class="btn-row">
           <button class="btn secondary" id="reset-btn">Reset configuration</button>
         </div>
-        <p class="hint">The dashed path is the shortest Dubins path with radius v<sub>0</sub>/u<sub>max</sub>, followed with turn rate v/(v<sub>0</sub>/u<sub>max</sub>). The dotted remainder cannot be traveled because the speed reaches zero.</p>
+        <p class="hint">The dashed path is the shortest Dubins path with radius \(v_0/u_{\max}\), followed with turn rate \(v/(v_0/u_{\max})\). The dotted remainder cannot be traveled because the speed reaches zero.</p>
       </div>
     </div>
   </div>
@@ -115,12 +112,13 @@
 <footer class="site">
   Dubins Paths Encyclopedia &middot; <a href="index.html">home</a> &middot; <a href="mindmap.html">extensions map</a>
 <div style="margin:16px auto;text-align:center"><a href="https://mapmyvisitors.com/web/1ca8f" title="Visit tracker" target="_blank" rel="noopener"><img data-src="https://mapmyvisitors.com/map.png?d=fUvlu91DDUM05zu-YXgsbx-9x0_EHMPWky8WVrmj2K0&amp;cl=ffffff" alt="World map of site visitors" style="max-width:100%;height:auto"><script>if (location.hostname.endsWith("dubinspaths.com")) document.currentScript.previousElementSibling.src = document.currentScript.previousElementSibling.dataset.src;</script></a><div style="font-size:12px;opacity:.7">Visitor map by MapMyVisitors (receives your IP address)</div></div>
-<p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code.</p>
+<p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
 </footer>
 
 <script src="js/dubins-core.js?v=20261225q"></script>
 <script src="js/decaying-speed.js?v=20261225q"></script>
 <script src="js/decaying-speed-app.js?v=20261225q"></script>
 <script src="js/reach-embed.js?v=20261225a"></script>
+<script src="js/math.js?v=20261225zt"></script>
 </body>
 </html>

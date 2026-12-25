@@ -6,7 +6,7 @@
 <title>3D curvature and pitch | Dubins Paths Encyclopedia</title>
 <meta name="description" content="3D Dubins paths with bounded curvature and pitch angle (Vana et al., ICRA 2020), with an interactive visualization, Python code, and references.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261225zi">
+<link rel="stylesheet" href="css/style.css?v=20261225tx">
 </head>
 <body>
 
@@ -34,18 +34,18 @@
 <main>
 
   <h2>1. The model</h2>
-  <p>Consider a vehicle with position (x, y, z), heading &psi;, and pitch angle &gamma;, parameterized by the path length &#8467;:</p>
-  <p class="mono">dx/d&#8467; = cos &gamma; cos &psi;, &nbsp; dy/d&#8467; = cos &gamma; sin &psi;, &nbsp; dz/d&#8467; = sin &gamma;</p>
-  <p class="mono">&kappa; &le; 1/r<sub>min</sub>, &nbsp; &gamma;<sub>min</sub> &le; &gamma; &le; &gamma;<sub>max</sub>, &nbsp; &gamma;<sub>min</sub> &lt; 0 &lt; &gamma;<sub>max</sub></p>
-  <p>where &kappa; is the curvature of the 3D path and r<sub>min</sub> is the minimum turning radius. Unlike the <a href="dubins-airplane.html">Dubins airplane</a> model on this site, the pitch angle is continuous and is prescribed at both ends.</p>
+  <p>Consider a vehicle with position \((x, y, z)\), heading \(\psi\), and pitch angle \(\gamma\), parameterized by the path length \(\ell\):</p>
+  <p>$$dx/d\ell = \cos\gamma \cos\psi, \quad dy/d\ell = \cos\gamma \sin\psi, \quad dz/d\ell = \sin\gamma$$</p>
+  <p>$$\kappa \le 1/r_{\min}, \quad \gamma_{\min} \le \gamma \le \gamma_{\max}, \quad \gamma_{\min} \lt 0 \lt \gamma_{\max}$$</p>
+  <p>where \(\kappa\) is the curvature of the 3D path and \(r_{\min}\) is the minimum turning radius. Unlike the <a href="dubins-airplane.html">Dubins airplane</a> model on this site, the pitch angle is continuous and is prescribed at both ends.</p>
 
   <h2>2. Method</h2>
-  <p>The problem is decoupled into two planar Dubins paths (V&aacute;&#328;a et al., 2020). The horizontal path connects the two positions and headings with radius r<sub>h</sub> = m r<sub>min</sub>, m &gt; 1. The vertical path connects (0, z, &gamma;) at the start to (L<sub>h</sub>, z, &gamma;) at the goal, where L<sub>h</sub> is the horizontal path length, with radius</p>
-  <p class="mono">r<sub>v</sub> = (r<sub>min</sub><sup>-2</sup> &minus; r<sub>h</sub><sup>-2</sup>)<sup>-1/2</sup></p>
-  <p>The curvature of the combined path satisfies &kappa;<sup>2</sup> = r<sub>v</sub><sup>-2</sup> + cos<sup>4</sup>&gamma; r<sub>h</sub><sup>-2</sup> on arcs, which does not exceed r<sub>min</sub><sup>-2</sup>. Vertical paths with three arcs, or with a pitch angle outside the limits, are rejected. The multiplier m is then optimized numerically to shorten the path. The result is a heuristic solution and is not proven to be optimal.</p>
+  <p>The problem is decoupled into two planar Dubins paths (V&aacute;&#328;a et al., 2020). The horizontal path connects the two positions and headings with radius \(r_h = m\,r_{\min}\), \(m \gt 1\). The vertical path connects \((0, z, \gamma)\) at the start to \((L_h, z, \gamma)\) at the goal, where \(L_h\) is the horizontal path length, with radius</p>
+  <p>$$r_v = \left(r_{\min}^{-2} - r_h^{-2}\right)^{-1/2}$$</p>
+  <p>The curvature of the combined path satisfies \(\kappa^2 = r_v^{-2} + \cos^4\gamma\; r_h^{-2}\) on arcs, which does not exceed \(r_{\min}^{-2}\). Vertical paths with three arcs, or with a pitch angle outside the limits, are rejected. The multiplier \(m\) is then optimized numerically to shorten the path. The result is a heuristic solution and is not proven to be optimal.</p>
 
   <h2>3. Interactive visualization</h2>
-  <p>Drag the view to rotate it, and scroll to zoom. The candidates are the best path found for each horizontal word. Clear the box "Optimize m" to set the radius multiplier by hand and observe the trade-off between turning and climbing.</p>
+  <p>Drag the view to rotate it, and scroll to zoom. The candidates are the best path found for each horizontal word. Clear the box "Optimize \(m\)" to set the radius multiplier by hand and observe the trade-off between turning and climbing.</p>
 
   <div class="viz-wrap">
     <div class="viz-layout">
@@ -69,11 +69,11 @@
         <div class="readout" id="readout" style="white-space:pre-line;"></div>
         <div class="hint" id="message"></div>
         <div class="control">
-          <label><span>Goal x</span> <span class="val" id="x-val"></span></label>
+          <label><span>Goal \(x\)</span> <span class="val" id="x-val"></span></label>
           <input type="range" id="x" data-key="x" data-unit="" min="-8" max="8" step="0.1" value="4">
         </div>
         <div class="control">
-          <label><span>Goal y</span> <span class="val" id="y-val"></span></label>
+          <label><span>Goal \(y\)</span> <span class="val" id="y-val"></span></label>
           <input type="range" id="y" data-key="y" data-unit="" min="-8" max="8" step="0.1" value="2">
         </div>
         <div class="control">
@@ -109,10 +109,10 @@
           <input type="range" id="gmax" data-key="gmax" data-unit=" deg" min="3" max="45" step="1" value="20">
         </div>
         <div class="control">
-          <label><span><input type="checkbox" id="optimize" data-key="optimize" checked> Optimize m</span></label>
+          <label><span><input type="checkbox" id="optimize" data-key="optimize" checked> Optimize \(m\)</span></label>
         </div>
         <div class="control">
-          <label><span>Radius multiplier m</span> <span class="val" id="multiplier-val"></span></label>
+          <label><span>Radius multiplier \(m\)</span> <span class="val" id="multiplier-val"></span></label>
           <input type="range" id="multiplier" data-key="multiplier" data-unit="" min="1.01" max="8" step="0.01" value="2">
         </div>
         <div class="btn-row">
@@ -130,7 +130,7 @@
   </ul>
 
   <h3>Reachable set</h3>
-  <p>The set below contains the positions that can be reached from the start (at the origin, level, heading along +x) within a path length T, with the final heading and pitch angle free. It is computed numerically from the decoupled path family at seven horizontal radii (with a vertical turn and straight segment), and so it may omit reachable positions. The vehicle parameters are taken from the sliders above.</p>
+  <p>The set below contains the positions that can be reached from the start (at the origin, level, heading along \(+x\)) within a path length \(T\), with the final heading and pitch angle free. It is computed numerically from the decoupled path family at seven horizontal radii (with a vertical turn and straight segment), and so it may omit reachable positions. The vehicle parameters are taken from the sliders above.</p>
   <div class="reach-3d" data-model="curvature"></div>
 
   <h2>4. Reference code</h2>
@@ -147,15 +147,16 @@
 <footer class="site">
   Dubins Paths Encyclopedia &middot; <a href="index.html">home</a> &middot; <a href="mindmap.html">extensions map</a>
 <div style="margin:16px auto;text-align:center"><a href="https://mapmyvisitors.com/web/1ca8f" title="Visit tracker" target="_blank" rel="noopener"><img data-src="https://mapmyvisitors.com/map.png?d=fUvlu91DDUM05zu-YXgsbx-9x0_EHMPWky8WVrmj2K0&amp;cl=ffffff" alt="World map of site visitors" style="max-width:100%;height:auto"><script>if (location.hostname.endsWith("dubinspaths.com")) document.currentScript.previousElementSibling.src = document.currentScript.previousElementSibling.dataset.src;</script></a><div style="font-size:12px;opacity:.7">Visitor map by MapMyVisitors (receives your IP address)</div></div>
-<p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code.</p>
+<p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
 </footer>
 
-<script src="js/embed.js?v=20261225zq"></script>
+<script src="js/embed.js?v=20261225zv"></script>
 <script src="js/dubins-core.js?v=20261225q"></script>
 <script src="js/dubins-airplane.js?v=20261225q"></script>
 <script src="js/dubins-3d-curvature.js?v=20261225zj"></script>
 <script src="js/dubins3d-view.js?v=20261225q"></script>
-<script src="js/dubins-3d-curvature-app.js?v=20261225q"></script>
+<script src="js/dubins-3d-curvature-app.js?v=20261225tx"></script>
 <script src="js/reach-embed-3d.js?v=20261225r"></script>
+<script src="js/math.js?v=20261225zt"></script>
 </body>
 </html>

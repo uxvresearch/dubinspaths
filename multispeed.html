@@ -34,28 +34,28 @@
 <main>
 
   <h2>1. The model</h2>
-  <p>Consider a forward-moving vehicle whose speed v can be chosen between two limits,</p>
-  <p class="mono">dx/dt = v cos &theta;, &nbsp; dy/dt = v sin &theta;, &nbsp; d&theta;/dt = &omega;, &nbsp; v<sub>min</sub> &le; v &le; v<sub>max</sub>, &nbsp; |&omega;| &le; &omega;<sub>max</sub></p>
-  <p>where (x, y) is the position, &theta; is the heading, and &omega; is the turn rate. A turn at speed v and turn rate &omega;<sub>max</sub> has radius v/&omega;<sub>max</sub>. Thus, a slower turn is tighter. Example applications include ground robots, survey vehicles, and small uncrewed aircraft.</p>
+  <p>Consider a forward-moving vehicle whose speed \(v\) can be chosen between two limits,</p>
+  <p>$$ \frac{dx}{dt} = v\cos\theta, \quad \frac{dy}{dt} = v\sin\theta, \quad \frac{d\theta}{dt} = \omega, \quad v_{\min} \le v \le v_{\max}, \quad |\omega| \le \omega_{\max} $$</p>
+  <p>where \((x, y)\) is the position, \(\theta\) is the heading, and \(\omega\) is the turn rate. A turn at speed \(v\) and turn rate \(\omega_{\max}\) has radius \(v/\omega_{\max}\). Thus, a slower turn is tighter. Example applications include ground robots, survey vehicles, and small uncrewed aircraft.</p>
 
   <h2>2. Method</h2>
-  <p>The generalized multispeed Dubins motion model (GMDM) of Wilson, Gupta, and Wettergren keeps the six Dubins words and assigns a constant speed to each of the three segments. The segment durations are given in closed form. The speeds are taken from k uniformly spaced values between v<sub>min</sub> and v<sub>max</sub>, all combinations are evaluated, and the fastest feasible path is selected. With k = 1, the model reduces to the Dubins car at v<sub>max</sub>.</p>
-  <p>Following the reduced set in the paper, the straight segment is always at v<sub>max</sub>, which gives 2k<sup>3</sup> + 4k<sup>2</sup> combinations (32 for k = 2). The model is not guaranteed to give the time-optimal path of a variable-speed vehicle, because a path is limited to three segments. Time-optimal paths with more segments are treated on the <a href="variable-speed.html">variable-speed Dubins</a> page. Obstacles and the time-risk cost of the paper are not considered here.</p>
+  <p>The generalized multispeed Dubins motion model (GMDM) of Wilson, Gupta, and Wettergren keeps the six Dubins words and assigns a constant speed to each of the three segments. The segment durations are given in closed form. The speeds are taken from \(k\) uniformly spaced values between \(v_{\min}\) and \(v_{\max}\), all combinations are evaluated, and the fastest feasible path is selected. With \(k = 1\), the model reduces to the Dubins car at \(v_{\max}\).</p>
+  <p>Following the reduced set in the paper, the straight segment is always at \(v_{\max}\), which gives \(2k^3 + 4k^2\) combinations (32 for \(k = 2\)). The model is not guaranteed to give the time-optimal path of a variable-speed vehicle, because a path is limited to three segments. Time-optimal paths with more segments are treated on the <a href="variable-speed.html">variable-speed Dubins</a> page. Obstacles and the time-risk cost of the paper are not considered here.</p>
 
   <h2>3. Interactive visualization</h2>
-  <p>Drag the <strong>start</strong> and <strong>goal</strong> markers to move them, and drag the small handle at each marker to change its heading. The selected path is orange, a pale band marks the parts below v<sub>max</sub>, and the dashed gray path is the Dubins path at v<sub>max</sub>. In a path name, + denotes v<sub>max</sub> and &minus; denotes v<sub>min</sub> (for k = 2).</p>
-  <p class="hint">Each combination of word and speeds is solved in closed form, and the combinations are sorted by travel time. Fixed values (from the paper): v<sub>max</sub> = 1 m/s, &omega;<sub>max</sub> = 1 rad/s (turning radius 1 m at v<sub>max</sub>), and v<sub>min</sub> = 0.3 m/s by default. The canvas spans &plusmn;6 m.</p>
+  <p>Drag the <strong>start</strong> and <strong>goal</strong> markers to move them, and drag the small handle at each marker to change its heading. The selected path is orange, a pale band marks the parts below \(v_{\max}\), and the dashed gray path is the Dubins path at \(v_{\max}\). In a path name, \(+\) denotes \(v_{\max}\) and \(-\) denotes \(v_{\min}\) (for \(k = 2\)).</p>
+  <p class="hint">Each combination of word and speeds is solved in closed form, and the combinations are sorted by travel time. Fixed values (from the paper): \(v_{\max} = 1\) m/s, \(\omega_{\max} = 1\) rad/s (turning radius 1 m at \(v_{\max}\)), and \(v_{\min} = 0.3\) m/s by default. The canvas spans \(\pm 6\) m.</p>
 
   <div class="viz-wrap">
     <div class="viz-layout">
       <canvas id="canvas"></canvas>
       <div class="controls">
         <div class="control">
-          <label><span>Minimum speed v<sub>min</sub> (m/s)</span> <span class="val" id="vmin-val"></span></label>
+          <label><span>Minimum speed \(v_{\min}\) (m/s)</span> <span class="val" id="vmin-val"></span></label>
           <input type="range" id="vmin" data-key="vmin" min="0.05" max="0.95" step="0.01" value="0.3">
         </div>
         <div class="control">
-          <label><span>Number of speeds k</span></label>
+          <label><span>Number of speeds \(k\)</span></label>
           <select id="speeds">
             <option value="1">1 (Dubins)</option>
             <option value="2" selected>2</option>
@@ -104,14 +104,15 @@
 <footer class="site">
   Dubins Paths Encyclopedia &middot; <a href="index.html">home</a> &middot; <a href="mindmap.html">extensions map</a>
 <div style="margin:16px auto;text-align:center"><a href="https://mapmyvisitors.com/web/1ca8f" title="Visit tracker" target="_blank" rel="noopener"><img data-src="https://mapmyvisitors.com/map.png?d=fUvlu91DDUM05zu-YXgsbx-9x0_EHMPWky8WVrmj2K0&amp;cl=ffffff" alt="World map of site visitors" style="max-width:100%;height:auto"><script>if (location.hostname.endsWith("dubinspaths.com") && !location.search.includes("embed")) document.currentScript.previousElementSibling.src = document.currentScript.previousElementSibling.dataset.src;</script></a><div style="font-size:12px;opacity:.7">Visitor map by MapMyVisitors (receives your IP address)</div></div>
-<p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code.</p>
+<p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
 </footer>
 
-<script src="js/embed.js?v=20261225zq"></script>
+<script src="js/embed.js?v=20261225zv"></script>
 <script src="js/dubins-core.js?v=20261225q"></script>
 <script src="js/planar-viz.js?v=20261225q"></script>
 <script src="js/multispeed.js?v=20261225q"></script>
 <script src="js/multispeed-app.js?v=20261225q"></script>
 <script src="js/reach-embed.js?v=20261225a"></script>
+<script src="js/math.js?v=20261225zt"></script>
 </body>
 </html>

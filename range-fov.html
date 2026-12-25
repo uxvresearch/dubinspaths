@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terminal range and field-of-view constraints | Dubins Paths Encyclopedia</title>
+<meta name="description" content="Shortest Dubins path that ends with a point of interest within a range interval and a camera field of view, with an interactive animation, Python code, and a reference.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261225zi">
+</head>
+<body>
+
+<header class="site">
+  <div class="site-nav">
+    <a class="brand" href="index.html"><span class="mark">&#9679;</span> Dubins Paths Encyclopedia</a>
+    <nav>
+      <a class="home" href="index.html">&#8962; Home</a>
+      <div class="menu"><button type="button">More &#9662;</button><div class="drop">
+        <a href="about.html">About this site</a>
+        <a href="mindmap.html">All planners</a>
+        <a href="curves.html">Geometry of curves</a>
+        <a href="reachable-sets.html">Reachable sets</a>
+        <a href="submit.html">Submit a planner or comment</a>
+      </div></div>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Terminal range and field-of-view constraints</h1>
+  <p class="lede">The shortest Dubins path that ends where a point of interest is within a given range interval and inside the field of view of a camera.</p>
+</div>
+
+<main>
+
+  <h2>1. The problem</h2>
+  <p>Consider a Dubins car with minimum turning radius \(r\) that carries a camera, and a fixed point of interest \(\mathbf{p}\). Let \(\mathbf{x}\) and \(\theta\) denote the position and heading of the car at the end of the path. The camera axis is at the mounting angle \(\beta\) from the heading (counterclockwise), and the field of view has the full angle \(\phi\). The path must end with</p>
+  $$d_{\min} \le \lVert \mathbf{p} - \mathbf{x} \rVert \le d_{\max}, \qquad \left| \mathrm{wrap}\big(\lambda - \theta - \beta\big) \right| \le \phi / 2,$$
+  <p>where \(d_{\min}\) and \(d_{\max}\) bound the range, \(\lambda\) is the bearing from \(\mathbf{x}\) to \(\mathbf{p}\), and \(\mathrm{wrap}\) maps an angle to \((-\pi, \pi]\). The final position and heading are otherwise free. An example is a camera that must view a landmark from a distance at which the landmark fills enough of the image.</p>
+
+  <h2>2. Method</h2>
+  <p>Two numerical searches are combined, and the shorter result is returned. The first search covers paths of at most two segments (left turn, right turn, or straight line), in which the first length is sampled and the smallest feasible second length is found by bisection. The second search samples final poses that satisfy the constraints, computes the Dubins path to each pose, and refines the best samples locally. Manyam et al. (2025) considered a single sensor range, solved the problem analytically, and showed that the optimal path has at most two segments. The minimum range on this page is an addition to that problem. The second search is included because, in numerical tests of this page's model, some configurations with \(d_{\min} &gt; 0\) or \(\beta \ne 0\) have a shortest path of three segments. The numerical search is not the method of that paper and is not guaranteed to find the global minimum.</p>
+
+  <h2>3. Interactive visualization</h2>
+  <p>Drag the <strong>start</strong> marker to move it and drag its small handle to change the heading. Drag the <strong>point of interest</strong> to move it. The shaded ring is the range interval, and the orange sector is the field of view of the camera.</p>
+
+  <div class="viz-wrap">
+    <div class="viz-layout">
+      <canvas id="canvas"></canvas>
+      <div class="controls">
+<div class="control">
+<label><span>Minimum turning radius \(r\)</span> <span class="val" id="radius-val"></span></label>
+<input type="range" id="radius" data-key="r" min="0.3" max="2" step="0.01" value="1">
+</div>
+<div class="control">
+<label><span>Minimum range \(d_{\min}\)</span> <span class="val" id="dmin-val"></span></label>
+<input type="range" id="dmin" data-key="dmin" min="0" max="3" step="0.01" value="1">
+</div>
+<div class="control">
+<label><span>Maximum range \(d_{\max}\)</span> <span class="val" id="dmax-val"></span></label>
+<input type="range" id="dmax" data-key="dmax" min="0.2" max="4" step="0.01" value="2">
+</div>
+<div class="control">
+<label><span>Field of view \(\phi\) (degrees)</span> <span class="val" id="fov-val"></span></label>
+<input type="range" id="fov" data-key="fov" min="10" max="180" step="1" value="60">
+</div>
+<div class="control">
+<label><span>Camera mounting angle \(\beta\) (degrees)</span> <span class="val" id="mount-val"></span></label>
+<input type="range" id="mount" data-key="mount" min="-180" max="180" step="1" value="0">
+</div>
+<div class="control"><label><input type="checkbox" id="animate" checked> Animate</label></div>
+<div class="readout">
+<div>path: <span class="word" id="word-out">&ndash;</span></div>
+<div class="len">path length: <span id="len-out">&ndash;</span></div>
+</div>
+<div class="btn-row"><button class="btn secondary" id="reset-btn">Reset configuration</button></div>
+      </div>
+    </div>
+  </div>
+  <p class="hint"><strong>Reference:</strong> S. G. Manyam, D. W. Casbeer, A. Von Moll, and I. E. Weintraub, "Dubins path with terminal range and field-of-view constraints," <em>IEEE Control Systems Letters</em>, 2025. <a href="https://doi.org/10.1109/lcsys.2025.3582622">doi:10.1109/lcsys.2025.3582622</a></p>
+
+  <h2>4. Reference code</h2>
+  <p>No code released by the authors was found. The Python file below was written for this site and requires <a href="code/dubins_2d.py" download>dubins_2d.py</a> in the same folder.</p>
+  <div class="btn-row">
+    <a class="btn" href="code/range_fov.py" download>&darr; range_fov.py</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  Dubins Paths Encyclopedia &middot; <a href="index.html">home</a> &middot; <a href="mindmap.html">extensions map</a>
+<div style="margin:16px auto;text-align:center"><a href="https://mapmyvisitors.com/web/1ca8f" title="Visit tracker" target="_blank" rel="noopener"><img data-src="https://mapmyvisitors.com/map.png?d=fUvlu91DDUM05zu-YXgsbx-9x0_EHMPWky8WVrmj2K0&amp;cl=ffffff" alt="World map of site visitors" style="max-width:100%;height:auto"><script>if (location.hostname.endsWith("dubinspaths.com") && !location.search.includes("embed")) document.currentScript.previousElementSibling.src = document.currentScript.previousElementSibling.dataset.src;</script></a><div style="font-size:12px;opacity:.7">Visitor map by MapMyVisitors (receives your IP address)</div></div>
+<p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
+</footer>
+
+<script src="js/embed.js?v=20261225zv"></script>
+<script src="js/dubins-core.js?v=20261225zt"></script>
+<script src="js/range-fov.js?v=20261225zt"></script>
+<script src="js/range-fov-app.js?v=20261225zt"></script>
+<script src="js/math.js?v=20261225zt"></script>
+</body>
+</html>

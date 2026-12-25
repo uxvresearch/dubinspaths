@@ -7,9 +7,6 @@
 <meta name="description" content="The Dubins traveling salesman problem (closed tours through many targets), with an interactive visualization, Python code, and references.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20261225zi">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 </head>
 <body>
 
@@ -37,27 +34,27 @@
 <main>
 
   <h2>1. The model</h2>
-  <p>Consider a Dubins car with unit speed and minimum turning radius r, and n target points in the plane. The kinematics are</p>
-  <p class="mono">dx/dt = cos &theta;, &nbsp; dy/dt = sin &theta;, &nbsp; d&theta;/dt = u, &nbsp; |u| &le; 1/r</p>
-  <p>where (x, y) is the position, &theta; is the heading, and u is the turn rate. The Dubins traveling salesman problem (DTSP) is to find the shortest closed path that visits every target. A solution consists of a visiting order &sigma; and a heading &theta;<sub>i</sub> at each target, and its length is</p>
-  <p class="mono">J(&sigma;, &theta;) = &Sigma;<sub>k</sub> d<sub>r</sub>(q<sub>&sigma;(k)</sub>, q<sub>&sigma;(k+1)</sub>), &nbsp; q<sub>i</sub> = (x<sub>i</sub>, y<sub>i</sub>, &theta;<sub>i</sub>)</p>
-  <p>where d<sub>r</sub> is the length of the shortest Dubins path between two configurations and the index k + 1 wraps to the first target. The problem is NP-hard (Le Ny, Feron, and Frazzoli, 2012). Le Ny et al. also show that an algorithm that always follows the optimal Euclidean order has an approximation ratio that grows at least linearly with n in the worst case.</p>
+  <p>Consider a Dubins car with unit speed and minimum turning radius \(r\), and \(n\) target points in the plane. The kinematics are</p>
+  <p>$$ \frac{dx}{dt} = \cos\theta, \quad \frac{dy}{dt} = \sin\theta, \quad \frac{d\theta}{dt} = u, \quad |u| \le 1/r $$</p>
+  <p>where \((x, y)\) is the position, \(\theta\) is the heading, and \(u\) is the turn rate. The Dubins traveling salesman problem (DTSP) is to find the shortest closed path that visits every target. A solution consists of a visiting order \(\sigma\) and a heading \(\theta_i\) at each target, and its length is</p>
+  <p>$$ J(\sigma, \theta) = \sum_k d_r\left(q_{\sigma(k)}, q_{\sigma(k+1)}\right), \quad q_i = (x_i, y_i, \theta_i) $$</p>
+  <p>where \(d_r\) is the length of the shortest Dubins path between two configurations and the index \(k + 1\) wraps to the first target. The problem is NP-hard (Le Ny, Feron, and Frazzoli, 2012). Le Ny et al. also show that an algorithm that always follows the optimal Euclidean order has an approximation ratio that grows at least linearly with \(n\) in the worst case.</p>
 
   <h2>2. Methods</h2>
   <p>This section describes the methods available in the visualization. All of them are heuristics, so the returned tour is not guaranteed to be optimal.</p>
   <h3>Alternating Algorithm</h3>
-  <p>The Alternating Algorithm (<a href="https://doi.org/10.1109/acc.2005.1470055">Savla, Frazzoli, and Bullo, 2005</a>) first computes the Euclidean TSP (ETSP) tour and numbers its edges consecutively. The odd-numbered edges are kept as straight segments, which fixes the headings at their endpoints. The even-numbered edges are replaced by shortest Dubins paths. If n is odd, the heading at the last target points toward the first target.</p>
+  <p>The Alternating Algorithm (<a href="https://doi.org/10.1109/acc.2005.1470055">Savla, Frazzoli, and Bullo, 2005</a>) first computes the Euclidean TSP (ETSP) tour and numbers its edges consecutively. The odd-numbered edges are kept as straight segments, which fixes the headings at their endpoints. The even-numbered edges are replaced by shortest Dubins paths. If \(n\) is odd, the heading at the last target points toward the first target.</p>
   <h3>Nearest neighbor</h3>
   <p>Starting from the first target, the vehicle moves to the unvisited target that is closest in Dubins distance, with the arrival heading left free (Le Ny et al., 2012). A final Dubins path closes the tour. Here, the free heading is approximated by 90 uniformly spaced values, and the initial heading points toward the closest target.</p>
   <h3>Heading discretization</h3>
   <p>Each target is assigned a finite set of headings (here, eight uniformly spaced values and the Alternating Algorithm heading). For a fixed order, the best combination of headings is found by a dynamic program,</p>
-  <p class="mono">V<sub>k+1</sub>(b) = min<sub>a</sub> [ V<sub>k</sub>(a) + d<sub>r</sub>(q<sub>&sigma;(k),a</sub>, q<sub>&sigma;(k+1),b</sub>) ]</p>
-  <p>where a and b index the headings and V<sub>k</sub>(a) is the shortest length from the first target to heading a at the k-th target. The program is repeated for every heading at the first target to close the tour. The option &ldquo;Euclidean order&rdquo; applies this step to the ETSP order.</p>
+  <p>$$ V_{k+1}(b) = \min_a \left[ V_k(a) + d_r\left(q_{\sigma(k),a}, q_{\sigma(k+1),b}\right) \right] $$</p>
+  <p>where \(a\) and \(b\) index the headings and \(V_k(a)\) is the shortest length from the first target to heading \(a\) at the \(k\)-th target. The program is repeated for every heading at the first target to close the tour. The option &ldquo;Euclidean order&rdquo; applies this step to the ETSP order.</p>
   <p>The option &ldquo;order and headings&rdquo; also changes the order. Segments of the tour are moved or reversed, and a change is accepted if the dynamic program returns a shorter tour. The search starts from the ETSP and nearest neighbor orders. Le Ny et al. instead convert the discretized problem into an asymmetric TSP and solve it with the LKH solver. The local search used here is a simpler substitute, and its results are not those of the paper.</p>
   <h3>Disk neighborhoods</h3>
-  <p>A target is often considered visited when the vehicle passes within a sensing radius &delta; of it. The disk option keeps the ETSP order and adds, for each target, eight positions on the circle of radius &delta; to the candidate configurations. Sampling the boundary of each region follows the idea of <a href="https://doi.org/10.3390/a6010084">Isaacs and Hespanha (2013)</a>.</p>
+  <p>A target is often considered visited when the vehicle passes within a sensing radius \(\delta\) of it. The disk option keeps the ETSP order and adds, for each target, eight positions on the circle of radius \(\delta\) to the candidate configurations. Sampling the boundary of each region follows the idea of <a href="https://doi.org/10.3390/a6010084">Isaacs and Hespanha (2013)</a>.</p>
   <h3>Euclidean order</h3>
-  <p>The ETSP tour is computed exactly (by the Held&ndash;Karp dynamic program) for n &le; 12, in which case its length is a lower bound on the DTSP length for point targets. For n &gt; 12 it is obtained by a local search.</p>
+  <p>The ETSP tour is computed exactly (by the Held&ndash;Karp dynamic program) for \(n \le 12\), in which case its length is a lower bound on the DTSP length for point targets. For \(n \gt 12\) it is obtained by a local search.</p>
 
   <h2>3. Interactive visualization</h2>
   <p>Drag a target to move it, click an empty location to add a target, and shift-click a target to remove it.</p>
@@ -85,7 +82,7 @@
           <input type="range" id="radius" min="0.2" max="2" step="0.05" value="0.8">
         </div>
         <div class="control">
-          <label>Disk radius &delta; <span class="val" id="delta-val">0.50</span></label>
+          <label><span>Disk radius \(\delta\)</span> <span class="val" id="delta-val">0.50</span></label>
           <input type="range" id="delta" min="0" max="1.5" step="0.05" value="0.5">
         </div>
         <div class="control">
@@ -107,16 +104,16 @@
           <button class="btn secondary" id="new-btn">New targets</button>
           <button class="btn secondary" id="reset-btn">Reset</button>
         </div>
-        <p class="hint">The canvas spans &plusmn;6 length units. While a target is dragged, the order search is paused.</p>
+        <p class="hint">The canvas spans \(\pm 6\) length units. While a target is dragged, the order search is paused.</p>
       </div>
     </div>
   </div>
   <p class="hint"><strong>Reference:</strong> J. Le Ny, E. Feron, and E. Frazzoli, &ldquo;On the Dubins traveling salesman problem,&rdquo; <em>IEEE Transactions on Automatic Control</em>, 2012. <a href="https://doi.org/10.1109/tac.2011.2166311">doi:10.1109/tac.2011.2166311</a></p>
 
   <h3>Comparison</h3>
-  <p>The table lists mean tour lengths over 100 random instances with 10 targets, drawn uniformly in a 10 &times; 10 square (eight headings, &delta; = 0.5 for the disks).</p>
+  <p>The table lists mean tour lengths over 100 random instances with 10 targets, drawn uniformly in a \(10 \times 10\) square (eight headings, \(\delta = 0.5\) for the disks).</p>
   <table class="words">
-    <tr><th>Method</th><th>r = 0.5</th><th>r = 1</th><th>r = 2</th></tr>
+    <tr><th>Method</th><th>\(r = 0.5\)</th><th>\(r = 1\)</th><th>\(r = 2\)</th></tr>
     <tr><td>Euclidean tour (lower bound, point targets)</td><td>29.48</td><td>29.09</td><td>28.09</td></tr>
     <tr><td>Alternating Algorithm</td><td>34.16</td><td>45.92</td><td>76.74</td></tr>
     <tr><td>Nearest neighbor</td><td>37.01</td><td>45.79</td><td>68.37</td></tr>
@@ -139,12 +136,13 @@
 <footer class="site">
   Dubins Paths Encyclopedia &middot; <a href="index.html">home</a> &middot; <a href="mindmap.html">extensions map</a>
 <div style="margin:16px auto;text-align:center"><a href="https://mapmyvisitors.com/web/1ca8f" title="Visit tracker" target="_blank" rel="noopener"><img data-src="https://mapmyvisitors.com/map.png?d=fUvlu91DDUM05zu-YXgsbx-9x0_EHMPWky8WVrmj2K0&amp;cl=ffffff" alt="World map of site visitors" style="max-width:100%;height:auto"><script>if (location.hostname.endsWith("dubinspaths.com") && !location.search.includes("embed")) document.currentScript.previousElementSibling.src = document.currentScript.previousElementSibling.dataset.src;</script></a><div style="font-size:12px;opacity:.7">Visitor map by MapMyVisitors (receives your IP address)</div></div>
-<p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code.</p>
+<p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
 </footer>
 
-<script src="js/embed.js?v=20261225zq"></script>
+<script src="js/embed.js?v=20261225zv"></script>
 <script src="js/dubins-core.js?v=20261225q"></script>
 <script src="js/dubins-tsp.js?v=20261225q"></script>
 <script src="js/dubins-tsp-app.js?v=20261225q"></script>
+<script src="js/math.js?v=20261225zt"></script>
 </body>
 </html>
