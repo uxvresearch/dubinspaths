@@ -23,7 +23,7 @@
   const viewKind = () => planner().sphere ? 'sphere' : planner().dim === 3 ? '3d' : '2d';
   function setCamera(kind) {
     Object.assign(cam, kind === '2d' ? { az: 0, el: Math.PI / 2 } :
-      kind === '3d' ? { az: -0.5, el: 0.7 } : { az: -Math.PI / 2, el: 0.35 }, { zoom: 1 });
+      kind === '3d' ? { az: -0.5, el: 0.5 } : { az: -Math.PI / 2, el: 0.35 }, { zoom: 1 });
   }
 
   // Orthographic projection. At az = 0 and el = 90 deg it is the plan view.
@@ -156,9 +156,15 @@
     $('pitch-max-val').textContent = $('pitch-max').value + ' deg';
     document.querySelectorAll('[data-ref]').forEach(e => { e.hidden = e.dataset.ref !== sel.value; });
 
-    sols = kind === 'sphere' ? planner().solutions(s0, s1, o.r) : planner().solutions(start, goal, o.r, o.wind, o);
+    let failed = false;
+    try {
+      sols = kind === 'sphere' ? planner().solutions(s0, s1, o.r) : planner().solutions(start, goal, o.r, o.wind, o);
+    } catch (err) {
+      console.error(err);
+      sols = []; failed = true;
+    }
     const list = $('solutions');
-    list.textContent = sols.length ? '' : 'no feasible path found';
+    list.textContent = sols.length ? '' : failed ? 'The solver failed. Please reload the page.' : 'no feasible path found';
     sols.forEach((s, i) => {
       const lab = document.createElement('label'), box = document.createElement('input'), txt = document.createElement('span');
       box.type = 'checkbox'; box.checked = !hidden.has(s.word);
@@ -197,7 +203,9 @@
           path([proj(q.x, q.y, 0), proj(q.x, q.y, q.z)], '#d6d6d6', 1);
         }
       }
+      ctx.globalAlpha = view === '3d' && i ? 0.35 : 1;
       path(s.points.map(q => proj(q.x, q.y, q.z || 0)), color, width);
+      ctx.globalAlpha = 1;
     });
     if (sphere) { sphereMarker(s0, 'start'); sphereMarker(s1, 'goal'); }
     else { marker(start, 0, 'start'); marker(goal, view === '3d' ? o.z : 0, 'goal'); }
