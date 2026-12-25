@@ -5,8 +5,7 @@
   // tabs also list the planners of the front-page canvas, read from Planners.
   const FAMILIES = [
     { id: '2d', label: '2D', dim: 2, pages: [['clothoid.html', 'Continuous curvature (clothoids)'], ['weighted-dubins.html', 'Weighted turns'], ['diff-drive.html', 'Differential drive']] },
-    { id: '3d', label: '3D', dim: 3, pages: [['pitch-yaw-dubins.html', '3D Dubins with pitch and yaw rate limits'], ['vana-owen.html', '3D Dubins, underwater']] },
-    { id: 'gliding', label: 'Gliding', pages: [['gliding-dubins.html', 'Gliding Dubins paths, with asymmetric turns']] },
+    { id: '3d', label: '3D', dim: 3, pages: [['gliding-dubins.html', 'Gliding with asymmetric turns'], ['pitch-yaw-dubins.html', '3D Dubins with pitch and yaw rate limits'], ['vana-owen.html', '3D Dubins, underwater']] },
     { id: 'waypoints', label: 'Circles and waypoints', pages: [
       ['free-heading.html', 'Free final heading'],
       ['dubins-interval.html', 'Heading intervals'],
