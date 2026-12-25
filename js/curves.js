@@ -3,11 +3,6 @@
 (function () {
   const N = 900, TAU = 2 * Math.PI, $ = id => document.getElementById(id);
   const sample = f => Array.from({ length: N }, (_, i) => f(i / (N - 1)));
-  // epitrochoid (s = +1) or hypotrochoid (s = -1) with its rolling circle
-  const trochoid = (R, r, d, turns, s) => u => {
-    const t = u * turns * TAU, c = R + s * r, q = c / r * t;
-    return [c * Math.cos(t) - s * d * Math.cos(q), c * Math.sin(t) - d * Math.sin(q), c * Math.cos(t), c * Math.sin(t)];
-  };
   const euler = () => {
     const L = 5, p = [[0, 0]];
     for (let i = 1; i < N; i++) {
@@ -16,35 +11,53 @@
     }
     return p;
   };
+  // Heading and position of a planar path from arcs (curvature 1) and a line.
+  const planar = () => {
+    const seg = [[1, 2.4], [0, 3], [-1, 2.4]], L = seg.reduce((s, q) => s + q[1], 0), h = L / (N - 1);
+    let x = 0, y = 0, th = 0;
+    return sample(u => {
+      let s = u * L, k = 0;
+      for (const [c, l] of seg) { k = c; if (s <= l) break; s -= l; }
+      const p = [x, y];
+      th += k * h; x += h * Math.cos(th); y += h * Math.sin(th);
+      return p;
+    });
+  };
+  // Turn, great-circle arc, and turn on the unit sphere, seen from above the equator.
+  const spherical = () => {
+    const seg = [[1.8, 1.6], [0, 1.4], [-1.8, 1.6]], L = seg.reduce((s, q) => s + q[1], 0), h = L / (N - 1);
+    let X = [0, -0.5, 0.866], T = [1, 0, 0];
+    const unit = v => { const n = Math.hypot(...v); return v.map(a => a / n); };
+    return sample(u => {
+      let s = u * L, k = 0;
+      for (const [c, l] of seg) { k = c; if (s <= l) break; s -= l; }
+      const p = [X[0], 0.866 * X[2] - 0.5 * X[1]];
+      const n = [X[1] * T[2] - X[2] * T[1], X[2] * T[0] - X[0] * T[2], X[0] * T[1] - X[1] * T[0]];
+      const next = unit(X.map((a, i) => a + h * T[i]));
+      T = unit(T.map((a, i) => a + h * (-X[i] + k * n[i])));
+      X = next;
+      return p;
+    });
+  };
 
   const CURVES = [
-    { name: 'Circle', eq: 'x = r cos t,  y = r sin t', pts: sample(u => [Math.cos(u * TAU), Math.sin(u * TAU)]),
-      notes: ['The curvature is constant and equal to 1/r.', 'The turns of a Dubins path are arcs of the circle with the minimum turning radius.'] },
-    { name: 'Trochoid', eq: 'x = w t + r sin t,  y = r (1 − cos t)', pts: sample(u => { const t = u * 3 * TAU; return [0.45 * t + Math.sin(t), 1 - Math.cos(t), 0.45 * t, 1]; }), roll: 1,
-      notes: ['A point carried by a circle that rolls along a line traces this curve.', 'A vehicle that turns at a constant rate in a steady wind of speed w follows a trochoid over the ground.'] },
-    { name: 'Cardioid', eq: 'epicycloid with R = r', pts: sample(trochoid(1, 1, 1, 1, 1)), roll: 1,
-      notes: ['A circle rolls around the outside of a fixed circle of the same radius.', 'The curve has one cusp.'] },
-    { name: 'Deltoid', eq: 'hypocycloid with R = 3r', pts: sample(trochoid(3, 1, 1, 1, -1)), roll: 1,
-      notes: ['A circle rolls inside a fixed circle with three times its radius.', 'The curve has three cusps.'] },
-    { name: 'Astroid', eq: 'x^(2/3) + y^(2/3) = R^(2/3)', pts: sample(trochoid(4, 1, 1, 1, -1)), roll: 1,
-      notes: ['The radius of the fixed circle is four times that of the rolling circle.', 'The curve has four cusps.'] },
-    { name: 'Epitrochoid', eq: 'R = 5,  r = 3,  d = 5', pts: sample(trochoid(5, 3, 5, 3, 1)), roll: 3,
-      notes: ['The pen is at the distance d from the center of a circle that rolls outside the fixed circle.'] },
-    { name: 'Hypotrochoid', eq: 'R = 8,  r = 3,  d = 5', pts: sample(trochoid(8, 3, 5, 3, -1)), roll: 3,
-      notes: ['The pen is carried by a circle that rolls inside the fixed circle, as in the Spirograph toy.'] },
-    { name: 'Rose', eq: 'ρ = cos 4θ', pts: sample(u => { const t = u * TAU, p = Math.cos(4 * t); return [p * Math.cos(t), p * Math.sin(t)]; }),
-      notes: ['For an even multiplier k, the rose ρ = cos kθ has 2k petals.'] },
-    { name: 'Lissajous curve', eq: 'x = sin 3t,  y = sin 4t', pts: sample(u => [Math.sin(3 * u * TAU), Math.sin(4 * u * TAU)]),
-      notes: ['Two perpendicular oscillations with frequencies in the ratio 3 to 4 are combined.'] },
-    { name: 'Archimedean spiral', eq: 'ρ = a θ', pts: sample(u => { const t = u * 5 * TAU; return [t * Math.cos(t), t * Math.sin(t)]; }),
-      notes: ['The distance between successive turns, measured along a ray, is constant.'] },
-    { name: 'Logarithmic spiral', eq: 'ρ = a e^(bθ)', pts: sample(u => { const t = u * 4 * TAU, p = Math.exp(0.16 * t); return [p * Math.cos(t), p * Math.sin(t)]; }),
-      notes: ['The angle between the tangent and the ray from the origin is the same at every point.'] },
+    { name: 'Circles and straight lines', eq: 'curvature κ = ±1/r or κ = 0', pts: planar(),
+      notes: ['Dubins showed that the shortest forward path with bounded curvature consists of circular arcs of the minimum radius r and straight segments.'] },
+    { name: 'Trochoid', eq: 'x = w t + r sin t,  y = r (1 − cos t)', roll: 1,
+      pts: sample(u => { const t = u * 3 * TAU; return [0.45 * t + Math.sin(t), 1 - Math.cos(t), 0.45 * t, 1]; }),
+      notes: ['In a steady, uniform wind, a turn at constant rate is a trochoid in the ground frame.', 'Techy and Woolsey used this property to compute minimum-time paths. McGee, Spry, and Hedrick treated the same problem as interception of a moving target in the air frame.'] },
     { name: 'Euler spiral (clothoid)', eq: 'κ(s) = c s', pts: euler(),
-      notes: ['The curvature grows in proportion to the arc length.', 'Clothoid arcs join straight lines and turns in continuous-curvature path planning.'] },
+      notes: ['The curvature of a Dubins path jumps between segments, which a vehicle with a finite steering rate cannot follow exactly.', 'Fraichard and Scheuer inserted clothoid arcs to make the curvature continuous. Bertolazzi and Frego computed a single clothoid that joins two positions and headings.'] },
+    { name: 'Fermat spiral', eq: 'ρ = ±a √θ', pts: sample(u => { const v = 2 * u - 1, t = Math.abs(v) * 3 * Math.PI, p = Math.sign(v) * Math.sqrt(t); return [p * Math.cos(t), p * Math.sin(t)]; }),
+      notes: ['The curvature of the spiral is zero at the origin, so it joins a straight segment without a jump.', 'Lekkas et al. used Fermat spirals to make paths curvature continuous.'] },
+    { name: 'Helix', eq: 'x = r cos t,  y = r sin t,  z = c t', pts: sample(u => { const t = u * 4 * TAU; return [Math.cos(t), 0.3 * Math.sin(t) + 0.11 * t]; }),
+      notes: ['In three dimensions, full turns of a helix add the path length needed to gain or lose altitude.', 'Examples are the Dubins airplane paths of Owen, Beard, and McLain and of Chitsaz and LaValle.'] },
+    { name: 'Circles on a sphere', eq: 'small circles and great circles', pts: spherical(), sphere: true,
+      notes: ['On a sphere, the turns are arcs of small circles and the straight segments are arcs of great circles (Darbha et al.).'] },
   ];
   // center each curve and scale it into the square [-1, 1]
   CURVES.forEach(c => {
+    if (c.sphere) return;
     const xs = c.pts.map(p => p[0]), ys = c.pts.map(p => p[1]);
     const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
     const k = 1 / Math.max(...c.pts.map(p => Math.max(Math.abs(p[0] - cx), Math.abs(p[1] - cy))), 1e-9);
@@ -89,6 +102,11 @@
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.setTransform(s, 0, 0, s, canvas.width / 2, canvas.height / 2);
     const c = CURVES[index], hue = (index * 47 + now / 120) % 360, color = `hsl(${hue}, 85%, 66%)`;
+    if (c.sphere && t >= MORPH) {
+      ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+      ctx.lineWidth = d * px;
+      ctx.beginPath(); ctx.arc(0, 0, 1, 0, TAU); ctx.stroke();
+    }
     ctx.shadowColor = color;
     ctx.shadowBlur = 14 * d;
     if (t < MORPH) {
@@ -100,7 +118,7 @@
       line(c.pts, n, color, 2.6 * d * px);
       const p = c.pts[n - 1];
       if (c.roll && u < 1) {  // rolling circle and pen arm
-        const r = c === CURVES[1] ? c.k : c.k * ({ Cardioid: 1, Deltoid: 1, Astroid: 1, Epitrochoid: 3, Hypotrochoid: 3 })[c.name];
+        const r = c.k;
         ctx.shadowBlur = 0;
         ctx.strokeStyle = 'rgba(255,255,255,0.55)';
         ctx.lineWidth = d * px;

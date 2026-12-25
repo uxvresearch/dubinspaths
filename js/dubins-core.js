@@ -1,9 +1,31 @@
-// Dubins path core math (2D). Ported 1:1 from a Python reference
-// implementation verified against closed-form test cases (straight runs,
-// pure turns, oblique configurations) to < 1e-12 integration error.
-// Formulas follow the classic Shkel & Lumelsky (2001) parametrization,
-// as used in Andrew Walker's dubins-curves and LaValle's Planning
-// Algorithms (section 15.3).
+// Dubins path core math (2D). JavaScript version of code/dubins_2d.py. The
+// closed-form expressions for the six words follow src/dubins.c of Andrew
+// Walker's dubins-curves (https://github.com/AndrewWalker/Dubins-Curves), and
+// this file is an unofficial adaptation of that code. The parametrization is
+// due to Shkel and Lumelsky (2001); see also LaValle, Planning Algorithms,
+// Section 15.3.
+//
+// Notice for dubins-curves (MIT License):
+//
+// Copyright (c) 2008-2018, Andrew Walker
+//
+// Permission is hereby granted, free of charge, to any person obtaining a copy
+// of this software and associated documentation files (the "Software"), to deal
+// in the Software without restriction, including without limitation the rights
+// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+// copies of the Software, and to permit persons to whom the Software is
+// furnished to do so, subject to the following conditions:
+//
+// The above copyright notice and this permission notice shall be included in
+// all copies or substantial portions of the Software.
+//
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+// THE SOFTWARE.
 
 const DubinsCore = (() => {
   const TWO_PI = 2 * Math.PI;

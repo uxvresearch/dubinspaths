@@ -6,13 +6,36 @@
 //
 // The path types, parameter bounds, and linear constraints follow the author's
 // C++ library (https://github.com/robotics-uncc/VariableSpeedDubins),
-// Copyright (c) 2019 Artur Wolek, MIT License. That library uses IPOPT. Here
+// Copyright (c) 2019 Artur Wolek, MIT License (notice below). That library uses
+// IPOPT. Here
 // each four-parameter problem is instead solved by damped Newton iterations
 // from several starting points, followed by a descent in cost along the
 // one-dimensional set of solutions.
 //
 // Units: maximum speed 1, turning radius R at maximum speed, and radius
 // rho*R at minimum speed, where rho = vmin/vmax. Requires js/dubins-core.js.
+//
+// Notice for VariableSpeedDubins (MIT License):
+//
+// Copyright (c) 2019 Artur Wolek
+//
+// Permission is hereby granted, free of charge, to any person obtaining a copy
+// of this software and associated documentation files (the "Software"), to deal
+// in the Software without restriction, including without limitation the rights
+// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+// copies of the Software, and to permit persons to whom the Software is
+// furnished to do so, subject to the following conditions:
+//
+// The above copyright notice and this permission notice shall be included in all
+// copies or substantial portions of the Software.
+//
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+// SOFTWARE.
 
 (function () {
   const root = typeof window !== 'undefined' ? window : globalThis;
