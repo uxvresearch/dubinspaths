@@ -17,6 +17,7 @@
     { id: 'obstacles', label: 'Obstacles', pages: [['obstacles.html', 'Dubins among obstacles']] },
     { id: 'tours', label: 'Dubins TSP', pages: [
       ['dubins-tsp.html', 'Dubins TSP'],
+      ['dtspn.html', 'Dubins TSP with neighborhoods'],
       ['orbiting-dtsp.html', 'Orbiting Dubins TSP'],
     ] },
     { id: 'team', label: 'Multiple vehicles', pages: [['cooperative-timing.html', 'Cooperative timing']] },
