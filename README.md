@@ -19,6 +19,7 @@ Website: https://dubinspaths.com
 - `dubins-airplane.html`: Dubins airplane, Owen et al. (3D)
 - `dubins-3d-curvature.html`: curvature and pitch constrained paths (3D)
 - `clothoid.html`: continuous-curvature paths (2D)
+- `dubins-tsp.html`: Dubins TSP
 - `implementations.html`: implementations in planning software
 - `mindmap.html`: planned extensions
 - `js/`: path computations and visualizations
