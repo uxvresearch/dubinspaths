@@ -358,3 +358,10 @@ h3 { color: var(--ink); }
 button.btn, a.btn { border-radius: 2px; font-weight: 400; }
 a.btn { display: inline-block; border: 1px solid var(--panel-border); padding: 6px 12px; text-decoration: none; }
 button.btn { background: var(--panel-raised); color: var(--ink); border: 1px solid var(--panel-border); }
+
+/* front-page tagline and family tabs */
+.tagline { font-size: 1.35rem; line-height: 1.4; margin: 0.4em 0 1em; }
+#tabs { display: flex; flex-wrap: wrap; gap: 2px; border-bottom: 2px solid var(--accent); margin-bottom: 1em; }
+#tabs button { font: inherit; background: var(--accent-dim); border: 1px solid #ddd; border-bottom: none; padding: 8px 14px; cursor: pointer; }
+#tabs button[aria-selected="true"] { background: var(--accent); color: #fff; }
+#family-frame { width: 100%; height: 700px; border: 0; }
