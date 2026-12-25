@@ -1,0 +1,21 @@
+// With ?embed in the address, a planner page shows only its visualizer and the
+// text next to it, for use inside the tabs of the front page.
+(function () {
+  if (!/[?&]embed\b/.test(location.search)) return;
+  const hide = e => { e.style.display = 'none'; };
+  document.querySelectorAll('header.site, .hero, footer.site').forEach(hide);
+  const main = document.querySelector('main'), viz = main && main.querySelector(':scope > .viz-wrap');
+  if (!viz) return;
+  const keep = new Set([viz]);
+  // the instructions above the visualizer
+  for (let e = viz.previousElementSibling; e && e.tagName === 'P'; e = e.previousElementSibling) keep.add(e);
+  // the reference and any plots below it, up to the next section
+  for (let e = viz.nextElementSibling; e && e.tagName !== 'H2'; e = e.nextElementSibling) keep.add(e);
+  [...main.children].forEach(e => { if (!keep.has(e)) hide(e); });
+  main.style.margin = '0';
+  main.style.padding = '0 2px';
+  document.body.style.minHeight = '0';
+  const base = document.createElement('base');
+  base.target = '_top';
+  document.head.append(base);
+})();
