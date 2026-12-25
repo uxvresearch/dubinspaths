@@ -40,7 +40,9 @@
     ['Wind and obstacles', [
       ['dubins-wind', 'Minimum time in uniform wind', 'Techy and Woolsey, 2009'],
       ['robust-dubins', 'Feasible paths under disturbances', 'Wolek and Woolsey, 2015'],
-      ['obstacles', 'Sampling-based planning (RRT*)', 'Karaman and Frazzoli, 2011']]],
+      ['obstacles', 'Sampling-based planning (RRT*)', 'Karaman and Frazzoli, 2011'],
+      ['tangent-graph', 'Tangent graph among obstacles', 'Boissonnat and Lazard, 1996'],
+      ['state-lattice', 'State lattice search', 'Pivtoraiko et al., 2009']]],
   ];
   const map = document.getElementById('family-map'), back = document.getElementById('map-back');
   const SVG = 'http://www.w3.org/2000/svg';

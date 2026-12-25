@@ -15,7 +15,7 @@
       ['moving-point.html', 'Rendezvous with a moving point'], ['prescribed-length.html', 'Prescribed length'],
       ['three-point.html', 'Through three points'],
     ] },
-    { id: 'obstacles', label: 'Obstacles', pages: [['obstacles.html', 'Dubins among obstacles']] },
+    { id: 'obstacles', label: 'Obstacles', pages: [['obstacles.html', 'Dubins among obstacles'], ['tangent-graph.html', 'Tangent graph'], ['state-lattice.html', 'State lattice']] },
     { id: 'tours', label: 'Dubins TSP', pages: [
       ['dubins-tsp.html', 'Dubins TSP'],
       ['dtspn.html', 'Dubins TSP with neighborhoods'],
