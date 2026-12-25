@@ -1,4 +1,4 @@
-# Dubins Paths
+# Dubins Paths Encyclopedia
 
 A reference for Dubins path planning (curvature-constrained shortest paths) with tutorials, interactive visualizations, Python code, and references.
 
