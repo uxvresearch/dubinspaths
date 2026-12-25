@@ -42,6 +42,7 @@
     $('wind-speed-val').textContent = parseFloat($('wind-speed').value).toFixed(2);
     $('wind-dir-val').textContent = $('wind-dir').value + ' deg';
 
+    document.querySelectorAll('[data-ref]').forEach(e => { e.hidden = e.dataset.ref !== sel.value; });
     ctx.clearRect(0, 0, size, size);
     ctx.strokeStyle = '#e3e3e3'; ctx.lineWidth = 1;
     for (let g = -H; g <= H; g++) { line(scr(g, -H), scr(g, H)); line(scr(-H, g), scr(H, g)); }
