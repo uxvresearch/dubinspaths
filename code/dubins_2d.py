@@ -47,7 +47,9 @@ TWO_PI = 2.0 * math.pi
 
 def mod2pi(theta):
     """Wrap an angle into [0, 2*pi)."""
-    return theta % TWO_PI
+    a = theta % TWO_PI
+    # Round-off can give 2*pi for an angle that is zero.
+    return 0.0 if TWO_PI - a < 1e-6 else a
 
 
 def _candidates(alpha, beta, D):
@@ -69,30 +71,30 @@ def _candidates(alpha, beta, D):
     # LSL
     tmp0 = D + sa - sb
     p_sq = 2 + D * D - 2 * cab + 2 * D * (sa - sb)
-    if p_sq >= 0:
-        p = math.sqrt(p_sq)
+    if p_sq >= -1e-10:
+        p = math.sqrt(max(0.0, p_sq))
         tmp1 = math.atan2(cb - ca, tmp0)
         out["LSL"] = (mod2pi(-alpha + tmp1), p, mod2pi(beta - tmp1))
 
     # RSR
     tmp0 = D - sa + sb
     p_sq = 2 + D * D - 2 * cab + 2 * D * (sb - sa)
-    if p_sq >= 0:
-        p = math.sqrt(p_sq)
+    if p_sq >= -1e-10:
+        p = math.sqrt(max(0.0, p_sq))
         tmp1 = math.atan2(ca - cb, tmp0)
         out["RSR"] = (mod2pi(alpha - tmp1), p, mod2pi(-beta + tmp1))
 
     # LSR
     p_sq = -2 + D * D + 2 * cab + 2 * D * (sa + sb)
-    if p_sq >= 0:
-        p = math.sqrt(p_sq)
+    if p_sq >= -1e-10:
+        p = math.sqrt(max(0.0, p_sq))
         tmp2 = math.atan2(-ca - cb, D + sa + sb) - math.atan2(-2, p)
         out["LSR"] = (mod2pi(-alpha + tmp2), p, mod2pi(-mod2pi(beta) + tmp2))
 
     # RSL
     p_sq = D * D - 2 + 2 * cab - 2 * D * (sa + sb)
-    if p_sq >= 0:
-        p = math.sqrt(p_sq)
+    if p_sq >= -1e-10:
+        p = math.sqrt(max(0.0, p_sq))
         tmp2 = math.atan2(ca + cb, D - sa - sb) - math.atan2(2, p)
         out["RSL"] = (mod2pi(alpha - tmp2), p, mod2pi(beta - tmp2))
 
