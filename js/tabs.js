@@ -11,6 +11,7 @@
       ['free-heading.html', 'Free final heading'],
       ['dubins-interval.html', 'Heading intervals'],
       ['path-to-circle.html', 'Path to a circle'],
+      ['path-to-line.html', 'Path to a line'],
       ['moving-point.html', 'Rendezvous with a moving point'],
       ['three-point.html', 'Through three points'],
     ] },
