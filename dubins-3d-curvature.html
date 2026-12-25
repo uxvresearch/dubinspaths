@@ -143,6 +143,7 @@
   </ul>
 
   <h2>4. Reference code</h2>
+  <p><strong>Authors&rsquo; code (recommended):</strong> <a href="https://github.com/comrob/Dubins3D.jl">github.com/comrob/Dubins3D.jl</a> (Julia). The Python file below was written for this site.</p>
   <p>The implementation follows the authors&rsquo; code, Dubins3D.jl (copyright 2020 Petr Vana, BSD 2-Clause License, notice included in the source files), with three changes. Each horizontal word is optimized separately, m is searched on a grid before local refinement, and the pitch limits are checked on both vertical arcs. In 1000 random cases, the Python implementation returned the same length as Dubins3D.jl (relative difference below 1e-6) in 942 cases and a shorter length in 58 cases. In no case was the length longer by more than 1e-6. The Python files <code>dubins_2d.py</code> and <code>dubins_airplane.py</code> are required in the same directory.</p>
   <div class="btn-row">
     <a class="btn" href="code/dubins_3d_curvature.py" download>&darr; dubins_3d_curvature.py</a>
