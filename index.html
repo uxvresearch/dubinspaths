@@ -44,6 +44,12 @@
 
 <main>
 
+  <h2>Scope</h2>
+  <p>We focus on planners that adopt the following motion model and variants of it:</p>
+  <p class="mono" style="margin-left:2em">dx/dt = V cos &theta;<br>dy/dt = V sin &theta;<br>d&theta;/dt = u, &nbsp; |u| &le; u<sub>max</sub></p>
+  <p>where (x, y) is the position, &theta; is the heading, u is the turn rate, and V is the speed. In the Dubins car the speed is constant and positive, so that the minimum turning radius is V/u<sub>max</sub>. The variants change one or more of these assumptions (e.g., reverse motion, variable speed, wind or current, or motion in three dimensions).</p>
+
+
   <h2>Interactive visualization</h2>
   <p>Select a planner and check the candidate solutions to be shown. The shortest is drawn with a thick line. Drag the start and goal markers to move them, and drag the gray handles to change the headings.</p>
   <div class="viz-wrap">
