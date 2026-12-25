@@ -24,6 +24,7 @@
     ] },
     { id: 'team', label: 'Multiple vehicles', pages: [['cooperative-timing.html', 'Cooperative timing']] },
   ];
+  FAMILIES.sort((a, b) => a.label.localeCompare(b.label));
   const $ = id => document.getElementById(id);
   const bar = $('tabs'), canvasPanel = $('panel-p2p'), other = $('panel-other'), select = $('family-planner');
   const frame = $('family-frame'), link = $('family-link'), planner = $('planner');
@@ -109,5 +110,5 @@
     });
     bar.append(b);
   });
-  show(FAMILIES.find(f => '#' + f.id === location.hash) || FAMILIES[0]);
+  show(FAMILIES.find(f => '#' + f.id === location.hash) || FAMILIES.find(f => f.id === '2d'));
 })();

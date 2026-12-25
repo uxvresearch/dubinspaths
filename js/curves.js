@@ -68,6 +68,8 @@
   const canvas = $('curve-canvas'), ctx = canvas.getContext('2d'), select = $('curve-select');
   const MORPH = 2, DRAW = 5, HOLD = 4;
   let index = 0, from = CURVES[0], t = MORPH, last = null, playing = true;
+  CURVES.sort((a, b) => a.name.localeCompare(b.name));
+  from = CURVES[0];
   CURVES.forEach((c, i) => select.append(new Option(c.name, i)));
 
   function go(i) {

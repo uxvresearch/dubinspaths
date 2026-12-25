@@ -45,6 +45,10 @@
       ['tangent-graph', 'Tangent graph among obstacles', 'Boissonnat and Lazard, 1996'],
       ['state-lattice', 'State lattice search', 'Pivtoraiko et al., 2009']]],
   ];
+  // Families and planners are shown in alphabetical order.
+  FAMILIES.sort((a, b) => a[0].localeCompare(b[0]));
+  FAMILIES.forEach(f => f[1].sort((a, b) => a[1].localeCompare(b[1])));
+
   const map = document.getElementById('family-map'), back = document.getElementById('map-back');
   const SVG = 'http://www.w3.org/2000/svg';
   const make = (tag, attrs, parent) => {
