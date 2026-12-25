@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dubins airplane (3D) | Dubins Paths</title>
+<meta name="description" content="Minimum-length 3D Dubins airplane paths with a bounded turn radius and flight path angle, with an interactive visualization, Python code, and references.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="site-nav">
+    <a class="brand" href="index.html"><span class="mark">&#9679;</span> Dubins Paths</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="mindmap.html">Extensions map</a>
+      <a href="implementations.html">Implementations</a>
+      <select id="planner-jump" onchange="if(this.value) location.href=this.value;">
+        <option value="">Jump to a planner&hellip;</option>
+        <optgroup label="2D">
+          <option value="dubins-2d.html">Dubins car</option>
+          <option value="dubins-wind.html">Convected Dubins (wind)</option>
+          <option value="reeds-shepp.html">Reeds&ndash;Shepp (2D)</option>
+          <option value="robust-dubins.html">Robust Dubins (2D)</option>
+          <option value="multiradius.html">Multi-radius Dubins</option>
+          <option value="variable-speed.html">Variable-speed Dubins</option>
+          <option value="decaying-speed.html">Decaying-speed Dubins</option>
+        </optgroup>
+        <optgroup label="3D">
+          <option value="dubins-airplane.html" selected>Dubins airplane (Owen, Beard, McLain)</option>
+          <option value="dubins-3d-curvature.html">3D curvature and pitch (Váňa et al.)</option>
+          <option value="chitsaz.html">Dubins airplane (time-optimal)</option>
+          <option value="dubins-sphere.html">Dubins on a sphere</option>
+        </optgroup>
+      </select>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Dubins airplane</h1>
+  <p class="lede">Paths between two positions and headings in three dimensions for a fixed-wing aircraft with a minimum turn radius and a maximum flight path angle.</p>
+</div>
+
+<main>
+
+  <h2>1. The model</h2>
+  <p>Consider a vehicle with position (x, y, z) and heading &psi; that moves along its path with flight path angle &gamma;:</p>
+  <p class="mono">dx/d&sigma; = cos &psi;, &nbsp; dy/d&sigma; = sin &psi;, &nbsp; dz/d&sigma; = tan &gamma;, &nbsp; d&psi;/d&sigma; = u</p>
+  <p class="mono">|u| &le; 1/R<sub>min</sub>, &nbsp; |&gamma;| &le; &gamma;<sub>max</sub></p>
+  <p>where &sigma; is the horizontal distance traveled, u is the horizontal path curvature, R<sub>min</sub> is the minimum turn radius in the horizontal plane, and &gamma;<sub>max</sub> is the maximum flight path angle. At constant airspeed, a minimum-length path is also a minimum-time path. The paths on this page have a constant flight path angle, and so a path with horizontal length H and altitude change &Delta;z has length (H<sup>2</sup> + &Delta;z<sup>2</sup>)<sup>1/2</sup>.</p>
+
+  <h2>2. Method</h2>
+  <p>Let L be the length of the shortest planar Dubins path with radius R<sub>min</sub>, and let H* = |&Delta;z| / tan &gamma;<sub>max</sub> be the horizontal length needed to change altitude at the maximum flight path angle. Three cases are considered (Owen, Beard, and McLain), organized here as in OwenStateSpace of the Open Motion Planning Library:</p>
+  <ul>
+    <li><strong>Low altitude</strong> (H* &le; L): the planar path is flown with &gamma; = atan(&Delta;z / L).</li>
+    <li><strong>High altitude</strong> (H* &gt; L + 2&pi;R<sub>min</sub>): k full turns (a helix) are added, and the turn radius is increased until the horizontal length equals H*.</li>
+    <li><strong>Medium altitude</strong> (otherwise): an intermediate arc is added so that the horizontal length equals H*.</li>
+  </ul>
+  <p>The candidate list also includes other planar words and both placements (start or end) of the helix or arc. Among paths of equal length, the helix or arc is placed at the start for a climb and at the end for a descent. Every path of this model is at least as long as max{(L<sup>2</sup> + &Delta;z<sup>2</sup>)<sup>1/2</sup>, |&Delta;z| / sin &gamma;<sub>max</sub>}, and this lower bound is listed with each candidate. In 5000 random cases, the shortest candidate attained the lower bound in 4977 cases. In the other 23 cases, a longer feasible path is reported.</p>
+
+  <h2>3. Interactive visualization</h2>
+  <p>Drag the view to rotate it, and scroll to zoom. The lower plots show altitude and pitch angle against horizontal distance. The dashed line in the top view is the ground track.</p>
+
+  <div class="viz-wrap">
+    <div class="viz-layout">
+      <div>
+        <canvas id="canvas" style="aspect-ratio: 5 / 4;"></canvas>
+        <canvas id="profile" style="width:100%; aspect-ratio: 20 / 11;"></canvas>
+      </div>
+      <div class="controls">
+        <div class="btn-row">
+          <button class="btn secondary" id="view-3d">3D</button>
+          <button class="btn secondary" id="view-top">Top</button>
+          <button class="btn secondary" id="view-side">Side</button>
+        </div>
+        <div class="control">
+          <label for="solution">Candidate solution</label>
+          <select id="solution" style="width:100%; font-family:inherit;"></select>
+        </div>
+        <div class="control">
+          <label><span><input type="checkbox" id="show-all"> Show all candidates</span></label>
+        </div>
+        <div class="readout" id="readout" style="white-space:pre-line;"></div>
+        <div class="hint" id="message"></div>
+        <div class="control">
+          <label><span>Goal x</span> <span class="val" id="x-val"></span></label>
+          <input type="range" id="x" data-key="x" data-unit="" min="-8" max="8" step="0.1" value="4">
+        </div>
+        <div class="control">
+          <label><span>Goal y</span> <span class="val" id="y-val"></span></label>
+          <input type="range" id="y" data-key="y" data-unit="" min="-8" max="8" step="0.1" value="2">
+        </div>
+        <div class="control">
+          <label><span>Goal altitude</span> <span class="val" id="z-val"></span></label>
+          <input type="range" id="z" data-key="z" data-unit="" min="-12" max="12" step="0.1" value="5">
+        </div>
+        <div class="control">
+          <label><span>Start heading</span> <span class="val" id="th0-val"></span></label>
+          <input type="range" id="th0" data-key="th0" data-unit=" deg" min="-180" max="180" step="5" value="0">
+        </div>
+        <div class="control">
+          <label><span>Goal heading</span> <span class="val" id="th1-val"></span></label>
+          <input type="range" id="th1" data-key="th1" data-unit=" deg" min="-180" max="180" step="5" value="90">
+        </div>
+        <div class="control">
+          <label><span>Minimum turn radius</span> <span class="val" id="r-val"></span></label>
+          <input type="range" id="r" data-key="r" data-unit="" min="0.3" max="3" step="0.05" value="1">
+        </div>
+        <div class="control">
+          <label><span>Maximum flight path angle</span> <span class="val" id="gmax-val"></span></label>
+          <input type="range" id="gmax" data-key="gmax" data-unit=" deg" min="3" max="45" step="1" value="15">
+        </div>
+        <div class="btn-row">
+          <button class="btn secondary" id="reset-btn">Reset</button>
+        </div>
+        <p class="hint">The start position is fixed at the origin of the coordinate frame. Lengths and positions share one arbitrary length unit, and the three axes have equal scale.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>Reference</h3>
+  <ul class="refs">
+    <li><div class="cite">M. Owen, R. W. Beard, and T. W. McLain, &ldquo;Implementing Dubins airplane paths on fixed-wing UAVs,&rdquo; in <em>Handbook of Unmanned Aerial Vehicles</em>, Springer, Dordrecht, 2015, pp. 1677&ndash;1701. <a href="https://doi.org/10.1007/978-90-481-9707-1_120">doi:10.1007/978-90-481-9707-1_120</a> (<a href="https://scholarsarchive.byu.edu/context/facpub/article/2926/viewcontent/OwenBM14.pdf">free copy, BYU ScholarsArchive</a>)</div>
+    <div class="meta">Code: <a href="https://github.com/ompl/ompl/blob/main/src/ompl/base/spaces/src/OwenStateSpace.cpp">OMPL OwenStateSpace</a> (C++, BSD 3-Clause), <a href="https://github.com/unr-arl/DubinsAirplane">unr-arl/DubinsAirplane</a> (Python, no license file), <a href="https://github.com/DLR-FT/eduplane">DLR-FT/eduplane</a> (Python, Apache 2.0, extended method)</div></li>
+  </ul>
+
+  <h2>4. Reference code</h2>
+  <p>The Python implementation requires <code>dubins_2d.py</code> in the same directory. The case structure follows OwenStateSpace of the Open Motion Planning Library (BSD 3-Clause License, notice included in the source files). In 5000 random cases, all candidates reached the goal position to within 2e-12 turn radii.</p>
+  <div class="btn-row">
+    <a class="btn" href="code/dubins_airplane.py" download>&darr; dubins_airplane.py</a>
+    <a class="btn secondary" href="code/dubins_2d.py" download>&darr; dubins_2d.py</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  Dubins Paths &middot; <a href="index.html">home</a> &middot; <a href="mindmap.html">extensions map</a>
+<div style="margin:16px auto;text-align:center"><a href="https://mapmyvisitors.com/web/1ca8f" title="Visit tracker" target="_blank" rel="noopener"><img data-src="https://mapmyvisitors.com/map.png?d=fUvlu91DDUM05zu-YXgsbx-9x0_EHMPWky8WVrmj2K0&amp;cl=ffffff" alt="World map of site visitors" style="max-width:100%;height:auto"><script>if (location.hostname.endsWith("dubinspaths.com")) document.currentScript.previousElementSibling.src = document.currentScript.previousElementSibling.dataset.src;</script></a><div style="font-size:12px;opacity:.7">Visitor map by MapMyVisitors (receives your IP address)</div></div>
+<p style="text-align:center">This website was developed by Artur Wolek, <a href="https://uxvresearch.com" target="_blank" rel="noopener">UxV Applied Research L.L.C.</a></p>
+<p style="text-align:center">Please send suggestions to <a href="mailto:awolek@uxvresearch.com?subject=Dubins%20Paths%20suggestion">awolek@uxvresearch.com</a>.</p>
+<p style="text-align:center">AI disclosure: Claude Code was used to implement all aspects of this website.</p>
+</footer>
+
+<script src="js/dubins-core.js"></script>
+<script src="js/dubins-airplane.js"></script>
+<script src="js/dubins3d-view.js"></script>
+<script src="js/dubins-airplane-app.js"></script>
+</body>
+</html>

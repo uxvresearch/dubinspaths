@@ -16,6 +16,8 @@ Website: https://dubinspaths.com
 - `dubins-sphere.html`: Dubins paths on a sphere
 - `variable-speed.html`: variable-speed Dubins (2D)
 - `decaying-speed.html`: decaying-speed Dubins (2D)
+- `dubins-airplane.html`: Dubins airplane, Owen et al. (3D)
+- `dubins-3d-curvature.html`: curvature and pitch constrained paths (3D)
 - `implementations.html`: implementations in planning software
 - `mindmap.html`: planned extensions
 - `js/`: path computations and visualizations
