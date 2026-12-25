@@ -5,7 +5,7 @@
   // tabs also list the planners of the front-page canvas, read from Planners.
   const FAMILIES = [
     { id: '2d', label: '2D', dim: 2, pages: [['clothoid.html', 'Continuous curvature (clothoids)']] },
-    { id: '3d', label: '3D', dim: 3, pages: [['vana-owen.html', '3D Dubins, underwater (Vana–Owen)']] },
+    { id: '3d', label: '3D', dim: 3, pages: [['vana-owen.html', '3D Dubins, underwater (Moll, Vana–Owen)']] },
     { id: 'waypoints', label: 'Circles and waypoints', pages: [
       ['free-heading.html', 'Free final heading'],
       ['dubins-interval.html', 'Heading intervals'],
