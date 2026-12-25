@@ -405,3 +405,10 @@ button.btn { background: var(--panel-raised); color: var(--ink); border: 1px sol
 body :not(h1):not(h1 *):not(h2):not(h2 *):not(.tagline):not(.curve-label):not(svg):not(svg *):not(sup):not(sub) {
   font-size: 17px !important;
 }
+
+/* Narrow screens: a menu opens across the header so that it stays on screen. */
+@media (max-width: 760px) {
+  .site-nav { position: relative; }
+  .site-nav .menu { position: static; }
+  .site-nav .menu .drop { left: 8px !important; right: 8px !important; width: auto; min-width: 0; max-height: 60vh; overflow-y: auto; z-index: 100; }
+}
