@@ -40,11 +40,11 @@
 
   <h2>2. Method</h2>
   <p>Bakolas and Tsiotras showed that a shortest path belongs to the same six families as in the Dubins problem (LSL, RSR, LSR, RSL, RLR, and LRL), where each L arc has radius r<sub>L</sub> and each R arc has radius r<sub>R</sub>. The synthesis (i.e., which family is shortest for a given goal) differs from the symmetric case.</p>
-  <p>On this page, each family is solved in closed form. A signed radius is assigned to each segment (positive for L and negative for R). For CSC paths, the straight segment is tangent to the two turning circles. For CCC paths, the middle circle is tangent to the two outer circles, and both of its possible positions are evaluated before the shortest feasible candidate is selected. The regions of optimality derived in the paper are not used.</p>
+  <p>Here, each family is solved in closed form. A signed radius is assigned to each segment (positive for L and negative for R). For CSC paths, the straight segment is tangent to the two turning circles. For CCC paths, the middle circle is tangent to the two outer circles, and both of its possible positions are evaluated before the shortest feasible candidate is selected. The regions of optimality derived in the paper are not used.</p>
 
   <h2>3. Interactive visualization</h2>
   <p>Drag the <strong>start</strong> and <strong>goal</strong> markers to move them, and drag the small handle at each marker to change its heading. The selected path is orange, and the dashed gray path is the Dubins path that uses r<sub>L</sub> for both turn directions.</p>
-  <p class="hint"><strong>How it works:</strong> all CSC and CCC candidates are computed from circle tangency conditions, and the shortest one is selected. Fixed values: unit speed, a canvas of &plusmn;6 length units, and defaults of r<sub>L</sub> = 1 and r<sub>R</sub> = 2.</p>
+  <p class="hint">All CSC and CCC candidates are computed from circle tangency conditions, and the shortest one is selected. Fixed values: unit speed, a canvas of &plusmn;6 length units, and defaults of r<sub>L</sub> = 1 and r<sub>R</sub> = 2.</p>
 
   <div class="viz-wrap">
     <div class="viz-layout">

@@ -41,7 +41,7 @@
   <h2>2. Method</h2>
   <p>For a fixed &theta;<sub>m</sub>, the path consists of two shortest Dubins paths, and so the problem is a minimization over &theta;<sub>m</sub>. Chen and Shima showed which path types can be optimal and proposed a polynomial method to compute each of them.</p>
   <p>A condition at the middle point follows from differentiating the two lengths with respect to &theta;<sub>m</sub>. Suppose that both legs have a straight segment of nonzero length and that the total length is smooth at the minimum. Then the arc before the middle point and the arc after it have angles with equal cosines. If both arcs turn in opposite directions, both have zero length.</p>
-  <p>This page does not use the polynomial method. For each of the 36 pairs of Dubins words, &theta;<sub>m</sub> is sampled at 720 values, and each local minimum is refined by a golden-section search (50 iterations). Very narrow minima that fall between samples could be missed.</p>
+  <p>The polynomial method is not used here. For each of the 36 pairs of Dubins words, &theta;<sub>m</sub> is sampled at 720 values, and each local minimum is refined by a golden-section search (50 iterations). Very narrow minima that fall between samples could be missed.</p>
 
   <h2>3. Interactive visualization</h2>
   <p>Drag the <strong>start</strong> and <strong>end</strong> markers to move them and drag their small handles to change the headings. Drag the <strong>middle</strong> point to move it. The first leg is orange, the second leg is green, and the short black line shows the heading at the middle point.</p>

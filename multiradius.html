@@ -38,11 +38,11 @@
   <p class="mono">dx/dt = v cos &theta;, &nbsp; dy/dt = v sin &theta;, &nbsp; d&theta;/dt = v&kappa;, &nbsp; |&kappa;| &le; 1/R<sub>min</sub></p>
   <p>where (x, y) is the position and &theta; is the heading. The speed in a turn of radius R is limited by the maximum bank angle &phi;<sub>max</sub>,</p>
   <p class="mono">v &le; min( v<sub>max</sub>, &radic;(g R tan &phi;<sub>max</sub>) )</p>
-  <p>where g is the gravitational acceleration v<sub>max</sub> is the maximum speed, and the forward acceleration is also bounded. Intuitively, a wider turn is longer but can be flown faster.</p>
+  <p>where g is the gravitational acceleration, v<sub>max</sub> is the maximum speed, and the forward acceleration is also bounded. Intuitively, a wider turn is longer but can be flown faster.</p>
 
   <h2>2. Method</h2>
-  <p>The method assigns an independent radius to each of the two turns of a CSC path (LSL, RSR, LSR, or RSL), and the path with the smallest travel time is selected (Ku&#269;erov&aacute; et al.). CCC paths, which may occur only if the two configurations are very close, are not considered by Ku&#269;erov&aacute; et al.. The radii are chosen from a discrete set or by numerical optimization, and the result is a heuristic solution of the time-optimal problem.</p>
-  <p>Here, the radii are taken from n equally spaced values between R<sub>min</sub> and R<sub>max</sub>. Each turn is flown at constant speed, and the straight segment accelerates and then decelerates. If the straight segment is too short for the speed change between the two turns, then the faster turn is flown at a reduced speed. This rule and the closed-form segment geometry were derived for this page and may differ from the authors&rsquo; code.</p>
+  <p>The method assigns an independent radius to each of the two turns of a CSC path (LSL, RSR, LSR, or RSL), and the path with the smallest travel time is selected (Ku&#269;erov&aacute; et al.). CCC paths, which may occur only if the two configurations are very close, are not considered by Ku&#269;erov&aacute; et al. The radii are chosen from a discrete set or by numerical optimization, and the result is a heuristic solution of the time-optimal problem.</p>
+  <p>Here, the radii are taken from n equally spaced values between R<sub>min</sub> and R<sub>max</sub>. Each turn is flown at constant speed, and the straight segment accelerates and then decelerates. If the straight segment is too short for the speed change between the two turns, then the faster turn is flown at a reduced speed. This rule and the closed-form segment geometry were not taken from the paper and may differ from the authors&rsquo; code.</p>
 
   <h2>3. Interactive visualization</h2>
   <p>Drag the <strong>start</strong> and <strong>goal</strong> markers to move them, and drag the small handle at each marker to change its heading. The fastest candidate is drawn thick, and the shortest path with both radii equal to R<sub>min</sub> is drawn dashed.</p>
@@ -93,7 +93,7 @@
   <div class="reach-embed" data-model="multiradius"></div>
 
   <h2>4. Parameters</h2>
-  <p>The maximum bank angle (60 degrees), the maximum speed (67 m/s), and the two radius limits are from Ku&#269;erov&aacute; et al.. The default acceleration (2.6 m/s&sup2;) and deceleration (4 m/s&sup2;) are from the examples in the authors&rsquo; repository. Note that Ku&#269;erov&aacute; et al. also list a minimum speed of 30 m/s, but the bank-angle limit above gives a radius of 53.0 m at that speed (the speed at 65.7 m is 33.4 m/s).</p>
+  <p>The maximum bank angle (60 degrees), the maximum speed (67 m/s), and the two radius limits are from Ku&#269;erov&aacute; et al. The default acceleration (2.6 m/s&sup2;) and deceleration (4 m/s&sup2;) are from the examples in the authors&rsquo; repository. Note that Ku&#269;erov&aacute; et al. also list a minimum speed of 30 m/s, but the bank-angle limit above gives a radius of 53.0 m at that speed (the speed at 65.7 m is 33.4 m/s).</p>
 
   <h2>5. Reference code</h2>
   <p><strong>Authors&rsquo; code (recommended):</strong> <a href="https://github.com/comrob/AcceleratedDubins.jl">github.com/comrob/AcceleratedDubins.jl</a> (Julia). The Python file below was written for this site.</p>

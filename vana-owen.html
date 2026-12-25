@@ -39,7 +39,7 @@
   <h2>1. The model</h2>
   <p>Consider a vehicle with unit speed, position (x, y, z), pitch angle &gamma;, and yaw (heading) angle &psi;. The kinematics are</p>
   <p class="mono">dx/dt = cos &gamma; cos &psi;, &nbsp; dy/dt = cos &gamma; sin &psi;, &nbsp; dz/dt = sin &gamma;</p>
-  <p>where z is the altitude (positive upward). The pitch angle satisfies |&gamma;| &le; &gamma;<sub>max</sub> and &rho; is the minimum turn radius. A state is (x, y, z, &gamma;, &psi;).</p>
+  <p>where z is the altitude (positive upward). The pitch angle satisfies |&gamma;| &le; &gamma;<sub>max</sub> and &rho; is the minimum turn radius, and a state is (x, y, z, &gamma;, &psi;).</p>
 
   <h2>2. Method</h2>
   <p>This section summarizes the algorithm as implemented in OMPL. The path is decoupled into a horizontal Dubins path in (x, y, &psi;) with radius R<sub>h</sub> and a vertical Dubins path in (s, z, &gamma;) with radius R<sub>v</sub>, where s is the horizontal distance. The two radii are related by</p>

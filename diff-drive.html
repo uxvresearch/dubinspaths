@@ -38,7 +38,7 @@
 
   <h2>2. Method</h2>
   <p>Balkcom and Mason showed that a time-optimal trajectory consists of at most five segments, each of which is either a straight line or a turn in place. The trajectories fall into nine classes that are related by symmetries. A turn by the angle &alpha; takes the time b|&alpha;|, and a straight segment takes a time equal to its length. In the zigzag trajectories, a straight segment between two turns has the length 2b tan(&alpha;/2), where &alpha; is the angle of the adjacent interior turn.</p>
-  <p>The code on this page does not follow the region tests of the paper. It computes, in closed form, the trajectories of the forms turn&ndash;straight&ndash;turn, straight&ndash;turn&ndash;straight, turn&ndash;straight&ndash;turn&ndash;straight, and straight&ndash;turn&ndash;straight&ndash;turn, and it selects the one with the smallest time.</p>
+  <p>The region tests of the paper are not used. Instead, the implementation here computes, in closed form, the trajectories of the forms turn&ndash;straight&ndash;turn, straight&ndash;turn&ndash;straight, turn&ndash;straight&ndash;turn&ndash;straight, and straight&ndash;turn&ndash;straight&ndash;turn, and selects the one with the smallest time.</p>
   <p>The five-segment trajectories are not implemented. The paper states that for every optimal trajectory with five segments there is an equally fast one with four. When several trajectories have the minimum time, only one of them is shown.</p>
 
   <h2>3. Interactive visualization</h2>
