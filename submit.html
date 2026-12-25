@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Submit a planner | Dubins Paths</title>
+<meta name="description" content="Suggest a Dubins path planner to be added to the website.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261225b">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="site-nav">
+    <a class="brand" href="index.html"><span class="mark">&#9679;</span> Dubins Paths</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="mindmap.html">Extensions map</a>
+      <a href="implementations.html">Implementations</a>
+      <a href="submit.html">Submit a planner</a>
+      <select id="planner-jump" onchange="if(this.value) location.href=this.value;">
+        <option value="">Jump to a planner&hellip;</option>
+        <optgroup label="2D">
+          <option value="dubins-2d.html">Dubins car</option>
+          <option value="dubins-wind.html">Convected Dubins (wind)</option>
+          <option value="reeds-shepp.html">Reeds–Shepp (2D)</option>
+          <option value="robust-dubins.html">Robust Dubins (2D)</option>
+          <option value="multiradius.html">Multi-radius Dubins</option>
+          <option value="variable-speed.html">Variable-speed Dubins</option>
+          <option value="decaying-speed.html">Decaying-speed Dubins</option>
+          <option value="clothoid.html">Continuous curvature (clothoids)</option>
+          <option value="dubins-tsp.html">Dubins TSP</option>
+          <option value="orbiting-dtsp.html">Orbiting Dubins TSP</option>
+          <option value="obstacles.html">Dubins among obstacles</option>
+          <option value="cooperative-timing.html">Cooperative timing</option>
+        </optgroup>
+        <optgroup label="3D">
+          <option value="chitsaz.html">Dubins airplane (time-optimal)</option>
+          <option value="dubins-sphere.html">Dubins on a sphere</option>
+          <option value="dubins-airplane.html">Dubins airplane (Owen, Beard, McLain)</option>
+          <option value="dubins-3d-curvature.html">3D curvature and pitch (Váňa et al.)</option>
+          <option value="vana-owen.html">3D Dubins, underwater (Vana–Owen)</option>
+        </optgroup>
+      </select>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Submit a planner</h1>
+  <p class="lede">Suggest a method to be considered for this website.</p>
+</div>
+
+<main>
+  <p>If you have published a path planner that is related to the Dubins problem, fill in the form below. Submissions are reviewed by hand and may be added in a future update. The paper title is the only required field.</p>
+  <p>The form creates a message in your own email program, and the website does not store what you type. You can also email <a href="mailto:awolek@uxvresearch.com?subject=Dubins%20Paths%20planner%20submission">awolek@uxvresearch.com</a> directly.</p>
+  <form id="submit-form" style="max-width:38em">
+    <p><label for="title">Paper title (required)</label><br><input id="title" type="text" required style="width:100%;font:inherit;padding:6px"></p>
+    <p><label for="authors">Authors (optional)</label><br><input id="authors" type="text" style="width:100%;font:inherit;padding:6px"></p>
+    <p><label for="link">DOI or link to the paper (optional)</label><br><input id="link" type="text" style="width:100%;font:inherit;padding:6px"></p>
+    <p><label for="code">GitHub or other code link (optional)</label><br><input id="code" type="text" style="width:100%;font:inherit;padding:6px"></p>
+    <p><label for="notes">Notes (optional)</label><br><textarea id="notes" rows="4" style="width:100%;font:inherit;padding:6px"></textarea></p>
+    <p><label for="name">Your name (optional)</label><br><input id="name" type="text" autocomplete="name" style="width:100%;font:inherit;padding:6px"></p>
+    <p><label for="email">Your contact email (optional)</label><br><input id="email" type="email" autocomplete="email" style="width:100%;font:inherit;padding:6px"></p>
+    <div class="btn-row"><button class="btn" type="submit">Create email</button><button class="btn" type="button" id="copy">Copy text instead</button></div>
+    <p class="hint" id="status" aria-live="polite"></p>
+  </form>
+</main>
+
+<footer class="site">
+  Dubins Paths &middot; <a href="index.html">home</a> &middot; <a href="mindmap.html">extensions map</a>
+<div style="margin:16px auto;text-align:center"><a href="https://mapmyvisitors.com/web/1ca8f" title="Visit tracker" target="_blank" rel="noopener"><img data-src="https://mapmyvisitors.com/map.png?d=fUvlu91DDUM05zu-YXgsbx-9x0_EHMPWky8WVrmj2K0&amp;cl=ffffff" alt="World map of site visitors" style="max-width:100%;height:auto"><script>if (location.hostname.endsWith("dubinspaths.com")) document.currentScript.previousElementSibling.src = document.currentScript.previousElementSibling.dataset.src;</script></a><div style="font-size:12px;opacity:.7">Visitor map by MapMyVisitors (receives your IP address)</div></div>
+<p style="text-align:center">This website was developed by Artur Wolek, <a href="https://uxvresearch.com" target="_blank" rel="noopener">UxV Applied Research L.L.C.</a></p>
+<p style="text-align:center">Please send suggestions to <a href="mailto:awolek@uxvresearch.com?subject=Dubins%20Paths%20suggestion">awolek@uxvresearch.com</a>.</p>
+<p style="text-align:center">AI disclosure: Claude Code was used to implement all aspects of this website.</p>
+</footer>
+
+<script src="js/submit.js?v=20261225f"></script>
+</body>
+</html>
