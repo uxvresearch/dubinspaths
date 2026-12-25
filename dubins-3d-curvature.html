@@ -129,6 +129,10 @@
     <div class="meta">Code: <a href="https://github.com/comrob/Dubins3D.jl">comrob/Dubins3D.jl</a> (authors&rsquo; code, Julia, BSD 2-Clause)</div></li>
   </ul>
 
+  <h3>Reachable set</h3>
+  <p>The set below contains the positions that can be reached from the start (at the origin, level, heading along +x) within a path length T, with the final heading and pitch angle free. It is computed numerically from the decoupled path family at seven horizontal radii (with a vertical turn and straight segment), and so it may omit reachable positions. The vehicle parameters are taken from the sliders above.</p>
+  <div class="reach-3d" data-model="curvature"></div>
+
   <h2>4. Reference code</h2>
   <p><strong>Authors&rsquo; code (recommended):</strong> <a href="https://github.com/comrob/Dubins3D.jl">github.com/comrob/Dubins3D.jl</a> (Julia) by Petr V&aacute;&#328;a. The Python file below and the visualizer are unofficial ports.</p>
   <p>The implementation is adapted, with changes, from Dubins3D.jl (copyright 2020 Petr Vana, BSD 2-Clause License, notice included in the source files). The Python files <code>dubins_2d.py</code> and <code>dubins_airplane.py</code> are required in the same directory.</p>
@@ -151,5 +155,6 @@
 <script src="js/dubins-3d-curvature.js?v=20261225zj"></script>
 <script src="js/dubins3d-view.js?v=20261225q"></script>
 <script src="js/dubins-3d-curvature-app.js?v=20261225q"></script>
+<script src="js/reach-embed-3d.js?v=20261225r"></script>
 </body>
 </html>

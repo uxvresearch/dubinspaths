@@ -133,6 +133,10 @@
   </div>
   <p class="hint"><strong>Reference:</strong> E. M. Atkins, I. A. Portillo, and M. J. Strube, &ldquo;Emergency flight planning applied to total loss of thrust,&rdquo; <em>Journal of Aircraft</em>, vol. 43, no. 4, pp. 1205&ndash;1216, 2006. <a href="https://doi.org/10.2514/1.18816">doi:10.2514/1.18816</a>.<br><strong>Code:</strong> <a href="https://github.com/tekaslan/GGS-ACLM">tekaslan/GGS-ACLM</a> (GPL-3.0) (related planner by Tekaslan and Atkins). The <a href="code/gliding_dubins.py">Python implementation of this page</a> is by this site.</p>
 
+  <h3>Reachable set</h3>
+  <p>The set below contains the positions that the aircraft can occupy after losing a given altitude, with the final heading free and no runway constraint. Coordinates are relative to the start, with x along the initial heading, and the set at the full start altitude is the ground footprint. It is computed numerically from sampled planar paths of types CSC and CCC (with added circles). The vehicle parameters are taken from the sliders above.</p>
+  <div class="reach-3d" data-model="gliding"></div>
+
   <h2>4. Reference code</h2>
   <p>Authors&rsquo; code for a related planner is listed first. The Python implementation of the method on this page requires <code>asymmetric_dubins.py</code> in the same directory.</p>
   <div class="btn-row">
@@ -154,5 +158,6 @@
 <script src="js/gliding-dubins.js?v=20261225q"></script>
 <script src="js/dubins3d-view.js?v=20261225q"></script>
 <script src="js/gliding-dubins-app.js?v=20261225q"></script>
+<script src="js/reach-embed-3d.js?v=20261225r"></script>
 </body>
 </html>

@@ -114,6 +114,10 @@
     <div class="meta">Code: <a href="https://github.com/ompl/ompl/blob/main/src/ompl/base/spaces/src/OwenStateSpace.cpp">OMPL OwenStateSpace</a> (C++, BSD 3-Clause)</div></li>
   </ul>
 
+  <h3>Reachable set</h3>
+  <p>The set below contains the positions that can be reached from the start (at the origin, heading along +x) within a path length T, with the final heading free. It is computed numerically from sampled planar paths of types CSC and CCC (with added circles) flown at a constant flight path angle. The vehicle parameters are taken from the sliders above.</p>
+  <div class="reach-3d" data-model="airplane"></div>
+
   <h2>4. Reference code</h2>
   <p><strong>OMPL implementation (recommended):</strong> <a href="https://github.com/ompl/ompl/blob/main/src/ompl/base/spaces/src/OwenStateSpace.cpp">OwenStateSpace</a> in the Open Motion Planning Library by Mark Moll, Copyright &copy; 2024 Metron, Inc., BSD 3-Clause License.</p>
   <p>The Python file below and the visualizer are unofficial implementations whose case structure follows OwenStateSpace, and the license notice is included in the source files. The Python file requires <code>dubins_2d.py</code> in the same directory.</p>
@@ -134,5 +138,6 @@
 <script src="js/dubins-airplane.js?v=20261225q"></script>
 <script src="js/dubins3d-view.js?v=20261225q"></script>
 <script src="js/dubins-airplane-app.js?v=20261225q"></script>
+<script src="js/reach-embed-3d.js?v=20261225r"></script>
 </body>
 </html>

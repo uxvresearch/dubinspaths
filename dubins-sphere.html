@@ -104,6 +104,10 @@
     <div class="meta">Authors&rsquo; code: <a href="https://github.com/DeepakPrakashKumar/Motion-planning-on-sphere" target="_blank" rel="noopener">DeepakPrakashKumar/Motion-planning-on-sphere</a> (Python)</div></li>
   </ul>
 
+  <h3>Reachable set</h3>
+  <p>The set below contains the points of the sphere that can be reached from the start (zero latitude and longitude, heading east) within a path length T, with the final heading free. It is computed numerically by sampling paths of types CG and CCC. The turn radius is taken from the slider above.</p>
+  <div class="reach-3d" data-model="sphere"></div>
+
   <h2>4. Reference code</h2>
   <p><strong>Authors&rsquo; code (recommended):</strong> <a href="https://github.com/DeepakPrakashKumar/Motion-planning-on-sphere">github.com/DeepakPrakashKumar/Motion-planning-on-sphere</a> (Kumar et al.). The Python file below was written for this site.</p>
   <p>The Python implementation has no third-party dependencies.</p>
@@ -121,5 +125,6 @@
 
 <script src="js/dubins-sphere.js?v=20261225q"></script>
 <script src="js/dubins-sphere-app.js?v=20261225q"></script>
+<script src="js/reach-embed-3d.js?v=20261225r"></script>
 </body>
 </html>

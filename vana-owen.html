@@ -128,6 +128,10 @@
   </div>
   <p class="hint"><strong>Reference:</strong> M. Moll, &ldquo;3D Dubins paths for underwater vehicles,&rdquo; OCEANS 2024, Halifax, NS, Canada, 2024. <a href="https://doi.org/10.1109/OCEANS55160.2024.10754581">doi:10.1109/OCEANS55160.2024.10754581</a><br><strong>Code:</strong> <code>VanaOwenStateSpace</code> in <a href="https://github.com/ompl/ompl">OMPL</a> by Mark Moll (BSD 3-clause license, Copyright &copy; 2024, Metron, Inc.). The JavaScript on this page is an unofficial port of that source. The <a href="code/vana_owen.py">Python port</a> and the JavaScript file contain the license text.</p>
 
+  <h3>Reachable set</h3>
+  <p>The set below contains the positions that can be reached from the start (at the origin, level, heading along +x) within a path length T, with the final heading and pitch angle free. It is computed numerically from the decoupled path family at seven horizontal radii (with a vertical turn and straight segment), and so it may omit reachable positions. The vehicle parameters are taken from the sliders above.</p>
+  <div class="reach-3d" data-model="vanaowen"></div>
+
   <h2>4. Reference code</h2>
   <p><strong>Original implementation (recommended):</strong> <a href="https://github.com/ompl/ompl/blob/main/src/ompl/base/spaces/src/VanaOwenStateSpace.cpp">VanaOwenStateSpace</a> in the Open Motion Planning Library by Mark Moll, Copyright &copy; 2024 Metron, Inc., BSD 3-Clause License.</p>
   <p>The Python file below and the visualizer are unofficial ports of that source. The Python file requires <code>dubins_2d.py</code> in the same directory.</p>
@@ -148,5 +152,6 @@
 <script src="js/dubins-core.js?v=20261225q"></script>
 <script src="js/vana-owen.js?v=20261225q"></script>
 <script src="js/vana-owen-app.js?v=20261225q"></script>
+<script src="js/reach-embed-3d.js?v=20261225r"></script>
 </body>
 </html>

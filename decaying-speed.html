@@ -6,7 +6,7 @@
 <title>Decaying-speed Dubins (2D) | Dubins Paths Encyclopedia</title>
 <meta name="description" content="Maximum terminal speed paths for a Dubins vehicle with a decaying speed, with an interactive visualization, Python code, and references.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261225zi">
+<link rel="stylesheet" href="css/style.css?v=20261225zn">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
@@ -100,6 +100,9 @@
   </div>
   <p class="hint"><strong>Reference:</strong> A. Wolek, D. Casbeer, I. E. Weintraub, and A. Von Moll, &ldquo;Maximum kinetic energy paths for a decaying-speed Dubins vehicle,&rdquo; AIAA SciTech Forum, 2025. <a href="https://doi.org/10.2514/6.2025-1351">doi:10.2514/6.2025-1351</a><br><strong>Code:</strong> <a href="code/decaying_speed.py">code/decaying_speed.py</a> (an independent Python implementation of the method in the paper)</p>
 
+  <h2>Reachable set</h2>
+  <div class="reach-embed" data-model="decaying"></div>
+
   <h2>4. Reference code</h2>
   <p>The Python implementation requires only the standard library. It solves the terminal conditions for each of the six path types with a multi-start Levenberg&ndash;Marquardt method, which is not guaranteed to find every root.</p>
   <div class="btn-row">
@@ -117,5 +120,6 @@
 <script src="js/dubins-core.js?v=20261225q"></script>
 <script src="js/decaying-speed.js?v=20261225q"></script>
 <script src="js/decaying-speed-app.js?v=20261225q"></script>
+<script src="js/reach-embed.js?v=20261225a"></script>
 </body>
 </html>
