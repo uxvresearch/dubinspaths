@@ -27,6 +27,7 @@
           <option value="multiradius.html">Multi-radius Dubins</option>
           <option value="variable-speed.html">Variable-speed Dubins</option>
           <option value="decaying-speed.html">Decaying-speed Dubins</option>
+          <option value="clothoid.html">Continuous curvature (clothoids)</option>
         </optgroup>
         <optgroup label="3D">
           <option value="chitsaz.html">Dubins airplane (time-optimal)</option>
@@ -59,7 +60,7 @@
           <div class="control"><label>Maximum pitch angle <span class="val" id="pitch-max-val"></span></label><input type="range" id="pitch-max" min="5" max="45" step="1" value="15"></div>
         </div>
         <div id="sphere-controls">
-          <div class="control"><label>Turn radius (unit sphere) <span class="val" id="sphere-radius-val"></span></label><input type="range" id="sphere-radius" min="0.1" max="0.5" step="0.01" value="0.4"></div>
+          <div class="control"><label>Turn radius (unit sphere) <span class="val" id="sphere-radius-val"></span></label><input type="range" id="sphere-radius" min="0.1" max="0.86" step="0.01" value="0.4"></div>
         </div>
         <div class="btn-row"><button class="btn" id="view-top">Top view</button><button class="btn" id="view-3d">3D view</button></div>
         <div class="readout" id="solutions"></div>
@@ -191,6 +192,10 @@
       <h3>3D curvature and pitch (Váňa et al.)</h3>
       <p>3D paths with bounded curvature and pitch angle, with heading and pitch prescribed at both ends.</p>
     </a>
+    <a class="card" href="clothoid.html">
+      <h3>Continuous curvature (clothoids)</h3>
+      <p>Dubins paths with clothoid transitions, so that both the curvature and its rate of change are bounded.</p>
+    </a>
     <a class="card" href="chitsaz.html">
       <h3>Dubins airplane (time-optimal)</h3>
       <p>Time-optimal paths for a Dubins airplane (Chitsaz and LaValle, 2007). The medium altitude case is covered in part.</p>
@@ -243,7 +248,7 @@
 <script src="js/dubins-airplane.js?v=20261225b"></script>
 <script src="js/dubins-3d-curvature.js?v=20261225b"></script>
 <script src="js/chitsaz.js?v=20261225b"></script>
-<script src="js/dubins-sphere.js?v=20261225b"></script>
+<script src="js/dubins-sphere.js?v=20261225c"></script>
 <script src="js/home-3d.js?v=20261225b"></script>
 <script src="js/home-viz.js?v=20261225b"></script>
 </body>

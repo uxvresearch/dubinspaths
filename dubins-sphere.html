@@ -6,7 +6,7 @@
 <title>Dubins on a sphere (3D) | Dubins Paths</title>
 <meta name="description" content="Shortest paths with bounded geodesic curvature on the sphere, with an interactive visualization, Python code, and references.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261225b">
+<link rel="stylesheet" href="css/style.css?v=20261225c">
 </head>
 <body>
 
@@ -27,6 +27,7 @@
           <option value="robust-dubins.html">Robust Dubins (2D)</option>
           <option value="variable-speed.html">Variable-speed Dubins</option>
           <option value="decaying-speed.html">Decaying-speed Dubins</option>
+          <option value="clothoid.html">Continuous curvature (clothoids)</option>
         </optgroup>
         <optgroup label="3D">
           <option value="dubins-sphere.html" selected>Dubins on a sphere</option>
@@ -52,11 +53,17 @@
   <p>where u<sub>g</sub> is the geodesic curvature, which is the control input. The problem is to find the shortest path between two configurations R = [X T N].</p>
 
   <h2>2. Path types</h2>
-  <p>A turn with |u<sub>g</sub>| = U<sub>max</sub> is an arc of a small circle of radius r = 1/&radic;(1 + U<sub>max</sub>&sup2;), denoted C, and u<sub>g</sub> = 0 gives a great circle arc, denoted G. For r &le; 1/2, a shortest path is of type CGC or CCC, or a subpath of one of these (Darbha et al.). On this page, L and R denote turns to the left and right as seen from outside the sphere. Larger radii can require additional path types (Kumar et al.), which are not implemented here.</p>
-  <p>Each segment is a rotation of the frame about a fixed axis in the body frame: (&plusmn;&radic;(1 &minus; r&sup2;), 0, r) for a turn and (0, 0, 1) for a great circle arc. The arc angles of each word are obtained in closed form from the product of the three rotation matrices. These expressions were derived for this page, and the preprint by Darbha et al. does not give them.</p>
+  <p>A turn with |u<sub>g</sub>| = U<sub>max</sub> is an arc of a small circle of radius r = 1/&radic;(1 + U<sub>max</sub>&sup2;), denoted C, and u<sub>g</sub> = 0 gives a great circle arc, denoted G. On this page, L and R denote turns to the left and right as seen from outside the sphere. The set of candidate types for a shortest path depends on r. Subpaths of the listed types are also candidates.</p>
+  <ul>
+    <li>r &le; 1/2: CGC and CCC (Darbha et al.)</li>
+    <li>1/2 &lt; r &le; 1/&radic;2: CGC, CCC, and CCCC (Kumar et al.)</li>
+    <li>1/&radic;2 &lt; r &le; &radic;3/2: CGC, CCC, CCCC, and CCCCC (Kumar et al.)</li>
+  </ul>
+  <p>In CCCC and CCCCC paths, the middle arcs have equal angles greater than &pi;. For r &gt; 1/&radic;2, the candidates also include CC<sub>&pi;</sub>C, which is a CCC path with a middle angle of &pi;. Kumar et al. did not find an example in which a CCCCC path is shortest. A finite set of candidates for r &gt; &radic;3/2 is identified as an open problem in that paper, and the radius on this page is therefore limited to 0.86.</p>
+  <p>Each segment is a rotation of the frame about a fixed axis in the body frame: (&plusmn;&radic;(1 &minus; r&sup2;), 0, r) for a turn and (0, 0, 1) for a great circle arc. In this implementation, the arc angles of CGC and CCC paths are obtained in closed form from the product of the three rotation matrices. For CCCC and CCCCC paths, the common middle angle is the root of a scalar trigonometric equation that is solved numerically, after which the first and last angles follow in closed form. These computations were derived for this page from the model and the path types in the two papers.</p>
 
   <h2>3. Interactive visualization</h2>
-  <p>Drag the sphere to rotate the view. The sliders set the turn radius, the start heading, and the goal configuration. The start position is at zero latitude and longitude, and headings are measured counterclockwise from east. The shortest candidate is drawn thick, and parts on the far side of the sphere are faint.</p>
+  <p>Drag the sphere to rotate the view. The sliders set the turn radius, the start heading, and the goal configuration. The start position is at zero latitude and longitude, and headings are measured counterclockwise from east. The selected candidate (by default, the shortest) is drawn thick with open circles at the switching points, and parts on the far side of the sphere are faint. Select Animate to move a vehicle along the selected path.</p>
 
   <div class="viz-wrap">
     <div class="viz-layout">
@@ -64,7 +71,7 @@
       <div class="controls">
         <div class="control">
           <label>Turn radius r <span class="val" id="radius-val">0.40</span></label>
-          <input type="range" id="radius" min="0.05" max="0.5" step="0.01" value="0.4">
+          <input type="range" id="radius" min="0.05" max="0.86" step="0.01" value="0.4">
         </div>
         <div class="control">
           <label>Start heading <span class="val" id="start-head-val">0 deg</span></label>
@@ -82,11 +89,22 @@
           <label>Goal heading <span class="val" id="goal-head-val">120 deg</span></label>
           <input type="range" id="goal-head" min="-180" max="180" step="1" value="120">
         </div>
+        <div class="control">
+          <label><input type="checkbox" id="show-all" checked> Show all candidates</label>
+        </div>
         <div class="readout">
-          <div id="solutions"></div>
-          <div id="detail" style="margin-top:6px;"></div>
+          <div>path word: <span class="word" id="word-out">&ndash;</span></div>
+          <div class="len">path length: <span id="len-out">&ndash;</span></div>
+          <div id="seg-out" style="margin-top:6px;color:var(--ink-faint);"></div>
+        </div>
+        <div class="control">
+          <label>Candidate paths (select one)</label>
+          <div id="cand-list" style="max-height:220px;overflow-y:auto;"></div>
         </div>
         <div class="btn-row">
+          <button class="btn" id="play-btn">Animate</button>
+          <button class="btn secondary" id="ex-cccc">CCCC example (r = 0.55)</button>
+          <button class="btn secondary" id="ex-pi">Middle arc near &pi; (r = 0.75)</button>
           <button class="btn secondary" id="reset-btn">Reset configuration</button>
         </div>
         <p class="hint">Lengths are in units of the sphere radius. The radius r is the radius of the small circle in three dimensions.</p>
@@ -94,20 +112,39 @@
     </div>
   </div>
 
-  <h2>References</h2>
+  <h3>References</h3>
   <ul class="refs">
-    <li><div class="cite">S. Darbha, A. Pavan, K. R. Rajagopal, S. Rathinam, D. W. Casbeer, and S. G. Manyam, &ldquo;Optimal geodesic curvature constrained Dubins&rsquo; paths on a sphere,&rdquo; <em>Journal of Optimization Theory and Applications</em>, vol. 197, no. 3, pp. 966&ndash;992, 2023. <a href="https://doi.org/10.1007/s10957-023-02206-3">doi:10.1007/s10957-023-02206-3</a></div>
+    <li><div class="cite">D. P. Kumar, S. Darbha, S. G. Manyam, and D. Casbeer, &ldquo;A new approach to motion planning in 3D for a Dubins vehicle: Special case on a sphere,&rdquo; preprint, 2025. <a href="https://arxiv.org/abs/2504.01215" target="_blank" rel="noopener">arXiv:2504.01215</a></div>
+    <div class="meta">Authors&rsquo; code: <a href="https://github.com/DeepakPrakashKumar/Motion-planning-on-sphere" target="_blank" rel="noopener">DeepakPrakashKumar/Motion-planning-on-sphere</a> (Python; no license file at the time of writing, and none of it is used here)</div></li>
+    <li><div class="cite">S. Darbha, A. Pavan, K. R. Rajagopal, S. Rathinam, D. W. Casbeer, and S. G. Manyam, &ldquo;Optimal geodesic curvature constrained Dubins&rsquo; paths on a sphere,&rdquo; <em>Journal of Optimization Theory and Applications</em>, vol. 197, no. 3, pp. 966&ndash;992, 2023. <a href="https://doi.org/10.1007/s10957-023-02206-3" target="_blank" rel="noopener">doi:10.1007/s10957-023-02206-3</a></div>
     <div class="meta"><a href="https://arxiv.org/abs/2203.16426" target="_blank" rel="noopener">Preprint (arXiv:2203.16426)</a>, which was the version used for this page</div></li>
-    <li><div class="cite">D. P. Kumar, S. Darbha, S. G. Manyam, and D. Casbeer, &ldquo;A new approach to motion planning in 3D for a Dubins vehicle: Special case on a sphere,&rdquo; preprint, 2025. <a href="https://arxiv.org/abs/2504.01215">arXiv:2504.01215</a></div>
-    <div class="meta"><a href="https://github.com/DeepakPrakashKumar/Motion-planning-on-sphere" target="_blank" rel="noopener">Authors&rsquo; Python code</a> (no license file at the time of writing; none of it is used here)</div></li>
   </ul>
 
-  <h2>4. Reference code</h2>
-  <p><strong>Code for the follow-up paper by Kumar et al.:</strong> <a href="https://github.com/DeepakPrakashKumar/Motion-planning-on-sphere">github.com/DeepakPrakashKumar/Motion-planning-on-sphere</a>. The Python file below was written for this site.</p>
+  <h2>4. Other work on Dubins paths on a sphere and other surfaces</h2>
+  <ul class="refs">
+    <li><div class="cite">F. Monroy-P&eacute;rez, &ldquo;Non-Euclidean Dubins&rsquo; problem,&rdquo; <em>Journal of Dynamical and Control Systems</em>, vol. 4, no. 2, pp. 249&ndash;272, 1998. <a href="https://doi.org/10.1023/a:1022842019374" target="_blank" rel="noopener">doi:10.1023/a:1022842019374</a></div>
+    <div class="meta">Includes the sphere with r = 1/&radic;2.</div></li>
+    <li><div class="cite">Y. Chitour and M. Sigalotti, &ldquo;Dubins&rsquo; problem on surfaces. I. Nonnegative curvature,&rdquo; <em>The Journal of Geometric Analysis</em>, vol. 15, no. 4, 2005. <a href="https://doi.org/10.1007/bf02922245" target="_blank" rel="noopener">doi:10.1007/bf02922245</a></div>
+    <div class="meta">Controllability on surfaces.</div></li>
+    <li><div class="cite">D. P. Kumar, S. Darbha, S. G. Manyam, D. Tran, and D. W. Casbeer, &ldquo;Optimal geodesic curvature constrained Dubins&rsquo; path on sphere with free terminal orientation.&rdquo; <a href="https://arxiv.org/abs/2409.10363" target="_blank" rel="noopener">arXiv:2409.10363</a></div>
+    <div class="meta">The final heading is free.</div></li>
+    <li><div class="cite">D. P. Kumar, S. Darbha, S. G. Manyam, and D. Casbeer, &ldquo;Generalization of optimal geodesic curvature constrained Dubins&rsquo; path on sphere with free terminal orientation.&rdquo; <a href="https://arxiv.org/abs/2409.09954" target="_blank" rel="noopener">arXiv:2409.09954</a></div>
+    <div class="meta">The final heading is free and r is at most &radic;3/2.</div></li>
+    <li><div class="cite">D. P. Kumar, S. Darbha, S. G. Manyam, D. W. Casbeer, and M. Pachter, &ldquo;Equivalence of Dubins path on sphere with geographic coordinates and moving frames.&rdquo; <a href="https://arxiv.org/abs/2408.07206" target="_blank" rel="noopener">arXiv:2408.07206</a></div>
+    <div class="meta">Relation between two models of the vehicle on a sphere.</div></li>
+    <li><div class="cite">L. Li, Q. Feng, Y. Liang, and K. Li, &ldquo;An analytic solution to the optimal spherical Dubins path problem with geodesic curvature constraints.&rdquo; <a href="https://arxiv.org/abs/2601.01174" target="_blank" rel="noopener">arXiv:2601.01174</a></div>
+    <div class="meta">Analytic construction of CGC and CCC paths for r &le; 1/2.</div></li>
+  </ul>
+
+  <h2>5. Reference code</h2>
+  <p><strong>Authors&rsquo; code (recommended):</strong> <a href="https://github.com/DeepakPrakashKumar/Motion-planning-on-sphere">github.com/DeepakPrakashKumar/Motion-planning-on-sphere</a> (Kumar et al.). The Python file below was written for this site.</p>
   <p>The Python implementation has no third-party dependencies. The following checks were performed:</p>
   <ul>
-    <li>Numerical integration of the equations of motion along the shortest candidate reached the goal configuration to within 1e-7 in 400 random cases with r &le; 1/2.</li>
-    <li>For r = 0.1, 0.25, 0.4, and 0.5, the shortest candidate was never longer than a random path of up to six segments to the same goal (20,000 cases for each radius).</li>
+    <li>In 4,000 random cases with r up to &radic;3/2, the shortest candidate reached the goal frame to within 1e-14.</li>
+    <li>For the two examples in Kumar et al. with r = 0.55 and r = 0.71, the computed lengths of the shortest and next shortest paths agree with the published values to within 0.0001.</li>
+    <li>For CCCC and CCCCC paths, 3,000 reference paths of each type were generated. In every case, the solver found a path of the same type to the same goal that was no longer than the reference path.</li>
+    <li>A separate numerical search minimized the length of paths with three to seven segments from 120 random starting guesses. The search was run for 100 random goals at each of eight radii from 0.3 to &radic;3/2. No path shorter than the shortest candidate (by more than 0.0001) was found, and the search reached the candidate length in 639 of the 800 cases. This test does not prove optimality.</li>
+    <li>In 20,000 random cases with r between 1/&radic;2 and &radic;3/2, a CCCC path was shortest in 707 cases, and a CCCCC path was never shortest.</li>
   </ul>
   <div class="btn-row">
     <a class="btn" href="code/dubins_sphere.py" download>&darr; dubins_sphere.py</a>
@@ -123,7 +160,7 @@
 <p style="text-align:center">AI disclosure: Claude Code was used to implement all aspects of this website.</p>
 </footer>
 
-<script src="js/dubins-sphere.js?v=20261225b"></script>
-<script src="js/dubins-sphere-app.js?v=20261225b"></script>
+<script src="js/dubins-sphere.js?v=20261225c"></script>
+<script src="js/dubins-sphere-app.js?v=20261225c"></script>
 </body>
 </html>
