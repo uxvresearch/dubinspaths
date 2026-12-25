@@ -39,35 +39,29 @@
   </div>
 </header>
 
-<div class="hero">
-  <h1>Shortest paths for vehicles with a minimum turn radius</h1>
-  <p class="lede">
-    A Dubins path is the shortest curve between two positions and headings
-    for a vehicle moving forward at constant speed with a bounded turning
-    radius (e.g., a car, an underwater vehicle, or a fixed-wing aircraft). This site presents the 2D theory, with a tutorial, an interactive visualization, and downloadable code. Pages on 3D extensions are planned.
-  </p>
-</div>
 
 <main>
 
-  <h2>Scope</h2>
-  <p>We focus on planners that adopt the following motion model and variants of it:</p>
-  <p class="mono" style="margin-left:2em">dx/dt = V cos &theta;<br>dy/dt = V sin &theta;<br>d&theta;/dt = u, &nbsp; |u| &le; u<sub>max</sub></p>
-  <p>where (x, y) is the position, &theta; is the heading, u is the turn rate, and V is the speed. In the Dubins car the speed is constant and positive, so that the minimum turning radius is V/u<sub>max</sub>. The variants change one or more of these assumptions (e.g., reverse motion, variable speed, wind or current, or motion in three dimensions).</p>
-
-
   <h2>Interactive visualization</h2>
-  <p>Select a planner and check the candidate solutions to be shown. The shortest is drawn with a thick line. Drag the start and goal markers to move them, and drag the gray handles to change the headings.</p>
+  <p>Select a 2D or 3D planner and check the candidate solutions to be shown. The best solution is drawn with a thick line. Drag the start and goal markers to move them, and drag the gray handles to change the headings. Drag elsewhere to rotate the view (scroll to zoom in the 3D planners).</p>
   <div class="viz-wrap">
     <div class="viz-layout">
       <canvas id="canvas"></canvas>
       <div class="controls">
         <div class="control"><label for="planner">Planner</label><select id="planner"></select></div>
-        <div class="control"><label>Turning radius <span class="val" id="radius-val"></span></label><input type="range" id="radius" min="0.3" max="3" step="0.01" value="1.2"></div>
+        <div class="control" id="radius-control"><label>Turning radius <span class="val" id="radius-val"></span></label><input type="range" id="radius" min="0.3" max="3" step="0.01" value="1.2"></div>
         <div id="wind-controls">
           <div class="control"><label>Wind speed / airspeed <span class="val" id="wind-speed-val"></span></label><input type="range" id="wind-speed" min="0" max="0.8" step="0.01" value="0.4"></div>
           <div class="control"><label>Wind direction <span class="val" id="wind-dir-val"></span></label><input type="range" id="wind-dir" min="-180" max="180" step="1" value="0"></div>
         </div>
+        <div id="alt-controls">
+          <div class="control"><label>Goal altitude <span class="val" id="goal-alt-val"></span></label><input type="range" id="goal-alt" min="-4" max="4" step="0.1" value="2"></div>
+          <div class="control"><label>Maximum pitch angle <span class="val" id="pitch-max-val"></span></label><input type="range" id="pitch-max" min="5" max="45" step="1" value="15"></div>
+        </div>
+        <div id="sphere-controls">
+          <div class="control"><label>Turn radius (unit sphere) <span class="val" id="sphere-radius-val"></span></label><input type="range" id="sphere-radius" min="0.1" max="0.5" step="0.01" value="0.4"></div>
+        </div>
+        <div class="btn-row"><button class="btn" id="view-top">Top view</button><button class="btn" id="view-3d">3D view</button></div>
         <div class="readout" id="solutions"></div>
         <div class="btn-row"><button class="btn" id="all-on">Show all</button><button class="btn" id="only-best">Shortest only</button></div>
       </div>
@@ -90,7 +84,7 @@
   <div class="hint" data-ref="multiradius" hidden>
     <strong>Reference</strong>
     <ul class="refs">
-    <li><div class="cite">[1] K. Ku&#269;erov&aacute;, P. V&aacute;&#328;a, and J. Faigl, &ldquo;On finding time-efficient trajectories for fixed-wing aircraft using Dubins paths with multiple radii,&rdquo; <em>Proceedings of the 35th Annual ACM Symposium on Applied Computing</em>, 2020, pp. 829&ndash;831. <a href="https://doi.org/10.1145/3341105.3374112">doi:10.1145/3341105.3374112</a></div>
+    <li><div class="cite">K. Ku&#269;erov&aacute;, P. V&aacute;&#328;a, and J. Faigl, &ldquo;On finding time-efficient trajectories for fixed-wing aircraft using Dubins paths with multiple radii,&rdquo; <em>Proceedings of the 35th Annual ACM Symposium on Applied Computing</em>, 2020, pp. 829&ndash;831. <a href="https://doi.org/10.1145/3341105.3374112">doi:10.1145/3341105.3374112</a></div>
     <div class="meta"><a href="https://comrob.fel.cvut.cz/papers/sac20dubins.pdf" target="_blank" rel="noopener">Authors&rsquo; PDF</a> &middot; <a href="https://github.com/comrob/AcceleratedDubins.jl" target="_blank" rel="noopener">Authors&rsquo; Julia code</a> (BSD-2-Clause license)</div></li>
   </ul>
   </div>
@@ -105,8 +99,52 @@
     <strong>Reference</strong>
     A. Wolek, D. Casbeer, I. E. Weintraub, and A. Von Moll, &ldquo;Maximum kinetic energy paths for a decaying-speed Dubins vehicle,&rdquo; AIAA SciTech Forum, 2025. <a href="https://doi.org/10.2514/6.2025-1351">doi:10.2514/6.2025-1351</a><br><strong>Code:</strong> <a href="code/decaying_speed.py">code/decaying_speed.py</a> (an independent Python implementation of the method in the paper)
   </div>
+  <div class="hint" data-ref="airplane-owen" hidden>
+    <strong>Reference</strong>
+    <ul class="refs">
+    <li><div class="cite">M. Owen, R. W. Beard, and T. W. McLain, &ldquo;Implementing Dubins airplane paths on fixed-wing UAVs,&rdquo; in <em>Handbook of Unmanned Aerial Vehicles</em>, Springer, Dordrecht, 2015, pp. 1677&ndash;1701. <a href="https://doi.org/10.1007/978-90-481-9707-1_120">doi:10.1007/978-90-481-9707-1_120</a> (<a href="https://scholarsarchive.byu.edu/context/facpub/article/2926/viewcontent/OwenBM14.pdf">free copy, BYU ScholarsArchive</a>)</div>
+    <div class="meta">Code: <a href="https://github.com/ompl/ompl/blob/main/src/ompl/base/spaces/src/OwenStateSpace.cpp">OMPL OwenStateSpace</a> (C++, BSD 3-Clause), <a href="https://github.com/unr-arl/DubinsAirplane">unr-arl/DubinsAirplane</a> (Python, no license file), <a href="https://github.com/DLR-FT/eduplane">DLR-FT/eduplane</a> (Python, Apache 2.0, extended method)</div></li>
+  </ul>
+  </div>
+  <div class="hint" data-ref="curvature-pitch" hidden>
+    <strong>Reference</strong>
+    <ul class="refs">
+    <li><div class="cite">P. V&aacute;&#328;a, A. Alves Neto, J. Faigl, and D. G. Macharet, &ldquo;Minimal 3D Dubins path with bounded curvature and pitch angle,&rdquo; in <em>IEEE International Conference on Robotics and Automation (ICRA)</em>, 2020, pp. 8497&ndash;8503. <a href="https://doi.org/10.1109/ICRA40945.2020.9197084">doi:10.1109/ICRA40945.2020.9197084</a></div>
+    <div class="meta">Code: <a href="https://github.com/comrob/Dubins3D.jl">comrob/Dubins3D.jl</a> (authors&rsquo; code, Julia, BSD 2-Clause), <a href="https://github.com/ompl/ompl/blob/main/src/ompl/base/spaces/src/VanaStateSpace.cpp">OMPL VanaStateSpace</a> (C++, BSD 3-Clause)</div></li>
+  </ul>
+  </div>
+  <div class="hint" data-ref="airplane-time" hidden>
+    <strong>Reference</strong>
+    <ul class="refs">
+    <li><div class="cite">H. Chitsaz and S. M. LaValle, &ldquo;Time-optimal paths for a Dubins airplane,&rdquo; 46th IEEE Conference on Decision and Control, 2007, pp. 2379&ndash;2384. <a href="https://doi.org/10.1109/cdc.2007.4434966">doi:10.1109/cdc.2007.4434966</a></div></li>
+  </ul>
+  </div>
+  <div class="hint" data-ref="sphere" hidden>
+    <strong>Reference</strong>
+    <ul class="refs">
+    <li><div class="cite">S. Darbha, A. Pavan, K. R. Rajagopal, S. Rathinam, D. W. Casbeer, and S. G. Manyam, &ldquo;Optimal geodesic curvature constrained Dubins&rsquo; paths on a sphere,&rdquo; <em>Journal of Optimization Theory and Applications</em>, vol. 197, no. 3, pp. 966&ndash;992, 2023. <a href="https://doi.org/10.1007/s10957-023-02206-3">doi:10.1007/s10957-023-02206-3</a></div>
+    <div class="meta"><a href="https://arxiv.org/abs/2203.16426" target="_blank" rel="noopener">Preprint (arXiv:2203.16426)</a>, which was the version used for this page</div></li>
+    <li><div class="cite">D. P. Kumar, S. Darbha, S. G. Manyam, and D. Casbeer, &ldquo;A new approach to motion planning in 3D for a Dubins vehicle: Special case on a sphere,&rdquo; preprint, 2025. <a href="https://arxiv.org/abs/2504.01215">arXiv:2504.01215</a></div>
+    <div class="meta"><a href="https://github.com/DeepakPrakashKumar/Motion-planning-on-sphere" target="_blank" rel="noopener">Authors&rsquo; Python code</a> (no license file at the time of writing; none of it is used here)</div></li>
+  </ul>
+  </div>
   <p class="hint" data-ref="dubins"><strong>Reference:</strong> L. E. Dubins, &ldquo;On curves of minimal length with a constraint on average curvature, and with prescribed initial and terminal positions and tangents,&rdquo; <em>American Journal of Mathematics</em>, 79(3), 497&ndash;516, 1957. <a href="https://doi.org/10.2307/2372560">doi:10.2307/2372560</a></p>
   <p class="hint" data-ref="wind" hidden><strong>Reference:</strong> T. G. McGee, S. Spry, and J. K. Hedrick, &ldquo;Optimal path planning in a constant wind with a bounded turning rate,&rdquo; AIAA Guidance, Navigation, and Control Conference, 2005. <a href="https://doi.org/10.2514/6.2005-6186">doi:10.2514/6.2005-6186</a><br>L. Techy and C. A. Woolsey, &ldquo;Minimum-time path planning for unmanned aerial vehicles in steady uniform winds,&rdquo; <em>Journal of Guidance, Control, and Dynamics</em>, 2009. <a href="https://doi.org/10.2514/1.44580">doi:10.2514/1.44580</a></p>
+
+<div class="hero">
+  <h1>Shortest paths for vehicles with a minimum turn radius</h1>
+  <p class="lede">
+    A Dubins path is the shortest curve between two positions and headings
+    for a vehicle moving forward at constant speed with a bounded turning
+    radius (e.g., a car, an underwater vehicle, or a fixed-wing aircraft). This site presents 2D and 3D planners, with interactive visualizations, downloadable code, and references.
+  </p>
+</div>
+
+
+  <h2>Scope</h2>
+  <p>We focus on planners that adopt the following motion model and variants of it:</p>
+  <p class="mono" style="margin-left:2em">dx/dt = V cos &theta;<br>dy/dt = V sin &theta;<br>d&theta;/dt = u, &nbsp; |u| &le; u<sub>max</sub></p>
+  <p>where (x, y) is the position, &theta; is the heading, u is the turn rate, and V is the speed. In the Dubins car the speed is constant and positive, so that the minimum turning radius is V/u<sub>max</sub>. The variants change one or more of these assumptions (e.g., reverse motion, variable speed, wind or current, or motion in three dimensions).</p>
 
 
   <h2>Planners</h2>
@@ -202,6 +240,11 @@
 <script src="js/multiradius.js"></script>
 <script src="js/variable-speed.js"></script>
 <script src="js/decaying-speed.js"></script>
+<script src="js/dubins-airplane.js"></script>
+<script src="js/dubins-3d-curvature.js"></script>
+<script src="js/chitsaz.js"></script>
+<script src="js/dubins-sphere.js"></script>
+<script src="js/home-3d.js"></script>
 <script src="js/home-viz.js"></script>
 </body>
 </html>

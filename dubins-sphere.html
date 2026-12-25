@@ -47,13 +47,13 @@
 <main>
 
   <h2>1. The model</h2>
-  <p>Consider a vehicle that moves at unit speed on the unit sphere. Let X be its position, T its unit tangent, and N = X &times; T. With arc length s as the independent variable, the equations of motion are [1]</p>
+  <p>Consider a vehicle that moves at unit speed on the unit sphere. Let X be its position, T its unit tangent, and N = X &times; T. With arc length s as the independent variable, the equations of motion are (Darbha et al.)</p>
   <p class="mono">dX/ds = T, &nbsp; dT/ds = &minus;X + u<sub>g</sub>N, &nbsp; dN/ds = &minus;u<sub>g</sub>T, &nbsp; |u<sub>g</sub>| &le; U<sub>max</sub></p>
   <p>where u<sub>g</sub> is the geodesic curvature, which is the control input. The problem is to find the shortest path between two configurations R = [X T N].</p>
 
   <h2>2. Path types</h2>
-  <p>A turn with |u<sub>g</sub>| = U<sub>max</sub> is an arc of a small circle of radius r = 1/&radic;(1 + U<sub>max</sub>&sup2;), denoted C, and u<sub>g</sub> = 0 gives a great circle arc, denoted G. For r &le; 1/2, a shortest path is of type CGC or CCC, or a subpath of one of these [1]. On this page, L and R denote turns to the left and right as seen from outside the sphere. Larger radii can require additional path types [2], which are not implemented here.</p>
-  <p>Each segment is a rotation of the frame about a fixed axis in the body frame: (&plusmn;&radic;(1 &minus; r&sup2;), 0, r) for a turn and (0, 0, 1) for a great circle arc. The arc angles of each word are obtained in closed form from the product of the three rotation matrices. These expressions were derived for this page, and the preprint of [1] does not give them.</p>
+  <p>A turn with |u<sub>g</sub>| = U<sub>max</sub> is an arc of a small circle of radius r = 1/&radic;(1 + U<sub>max</sub>&sup2;), denoted C, and u<sub>g</sub> = 0 gives a great circle arc, denoted G. For r &le; 1/2, a shortest path is of type CGC or CCC, or a subpath of one of these (Darbha et al.). On this page, L and R denote turns to the left and right as seen from outside the sphere. Larger radii can require additional path types (Kumar et al.), which are not implemented here.</p>
+  <p>Each segment is a rotation of the frame about a fixed axis in the body frame: (&plusmn;&radic;(1 &minus; r&sup2;), 0, r) for a turn and (0, 0, 1) for a great circle arc. The arc angles of each word are obtained in closed form from the product of the three rotation matrices. These expressions were derived for this page, and the preprint by Darbha et al. does not give them.</p>
 
   <h2>3. Interactive visualization</h2>
   <p>Drag the sphere to rotate the view. The sliders set the turn radius, the start heading, and the goal configuration. The start position is at zero latitude and longitude, and headings are measured counterclockwise from east. The shortest candidate is drawn thick, and parts on the far side of the sphere are faint.</p>
@@ -96,9 +96,9 @@
 
   <h2>References</h2>
   <ul class="refs">
-    <li><div class="cite">[1] S. Darbha, A. Pavan, K. R. Rajagopal, S. Rathinam, D. W. Casbeer, and S. G. Manyam, &ldquo;Optimal geodesic curvature constrained Dubins&rsquo; paths on a sphere,&rdquo; <em>Journal of Optimization Theory and Applications</em>, vol. 197, no. 3, pp. 966&ndash;992, 2023. <a href="https://doi.org/10.1007/s10957-023-02206-3">doi:10.1007/s10957-023-02206-3</a></div>
+    <li><div class="cite">S. Darbha, A. Pavan, K. R. Rajagopal, S. Rathinam, D. W. Casbeer, and S. G. Manyam, &ldquo;Optimal geodesic curvature constrained Dubins&rsquo; paths on a sphere,&rdquo; <em>Journal of Optimization Theory and Applications</em>, vol. 197, no. 3, pp. 966&ndash;992, 2023. <a href="https://doi.org/10.1007/s10957-023-02206-3">doi:10.1007/s10957-023-02206-3</a></div>
     <div class="meta"><a href="https://arxiv.org/abs/2203.16426" target="_blank" rel="noopener">Preprint (arXiv:2203.16426)</a>, which was the version used for this page</div></li>
-    <li><div class="cite">[2] D. P. Kumar, S. Darbha, S. G. Manyam, and D. Casbeer, &ldquo;A new approach to motion planning in 3D for a Dubins vehicle: Special case on a sphere,&rdquo; preprint, 2025. <a href="https://arxiv.org/abs/2504.01215">arXiv:2504.01215</a></div>
+    <li><div class="cite">D. P. Kumar, S. Darbha, S. G. Manyam, and D. Casbeer, &ldquo;A new approach to motion planning in 3D for a Dubins vehicle: Special case on a sphere,&rdquo; preprint, 2025. <a href="https://arxiv.org/abs/2504.01215">arXiv:2504.01215</a></div>
     <div class="meta"><a href="https://github.com/DeepakPrakashKumar/Motion-planning-on-sphere" target="_blank" rel="noopener">Authors&rsquo; Python code</a> (no license file at the time of writing; none of it is used here)</div></li>
   </ul>
 

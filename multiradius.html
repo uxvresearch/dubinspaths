@@ -54,7 +54,7 @@
   <p>where g is the gravitational acceleration v<sub>max</sub> is the maximum speed, and the forward acceleration is also bounded. Intuitively, a wider turn is longer but can be flown faster.</p>
 
   <h2>2. Method</h2>
-  <p>The method assigns an independent radius to each of the two turns of a CSC path (LSL, RSR, LSR, or RSL), and the path with the smallest travel time is selected [1]. CCC paths, which may occur only if the two configurations are very close, are not considered in [1]. The radii are chosen from a discrete set or by numerical optimization, and the result is a heuristic solution of the time-optimal problem.</p>
+  <p>The method assigns an independent radius to each of the two turns of a CSC path (LSL, RSR, LSR, or RSL), and the path with the smallest travel time is selected (Ku&#269;erov&aacute; et al.). CCC paths, which may occur only if the two configurations are very close, are not considered by Ku&#269;erov&aacute; et al.. The radii are chosen from a discrete set or by numerical optimization, and the result is a heuristic solution of the time-optimal problem.</p>
   <p>Here, the radii are taken from n equally spaced values between R<sub>min</sub> and R<sub>max</sub>. Each turn is flown at constant speed, and the straight segment accelerates and then decelerates. If the straight segment is too short for the speed change between the two turns, then the faster turn is flown at a reduced speed. This rule and the closed-form segment geometry were derived for this page and may differ from the authors&rsquo; code.</p>
 
   <h2>3. Interactive visualization</h2>
@@ -97,12 +97,12 @@
 
   <h2>Reference</h2>
   <ul class="refs">
-    <li><div class="cite">[1] K. Ku&#269;erov&aacute;, P. V&aacute;&#328;a, and J. Faigl, &ldquo;On finding time-efficient trajectories for fixed-wing aircraft using Dubins paths with multiple radii,&rdquo; <em>Proceedings of the 35th Annual ACM Symposium on Applied Computing</em>, 2020, pp. 829&ndash;831. <a href="https://doi.org/10.1145/3341105.3374112">doi:10.1145/3341105.3374112</a></div>
+    <li><div class="cite">K. Ku&#269;erov&aacute;, P. V&aacute;&#328;a, and J. Faigl, &ldquo;On finding time-efficient trajectories for fixed-wing aircraft using Dubins paths with multiple radii,&rdquo; <em>Proceedings of the 35th Annual ACM Symposium on Applied Computing</em>, 2020, pp. 829&ndash;831. <a href="https://doi.org/10.1145/3341105.3374112">doi:10.1145/3341105.3374112</a></div>
     <div class="meta"><a href="https://comrob.fel.cvut.cz/papers/sac20dubins.pdf" target="_blank" rel="noopener">Authors&rsquo; PDF</a> &middot; <a href="https://github.com/comrob/AcceleratedDubins.jl" target="_blank" rel="noopener">Authors&rsquo; Julia code</a> (BSD-2-Clause license)</div></li>
   </ul>
 
   <h2>4. Parameters</h2>
-  <p>The maximum bank angle (60 degrees), the maximum speed (67 m/s), and the two radius limits are from [1]. The default acceleration (2.6 m/s&sup2;) and deceleration (4 m/s&sup2;) are from the examples in the authors&rsquo; repository. Note that [1] also lists a minimum speed of 30 m/s, but the bank-angle limit above gives a radius of 53.0 m at that speed (the speed at 65.7 m is 33.4 m/s).</p>
+  <p>The maximum bank angle (60 degrees), the maximum speed (67 m/s), and the two radius limits are from Ku&#269;erov&aacute; et al.. The default acceleration (2.6 m/s&sup2;) and deceleration (4 m/s&sup2;) are from the examples in the authors&rsquo; repository. Note that Ku&#269;erov&aacute; et al. also list a minimum speed of 30 m/s, but the bank-angle limit above gives a radius of 53.0 m at that speed (the speed at 65.7 m is 33.4 m/s).</p>
 
   <h2>5. Reference code</h2>
   <p>The Python implementation is independent of the authors&rsquo; code and has no third-party dependencies. The following checks were performed:</p>
@@ -111,7 +111,7 @@
     <li>Travel times matched numerical quadrature of the speed profile to within 1e-8 s in 60 random cases.</li>
     <li>In 500 random cases with endpoint separations of 1 to 6 minimum radii and n = 10, the travel time of the minimum-radius path divided by that of the multi-radius path had a mean of 1.07 and a maximum of 1.88.</li>
   </ul>
-  <p>These ratios depend on the speed-profile rule and the sampling of the random cases, and they should not be compared directly with the results in [1].</p>
+  <p>These ratios depend on the speed-profile rule and the sampling of the random cases, and they should not be compared directly with the results of Ku&#269;erov&aacute; et al..</p>
   <div class="btn-row">
     <a class="btn" href="code/multiradius.py" download>&darr; multiradius.py</a>
   </div>
