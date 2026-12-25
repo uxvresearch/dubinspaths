@@ -16,9 +16,11 @@
     const group = document.createElement('optgroup');
     group.label = dim + 'D';
     Object.entries(window.Planners).filter(([, p]) => (p.dim || 2) === dim)
+      .sort(([, a], [, b]) => a.label.localeCompare(b.label))
       .forEach(([id, p]) => group.append(new Option(p.label, id)));
     sel.append(group);
   }
+  sel.value = 'dubins';
   const planner = () => window.Planners[sel.value];
   const viewKind = () => planner().sphere ? 'sphere' : planner().dim === 3 ? '3d' : '2d';
   function setCamera(kind) {
@@ -155,6 +157,9 @@
     $('wind-dir-val').textContent = $('wind-dir').value + ' deg';
     $('pitch-max-val').textContent = $('pitch-max').value + ' deg';
     document.querySelectorAll('[data-ref]').forEach(e => { e.hidden = e.dataset.ref !== sel.value; });
+    const info = window.PlannerInfo[sel.value];
+    $('info-how').textContent = info.how;
+    $('info-params').textContent = info.params;
 
     let failed = false;
     try {
