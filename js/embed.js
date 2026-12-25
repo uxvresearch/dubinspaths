@@ -1,5 +1,16 @@
 // With ?embed in the address, a planner page shows only its visualizer and the
 // text next to it, for use inside the tabs of the front page.
+// Planner pages keep their reachable set hidden. It is shown only with ?reach,
+// inside the Reachable sets page.
+(function () {
+  if (/[?&]reach\b/.test(location.search)) return;
+  const box = document.querySelector('main .reach-embed, main .reach-3d');
+  for (let e = box; e; e = e.previousElementSibling) {
+    e.style.display = 'none';
+    if (/^H[23]$/.test(e.tagName)) break;
+  }
+})();
+
 // With ?reach, the page shows only its reachable set, for use below the
 // visualizer of the front page.
 (function () {

@@ -55,7 +55,7 @@
       $('len-out').textContent = sol.cost.toFixed(2) + ' time units';
       $('seg-out').textContent = points
         ? targets.length + ' targets visited; no orbit is flown and the sensing limits are not enforced'
-        : sol.tour.length + (sol.tour.length === 1 ? ' orbit for ' : ' orbits for ') + targets.length + ' targets; r_max = ' + sol.limits.rmax.toFixed(2);
+        : sol.tour.length + (sol.tour.length === 1 ? ' orbit for ' : ' orbits for ') + targets.length + ' targets; \\(r_{\\max} = ' + sol.limits.rmax.toFixed(2) + '\\)';
     }
     $('compare-out').textContent = '';
     draw();

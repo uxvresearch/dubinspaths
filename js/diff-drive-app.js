@@ -29,7 +29,7 @@
   const handle = (c) => ({ x: c.x + 0.9 * Math.cos(c.th), y: c.y + 0.9 * Math.sin(c.th) });
   function dot(q) { const p = toScreen(q); ctx.fillStyle = '#999999'; ctx.beginPath(); ctx.arc(p.x, p.y, 6, 0, TAU); ctx.fill(); }
   const describe = ([kind, v]) => kind === 'T'
-    ? (v > 0 ? 'left ' : 'right ') + (Math.abs(v) * 180 / Math.PI).toFixed(0) + '\u00b0'
+    ? (v > 0 ? 'left ' : 'right ') + '\\(' + (Math.abs(v) * 180 / Math.PI).toFixed(0) + '^\\circ\\)'
     : (v > 0 ? 'forward ' : 'backward ') + Math.abs(v).toFixed(2);
 
   function render() {

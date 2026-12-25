@@ -1,16 +1,34 @@
-// Turns the form on submit.html into an email message. Nothing is sent or
-// stored by the website: the message opens in the visitor's email program.
+// Sends the form on submit.html by email through the FormSubmit service
+// (formsubmit.co). If the service cannot be reached or refuses the message,
+// a draft opens in the visitor's email program instead.
 (function () {
   const $ = id => document.getElementById(id);
   const TO = ['awolek', 'uxvresearch.com'].join('@');
-  const FIELDS = [['notes', 'Message'], ['contact', 'Contact information']];
-  const subject = () => 'Dubins Paths Encyclopedia comment: ' + $('notes').value.trim().split('\n')[0].slice(0, 80);
-  const body = () => FIELDS.map(([id, label]) => [label, $(id).value.trim()])
-    .filter(([, v]) => v).map(([label, v]) => label + ': ' + v).join('\n');
+  const say = text => { $('status').textContent = text; };
 
-  $('submit-form').addEventListener('submit', e => {
+  $('submit-form').addEventListener('submit', async e => {
     e.preventDefault();
-    location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subject()) + '&body=' + encodeURIComponent(body());
-    $('status').textContent = 'Your email program should now show a draft. Send it to complete the submission.';
+    const message = $('notes').value.trim(), contact = $('contact').value.trim();
+    if (!message) return;
+    const subject = 'Dubins Paths Encyclopedia comment: ' + message.split('\n')[0].slice(0, 80);
+    const button = e.target.querySelector('button');
+    button.disabled = true;
+    say('Sending...');
+    try {
+      const r = await fetch('https://formsubmit.co/ajax/' + TO, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ _subject: subject, Message: message, 'Contact information': contact })
+      });
+      const data = await r.json();
+      if (!r.ok || String(data.success) !== 'true') throw new Error(data.message);
+      e.target.reset();
+      say('Your message was sent.');
+    } catch (err) {
+      location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' +
+        encodeURIComponent(message + (contact ? '\n\nContact information: ' + contact : ''));
+      say('The message could not be sent from this page. Your email program should now show a draft to send.');
+    }
+    button.disabled = false;
   });
 })();

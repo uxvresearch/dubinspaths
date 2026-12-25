@@ -16,8 +16,8 @@
   const REASONS = {
     ccc: 'The shortest path consists of three turns.',
     turn: 'A turn of the shortest path is at least half a circle.',
-    straight: 'The straight segment is at least 4r long.',
-    circles: 'A pair of turning circles has centers at least 4r apart.',
+    straight: 'The straight segment is at least \\(4r\\) long.',
+    circles: 'A pair of turning circles has centers at least \\(4r\\) apart.',
     order: 'The limits of the missing interval overlap.',
   };
   let state, info, segs, short, half = 6, drag = null, excess = 3;
@@ -106,8 +106,8 @@
     $('radius-val').textContent = r.toFixed(2);
     $('length-val').textContent = L.toFixed(3);
     $('lm-out').textContent = info.lm.toFixed(3);
-    $('set-out').textContent = info.intervals.map(([lo, hi]) => (lo === hi ? '{' + lo.toFixed(3) + '}'
-      : '[' + lo.toFixed(3) + ', ' + (Number.isFinite(hi) ? hi.toFixed(3) + ']' : '\u221e)'))).join(' \u222a ');
+    $('set-out').textContent = '\\(' + info.intervals.map(([lo, hi]) => (lo === hi ? '\\{' + lo.toFixed(3) + '\\}'
+      : '[' + lo.toFixed(3) + ', ' + (Number.isFinite(hi) ? hi.toFixed(3) + ']' : '\\infty)'))).join(' \\cup ') + '\\)';
     $('why-out').textContent = REASONS[info.reason] || 'An interval of lengths is missing.';
     $('path-out').textContent = segs ? 'path of length ' + L.toFixed(3)
       : PrescribedLength.isAttainable(info, L) ? 'the construction failed for this length' : 'no path has this length';

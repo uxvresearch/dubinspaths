@@ -107,7 +107,8 @@ const ReachEmbed = (() => {
   }
 
   // ---------- models ----------
-  const P = (key, label, min, max, step, value) => ({ key, label, min, max, step, value });
+  // aria is the plain-text label, for labels that contain LaTeX
+  const P = (key, label, min, max, step, value, aria) => ({ key, label, min, max, step, value, aria });
   const RADIUS = P('r', 'Turning radius', 0.5, 2, 0.05, 1);
   const TIME = { label: 'Time', max: 8, value: 4, half: () => 8.6 };
 
@@ -146,7 +147,7 @@ const ReachEmbed = (() => {
     robust: {
       ...TIME, label: 'Planned path length',
       params: [P('r', 'Nominal turning radius', 0.3, 1.5, 0.05, 0.9), P('eps', 'Disturbance bound (airspeed is 1)', 0, 0.6, 0.01, 0.3)],
-      note: 'The set contains every position that has a path of at most the selected length with the enlarged radius r(1 + eps)^2. It is a set in path length, not in time, because the flight time depends on the unknown disturbance.',
+      note: 'The set contains every position that has a path of at most the selected length with the enlarged radius \\(r(1 + \\epsilon)^2\\). It is a set in path length, not in time, because the flight time depends on the unknown disturbance.',
       build: p => fromReachableSets({ type: 'dubins', r: p.r * (1 + p.eps) ** 2 }, 8.6),
     },
     weighted: {
@@ -163,7 +164,7 @@ const ReachEmbed = (() => {
       },
     },
     variable: {
-      ...TIME, params: [P('rho', 'Speed ratio vmin / vmax', 0.05, 0.95, 0.01, 0.3)],
+      ...TIME, params: [P('rho', 'Speed ratio \\(v_{\\min} / v_{\\max}\\)', 0.05, 0.95, 0.01, 0.3, 'Speed ratio vmin / vmax')],
       note: 'Maximum speed and the turning radius at that speed are one. The set is computed numerically from paths of up to three segments (turns at minimum or maximum speed and lines at maximum speed).',
       build: p => speedModel([1, p.rho], p.rho, 8, 8.6, 24),
     },
@@ -174,7 +175,7 @@ const ReachEmbed = (() => {
     },
     decaying: {
       label: 'Fraction of initial speed lost', max: 0.3, value: 0.15, half: null,
-      params: [P('k', 'Speed decay k', 0.01, 0.08, 0.001, 0.02), P('d', 'Turning decay d', 0, 0.15, 0.001, 0.06)],
+      params: [P('k', 'Speed decay \\(k\\)', 0.01, 0.08, 0.001, 0.02, 'Speed decay k'), P('d', 'Turning decay \\(d\\)', 0, 0.15, 0.001, 0.06, 'Turning decay d')],
       note: 'The initial speed and turning radius are one. The set contains every position reached before the selected fraction of speed is lost. It is computed numerically from paths of up to three arcs and lines.',
       build(p) {
         const C = 0.3, H = 1.05 * (1 - (1 - C) ** 2) / (2 * p.k), F = makeField(H);
@@ -187,7 +188,7 @@ const ReachEmbed = (() => {
       },
     },
     diff: {
-      ...TIME, half: () => 8.6, params: [P('b', 'Half width b', 0.2, 1.5, 0.05, 0.5)],
+      ...TIME, half: () => 8.6, params: [P('b', 'Half width \\(b\\)', 0.2, 1.5, 0.05, 0.5, 'Half width b')],
       note: 'The wheel speeds are at most one. The set is computed numerically by taking the minimum time over sampled final headings.',
       build(p) {
         const H = 8.6, F = makeField(H), d = 2 * H / N, M = 72;
@@ -281,7 +282,7 @@ const ReachEmbed = (() => {
     },
     multiradius: {
       label: 'Travel time (s)', max: 30, value: 15, half: null, unit: ' s',
-      params: [P('n', 'Number of radii', 2, 20, 1, 10), P('accel', 'Acceleration (m/s^2)', 0.5, 6, 0.1, 2.6), P('decel', 'Deceleration (m/s^2)', 0.5, 8, 0.1, 4)],
+      params: [P('n', 'Number of radii', 2, 20, 1, 10), P('accel', 'Acceleration (\\(\\text{m/s}^2\\))', 0.5, 6, 0.1, 2.6, 'Acceleration (m/s^2)'), P('decel', 'Deceleration (\\(\\text{m/s}^2\\))', 0.5, 8, 0.1, 4, 'Deceleration (m/s^2)')],
       note: 'The initial speed is that of the first turn. The set is computed numerically from the turn, straight, turn paths of this page, with the radius of each turn chosen separately.',
       build(p) {
         const par = { ...MultiRadius.PAPER, ...p }, radii = MultiRadius.radiiSet(par), C = 30;
@@ -346,9 +347,11 @@ const ReachEmbed = (() => {
     const wrap = el('div', { class: 'viz-wrap' }, root), layout = el('div', { class: 'viz-layout' }, wrap);
     const canvas = el('canvas', { class: 'reach-canvas', style: 'width:100%;height:auto' }, layout), side = el('div', { class: 'controls' }, layout);
     const slider = (label, s, onInput) => {
-      const box = el('div', { class: 'control' }, side), lab = el('label', {}, box, label + ' ');
+      const box = el('div', { class: 'control' }, side), lab = el('label', {}, box);
+      el('span', {}, lab, label);
+      lab.append(' ');
       const val = el('span', { class: 'val' }, lab, String(s.value));
-      const input = el('input', { type: 'range', min: s.min, max: s.max, step: s.step, 'aria-label': label }, box);
+      const input = el('input', { type: 'range', min: s.min, max: s.max, step: s.step, 'aria-label': s.aria || label }, box);
       input.value = s.value;
       input.addEventListener('input', () => { val.textContent = input.value; onInput(+input.value); });
       return { input, val };

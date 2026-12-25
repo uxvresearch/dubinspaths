@@ -24,16 +24,16 @@
     },
     'reeds-shepp': {
       how: 'The car may drive forward and in reverse. Candidate words with at most two reversals are computed from the Reeds–Shepp formulas and their symmetries, and are sorted by length.',
-      params: 'speed +1 or −1; turn radius set by the slider',
+      params: 'speed \\(+1\\) or \\(-1\\); turn radius set by the slider',
     },
     'robust-dubins': {
-      how: 'The path is planned with the enlarged turn radius r(1 + ε)², so that the turn-rate limit is not exceeded under a disturbance of speed at most ε. The disturbance direction is not used.',
-      params: 'airspeed 1; ε equals the wind speed slider',
+      how: 'The path is planned with the enlarged turn radius \\(r(1 + \\varepsilon)^2\\), so that the turn-rate limit is not exceeded under a disturbance of speed at most \\(\\varepsilon\\). The disturbance direction is not used.',
+      params: 'airspeed 1; \\(\\varepsilon\\) equals the wind speed slider',
     },
     multiradius: {
       how: 'Each of the two turns of a turn-straight-turn path is assigned one of several radii. A larger radius permits a higher speed, and the radius pair with the shortest travel time is selected for each word.',
       params: mr.n + ' radii from ' + mr.rMin + ' to ' + mr.rMax + ' m; maximum speed ' + mr.vMax + ' m/s; acceleration ' + mr.accel +
-        ' m/s²; braking ' + mr.decel + ' m/s²; bank angle ' + Math.round(mr.bank * 180 / Math.PI) + '°; the radius slider sets the drawing length of ' + mr.rMin + ' m',
+        ' \\(\\mathrm{m/s^2}\\); braking ' + mr.decel + ' \\(\\mathrm{m/s^2}\\); bank angle \\(' + Math.round(mr.bank * 180 / Math.PI) + '^\\circ\\); the radius slider sets the drawing length of ' + mr.rMin + ' m',
     },
     variable: {
       how: 'The speed varies between a minimum and a maximum, and the turn radius is smaller at the minimum speed. The candidate words of the time-optimal analysis are solved numerically and sorted by travel time.',
@@ -41,8 +41,8 @@
     },
     decaying: {
       how: 'The speed decreases along the path, faster while turning than while flying straight. Turn-straight-turn and turn-turn-turn words are solved for the goal and sorted by the speed remaining at arrival.',
-      params: 'normalized units with initial speed 1 and maximum turn rate 1; k = ' + ds.k + '; δ = ' + ds.d +
-        ' (speed decreases at the rate k + δ on a turn and k on a straight segment); each turn at most 4π',
+      params: 'normalized units with initial speed 1 and maximum turn rate 1; \\(k = ' + ds.k + '\\); \\(\\delta = ' + ds.d + '\\)' +
+        ' (speed decreases at the rate \\(k + \\delta\\) on a turn and \\(k\\) on a straight segment); each turn at most \\(4\\pi\\)',
     },
     'airplane-owen': {
       how: 'A planar Dubins path is flown with a constant climb angle. If the altitude change is too large for the pitch limit, the path is lengthened with an added arc or with full turns of a helix.',

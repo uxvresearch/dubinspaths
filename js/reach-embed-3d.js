@@ -201,15 +201,16 @@ const ReachEmbed3D = (() => {
 
   function mount(box) {
     const model = box.dataset.model, sphere = model === 'sphere', glide = model === 'gliding';
-    const what = glide ? 'Altitude lost' : sphere ? 'Path length T'
-      : model === 'chitsaz' ? 'Travel time T (times V)' : 'Path length T';
+    const name = glide ? 'Altitude lost' : sphere ? 'Path length T'
+      : model === 'chitsaz' ? 'Travel time T (times V)' : 'Path length T';   // plain text, for aria-label
+    const what = name.replace(/\b[TV]\b/g, '\\($&\\)');
     box.innerHTML = `<div class="viz-wrap"><div class="viz-layout">
       <div style="min-width:0"><canvas style="width:100%; aspect-ratio:1; touch-action:none;" aria-label="Reachable set"></canvas></div>
       <div class="controls">
         ${sphere ? '' : `<div class="btn-row"><button class="btn secondary" data-v="3d">3D</button>
           <button class="btn secondary" data-v="slice">Altitude slice</button></div>`}
         <div class="control"><label><span>${what}</span> <span class="val" data-o="t"></span></label>
-          <input type="range" data-i="t" min="0.02" max="1" step="0.01" value="0.5" aria-label="${what}"></div>
+          <input type="range" data-i="t" min="0.02" max="1" step="0.01" value="0.5" aria-label="${name}"></div>
         ${sphere || glide ? '' : `<div class="control"><label><span>Slice altitude</span> <span class="val" data-o="z"></span></label>
           <input type="range" data-i="z" min="-1" max="1" step="0.05" value="0" aria-label="Slice altitude"></div>`}
         <div class="btn-row"><button class="btn" data-play>Play</button></div>
@@ -289,7 +290,7 @@ const ReachEmbed3D = (() => {
         ctx.fillText('start', s[0] + 6, s[1] + 16);
       }
       q('[data-o=t]').textContent = t.toFixed(2);
-      q('[data-o=msg]').textContent = 'Turn radius r = ' + PARAMS.sphere().r.toFixed(2) + '. Reached: ' +
+      q('[data-o=msg]').textContent = 'Turn radius \\(r = ' + PARAMS.sphere().r.toFixed(2) + '\\). Reached: ' +
         (100 * reached / total).toFixed(0) + '% of the sphere. Darker points are reached sooner. Drag to rotate.';
     }
 

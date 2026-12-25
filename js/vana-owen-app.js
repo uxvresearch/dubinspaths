@@ -65,8 +65,8 @@
     }
     $('type-out').textContent = NAMES[main.category];
     $('len-out').textContent = 'length: ' + main.length.toFixed(3);
-    let text = 'R_h = ' + main.R.toFixed(3) + ', R_v = ' + main.rv.toFixed(3);
-    if (main.phi) text += ', phi = ' + (main.phi / DEG).toFixed(1) + ' deg';
+    let text = '\\(R_h = ' + main.R.toFixed(3) + '\\), \\(R_v = ' + main.rv.toFixed(3) + '\\)';
+    if (main.phi) text += ', \\(\\phi = ' + (main.phi / DEG).toFixed(1) + '^\\circ\\)';
     if (main.turns) text += ', full turns = ' + main.turns;
     $('rad-out').textContent = text;
   }

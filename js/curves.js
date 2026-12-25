@@ -41,16 +41,16 @@
   };
 
   const CURVES = [
-    { name: 'Circles and straight lines', eq: 'curvature κ = ±1/r or κ = 0', pts: planar(),
-      notes: ['Dubins showed that the shortest forward path with bounded curvature consists of circular arcs of the minimum radius r and straight segments.'] },
-    { name: 'Trochoid', eq: 'x = w t + r sin t,  y = r (1 − cos t)', roll: 1,
+    { name: 'Circles and straight lines', eq: 'curvature \\(\\kappa = \\pm 1/r\\) or \\(\\kappa = 0\\)', pts: planar(),
+      notes: ['Dubins showed that the shortest forward path with bounded curvature consists of circular arcs of the minimum radius \\(r\\) and straight segments.'] },
+    { name: 'Trochoid', eq: '\\(x = w t + r \\sin t, \\quad y = r (1 - \\cos t)\\)', roll: 1,
       pts: sample(u => { const t = u * 3 * TAU; return [0.45 * t + Math.sin(t), 1 - Math.cos(t), 0.45 * t, 1]; }),
       notes: ['In a steady, uniform wind, a turn at constant rate is a trochoid in the ground frame.', 'Techy and Woolsey used this property to compute minimum-time paths. McGee, Spry, and Hedrick treated the same problem as interception of a moving target in the air frame.'] },
-    { name: 'Euler spiral (clothoid)', eq: 'κ(s) = c s', pts: euler(),
+    { name: 'Euler spiral (clothoid)', eq: '\\(\\kappa(s) = c\\,s\\)', pts: euler(),
       notes: ['The curvature of a Dubins path jumps between segments, which a vehicle with a finite steering rate cannot follow exactly.', 'Fraichard and Scheuer inserted clothoid arcs to make the curvature continuous. Bertolazzi and Frego computed a single clothoid that joins two positions and headings.'] },
-    { name: 'Fermat spiral', eq: 'ρ = ±a √θ', pts: sample(u => { const v = 2 * u - 1, t = Math.abs(v) * 3 * Math.PI, p = Math.sign(v) * Math.sqrt(t); return [p * Math.cos(t), p * Math.sin(t)]; }),
+    { name: 'Fermat spiral', eq: '\\(\\rho = \\pm a \\sqrt{\\theta}\\)', pts: sample(u => { const v = 2 * u - 1, t = Math.abs(v) * 3 * Math.PI, p = Math.sign(v) * Math.sqrt(t); return [p * Math.cos(t), p * Math.sin(t)]; }),
       notes: ['The curvature of the spiral is zero at the origin, so it joins a straight segment without a jump.', 'Lekkas et al. used Fermat spirals to make paths curvature continuous.'] },
-    { name: 'Helix', eq: 'x = r cos t,  y = r sin t,  z = c t', pts: sample(u => { const t = u * 4 * TAU; return [Math.cos(t), 0.3 * Math.sin(t) + 0.11 * t]; }),
+    { name: 'Helix', eq: '\\(x = r \\cos t, \\quad y = r \\sin t, \\quad z = c\\,t\\)', pts: sample(u => { const t = u * 4 * TAU; return [Math.cos(t), 0.3 * Math.sin(t) + 0.11 * t]; }),
       notes: ['In three dimensions, full turns of a helix add the path length needed to gain or lose altitude.', 'Examples are the Dubins airplane paths of Owen, Beard, and McLain and of Chitsaz and LaValle.'] },
     { name: 'Circles on a sphere', eq: 'small circles and great circles', pts: spherical(), sphere: true,
       notes: ['On a sphere, the turns are arcs of small circles and the straight segments are arcs of great circles (Darbha et al.).'] },

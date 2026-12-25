@@ -5,17 +5,18 @@
   // tabs also list the planners of the front-page canvas, read from Planners.
   const FAMILIES = [
     { id: '2d', label: '2D', dim: 2, pages: [['clothoid.html', 'Continuous curvature (clothoids)'], ['weighted-dubins.html', 'Weighted turns'], ['diff-drive.html', 'Differential drive']] },
-    { id: '3d', label: '3D', dim: 3, pages: [['vana-owen.html', '3D Dubins, underwater (Moll, Vana–Owen)']] },
+    { id: '3d', label: '3D', dim: 3, pages: [['pitch-yaw-dubins.html', '3D Dubins with pitch and yaw rate limits'], ['vana-owen.html', '3D Dubins, underwater (Moll, Vana–Owen)']] },
     { id: 'gliding', label: 'Gliding', pages: [['gliding-dubins.html', 'Gliding Dubins paths, with asymmetric turns']] },
     { id: 'waypoints', label: 'Circles and waypoints', pages: [
       ['free-heading.html', 'Free final heading'],
       ['dubins-interval.html', 'Heading intervals'],
-      ['path-to-circle.html', 'Path to a circle'],
+      ['arc-to-arc.html', 'Arc-to-arc shortest path'], ['point-sequence.html', 'Path through a sequence of points'], ['path-to-circle.html', 'Path to a circle'],
       ['path-to-line.html', 'Path to a line'],
-      ['moving-point.html', 'Rendezvous with a moving point'], ['prescribed-length.html', 'Prescribed length'],
+      ['polygon-exit.html', 'Leaving a polygon'],
+      ['moving-point.html', 'Rendezvous with a moving point'], ['racetrack-rendezvous.html', 'Rendezvous on a racetrack path'], ['range-fov.html', 'Range and field of view at the goal'], ['prescribed-length.html', 'Prescribed length'],
       ['three-point.html', 'Through three points'],
     ] },
-    { id: 'obstacles', label: 'Obstacles', pages: [['obstacles.html', 'Dubins among obstacles'], ['tangent-graph.html', 'Tangent graph'], ['state-lattice.html', 'State lattice']] },
+    { id: 'obstacles', label: 'Obstacles', pages: [['obstacles.html', 'Dubins among obstacles'], ['rrtx.html', 'RRTX replanning'], ['tangent-graph.html', 'Tangent graph'], ['state-lattice.html', 'State lattice']] },
     { id: 'tours', label: 'Dubins TSP', pages: [
       ['dubins-tsp.html', 'Dubins TSP'], ['multi-tsp.html', 'Multi-vehicle TSP'],
       ['dtspn.html', 'Dubins TSP with neighborhoods'],
@@ -25,6 +26,7 @@
     { id: 'team', label: 'Multiple vehicles', pages: [['cooperative-timing.html', 'Cooperative timing']] },
   ];
   FAMILIES.sort((a, b) => a.label.localeCompare(b.label));
+  FAMILIES.forEach(f => f.pages.sort((a, b) => a[1].localeCompare(b[1])));
   const $ = id => document.getElementById(id);
   const bar = $('tabs'), canvasPanel = $('panel-p2p'), other = $('panel-other'), select = $('family-planner');
   const frame = $('family-frame'), link = $('family-link'), planner = $('planner');
@@ -62,11 +64,6 @@
     read.href = isPage ? select.value : PAGES[select.value] + '.html';
     canvasPanel.hidden = isPage;
     other.hidden = !isPage;
-    reach.hidden = isPage;
-    if (!isPage) {
-      reachFrame.title = 'Reachable set of ' + title.textContent;
-      reachFrame.src = PAGES[select.value] + '.html?reach';
-    }
     if (isPage) {
       link.href = select.value;
       frame.title = select.options[select.selectedIndex].text;
@@ -78,14 +75,6 @@
     }
   }
   select.addEventListener('change', load);
-
-  // Reachable set of the selected planner, below its reference.
-  const reach = document.createElement('div'), reachTitle = document.createElement('h3'), reachFrame = document.createElement('iframe');
-  reachTitle.textContent = 'Reachable set';
-  reachFrame.scrolling = 'no';
-  reachFrame.style.cssText = 'display:block;width:100%;height:620px;border:0';
-  reach.append(reachTitle, reachFrame);
-  [...document.querySelectorAll('[data-ref]')].pop().after(reach);
 
   function show(family) {
     bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.id === family.id));

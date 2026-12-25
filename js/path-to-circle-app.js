@@ -9,7 +9,7 @@
   const width = () => canvas.getBoundingClientRect().width;
   const k = () => width() / (2 * HALF);
   const toScreen = (p) => ({ x: width() / 2 + p.x * k(), y: width() / 2 - p.y * k() });
-  const deg = (a) => (a * 180 / Math.PI).toFixed(1) + '\u00B0';
+  const deg = (a) => '\\(' + (a * 180 / Math.PI).toFixed(1) + '^\\circ\\)';
 
   function line(pts, color, lw, alpha) {
     ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.globalAlpha = alpha; ctx.lineCap = 'round';
@@ -109,7 +109,7 @@
       const c = den ? turn * state.r / den : Infinity;
       if (sel.tpq[1] < 1e-3) note = 'The straight segment has zero length.';
       else if (Math.min(sel.tpq[2], TAU - sel.tpq[2]) < 1e-3) note = 'The final arc has zero length.';
-      else note = 'cos(final arc) = ' + Math.cos(sel.tpq[2]).toFixed(3) + ', predicted ' + c.toFixed(3);
+      else note = '\\(\\cos(\\text{final arc}) = ' + Math.cos(sel.tpq[2]).toFixed(3) + '\\), predicted \\(' + c.toFixed(3) + '\\)';
     }
     $('cond-out').textContent = note;
     plot(curves, sel ? { a: sel.angle, v: sel.length } : null, 'angle on circle');

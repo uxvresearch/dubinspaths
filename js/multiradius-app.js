@@ -36,8 +36,8 @@
     const options = { n: parseInt($('count').value, 10), accel: parseFloat($('accel').value), decel: parseFloat($('decel').value) };
     $('radius-val').textContent = r.toFixed(2);
     $('count-val').textContent = options.n;
-    $('accel-val').textContent = options.accel.toFixed(1) + ' m/s²';
-    $('decel-val').textContent = options.decel.toFixed(1) + ' m/s²';
+    $('accel-val').textContent = '\\(' + options.accel.toFixed(1) + '\\ \\text{m/s}^2\\)';
+    $('decel-val').textContent = '\\(' + options.decel.toFixed(1) + '\\ \\text{m/s}^2\\)';
 
     ctx.clearRect(0, 0, size, size);
     ctx.strokeStyle = '#e3e3e3'; ctx.lineWidth = 1;

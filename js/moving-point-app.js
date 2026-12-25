@@ -48,7 +48,7 @@
     }
     mark(state.start, '#0b5394', 'start');
     mark(handle(), '#7a9cc0');
-    $('word-out').textContent = sol ? sol.word : 'none found before t = 60';
+    $('word-out').textContent = sol ? sol.word : 'none found before \\(t = 60\\)';
     $('len-out').textContent = sol ? sol.t.toFixed(3) : '--';
   }
 

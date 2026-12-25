@@ -5,6 +5,7 @@
   // [page, method, authors and year of the reference on that page]
   const FAMILIES = [
     ['3D and sphere', [
+      ['pitch-yaw-dubins', '3D path with pitch and yaw rate limits', 'Kumar et al., 2026'],
       ['dubins-airplane', 'Dubins airplane with climb limit', 'Owen, Beard, and McLain, 2015'],
       ['dubins-3d-curvature', '3D path with curvature and pitch limits', 'Váňa et al., 2020'],
       ['chitsaz', 'Time-optimal Dubins airplane', 'Chitsaz and LaValle, 2007'],
@@ -28,7 +29,12 @@
       ['three-point', 'Through three points', 'Chen and Shima, 2019'],
       ['path-to-circle', 'Shortest path to a circle', 'Manyam et al., 2019'],
       ['path-to-line', 'Shortest path to a line', 'Hota and Ghose, 2009'],
-      ['moving-point', 'Rendezvous with a moving point', 'Manyam et al., 2019']]],
+      ['polygon-exit', 'Minimum time to leave a polygon', 'Weintraub et al., 2025'],
+      ['arc-to-arc', 'Shortest path from arc to arc', 'Manyam and Casbeer, 2023'],
+      ['point-sequence', 'Path through a sequence of points', 'Manyam et al., 2017'],
+      ['moving-point', 'Rendezvous with a moving point', 'Manyam et al., 2019'],
+      ['racetrack-rendezvous', 'Rendezvous on a racetrack path', 'Manyam and Casbeer, 2020'],
+      ['range-fov', 'Range and field of view at the goal', 'Manyam et al., 2025']]],
     ['Tours', [
       ['dubins-tsp', 'Dubins traveling salesman problem', 'Le Ny et al., 2012'],
       ['multi-tsp', 'Multi-vehicle Dubins TSP', 'Nayak and Rathinam, 2023'],
@@ -42,6 +48,7 @@
       ['dubins-wind', 'Minimum time in uniform wind', 'Techy and Woolsey, 2009'],
       ['robust-dubins', 'Feasible paths under disturbances', 'Wolek and Woolsey, 2015'],
       ['obstacles', 'Sampling-based planning (RRT*)', 'Karaman and Frazzoli, 2011'],
+      ['rrtx', 'Anytime replanning (RRTX)', 'Otte and Frazzoli, 2016'],
       ['tangent-graph', 'Tangent graph among obstacles', 'Boissonnat and Lazard, 1996'],
       ['state-lattice', 'State lattice search', 'Pivtoraiko et al., 2009']]],
   ];

@@ -38,7 +38,7 @@
   const handle = (c) => ({ x: c.x + 0.9 * Math.cos(c.th), y: c.y + 0.9 * Math.sin(c.th) });
   function dot(q) { const p = toScreen(q); ctx.fillStyle = '#999999'; ctx.beginPath(); ctx.arc(p.x, p.y, 6, 0, TAU); ctx.fill(); }
   const describe = (segs) => segs.map(([kind, v]) =>
-    kind + ' ' + (kind === 'S' ? v.toFixed(2) : (v * 180 / Math.PI).toFixed(1) + '\u00b0')).join(', ');
+    kind + ' ' + (kind === 'S' ? v.toFixed(2) : '\\(' + (v * 180 / Math.PI).toFixed(1) + '^\\circ\\)')).join(', ');
 
   function render() {
     ctx.clearRect(0, 0, width(), width());

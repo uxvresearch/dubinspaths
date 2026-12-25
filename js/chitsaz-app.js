@@ -163,8 +163,8 @@
     $('h-out').textContent = res.h.toFixed(3);
     $('uz-out').textContent = (res.length ? res.h / res.length : 0).toFixed(3);
     $('status-out').textContent = res.status === 'optimal'
-      ? 'Time-optimal (the length equals max(D, h)).'
-      : 'No path of length h was found. The path shown is feasible and longer than h. It is not shown to be optimal.';
+      ? 'Time-optimal (the length equals \\(\\max(D, h)\\)).'
+      : 'No path of length \\(h\\) was found. The path shown is feasible and longer than \\(h\\). It is not shown to be optimal.';
   }
 
   function solve() {

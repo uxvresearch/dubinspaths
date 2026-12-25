@@ -9,7 +9,7 @@
   const width = () => canvas.getBoundingClientRect().width;
   const k = () => width() / (2 * HALF);
   const toScreen = (p) => ({ x: width() / 2 + p.x * k(), y: width() / 2 - p.y * k() });
-  const deg = (a) => (a * 180 / Math.PI).toFixed(1) + '\u00B0';
+  const deg = (a) => '\\(' + (a * 180 / Math.PI).toFixed(1) + '^\\circ\\)';
 
   function line(pts, color, lw, alpha) {
     ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.globalAlpha = alpha; ctx.lineCap = 'round';
