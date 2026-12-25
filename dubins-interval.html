@@ -6,7 +6,7 @@
 <title>Dubins interval problem | Dubins Paths Encyclopedia</title>
 <meta name="description" content="Shortest curvature-bounded paths with start and goal headings restricted to intervals, with an interactive visualization, Python code, and references.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261225z">
+<link rel="stylesheet" href="css/style.css?v=20261225ze">
 </head>
 <body>
 
@@ -15,48 +15,11 @@
     <a class="brand" href="index.html"><span class="mark">&#9679;</span> Dubins Paths Encyclopedia</a>
     <nav>
       <a class="home" href="index.html">&#8962; Home</a>
-      <div class="menu"><button type="button">2D paths &#9662;</button><div class="drop">
-        <a href="dubins-2d.html">Dubins car</a>
-        <a href="dubins-wind.html">Convected Dubins (wind)</a>
-        <a href="reeds-shepp.html">Reeds–Shepp</a>
-        <a href="robust-dubins.html">Robust Dubins</a>
-        <a href="multiradius.html">Multi-radius</a>
-        <a href="variable-speed.html">Variable speed</a>
-        <a href="decaying-speed.html">Decaying speed</a>
-        <a href="clothoid.html">Continuous curvature</a>
-        <a href="asymmetric-dubins.html">Asymmetric turns</a>
-        <a href="multispeed.html">Multispeed</a>
-      </div></div>
-      <div class="menu"><button type="button">3D paths &#9662;</button><div class="drop">
-        <a href="dubins-airplane.html">Airplane (Owen, Beard, McLain)</a>
-        <a href="chitsaz.html">Airplane, time-optimal</a>
-        <a href="dubins-3d-curvature.html">Curvature and pitch (Váňa et al.)</a>
-        <a href="vana-owen.html">Underwater (Moll, Vana–Owen)</a>
-        <a href="dubins-sphere.html">On a sphere</a>
-        <a href="gliding-dubins.html">Gliding (engine out)</a>
-      </div></div>
-      <div class="menu"><button type="button" class="current">Waypoints &#9662;</button><div class="drop">
-        <a href="free-heading.html">Free final heading</a>
-        <a href="dubins-interval.html" class="current">Heading intervals</a>
-        <a href="path-to-circle.html">Path to a circle</a>
-        <a href="path-to-line.html">Path to a line</a>
-        <a href="moving-point.html">Moving-point rendezvous</a>
-        <a href="three-point.html">Through three points</a>
-      </div></div>
-      <div class="menu"><button type="button">Tours and obstacles &#9662;</button><div class="drop">
-        <a href="obstacles.html">Among obstacles</a>
-        <a href="dtspn.html">TSP with neighborhoods</a>
-        <a href="orienteering.html">Orienteering</a>
-        <a href="dubins-tsp.html">Dubins TSP</a>
-        <a href="orbiting-dtsp.html">Orbiting Dubins TSP</a>
-        <a href="cooperative-timing.html">Cooperative timing</a>
-      </div></div>
       <div class="menu"><button type="button">More &#9662;</button><div class="drop">
         <a href="about.html">About</a>
-        <a href="mindmap.html">Extensions map</a>
+        <a href="mindmap.html">All planners</a>
         <a href="timeline.html">Timeline</a>
         <a href="curves.html">Geometry of curves</a>
-        <a href="implementations.html">Implementations</a>
         <a href="submit.html">Submit a planner or comment</a>
       </div></div>
     </nav>
@@ -77,7 +40,7 @@
   <p>V&aacute;&#328;a and Faigl generalize the problem so that each position may also be chosen within a disk. In this page, both positions are fixed points, and only the headings are chosen. The solution gives a lower bound on the length of a leg of a tour in which the headings at the targets are not prescribed.</p>
 
   <h2>2. Method</h2>
-  <p>Necessary conditions for the interval problem (Manyam et al.) limit the candidates to a few forms, most of which place at least one heading at a bound of its interval. The candidates are computed in closed form as follows:</p>
+  <p>Necessary conditions for the interval problem (<a href="https://doi.org/10.1007/s10846-016-0459-4">Manyam et al.</a>) limit the candidates to a few forms, most of which place at least one heading at a bound of its interval. The candidates are computed in closed form as follows:</p>
   <ul>
     <li>the straight line, if its direction lies in both intervals;</li>
     <li>the six Dubins words between every pair of interval bounds;</li>
@@ -134,25 +97,12 @@
 
   <h2>4. Reference code</h2>
   <p><strong>Authors&rsquo; code (recommended):</strong> <a href="https://github.com/comrob/gdip">github.com/comrob/gdip</a> (C++, BSD-2-Clause), which also treats disk regions. Julia wrappers are at <a href="https://github.com/comrob/GeneralizedDubinsIntervalProblem.jl">GeneralizedDubinsIntervalProblem.jl</a> (BSD-2-Clause).</p>
-  <p>The Python file below was written for this site for fixed positions and was not compared with the authors&rsquo; library. It requires <code>dubins_2d.py</code> and <code>free_heading.py</code> in the same folder. In 3,150 random cases with &rho; = 1, the following checks were performed:</p>
-  <ul>
-    <li>Integration along every candidate path reached the goal position and heading to within 3e-14.</li>
-    <li>The result was compared with the shortest Dubins path over a grid of 241 by 241 headings in the two intervals (bounds included). No sampled path was shorter than the result by more than 2e-15. The best sample exceeded the result by a median of less than 2e-10 and at most 1.2e-4 length units.</li>
-  </ul>
+  <p>The Python file below was written for this site for fixed positions. It requires <code>dubins_2d.py</code> and <code>free_heading.py</code> in the same folder.</p>
   <div class="btn-row">
     <a class="btn" href="code/dubins_interval.py" download>&darr; dubins_interval.py</a>
     <a class="btn secondary" href="code/free_heading.py" download>&darr; free_heading.py</a>
     <a class="btn secondary" href="code/dubins_2d.py" download>&darr; dubins_2d.py</a>
   </div>
-
-  <h2>5. Related work</h2>
-  <ul class="refs">
-    <li><div class="cite">P. V&aacute;&#328;a and J. Faigl, &ldquo;Optimal solution of the generalized Dubins interval problem: finding the shortest curvature-constrained path through a set of regions,&rdquo; <em>Autonomous Robots</em>, vol. 44, no. 7, pp. 1359&ndash;1376, 2020. <a href="https://doi.org/10.1007/s10514-020-09932-x">doi:10.1007/s10514-020-09932-x</a></div>
-    <div class="meta">Extended journal version of the conference paper listed above.</div></li>
-    <li><div class="cite">S. G. Manyam, S. Rathinam, D. Casbeer, and E. Garcia, &ldquo;Tightly bounding the shortest Dubins paths through a sequence of points,&rdquo; <em>Journal of Intelligent &amp; Robotic Systems</em>, vol. 88, pp. 495&ndash;511, 2017. <a href="https://doi.org/10.1007/s10846-016-0459-4">doi:10.1007/s10846-016-0459-4</a></div></li>
-    <li><div class="cite">X.-N. Bui, P. Sou&egrave;res, J.-D. Boissonnat, and J.-P. Laumond, &ldquo;Shortest path synthesis for Dubins non-holonomic robot,&rdquo; <em>Proceedings of the IEEE International Conference on Robotics and Automation</em>, 1994, pp. 2&ndash;7. <a href="https://doi.org/10.1109/ROBOT.1994.351019">doi:10.1109/ROBOT.1994.351019</a> (<a href="https://inria.hal.science/inria-00074519/document">open-access research report</a>)</div>
-    <div class="meta">Synthesis for a free final heading.</div></li>
-  </ul>
 
 </main>
 

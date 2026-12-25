@@ -6,7 +6,7 @@
 <title>Continuous-curvature (clothoid) paths | Dubins Paths Encyclopedia</title>
 <meta name="description" content="Continuous-curvature paths with clothoid transitions and bounded curvature rate, with an interactive visualization, Python code, and references.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261225z">
+<link rel="stylesheet" href="css/style.css?v=20261225ze">
 </head>
 <body>
 
@@ -15,48 +15,11 @@
     <a class="brand" href="index.html"><span class="mark">&#9679;</span> Dubins Paths Encyclopedia</a>
     <nav>
       <a class="home" href="index.html">&#8962; Home</a>
-      <div class="menu"><button type="button" class="current">2D paths &#9662;</button><div class="drop">
-        <a href="dubins-2d.html">Dubins car</a>
-        <a href="dubins-wind.html">Convected Dubins (wind)</a>
-        <a href="reeds-shepp.html">Reeds–Shepp</a>
-        <a href="robust-dubins.html">Robust Dubins</a>
-        <a href="multiradius.html">Multi-radius</a>
-        <a href="variable-speed.html">Variable speed</a>
-        <a href="decaying-speed.html">Decaying speed</a>
-        <a href="clothoid.html" class="current">Continuous curvature</a>
-        <a href="asymmetric-dubins.html">Asymmetric turns</a>
-        <a href="multispeed.html">Multispeed</a>
-      </div></div>
-      <div class="menu"><button type="button">3D paths &#9662;</button><div class="drop">
-        <a href="dubins-airplane.html">Airplane (Owen, Beard, McLain)</a>
-        <a href="chitsaz.html">Airplane, time-optimal</a>
-        <a href="dubins-3d-curvature.html">Curvature and pitch (Váňa et al.)</a>
-        <a href="vana-owen.html">Underwater (Moll, Vana–Owen)</a>
-        <a href="dubins-sphere.html">On a sphere</a>
-        <a href="gliding-dubins.html">Gliding (engine out)</a>
-      </div></div>
-      <div class="menu"><button type="button">Waypoints &#9662;</button><div class="drop">
-        <a href="free-heading.html">Free final heading</a>
-        <a href="dubins-interval.html">Heading intervals</a>
-        <a href="path-to-circle.html">Path to a circle</a>
-        <a href="path-to-line.html">Path to a line</a>
-        <a href="moving-point.html">Moving-point rendezvous</a>
-        <a href="three-point.html">Through three points</a>
-      </div></div>
-      <div class="menu"><button type="button">Tours and obstacles &#9662;</button><div class="drop">
-        <a href="obstacles.html">Among obstacles</a>
-        <a href="dtspn.html">TSP with neighborhoods</a>
-        <a href="orienteering.html">Orienteering</a>
-        <a href="dubins-tsp.html">Dubins TSP</a>
-        <a href="orbiting-dtsp.html">Orbiting Dubins TSP</a>
-        <a href="cooperative-timing.html">Cooperative timing</a>
-      </div></div>
       <div class="menu"><button type="button">More &#9662;</button><div class="drop">
         <a href="about.html">About</a>
-        <a href="mindmap.html">Extensions map</a>
+        <a href="mindmap.html">All planners</a>
         <a href="timeline.html">Timeline</a>
         <a href="curves.html">Geometry of curves</a>
-        <a href="implementations.html">Implementations</a>
         <a href="submit.html">Submit a planner or comment</a>
       </div></div>
     </nav>
@@ -77,7 +40,7 @@
 
   <h2>2. Method</h2>
   <p>The construction of Fraichard and Scheuer replaces each circular arc of a Dubins path with a <em>CC turn</em>: a clothoid from zero curvature to &plusmn;&kappa;<sub>max</sub>, a circular arc, and a clothoid back to zero. All CC turns that start at a given pose end on one circle of radius r, and the heading there makes a fixed angle &mu; with the circle. Thus, the six Dubins words (LSL, RSR, LSR, RSL, RLR, and LRL) can be built from tangency conditions between these circles. For small changes of heading, the CC turn is replaced by two symmetric clothoids with a sharpness less than &sigma;<sub>max</sub>, if that path is feasible.</p>
-  <p>The shortest candidate is selected, and the curvature is zero at the start and at the goal. These paths are not the shortest paths of the model above. Optimal forward paths that include a line segment contain infinitely many clothoid arcs (a result of Scheuer that is summarized by Fraichard and Scheuer). Reversals and obstacles are not considered here.</p>
+  <p>The shortest candidate is selected, and the curvature is zero at the start and at the goal. These paths are not the shortest paths of the model above. Optimal forward paths that include a line segment contain infinitely many clothoid arcs (Fraichard and Scheuer). Reversals and obstacles are not considered here.</p>
   <p>For comparison, the page also computes the single clothoid that matches both positions and headings (the G<sup>1</sup> fit of Bertolazzi and Frego). Its curvature varies linearly from start to goal, and neither &kappa;<sub>max</sub> nor &sigma;<sub>max</sub> is enforced.</p>
 
   <h2>3. Interactive visualization</h2>
@@ -131,34 +94,10 @@
   <h2>4. Reference code</h2>
   <p><strong>Library with CC Steer (recommended):</strong> <a href="https://github.com/hbanzhaf/steering_functions">github.com/hbanzhaf/steering_functions</a> (C++, Apache-2.0), by H. Banzhaf et al. It is derived from the CC Steer code of Fraichard and Inria and includes forward-only (CC-Dubins) and reversing (CC-Reeds-Shepp) versions.</p>
   <p>For the clothoid fit, the authors&rsquo; C++ library is <a href="https://github.com/ebertolazzi/Clothoids">github.com/ebertolazzi/Clothoids</a> (BSD-2-Clause).</p>
-  <p>The Python file below was written for this site and has no third-party dependencies. Its results were not compared with those of either library. The following checks were performed:</p>
-  <ul>
-    <li>In 600 random cases, numerical integration of the kinematics along every candidate path reached the goal position to within 1e-8 length units.</li>
-    <li>In 3,000 random cases, a candidate was found in every case, the curvature was continuous, and both bounds were satisfied to within 1e-12.</li>
-    <li>In the same 3,000 cases, the continuous-curvature path was never shorter than the Dubins path. The ratio of the two lengths had a median of 1.03, a mean of 1.19, and a maximum of 27. Large ratios can occur because the construction may require a long maneuver where the Dubins path is short.</li>
-    <li>In 500 random cases with &kappa;<sub>max</sub> = 1, the median difference from the Dubins length decreased from 0.11 at &sigma;<sub>max</sub> = 10 to 1e-4 at &sigma;<sub>max</sub> = 10,000.</li>
-  </ul>
+  <p>The Python file below was written for this site and has no third-party dependencies.</p>
   <div class="btn-row">
     <a class="btn" href="code/clothoid.py" download>&darr; clothoid.py</a>
   </div>
-
-  <h2>5. Related work</h2>
-  <ul class="refs">
-    <li><div class="cite">A. Scheuer and T. Fraichard, &ldquo;Continuous-curvature path planning for car-like vehicles,&rdquo; <em>Proceedings of the IEEE/RSJ International Conference on Intelligent Robots and Systems</em>, 1997, pp. 997&ndash;1003. <a href="https://doi.org/10.1109/IROS.1997.655130">doi:10.1109/IROS.1997.655130</a></div>
-    <div class="meta">Forward-only continuous-curvature paths.</div></li>
-    <li><div class="cite">A. Scheuer and C. Laugier, &ldquo;Planning sub-optimal and continuous-curvature paths for car-like robots,&rdquo; <em>Proceedings of the IEEE/RSJ International Conference on Intelligent Robots and Systems</em>, 1998, pp. 25&ndash;31. <a href="https://doi.org/10.1109/IROS.1998.724591">doi:10.1109/IROS.1998.724591</a></div></li>
-    <li><div class="cite">J.-D. Boissonnat, A. C&eacute;r&eacute;zo, and J. Leblond, &ldquo;A note on shortest paths in the plane subject to a constraint on the derivative of the curvature,&rdquo; INRIA Research Report 2160, 1994. <a href="https://inria.hal.science/inria-00074512v1">inria-00074512</a></div>
-    <div class="meta">Shortest paths with a bound on the sharpness.</div></li>
-    <li><div class="cite">H. J. Sussmann, &ldquo;The Markov-Dubins problem with angular acceleration control,&rdquo; <em>Proceedings of the 36th IEEE Conference on Decision and Control</em>, 1997, pp. 2639&ndash;2643. <a href="https://doi.org/10.1109/CDC.1997.657778">doi:10.1109/CDC.1997.657778</a></div></li>
-    <li><div class="cite">E. Degtiariova-Kostova and V. Kostov, &ldquo;Irregularity of optimal trajectories in a control problem for a car-like robot,&rdquo; INRIA Research Report 3411, 1998. <a href="https://inria.hal.science/inria-00073279v1">inria-00073279</a></div></li>
-    <li><div class="cite">S. Fleury, P. Sou&egrave;res, J.-P. Laumond, and R. Chatila, &ldquo;Primitives for smoothing mobile robot trajectories,&rdquo; <em>IEEE Transactions on Robotics and Automation</em>, vol. 11, no. 3, pp. 441&ndash;448, 1995. <a href="https://doi.org/10.1109/70.388788">doi:10.1109/70.388788</a></div></li>
-    <li><div class="cite">H. Banzhaf, L. Palmieri, D. Nienh&uuml;ser, T. Schamm, S. Knoop, and J. M. Z&ouml;llner, &ldquo;Hybrid curvature steer: A novel extend function for sampling-based nonholonomic motion planning in tight environments,&rdquo; <em>IEEE International Conference on Intelligent Transportation Systems</em>, 2017. <a href="https://doi.org/10.1109/ITSC.2017.8317757">doi:10.1109/ITSC.2017.8317757</a></div>
-    <div class="meta">Allows curvature jumps only where the direction of motion reverses. Code: <a href="https://github.com/hbanzhaf/steering_functions">steering_functions</a>.</div></li>
-    <li><div class="cite">H. Banzhaf, N. Berinpanathan, D. Nienh&uuml;ser, and J. M. Z&ouml;llner, &ldquo;From G<sup>2</sup> to G<sup>3</sup> continuity: Continuous curvature rate steering functions for sampling-based nonholonomic motion planning,&rdquo; <em>IEEE Intelligent Vehicles Symposium</em>, 2018, pp. 326&ndash;333. <a href="https://doi.org/10.1109/IVS.2018.8500653">doi:10.1109/IVS.2018.8500653</a></div>
-    <div class="meta">Also makes the sharpness continuous.</div></li>
-    <li><div class="cite">A. M. Lekkas, A. R. Dahl, M. Breivik, and T. I. Fossen, &ldquo;Continuous-curvature path generation using Fermat&rsquo;s spiral,&rdquo; <em>Modeling, Identification and Control</em>, vol. 34, no. 4, pp. 183&ndash;198, 2013. <a href="https://doi.org/10.4173/mic.2013.4.3">doi:10.4173/mic.2013.4.3</a></div>
-    <div class="meta">Uses Fermat&rsquo;s spiral in place of the clothoid.</div></li>
-  </ul>
 
 </main>
 

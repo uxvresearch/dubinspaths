@@ -4,7 +4,6 @@
   <url><loc>https://dubinspaths.com/mindmap.html</loc></url>
   <url><loc>https://dubinspaths.com/dubins-2d.html</loc></url>
   <url><loc>https://dubinspaths.com/dubins-wind.html</loc></url>
-  <url><loc>https://dubinspaths.com/implementations.html</loc></url>
   <url><loc>https://dubinspaths.com/reeds-shepp.html</loc></url>
   <url><loc>https://dubinspaths.com/robust-dubins.html</loc></url>
   <url><loc>https://dubinspaths.com/variable-speed.html</loc></url>
@@ -32,4 +31,6 @@
 <url><loc>https://dubinspaths.com/dtspn.html</loc></url>
 <url><loc>https://dubinspaths.com/orienteering.html</loc></url>
 <url><loc>https://dubinspaths.com/path-to-line.html</loc></url>
+<url><loc>https://dubinspaths.com/diff-drive.html</loc></url>
+<url><loc>https://dubinspaths.com/weighted-dubins.html</loc></url>
 </urlset>

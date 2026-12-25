@@ -6,7 +6,7 @@
 <title>Cooperative timing | Dubins Paths Encyclopedia</title>
 <meta name="description" content="Simultaneous arrival of several Dubins vehicles by path lengthening and speed selection, with an interactive visualization, Python code, and references.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261225z">
+<link rel="stylesheet" href="css/style.css?v=20261225ze">
 </head>
 <body>
 
@@ -15,48 +15,11 @@
     <a class="brand" href="index.html"><span class="mark">&#9679;</span> Dubins Paths Encyclopedia</a>
     <nav>
       <a class="home" href="index.html">&#8962; Home</a>
-      <div class="menu"><button type="button">2D paths &#9662;</button><div class="drop">
-        <a href="dubins-2d.html">Dubins car</a>
-        <a href="dubins-wind.html">Convected Dubins (wind)</a>
-        <a href="reeds-shepp.html">Reeds–Shepp</a>
-        <a href="robust-dubins.html">Robust Dubins</a>
-        <a href="multiradius.html">Multi-radius</a>
-        <a href="variable-speed.html">Variable speed</a>
-        <a href="decaying-speed.html">Decaying speed</a>
-        <a href="clothoid.html">Continuous curvature</a>
-        <a href="asymmetric-dubins.html">Asymmetric turns</a>
-        <a href="multispeed.html">Multispeed</a>
-      </div></div>
-      <div class="menu"><button type="button">3D paths &#9662;</button><div class="drop">
-        <a href="dubins-airplane.html">Airplane (Owen, Beard, McLain)</a>
-        <a href="chitsaz.html">Airplane, time-optimal</a>
-        <a href="dubins-3d-curvature.html">Curvature and pitch (Váňa et al.)</a>
-        <a href="vana-owen.html">Underwater (Moll, Vana–Owen)</a>
-        <a href="dubins-sphere.html">On a sphere</a>
-        <a href="gliding-dubins.html">Gliding (engine out)</a>
-      </div></div>
-      <div class="menu"><button type="button">Waypoints &#9662;</button><div class="drop">
-        <a href="free-heading.html">Free final heading</a>
-        <a href="dubins-interval.html">Heading intervals</a>
-        <a href="path-to-circle.html">Path to a circle</a>
-        <a href="path-to-line.html">Path to a line</a>
-        <a href="moving-point.html">Moving-point rendezvous</a>
-        <a href="three-point.html">Through three points</a>
-      </div></div>
-      <div class="menu"><button type="button" class="current">Tours and obstacles &#9662;</button><div class="drop">
-        <a href="obstacles.html">Among obstacles</a>
-        <a href="dtspn.html">TSP with neighborhoods</a>
-        <a href="orienteering.html">Orienteering</a>
-        <a href="dubins-tsp.html">Dubins TSP</a>
-        <a href="orbiting-dtsp.html">Orbiting Dubins TSP</a>
-        <a href="cooperative-timing.html" class="current">Cooperative timing</a>
-      </div></div>
       <div class="menu"><button type="button">More &#9662;</button><div class="drop">
         <a href="about.html">About</a>
-        <a href="mindmap.html">Extensions map</a>
+        <a href="mindmap.html">All planners</a>
         <a href="timeline.html">Timeline</a>
         <a href="curves.html">Geometry of curves</a>
-        <a href="implementations.html">Implementations</a>
         <a href="submit.html">Submit a planner or comment</a>
       </div></div>
     </nav>
@@ -76,16 +39,16 @@
   <p>where v<sub>min</sub> is the smallest allowed speed and the largest speed is one. Suppose that each vehicle has a given start pose and goal pose. The objective is to find one arrival time T and, for each vehicle, a path of length &#8467;<sub>i</sub> = v<sub>i</sub>T. Example applications include fixed-wing aircraft entering a survey formation or arriving together at a delivery or sampling site. The minimum turning radius is the same at all speeds, and collisions between vehicles are not considered.</p>
 
   <h2>2. Method</h2>
-  <p>The shortest (Dubins) path of vehicle i has length &#8467;<sub>m,i</sub>. Vehicles with a shorter path must slow down, fly a longer path, or both. A longer path does not exist for every length. <a href="#ref-chen">Chen, Wang, and Shi</a> show that every length of at least &#8467;<sub>m</sub> is reachable, except possibly when the shortest path is a turn, straight, turn (CSC) path for which (i) both turns are less than &pi;, (ii) the straight segment is shorter than 4r, and (iii) for each turn direction, the centers of the start and goal turning circles are closer than 4r. In that case the reachable lengths are</p>
+  <p>The shortest (Dubins) path of vehicle i has length &#8467;<sub>m,i</sub>. Vehicles with a shorter path must slow down, fly a longer path, or both. A longer path does not exist for every length. Chen, Wang, and Shi show that every length of at least &#8467;<sub>m</sub> is reachable, except possibly when the shortest path is a turn, straight, turn (CSC) path for which (i) both turns are less than &pi;, (ii) the straight segment is shorter than 4r, and (iii) for each turn direction, the centers of the start and goal turning circles are closer than 4r. In that case the reachable lengths are</p>
   <p class="mono">[&#8467;<sub>m</sub>, &#8467;<sub>1</sub>] &cup; [&#8467;<sub>2</sub>, &infin;)</p>
   <p>where &#8467;<sub>1</sub> is the longer of the two three-turn (CCC) paths whose middle arc is less than &pi;, and &#8467;<sub>2</sub> is the smallest of &#8467;<sub>m</sub> + 2&pi;r, the lengths of the other CSC paths, and the lengths of the CCC paths whose middle arc exceeds &pi;. (If &#8467;<sub>1</sub> &ge; &#8467;<sub>2</sub>, every length is reachable.) That is, a path slightly longer than the shortest one may exist while a somewhat longer one does not.</p>
   <p>The visualization offers three ways to lengthen a path:</p>
   <ul>
     <li><strong>Exact lengthening.</strong> The reachable set above determines the earliest time that every vehicle can achieve. Paths of the required length are built by adding straight segments at two points with opposite headings, bending a long straight segment, or moving a turning circle into the path. Additional path families are used for the remaining cases.</li>
-    <li><strong>Larger turning radius.</strong> All turns of a vehicle use a radius &rho; &ge; r found by bisection (<a href="#ref-shanmugavel">Shanmugavel et al.</a>).</li>
-    <li><strong>Straight extensions.</strong> Straight segments are added before the path, after it, or both, and the Dubins path between them is recomputed. This is one of the two strategies of <a href="#ref-feurgard">Feurgard et al.</a></li>
+    <li><strong>Larger turning radius.</strong> All turns of a vehicle use a radius &rho; &ge; r found by bisection (<a href="https://doi.org/10.2514/6.2005-5827">Shanmugavel et al.</a>).</li>
+    <li><strong>Straight extensions.</strong> Straight segments are added before the path, after it, or both, and the Dubins path between them is recomputed. This is one of the two strategies of <a href="https://www.imavs.org/pdf/imav.2026.22">Feurgard et al.</a></li>
   </ul>
-  <p>The arrival time is the coordination variable in the sense of <a href="#ref-mclain">McLain and Beard</a>, i.e., the one quantity that the vehicles must agree on. The earliest feasible value is selected (the cost functions of that paper are not implemented). Each vehicle then takes a path of length at least v<sub>min</sub>T, as short as the chosen method provides, and its speed is &#8467;<sub>i</sub>/T. With v<sub>min</sub> = 1, the timing is achieved by path length alone. For the last two methods the arrival time is found by an upward search from the largest &#8467;<sub>m,i</sub>, and it may be later than with exact lengthening.</p>
+  <p>The earliest feasible arrival time is selected. Each vehicle then takes a path of length at least v<sub>min</sub>T, as short as the chosen method provides, and its speed is &#8467;<sub>i</sub>/T. With v<sub>min</sub> = 1, the timing is achieved by path length alone. For the last two methods the arrival time is found by an upward search from the largest &#8467;<sub>m,i</sub>, and it may be later than with exact lengthening.</p>
 
   <h2>3. Interactive visualization</h2>
   <p>Drag a <strong>start</strong> or <strong>goal</strong> marker to move it, and drag the small handle to change its heading. The Play button animates the vehicles along their paths. The case B and case C examples each contain one vehicle with an unreachable interval of lengths.</p>
@@ -145,39 +108,15 @@
       </div>
     </div>
   </div>
-  <p class="hint"><strong>Reference:</strong> Z. Chen, K. Wang, and H. Shi, &ldquo;Elongation of curvature-bounded path,&rdquo; <em>Automatica</em>, vol. 151, art. 110936, 2023. <a href="https://doi.org/10.1016/j.automatica.2023.110936">doi:10.1016/j.automatica.2023.110936</a> (preprint: <a href="https://arxiv.org/abs/2109.02125">arXiv:2109.02125</a>)<br>T. W. McLain and R. W. Beard, &ldquo;Coordination variables, coordination functions, and cooperative timing missions,&rdquo; <em>Journal of Guidance, Control, and Dynamics</em>, vol. 28, no. 1, pp. 150&ndash;161, 2005. <a href="https://doi.org/10.2514/1.5791">doi:10.2514/1.5791</a> (<a href="https://scholarsarchive.byu.edu/context/facpub/article/2224/viewcontent/IR_CISOPTR_578.pdf">free PDF</a>)<br>M. Shanmugavel, A. Tsourdos, R. &#379;bikowski, and B. White, &ldquo;Path planning of multiple UAVs using Dubins sets,&rdquo; AIAA Guidance, Navigation, and Control Conference, 2005. <a href="https://doi.org/10.2514/6.2005-5827">doi:10.2514/6.2005-5827</a><br>M. Feurgard, G. Hattenberger, N. Durand, and S. Lacroix, &ldquo;Safe synchronous path planning for a fleet of fixed-wing constant speed aircraft,&rdquo; 17th International Micro Air Vehicle Conference and Competition (IMAV), 2026. <a href="https://www.imavs.org/pdf/imav.2026.22">imavs.org/pdf/imav.2026.22</a><br>Authors&rsquo; code (C++, GPL-3.0) for Feurgard et al.: <a href="https://github.com/enacuavlab/DubinsFleetPlanner">github.com/enacuavlab/DubinsFleetPlanner</a></p>
+  <p class="hint"><strong>Reference:</strong> Z. Chen, K. Wang, and H. Shi, &ldquo;Elongation of curvature-bounded path,&rdquo; <em>Automatica</em>, vol. 151, art. 110936, 2023. <a href="https://doi.org/10.1016/j.automatica.2023.110936">doi:10.1016/j.automatica.2023.110936</a> (preprint: <a href="https://arxiv.org/abs/2109.02125">arXiv:2109.02125</a>)</p>
 
   <h2>4. Reference code</h2>
-  <p><strong>Planner by Feurgard et al. (recommended for use with vehicles):</strong> <a href="https://github.com/enacuavlab/DubinsFleetPlanner">github.com/enacuavlab/DubinsFleetPlanner</a> (C++, GPL-3.0). It also enforces a minimum separation between the vehicles. No public code by the authors of the other three papers was found. The files of this site were written from the papers and do not reuse code from that repository.</p>
-  <p>The Python file requires <code>dubins_2d.py</code> in the same directory. The following checks were run.</p>
-  <ul>
-    <li>For the three six-vehicle examples of Chen et al. (preprint, Sec. 4), the computed arrival times were 9.7219, 8.7279, and 8.0845. The interval limits (2.7219, 8.7279) and (3.6783, 7.8609) matched Table 4 of the preprint to four decimals.</li>
-    <li>For 20,000 random start and goal pairs (796 with an unreachable interval), paths were constructed for all 60,796 requested reachable lengths, and the goal position and length errors were below 1e-11.</li>
-  </ul>
-  <p>These are tests on samples and not a proof that the constructions cover every reachable length.</p>
+  <p><strong>Planner by Feurgard et al. (recommended for use with vehicles):</strong> <a href="https://github.com/enacuavlab/DubinsFleetPlanner">github.com/enacuavlab/DubinsFleetPlanner</a> (C++, GPL-3.0). It also enforces a minimum separation between the vehicles. The files of this site were written from the papers.</p>
+  <p>The Python file requires <code>dubins_2d.py</code> in the same directory. These constructions have not been proven to cover every reachable length.</p>
   <div class="btn-row">
     <a class="btn" href="code/cooperative_timing.py" download>&darr; cooperative_timing.py</a>
     <a class="btn secondary" href="code/dubins_2d.py" download>&darr; dubins_2d.py</a>
   </div>
-
-  <h2>5. Other work</h2>
-  <p>The following papers address related problems and are not implemented here.</p>
-  <ul class="refs">
-    <li><div class="cite">T. W. McLain and R. W. Beard, &ldquo;Cooperative path planning for timing-critical missions,&rdquo; American Control Conference, 2003. <a href="https://doi.org/10.1109/acc.2003.1238955">doi:10.1109/acc.2003.1238955</a></div></li>
-    <li><div class="cite">M. Shanmugavel, A. Tsourdos, B. White, and R. &#379;bikowski, &ldquo;Co-operative path planning of multiple UAVs using Dubins paths with clothoid arcs,&rdquo; <em>Control Engineering Practice</em>, vol. 18, no. 9, pp. 1084&ndash;1092, 2010. <a href="https://doi.org/10.1016/j.conengprac.2009.02.010">doi:10.1016/j.conengprac.2009.02.010</a></div></li>
-    <li><div class="cite">W. Yao, N. Qi, J. Zhao, and N. Wan, &ldquo;Bounded curvature path planning with expected length for Dubins vehicle entering target manifold,&rdquo; <em>Robotics and Autonomous Systems</em>, 2017. <a href="https://doi.org/10.1016/j.robot.2017.09.003">doi:10.1016/j.robot.2017.09.003</a></div></li>
-    <li><div class="cite">Y. Ding, B. Xin, and J. Chen, &ldquo;Curvature-constrained path elongation with expected length for Dubins vehicle,&rdquo; <em>Automatica</em>, vol. 108, art. 108495, 2019. <a href="https://doi.org/10.1016/j.automatica.2019.108495">doi:10.1016/j.automatica.2019.108495</a></div></li>
-    <li><div class="cite">A. K. Rao and T. Tripathy, &ldquo;Trajectory elongation strategies with minimum curvature discontinuities for a Dubins vehicle,&rdquo; preprint, 2024. <a href="https://arxiv.org/abs/2410.04129">arXiv:2410.04129</a></div></li>
-    <li><div class="cite">Z. Xiao, Y. Lu, W. Yao, M. Liu, and Y. Wang, &ldquo;Simultaneous arrival control for distributed multi-robot systems with curvature and constant-speed constraints,&rdquo; preprint, 2026. <a href="https://arxiv.org/abs/2607.14781">arXiv:2607.14781</a></div></li>
-  </ul>
-
-  <h2>6. References</h2>
-  <ul class="refs">
-    <li id="ref-chen"><div class="cite">Z. Chen, K. Wang, and H. Shi, &ldquo;Elongation of curvature-bounded path,&rdquo; <em>Automatica</em>, vol. 151, art. 110936, 2023. <a href="https://doi.org/10.1016/j.automatica.2023.110936">doi:10.1016/j.automatica.2023.110936</a> (preprint: <a href="https://arxiv.org/abs/2109.02125">arXiv:2109.02125</a>)</div></li>
-    <li id="ref-mclain"><div class="cite">T. W. McLain and R. W. Beard, &ldquo;Coordination variables, coordination functions, and cooperative timing missions,&rdquo; <em>Journal of Guidance, Control, and Dynamics</em>, vol. 28, no. 1, pp. 150&ndash;161, 2005. <a href="https://doi.org/10.2514/1.5791">doi:10.2514/1.5791</a> (<a href="https://scholarsarchive.byu.edu/context/facpub/article/2224/viewcontent/IR_CISOPTR_578.pdf">free PDF</a>)</div></li>
-    <li id="ref-shanmugavel"><div class="cite">M. Shanmugavel, A. Tsourdos, R. &#379;bikowski, and B. White, &ldquo;Path planning of multiple UAVs using Dubins sets,&rdquo; AIAA Guidance, Navigation, and Control Conference, 2005. <a href="https://doi.org/10.2514/6.2005-5827">doi:10.2514/6.2005-5827</a></div></li>
-    <li id="ref-feurgard"><div class="cite">M. Feurgard, G. Hattenberger, N. Durand, and S. Lacroix, &ldquo;Safe synchronous path planning for a fleet of fixed-wing constant speed aircraft,&rdquo; 17th International Micro Air Vehicle Conference and Competition (IMAV), 2026. <a href="https://www.imavs.org/pdf/imav.2026.22">imavs.org/pdf/imav.2026.22</a></div></li>
-  </ul>
 
 </main>
 

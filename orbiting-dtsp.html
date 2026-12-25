@@ -6,7 +6,7 @@
 <title>Orbiting Dubins TSP | Dubins Paths Encyclopedia</title>
 <meta name="description" content="The orbiting Dubins traveling salesman problem: a tour that inspects planar targets along circular arcs, with an interactive visualization, Python code, and references.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261225z">
+<link rel="stylesheet" href="css/style.css?v=20261225ze">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
@@ -18,48 +18,11 @@
     <a class="brand" href="index.html"><span class="mark">&#9679;</span> Dubins Paths Encyclopedia</a>
     <nav>
       <a class="home" href="index.html">&#8962; Home</a>
-      <div class="menu"><button type="button">2D paths &#9662;</button><div class="drop">
-        <a href="dubins-2d.html">Dubins car</a>
-        <a href="dubins-wind.html">Convected Dubins (wind)</a>
-        <a href="reeds-shepp.html">Reeds–Shepp</a>
-        <a href="robust-dubins.html">Robust Dubins</a>
-        <a href="multiradius.html">Multi-radius</a>
-        <a href="variable-speed.html">Variable speed</a>
-        <a href="decaying-speed.html">Decaying speed</a>
-        <a href="clothoid.html">Continuous curvature</a>
-        <a href="asymmetric-dubins.html">Asymmetric turns</a>
-        <a href="multispeed.html">Multispeed</a>
-      </div></div>
-      <div class="menu"><button type="button">3D paths &#9662;</button><div class="drop">
-        <a href="dubins-airplane.html">Airplane (Owen, Beard, McLain)</a>
-        <a href="chitsaz.html">Airplane, time-optimal</a>
-        <a href="dubins-3d-curvature.html">Curvature and pitch (Váňa et al.)</a>
-        <a href="vana-owen.html">Underwater (Moll, Vana–Owen)</a>
-        <a href="dubins-sphere.html">On a sphere</a>
-        <a href="gliding-dubins.html">Gliding (engine out)</a>
-      </div></div>
-      <div class="menu"><button type="button">Waypoints &#9662;</button><div class="drop">
-        <a href="free-heading.html">Free final heading</a>
-        <a href="dubins-interval.html">Heading intervals</a>
-        <a href="path-to-circle.html">Path to a circle</a>
-        <a href="path-to-line.html">Path to a line</a>
-        <a href="moving-point.html">Moving-point rendezvous</a>
-        <a href="three-point.html">Through three points</a>
-      </div></div>
-      <div class="menu"><button type="button" class="current">Tours and obstacles &#9662;</button><div class="drop">
-        <a href="obstacles.html">Among obstacles</a>
-        <a href="dtspn.html">TSP with neighborhoods</a>
-        <a href="orienteering.html">Orienteering</a>
-        <a href="dubins-tsp.html">Dubins TSP</a>
-        <a href="orbiting-dtsp.html" class="current">Orbiting Dubins TSP</a>
-        <a href="cooperative-timing.html">Cooperative timing</a>
-      </div></div>
       <div class="menu"><button type="button">More &#9662;</button><div class="drop">
         <a href="about.html">About</a>
-        <a href="mindmap.html">Extensions map</a>
+        <a href="mindmap.html">All planners</a>
         <a href="timeline.html">Timeline</a>
         <a href="curves.html">Geometry of curves</a>
-        <a href="implementations.html">Implementations</a>
         <a href="submit.html">Submit a planner or comment</a>
       </div></div>
     </nav>
@@ -83,7 +46,7 @@
   <p class="mono">&rho; &minus; r &ge; s<sub>min</sub>, &nbsp; &rho; + r &le; s<sub>max</sub>, &nbsp; r &le; &rho; sin &phi;<sub>max</sub></p>
   <p>and the largest offset for which some radius satisfies all three is</p>
   <p class="mono">r<sub>max</sub> = min{ (s<sub>max</sub> &minus; s<sub>min</sub>)/2, &nbsp; s<sub>max</sub> sin &phi;<sub>max</sub> / (1 + sin &phi;<sub>max</sub>) }</p>
-  <p>Therefore, targets that share an orbit must be within 2r<sub>max</sub> of one another, i.e., they form a clique of a disk graph. The <strong>MaxCluster</strong> algorithm of the paper assigns the largest maximal cliques to orbits first, using the center of the smallest enclosing circle. Here, the radius is the smallest value that satisfies the turning radius, range, and pointing limits. The entry angle of each orbit is sampled at n<sub>e</sub> values in both directions, which gives a generalized TSP in which one entry state is chosen for each orbit. <strong>NoCluster</strong> solves the same generalized TSP with one orbit of radius s<sub>min</sub> (or R, if larger) centered on each target. <strong>SymAngle</strong> takes the order from the Euclidean TSP and makes each orbit symmetric about the bisector of the angle formed with the previous and next targets.</p>
+  <p>Therefore, targets that share an orbit must be within 2r<sub>max</sub> of one another, i.e., they form a clique of a disk graph. The <strong>MaxCluster</strong> algorithm of the paper assigns the largest maximal cliques to orbits first, using the center of the smallest enclosing circle. Here, the radius is the smallest value that satisfies the turning radius, range, and pointing limits. The entry angle of each orbit is sampled at n<sub>e</sub> values in both directions, which gives a generalized TSP in which one entry state is chosen for each orbit. <strong>NoCluster</strong> solves the same generalized TSP with one orbit of radius s<sub>min</sub> (or R, if larger) centered on each target. <strong>SymAngle</strong> takes the order from the Euclidean TSP and makes each orbit symmetric about the bisector of the angle formed with the previous and next targets. The visualization also includes the alternating algorithm of <a href="https://doi.org/10.1109/TAC.2008.925814">Savla, Frazzoli, and Bullo (2008)</a> as a baseline without orbits.</p>
   <p>The paper solves the generalized TSP with the GLKH solver. Here, the best entry states for a given order are instead found by dynamic programming, and the orders are searched by moving and reversing parts of the tour. The search is a heuristic, so the displayed tour may not be the shortest.</p>
   <p>Consider a steady, uniform current with speed &epsilon; &lt; 1 relative to the vehicle speed. Following the paper&rsquo;s FeasMaxCluster algorithm, the paths are planned with the turning radius R(1 + &epsilon;)<sup>2</sup>, the pointing limit is reduced to &phi;<sub>max</sub> &minus; arcsin &epsilon; to allow for the crab angle, and travel times are computed with the speed over ground. The same limits are applied to the other methods in the visualizer. The convected Dubins variant of the paper (ConvMaxCluster) is not implemented here.</p>
 
@@ -161,41 +124,11 @@
 
   <h2>4. Reference code</h2>
   <p><strong>Authors&rsquo; C++ implementation (recommended):</strong> <a href="https://github.com/robotics-uncc/ODTSP">github.com/robotics-uncc/ODTSP</a>. It includes the clustering algorithms, the variants with a current, and the LKH and GLKH solvers. The source files state that the code is in the public domain; the repository also contains third-party packages with their own license terms.</p>
-  <p>The Python file below was written for this site, and it requires <code>dubins_2d.py</code> in the same directory. In 60 random cases with 4 to 7 targets, one orbit per target, and four entry angles, the order search of the visualizer (JavaScript version) returned the same tour time as an exhaustive search over all orders in 59 cases, and the tour time was 1.5% longer in the remaining case. This comparison does not cover larger problems.</p>
+  <p>The Python file below was written for this site, and it requires <code>dubins_2d.py</code> in the same directory.</p>
   <div class="btn-row">
     <a class="btn" href="code/orbiting_dtsp.py" download>&darr; orbiting_dtsp.py</a>
     <a class="btn secondary" href="code/dubins_2d.py" download>&darr; dubins_2d.py</a>
   </div>
-
-  <h2>5. Related work</h2>
-  <h3>Dubins TSP through points (the two baselines in the visualizer above)</h3>
-  <ul class="refs">
-    <li><div class="cite">K. Savla, E. Frazzoli, and F. Bullo, &ldquo;Traveling salesperson problems for the Dubins vehicle,&rdquo; <em>IEEE Transactions on Automatic Control</em>, 2008. <a href="https://doi.org/10.1109/TAC.2008.925814">doi:10.1109/TAC.2008.925814</a> The alternating algorithm flies every other edge of the Euclidean tour as a straight line.</div></li>
-    <li><div class="cite">J. Le Ny, E. Feron, and E. Frazzoli, &ldquo;On the Dubins traveling salesman problem,&rdquo; <em>IEEE Transactions on Automatic Control</em>, 57(1), 265&ndash;270, 2012. <a href="https://doi.org/10.1109/TAC.2011.2166311">doi:10.1109/TAC.2011.2166311</a> Analyzes the problem, including approaches that discretize the headings.</div></li>
-  </ul>
-  <h3>Dubins TSP with neighborhoods (a region is visited at each target)</h3>
-  <ul class="refs">
-    <li><div class="cite">J. T. Isaacs and J. P. Hespanha, &ldquo;Dubins traveling salesman problem with neighborhoods: a graph-based approach,&rdquo; <em>Algorithms</em>, 6(1), 84&ndash;99, 2013. <a href="https://doi.org/10.3390/a6010084">doi:10.3390/a6010084</a> Samples states in each region and solves a generalized TSP.</div></li>
-    <li><div class="cite">P. V&aacute;&ncaron;a and J. Faigl, &ldquo;On the Dubins traveling salesman problem with neighborhoods,&rdquo; IEEE/RSJ International Conference on Intelligent Robots and Systems, 4029&ndash;4034, 2015. <a href="https://doi.org/10.1109/IROS.2015.7353945">doi:10.1109/IROS.2015.7353945</a> Iteratively optimizes the visiting locations and headings.</div></li>
-    <li><div class="cite">Branch-and-bound solver with lower bounds from the same laboratory (Julia, BSD-2-Clause): <a href="https://github.com/comrob/OptimalDTSPN">github.com/comrob/OptimalDTSPN</a></div></li>
-  </ul>
-  <h3>Lower bounds and three-dimensional tours</h3>
-  <ul class="refs">
-    <li><div class="cite">P. V&aacute;&ncaron;a and J. Faigl, &ldquo;Optimal solution of the generalized Dubins interval problem,&rdquo; Robotics: Science and Systems XIV, 2018. <a href="https://doi.org/10.15607/RSS.2018.XIV.035">doi:10.15607/RSS.2018.XIV.035</a> Code (C++, BSD-2-Clause): <a href="https://github.com/comrob/gdip">github.com/comrob/gdip</a></div></li>
-    <li><div class="cite">P. V&aacute;&ncaron;a, J. Sl&aacute;ma, and J. Faigl, &ldquo;The Dubins traveling salesman problem with neighborhoods in the three-dimensional space,&rdquo; IEEE International Conference on Robotics and Automation, 374&ndash;379, 2018. <a href="https://doi.org/10.1109/ICRA.2018.8460957">doi:10.1109/ICRA.2018.8460957</a></div></li>
-  </ul>
-
-  <h2>6. References</h2>
-  <ul class="refs">
-    <li><div class="cite">A. Wolek, J. McMahon, B. R. Dzikowicz, and B. H. Houston, &ldquo;The Orbiting Dubins Traveling Salesman Problem,&rdquo; <em>Autonomous Robots</em>, 45(1), 31&ndash;49, 2021. <a href="https://doi.org/10.1007/s10514-020-09946-5">doi:10.1007/s10514-020-09946-5</a></div></li>
-    <li><div class="cite">L. E. Dubins, &ldquo;On curves of minimal length with a constraint on average curvature, and with prescribed initial and terminal positions and tangents,&rdquo; <em>American Journal of Mathematics</em>, 79(3), 497&ndash;516, 1957. <a href="https://doi.org/10.2307/2372560">doi:10.2307/2372560</a></div></li>
-    <li><div class="cite">K. Savla, E. Frazzoli, and F. Bullo, &ldquo;Traveling salesperson problems for the Dubins vehicle,&rdquo; <em>IEEE Transactions on Automatic Control</em>, 53(6), 1378&ndash;1391, 2008. <a href="https://doi.org/10.1109/TAC.2008.925814">doi:10.1109/TAC.2008.925814</a></div></li>
-    <li><div class="cite">A. Wolek and C. Woolsey, &ldquo;Feasible Dubins paths in presence of unknown, unsteady velocity disturbances,&rdquo; <em>Journal of Guidance, Control, and Dynamics</em>, 38(4), 782&ndash;787, 2015. <a href="https://doi.org/10.2514/1.G000629">doi:10.2514/1.G000629</a></div></li>
-    <li><div class="cite">L. Techy and C. A. Woolsey, &ldquo;Minimum-time path planning for unmanned aerial vehicles in steady uniform winds,&rdquo; <em>Journal of Guidance, Control, and Dynamics</em>, 32(6), 1736&ndash;1746, 2009. <a href="https://doi.org/10.2514/1.44580">doi:10.2514/1.44580</a></div></li>
-    <li><div class="cite">C. E. Noon and J. C. Bean, &ldquo;An efficient transformation of the generalized traveling salesman problem,&rdquo; <em>INFOR</em>, 31(1), 39&ndash;44, 1993. <a href="https://doi.org/10.1080/03155986.1993.11732212">doi:10.1080/03155986.1993.11732212</a></div></li>
-    <li><div class="cite">K. Helsgaun, &ldquo;Solving the equality generalized traveling salesman problem using the Lin&ndash;Kernighan&ndash;Helsgaun algorithm,&rdquo; <em>Mathematical Programming Computation</em>, 7(3), 269&ndash;287, 2015. <a href="https://doi.org/10.1007/s12532-015-0080-8">doi:10.1007/s12532-015-0080-8</a></div></li>
-    <li><div class="cite">C. Bron and J. Kerbosch, &ldquo;Algorithm 457: finding all cliques of an undirected graph,&rdquo; <em>Communications of the ACM</em>, 16(9), 575&ndash;577, 1973. <a href="https://doi.org/10.1145/362342.362367">doi:10.1145/362342.362367</a></div></li>
-  </ul>
 
 </main>
 

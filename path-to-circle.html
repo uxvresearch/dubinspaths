@@ -6,7 +6,7 @@
 <title>Shortest Dubins path to a circle | Dubins Paths Encyclopedia</title>
 <meta name="description" content="Shortest Dubins path from a configuration to a target circle with a tangential arrival, with an interactive visualization, Python code, and references.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261225z">
+<link rel="stylesheet" href="css/style.css?v=20261225ze">
 </head>
 <body>
 
@@ -15,48 +15,11 @@
     <a class="brand" href="index.html"><span class="mark">&#9679;</span> Dubins Paths Encyclopedia</a>
     <nav>
       <a class="home" href="index.html">&#8962; Home</a>
-      <div class="menu"><button type="button">2D paths &#9662;</button><div class="drop">
-        <a href="dubins-2d.html">Dubins car</a>
-        <a href="dubins-wind.html">Convected Dubins (wind)</a>
-        <a href="reeds-shepp.html">Reeds–Shepp</a>
-        <a href="robust-dubins.html">Robust Dubins</a>
-        <a href="multiradius.html">Multi-radius</a>
-        <a href="variable-speed.html">Variable speed</a>
-        <a href="decaying-speed.html">Decaying speed</a>
-        <a href="clothoid.html">Continuous curvature</a>
-        <a href="asymmetric-dubins.html">Asymmetric turns</a>
-        <a href="multispeed.html">Multispeed</a>
-      </div></div>
-      <div class="menu"><button type="button">3D paths &#9662;</button><div class="drop">
-        <a href="dubins-airplane.html">Airplane (Owen, Beard, McLain)</a>
-        <a href="chitsaz.html">Airplane, time-optimal</a>
-        <a href="dubins-3d-curvature.html">Curvature and pitch (Váňa et al.)</a>
-        <a href="vana-owen.html">Underwater (Moll, Vana–Owen)</a>
-        <a href="dubins-sphere.html">On a sphere</a>
-        <a href="gliding-dubins.html">Gliding (engine out)</a>
-      </div></div>
-      <div class="menu"><button type="button" class="current">Waypoints &#9662;</button><div class="drop">
-        <a href="free-heading.html">Free final heading</a>
-        <a href="dubins-interval.html">Heading intervals</a>
-        <a href="path-to-circle.html" class="current">Path to a circle</a>
-        <a href="path-to-line.html">Path to a line</a>
-        <a href="moving-point.html">Moving-point rendezvous</a>
-        <a href="three-point.html">Through three points</a>
-      </div></div>
-      <div class="menu"><button type="button">Tours and obstacles &#9662;</button><div class="drop">
-        <a href="obstacles.html">Among obstacles</a>
-        <a href="dtspn.html">TSP with neighborhoods</a>
-        <a href="orienteering.html">Orienteering</a>
-        <a href="dubins-tsp.html">Dubins TSP</a>
-        <a href="orbiting-dtsp.html">Orbiting Dubins TSP</a>
-        <a href="cooperative-timing.html">Cooperative timing</a>
-      </div></div>
       <div class="menu"><button type="button">More &#9662;</button><div class="drop">
         <a href="about.html">About</a>
-        <a href="mindmap.html">Extensions map</a>
+        <a href="mindmap.html">All planners</a>
         <a href="timeline.html">Timeline</a>
         <a href="curves.html">Geometry of curves</a>
-        <a href="implementations.html">Implementations</a>
         <a href="submit.html">Submit a planner or comment</a>
       </div></div>
     </nav>
@@ -76,9 +39,9 @@
   <p>where s is the arc length, (x, y) is the position, &theta; is the heading, and u is the curvature. The start configuration is given. The goal is a circle with center c and radius &rho;, and the vehicle must arrive at any point of the circle with its heading tangent to the circle, either counterclockwise (ccw) or clockwise (cw). An example is an aircraft that joins a circular holding pattern over a ground sensor. With &alpha; denoting the angle of the arrival point, the arrival position is c + &rho;(cos &alpha;, sin &alpha;) and the arrival heading is &alpha; &plusmn; 90&deg;.</p>
 
   <h2>2. Method</h2>
-  <p>For a fixed &alpha;, the problem is the usual Dubins problem, with the six words LSL, RSR, LSR, RSL, RLR, and LRL (L and R are left and right arcs of radius r, and S is a straight segment). Thus, the shortest path to the circle follows from minimizing over &alpha;. Manyam et al. studied the four words with a straight segment for &rho; = r, assuming that the start is more than 4r from every point of the circle. Chen analyzed the general case with Pontryagin&rsquo;s maximum principle and reduced it to a family of 12 path types.</p>
+  <p>For a fixed &alpha;, the problem is the usual Dubins problem, with the six words LSL, RSR, LSR, RSL, RLR, and LRL (L and R are left and right arcs of radius r, and S is a straight segment). Thus, the shortest path to the circle follows from minimizing over &alpha;. Manyam et al. studied the four words with a straight segment for &rho; = r, assuming that the start is more than 4r from every point of the circle.</p>
   <p>When the final arc and the circle turn in opposite directions, a minimum with all three segments present has a straight segment that is in line with the center of the circle. In this case, the final arc angle &phi; satisfies cos &phi; = r/(r + &rho;), which gives &phi; = 60&deg; or 300&deg; for &rho; = r.</p>
-  <p>This page does not use the closed-form solutions of those papers. For each word and direction, &alpha; is sampled at 720 values, and each local minimum is refined by a golden-section search (50 iterations). Very narrow minima that fall between samples could be missed.</p>
+  <p>This page does not use the closed-form solutions of that paper. For each word and direction, &alpha; is sampled at 720 values, and each local minimum is refined by a golden-section search (50 iterations). Very narrow minima that fall between samples could be missed.</p>
 
   <h2>3. Interactive visualization</h2>
   <p>Drag the <strong>start</strong> marker to move it and drag its small handle to change the heading. Drag the <strong>circle</strong> marker to move the target circle. The shortest path is orange and the target circle is green. The plot below the references shows the length of the shortest path to each point of the circle.</p>
@@ -124,20 +87,14 @@
       </div>
     </div>
   </div>
-  <p class="hint"><strong>References:</strong> S. G. Manyam, D. Casbeer, A. L. Von Moll, and Z. Fuchs, &ldquo;Shortest Dubins path to a circle,&rdquo; <em>AIAA Scitech 2019 Forum</em>, 2019. <a href="https://doi.org/10.2514/6.2019-0919">doi:10.2514/6.2019-0919</a> (<a href="https://arxiv.org/abs/1804.07238">preprint</a>)<br>Z. Chen, &ldquo;On Dubins paths to a circle,&rdquo; <em>Automatica</em>, vol. 117, 108996, 2020. <a href="https://doi.org/10.1016/j.automatica.2020.108996">doi:10.1016/j.automatica.2020.108996</a> (<a href="https://arxiv.org/abs/1907.09265">preprint</a>)</p>
+  <p class="hint"><strong>Reference:</strong> S. G. Manyam, D. Casbeer, A. L. Von Moll, and Z. Fuchs, &ldquo;Shortest Dubins path to a circle,&rdquo; <em>AIAA Scitech 2019 Forum</em>, 2019. <a href="https://doi.org/10.2514/6.2019-0919">doi:10.2514/6.2019-0919</a> (<a href="https://arxiv.org/abs/1804.07238">preprint</a>)</p>
 
   <h3>Length against arrival angle</h3>
   <p>The curves show the shortest length to each point of the circle for counterclockwise (blue) and clockwise (green) arrival, with breaks where the length jumps.</p>
   <canvas id="chart" style="width:100%;height:220px;border:1px solid var(--panel-border);"></canvas>
 
   <h2>4. Reference code</h2>
-  <p>No code released by the authors of either paper was found. The Python file below was written for this site. It uses <a href="code/dubins_2d.py" download>dubins_2d.py</a> from this site, which must be saved in the same folder.</p>
-  <p>The following checks were performed with random start configurations, circles, and turning radii, with &rho; between 0.2 and 4 and r between 0.5 and 2:</p>
-  <ul>
-    <li>In 300 cases, the length was never longer than the best of 20,000 sampled arrival points in each direction, and it was shorter by at most 8e-4 length units.</li>
-    <li>In the same cases, numerical integration of the path reached the arrival point to within 1e-6 length units.</li>
-    <li>In 275 of these cases the shortest path had a straight segment. In 185 of them, cos &phi; matched the value above to within 0.001, and in the other 90 the straight segment had zero length.</li>
-  </ul>
+  <p>The Python file below was written for this site. It uses <a href="code/dubins_2d.py" download>dubins_2d.py</a> from this site, which must be saved in the same folder.</p>
   <div class="btn-row">
     <a class="btn" href="code/path_to_circle.py" download>&darr; path_to_circle.py</a>
   </div>
