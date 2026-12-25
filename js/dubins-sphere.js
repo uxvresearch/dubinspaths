@@ -1,0 +1,104 @@
+// Dubins paths on the unit sphere (Darbha et al., JOTA 2023,
+// doi:10.1007/s10957-023-02206-3). Candidate types CGC and CCC for r <= 1/2.
+// A configuration is the matrix R = [X T N] with N = X x T.
+
+(function () {
+  const root = typeof window !== 'undefined' ? window : globalThis;
+  const TWO_PI = 2 * Math.PI;
+  const WORDS = ['LGL', 'RGR', 'LGR', 'RGL', 'LRL', 'RLR'];
+
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const apply = (A, v) => [dot(A[0], v), dot(A[1], v), dot(A[2], v)];
+  const transpose = A => [0, 1, 2].map(i => [A[0][i], A[1][i], A[2][i]]);
+  const mul = (A, B) => { const C = transpose(B); return A.map(row => [dot(row, C[0]), dot(row, C[1]), dot(row, C[2])]); };
+
+  // Unit rotation axis of a segment, in the body frame.
+  function axis(letter, r) {
+    if (letter === 'G') return [0, 0, 1];
+    const c = Math.sqrt(1 - r * r);
+    return [letter === 'L' ? c : -c, 0, r];
+  }
+
+  // Rodrigues rotation formula.
+  function rot(a, phi) {
+    const c = Math.cos(phi), s = Math.sin(phi), k = 1 - c, [x, y, z] = a;
+    return [[c + k * x * x, k * x * y - s * z, k * x * z + s * y],
+      [k * x * y + s * z, c + k * y * y, k * y * z - s * x],
+      [k * x * z - s * y, k * y * z + s * x, c + k * z * z]];
+  }
+
+  // Latitude, longitude, and heading (counterclockwise from east), radians.
+  function frame(lat, lon, heading) {
+    const X = [Math.cos(lat) * Math.cos(lon), Math.cos(lat) * Math.sin(lon), Math.sin(lat)];
+    const E = [-Math.sin(lon), Math.cos(lon), 0], north = cross(X, E);
+    const T = E.map((e, i) => Math.cos(heading) * e + Math.sin(heading) * north[i]);
+    return transpose([X, T, cross(X, T)]);
+  }
+
+  const wrap = a => {
+    a = ((a % TWO_PI) + TWO_PI) % TWO_PI;
+    return a > TWO_PI - 1e-7 ? 0 : a;
+  };
+
+  // Angle about the unit vector a that carries v onto w.
+  function angle(a, v, w) {
+    const av = dot(a, v), aw = dot(a, w);
+    const vp = v.map((x, i) => x - av * a[i]), wp = w.map((x, i) => x - aw * a[i]);
+    if (dot(vp, vp) < 1e-18) return 0;
+    return wrap(Math.atan2(dot(a, cross(vp, wp)), dot(vp, wp)));
+  }
+
+  const length = (word, angles, r) => angles.reduce((s, phi, i) => s + phi * (word[i] === 'G' ? 1 : r), 0);
+
+  function solveWord(word, Rf, r) {
+    const a1 = axis(word[0], r), a2 = axis(word[1], r), a3 = axis(word[2], r), w = apply(Rf, a3);
+    let cm;
+    if (word[1] === 'G') cm = (dot(a1, w) - a1[2] * a3[2]) / (a1[0] * a3[0]);
+    else { const c = dot(a1, a2); cm = (dot(a1, w) - c * c) / (1 - c * c); }
+    if (Math.abs(cm) > 1 + 1e-9) return [];
+    const phi = Math.acos(Math.max(-1, Math.min(1, cm))), out = [];
+    for (const m of [phi, -phi]) {
+      const mid = wrap(m), M2 = rot(a2, mid);
+      const first = angle(a1, apply(M2, a3), w);
+      const M = mul(transpose(mul(rot(a1, first), M2)), Rf);
+      const p = [0, 1, 0], q = apply(M, p); // p is perpendicular to every axis
+      const last = wrap(Math.atan2(dot(a3, cross(p, q)), dot(p, q)));
+      const E = mul(mul(rot(a1, first), M2), rot(a3, last));
+      const err = Math.max(...[0, 1, 2].flatMap(i => [0, 1, 2].map(j => Math.abs(E[i][j] - Rf[i][j]))));
+      if (err < 1e-6) out.push([first, mid, last]);
+    }
+    return out;
+  }
+
+  // Shortest solution of each word, sorted by length.
+  function candidates(R0, R1, r) {
+    const Rf = mul(transpose(R0), R1), out = [];
+    for (const word of WORDS) {
+      let best = null;
+      for (const angles of solveWord(word, Rf, r)) {
+        const cost = length(word, angles, r);
+        if (!best || cost < best.cost) best = { word, angles, cost };
+      }
+      if (best) out.push(best);
+    }
+    return out.sort((a, b) => a.cost - b.cost);
+  }
+
+  // Positions X along the path.
+  function sample(R0, word, angles, r, step) {
+    let R = R0;
+    const pts = [[R[0][0], R[1][0], R[2][0]]];
+    angles.forEach((phi, i) => {
+      const n = Math.max(1, Math.ceil(phi * (word[i] === 'G' ? 1 : r) / (step || 0.02)));
+      const D = rot(axis(word[i], r), phi / n);
+      for (let k = 0; k < n; k++) {
+        R = mul(R, D);
+        pts.push([R[0][0], R[1][0], R[2][0]]);
+      }
+    });
+    return pts;
+  }
+
+  root.DubinsSphere = { WORDS, axis, rot, mul, transpose, frame, length, candidates, sample };
+})();
