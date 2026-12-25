@@ -65,7 +65,7 @@
     const p = dot(position(R), 5, '#1c1c1c');
     ctx.globalAlpha = p.front ? 1 : 0.3;
     ctx.fillStyle = '#1c1c1c';
-    ctx.font = '13px serif';
+    ctx.font = '15px serif';
     ctx.fillText(label, p.x + 8, p.y + 16);
     ctx.globalAlpha = 1;
   }

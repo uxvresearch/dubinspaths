@@ -185,7 +185,7 @@
   function draw() {
     const o = options(), sphere = view === 'sphere';
     ctx.clearRect(0, 0, size, size);
-    ctx.font = '13px serif';
+    ctx.font = '15px serif';
     if (sphere) {
       ctx.strokeStyle = '#bbbbbb'; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.arc(size / 2, size / 2, SR * scale(), 0, 7); ctx.stroke();

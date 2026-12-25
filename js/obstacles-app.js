@@ -79,7 +79,7 @@
     const h = { x: p.x + 0.95 * scale() * Math.cos(cfg.th), y: p.y - 0.95 * scale() * Math.sin(cfg.th) };
     ctx.beginPath(); ctx.arc(h.x, h.y, 6, 0, 2 * Math.PI);
     ctx.fillStyle = color; ctx.globalAlpha = 0.55; ctx.fill(); ctx.globalAlpha = 1;
-    ctx.fillStyle = cssVar('--ink'); ctx.font = '600 12px serif';
+    ctx.fillStyle = cssVar('--ink'); ctx.font = '600 15px serif';
     ctx.fillText(label, p.x + 10, p.y - 10);
     cfg._screen = p; cfg._handle = h;
   }

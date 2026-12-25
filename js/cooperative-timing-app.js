@@ -160,7 +160,7 @@
     ctx.globalAlpha = 0.5; ctx.fill(); ctx.globalAlpha = 1;
     const q = toScreen(p);
     ctx.fillStyle = color;
-    ctx.font = '600 12px sans-serif';
+    ctx.font = '600 15px sans-serif';
     ctx.fillText(label, q.x + 8, q.y - 9);
   }
 

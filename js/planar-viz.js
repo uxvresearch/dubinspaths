@@ -68,7 +68,7 @@ const PlanarViz = (() => {
       ctx.fillStyle = color; ctx.globalAlpha = 0.55; ctx.beginPath();
       ctx.arc(p.x + h * Math.cos(cfg.th), p.y - h * Math.sin(cfg.th), 6, 0, 2 * Math.PI); ctx.fill();
       ctx.globalAlpha = 1;
-      ctx.fillStyle = '#1c1c1c'; ctx.font = '600 12px serif'; ctx.fillText(label, p.x + 10, p.y - 10);
+      ctx.fillStyle = '#1c1c1c'; ctx.font = '600 15px serif'; ctx.fillText(label, p.x + 10, p.y - 10);
     }
 
     // A candidate is identified by its word and its rank among equal words.

@@ -27,7 +27,7 @@
   }
 
   function label(p, text, color) {
-    ctx.fillStyle = color; ctx.font = '600 12px serif'; ctx.fillText(text, p.x + 10, p.y - 10);
+    ctx.fillStyle = color; ctx.font = '600 15px serif'; ctx.fillText(text, p.x + 10, p.y - 10);
   }
 
   function car(cfg, color, text) {

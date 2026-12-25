@@ -103,7 +103,7 @@
     ctx.globalAlpha = 1;
 
     ctx.fillStyle = cssVar('--ink') || '#fff';
-    ctx.font = '600 12px var(--font-body), sans-serif';
+    ctx.font = '600 15px var(--font-body), sans-serif';
     ctx.fillText(label, p.x + 10, p.y - 10);
 
     cfg._screen = p;

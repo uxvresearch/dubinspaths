@@ -93,7 +93,7 @@ const Dubins3DView = (() => {
       const y0 = Math.floor(lo.y / d) * d, y1 = Math.ceil(hi.y / d) * d;
       for (let x = x0; x <= x1 + d / 2; x += d) line(ctx, [proj(x, y0, lo.z), proj(x, y1, lo.z)], css('--panel-border'), 1);
       for (let y = y0; y <= y1 + d / 2; y += d) line(ctx, [proj(x0, y, lo.z), proj(x1, y, lo.z)], css('--panel-border'), 1);
-      ctx.font = '12px serif';
+      ctx.font = '15px serif';
       ctx.fillStyle = css('--ink-faint');
       for (const [name, v] of [['x', [d, 0, 0]], ['y', [0, d, 0]], ['z', [0, 0, d]]]) {
         const end = proj(x0 + v[0], y0 + v[1], lo.z + v[2]);
@@ -142,7 +142,7 @@ const Dubins3DView = (() => {
       for (const m of marks) line(ctx, [[box.x, Y(m)], [box.x + box.w, Y(m)]], css('--ink-faint'), 1, [5, 4]);
       line(ctx, pts.map(p => [X(p.s), Y(key(p))]), color, 2);
       ctx.fillStyle = css('--ink-faint');
-      ctx.font = '12px serif';
+      ctx.font = '15px serif';
       ctx.fillText(label, box.x + 4, box.y - 4);
       ctx.textAlign = 'right';
       ctx.fillText((hi - pad).toFixed(1), box.x - 4, Y(hi - pad) + 4);

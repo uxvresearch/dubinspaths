@@ -76,7 +76,7 @@
     ctx.fillStyle = color;
     ctx.beginPath(); ctx.arc(p.x, p.y, 6, 0, 2 * Math.PI); ctx.fill();
     ctx.beginPath(); ctx.arc(t.x, t.y, 4, 0, 2 * Math.PI); ctx.fill();
-    ctx.fillStyle = '#1c1c1c'; ctx.font = '600 12px Georgia, serif';
+    ctx.fillStyle = '#1c1c1c'; ctx.font = '600 15px Georgia, serif';
     ctx.fillText(label, p.x + 9, p.y - 9);
   }
 
@@ -121,7 +121,7 @@
         const q = rotate({ x, y, z }), ax = 34 + (q.u - o.u) * 26, ay = w - 34 - (q.v - o.v) * 26;
         ctx.strokeStyle = '#555555'; ctx.lineWidth = 1.2;
         ctx.beginPath(); ctx.moveTo(34, w - 34); ctx.lineTo(ax, ay); ctx.stroke();
-        ctx.fillStyle = '#555555'; ctx.font = '12px Georgia, serif'; ctx.fillText(name, ax + 3, ay);
+        ctx.fillStyle = '#555555'; ctx.font = '15px Georgia, serif'; ctx.fillText(name, ax + 3, ay);
       });
     }
   }
@@ -143,7 +143,7 @@
     seg(X(res.h), T, X(res.h), h - B, '#741b47', [3, 3]);
     seg(X(res.D), T, X(res.D), h - B, '#a4450f', [7, 5]);
     seg(X(0), Y(0), X(total), Y(state.dz), COLORS[pick % COLORS.length], [], 2.5);
-    pctx.font = '12px Georgia, serif'; pctx.fillStyle = '#444444';
+    pctx.font = '15px Georgia, serif'; pctx.fillStyle = '#444444';
     pctx.fillText(state.dz.toFixed(2), 6, Y(state.dz) + 4);
     if (Math.abs(state.dz) > 0.2) pctx.fillText('0', 6, Y(0) + 4);
     pctx.fillText('horizontal path length (0 to ' + xmax.toFixed(2) + ')', L, h - 9);

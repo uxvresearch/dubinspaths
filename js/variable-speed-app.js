@@ -24,7 +24,7 @@
     ctx.restore();
     const h = scr(c.x + 0.95 * Math.cos(c.th), c.y + 0.95 * Math.sin(c.th));
     ctx.beginPath(); ctx.arc(h.x, h.y, 6, 0, 7); ctx.fillStyle = '#888'; ctx.fill();
-    ctx.fillStyle = '#1c1c1c'; ctx.font = '13px serif'; ctx.fillText(label, p.x + 8, p.y - 10);
+    ctx.fillStyle = '#1c1c1c'; ctx.font = '15px serif'; ctx.fillText(label, p.x + 8, p.y - 10);
     c._p = p; c._h = h;
   }
 
@@ -66,7 +66,7 @@
     const w = profile.getBoundingClientRect().width, h = 110, d = window.devicePixelRatio || 1;
     profile.width = w * d; profile.height = h * d;
     pctx.setTransform(d, 0, 0, d, 0, 0);
-    pctx.font = '12px serif'; pctx.fillStyle = '#1c1c1c';
+    pctx.font = '15px serif'; pctx.fillStyle = '#1c1c1c';
     const x0 = 34, x1 = w - 8, y0 = h - 26, y1 = 12;
     const Y = v => y0 - v * (y0 - y1);
     pctx.strokeStyle = '#999'; pctx.lineWidth = 1;

@@ -136,7 +136,7 @@
       ctx.beginPath();
       ctx.arc(p.x, p.y, 5, 0, 2 * Math.PI);
       ctx.fill();
-      ctx.font = '600 12px sans-serif';
+      ctx.font = '600 15px sans-serif';
       ctx.fillText(String(i + 1), p.x + 7, p.y - 7);
     });
     if (ctl.animate.checked && tour.length > 1) {

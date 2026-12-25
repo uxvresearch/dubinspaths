@@ -70,7 +70,7 @@
     $('detail').textContent = best && base
       ? `radii ${best.r1.toFixed(1)} m and ${best.r2.toFixed(1)} m; speeds ${best.v1.toFixed(1)}, ${best.vp.toFixed(1)} (peak), ${best.v3.toFixed(1)} m/s; minimum-radius ${base.word} path ${base.time.toFixed(2)} s (ratio ${(base.time / best.time).toFixed(2)})`
       : '';
-    ctx.font = '13px serif';
+    ctx.font = '15px serif';
     marker(start, 'start'); marker(goal, 'goal');
   }
 

@@ -26,7 +26,7 @@
     stroke([[0, ymax], [0, 0], [xmax, 0]], '#888888', 1);
     ctx.setLineDash([5, 4]); stroke([[0, 1], [xmax, 1]], '#1c1c1c', 1); ctx.setLineDash([]);
     series.forEach(([p, color]) => stroke(p.map((q) => [q.s, q.ratio]), color, 2));
-    ctx.fillStyle = '#444444'; ctx.font = '12px serif';
+    ctx.fillStyle = '#444444'; ctx.font = '15px serif';
     ctx.fillText('0', 24, Y(0) + 4); ctx.fillText('1', 24, Y(1) + 4);
     ctx.fillText(ymax.toFixed(1), 8, Y(ymax) + 8);
     ctx.fillText('distance along path', w / 2 - 50, h - 8);

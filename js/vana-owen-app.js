@@ -25,7 +25,7 @@
     const ctx = canvas.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, rect.width, rect.height);
-    ctx.font = '12px sans-serif';
+    ctx.font = '15px sans-serif';
     return { ctx, w: rect.width, h: rect.height };
   }
 

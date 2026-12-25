@@ -72,7 +72,7 @@
     ctx.fill(); ctx.restore();
     ctx.fillStyle = color; ctx.globalAlpha = 0.55; ctx.beginPath(); ctx.arc(h.x, h.y, 6, 0, 2 * Math.PI); ctx.fill();
     ctx.globalAlpha = 1;
-    ctx.fillStyle = '#1c1c1c'; ctx.font = '600 12px serif'; ctx.fillText(label, p.x + 10, p.y - 10);
+    ctx.fillStyle = '#1c1c1c'; ctx.font = '600 15px serif'; ctx.fillText(label, p.x + 10, p.y - 10);
   }
 
   // Elapsed time (units of 1/u_max) and speed at each sample of a path.

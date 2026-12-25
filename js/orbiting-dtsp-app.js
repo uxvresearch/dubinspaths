@@ -152,7 +152,7 @@
       });
       drawPath();
     }
-    ctx.font = '12px serif';
+    ctx.font = '15px serif';
     targets.forEach((t, i) => {
       const s = scr(t);
       ctx.fillStyle = css('--accent2');
