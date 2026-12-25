@@ -2,9 +2,9 @@
 // stored by the website: the message opens in the visitor's email program.
 (function () {
   const $ = id => document.getElementById(id);
-  const TO = 'awolek@charlotte.edu';
-  const FIELDS = [['paper', 'Paper or method'], ['notes', 'Notes'], ['contact', 'Contact information']];
-  const subject = () => 'Dubins Paths Encyclopedia planner submission: ' + $('paper').value.trim().split('\n')[0].slice(0, 80);
+  const TO = 'awolek@uxvresearch.com';
+  const FIELDS = [['notes', 'Message'], ['paper', 'Related paper, method, or page'], ['contact', 'Contact information']];
+  const subject = () => 'Dubins Paths Encyclopedia comment: ' + $('notes').value.trim().split('\n')[0].slice(0, 80);
   const body = () => FIELDS.map(([id, label]) => [label, $(id).value.trim()])
     .filter(([, v]) => v).map(([label, v]) => label + ': ' + v).join('\n');
 
