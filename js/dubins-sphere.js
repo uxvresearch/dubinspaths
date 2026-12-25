@@ -1,11 +1,15 @@
-// Dubins paths on the unit sphere (Darbha et al., JOTA 2023,
-// doi:10.1007/s10957-023-02206-3). Candidate types CGC and CCC for r <= 1/2.
-// A configuration is the matrix R = [X T N] with N = X x T.
+// Dubins paths on the unit sphere. Candidate types CGC and CCC for r <= 1/2
+// (Darbha et al., doi:10.1007/s10957-023-02206-3), with CCCC added for r > 1/2
+// and CCCCC added for r > 1/sqrt(2), up to r = sqrt(3)/2 (Kumar et al.,
+// arXiv:2504.01215). A configuration is R = [X T N] with N = X x T.
 
 (function () {
   const root = typeof window !== 'undefined' ? window : globalThis;
   const TWO_PI = 2 * Math.PI;
-  const WORDS = ['LGL', 'RGR', 'LGR', 'RGL', 'LRL', 'RLR'];
+  const WORDS = ['LGL', 'RGR', 'LGR', 'RGL', 'LRL', 'RLR', 'LRLR', 'RLRL', 'LRLRL', 'RLRLR'];
+  const R_MAX = Math.sqrt(3) / 2;
+  // A word with four (five) turns belongs to the candidate set above this radius.
+  const minRadius = word => word.length === 4 ? 0.5 : word.length === 5 ? Math.SQRT1_2 : 0;
 
   const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
   const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
@@ -71,12 +75,59 @@
     return out;
   }
 
+  // Roots on [lo, hi] of a trigonometric polynomial of degree three or less.
+  function trigRoots(g, lo, hi) {
+    const v = Array.from({ length: 7 }, (_, j) => g(TWO_PI * j / 7));
+    const coef = [1, 2, 3].map(k => [2 / 7 * v.reduce((s, x, j) => s + x * Math.cos(TWO_PI * j * k / 7), 0),
+      2 / 7 * v.reduce((s, x, j) => s + x * Math.sin(TWO_PI * j * k / 7), 0)]);
+    const c0 = v.reduce((s, x) => s + x, 0) / 7;
+    if (coef.every(c => Math.hypot(c[0], c[1]) < 1e-12)) return Math.abs(c0) < 1e-9 ? [(lo + hi) / 2] : [];
+    const f = t => coef.reduce((s, c, i) => s + c[0] * Math.cos((i + 1) * t) + c[1] * Math.sin((i + 1) * t), c0);
+    const df = t => coef.reduce((s, c, i) => s + (i + 1) * (c[1] * Math.cos((i + 1) * t) - c[0] * Math.sin((i + 1) * t)), 0);
+    const bisect = (h, a, b) => {
+      const s = h(a) > 0;
+      for (let k = 0; k < 50; k++) { const m = (a + b) / 2; if ((h(m) > 0) === s) a = m; else b = m; }
+      return (a + b) / 2;
+    };
+    // The critical points split [lo, hi] into intervals on which f is monotonic.
+    const N = 48, grid = Array.from({ length: N + 1 }, (_, i) => lo + (hi - lo) * i / N), knots = [lo];
+    for (let i = 0; i < N; i++) if ((df(grid[i]) > 0) !== (df(grid[i + 1]) > 0)) knots.push(bisect(df, grid[i], grid[i + 1]));
+    knots.push(hi);
+    const out = knots.filter(t => Math.abs(f(t)) < 1e-9);
+    for (let i = 1; i < knots.length; i++) {
+      if (f(knots[i - 1]) * f(knots[i]) < 0) out.push(bisect(f, knots[i - 1], knots[i]));
+    }
+    return out;
+  }
+
+  // CCCC and CCCCC paths. The middle arcs share one angle theta in [pi, 2 pi].
+  function solveTurns(word, Rf, r) {
+    const n = word.length, a = axis(word[0], r), e = axis(word[n - 1], r), w = apply(Rf, e);
+    const middle = t => {
+      let K = rot(axis(word[1], r), t);
+      for (let i = 2; i < n - 1; i++) K = mul(K, rot(axis(word[i], r), t));
+      return K;
+    };
+    const out = [];
+    for (const t of trigRoots(t => dot(a, w) - dot(a, apply(middle(t), e)), Math.PI, TWO_PI)) {
+      const K = middle(t), first = angle(a, apply(K, e), w);
+      const M = mul(transpose(mul(rot(a, first), K)), Rf);
+      const p = [0, 1, 0], q = apply(M, p);
+      const last = wrap(Math.atan2(dot(e, cross(p, q)), dot(p, q)));
+      const E = mul(mul(rot(a, first), K), rot(e, last));
+      const err = Math.max(...[0, 1, 2].flatMap(i => [0, 1, 2].map(j => Math.abs(E[i][j] - Rf[i][j]))));
+      if (err < 1e-6) out.push([first, ...Array(n - 2).fill(t), last]);
+    }
+    return out;
+  }
+
   // Shortest solution of each word, sorted by length.
   function candidates(R0, R1, r) {
     const Rf = mul(transpose(R0), R1), out = [];
     for (const word of WORDS) {
+      if (word.length > 3 && !(r > minRadius(word) + 1e-9)) continue;
       let best = null;
-      for (const angles of solveWord(word, Rf, r)) {
+      for (const angles of (word.length === 3 ? solveWord : solveTurns)(word, Rf, r)) {
         const cost = length(word, angles, r);
         if (!best || cost < best.cost) best = { word, angles, cost };
       }
@@ -100,5 +151,5 @@
     return pts;
   }
 
-  root.DubinsSphere = { WORDS, axis, rot, mul, transpose, frame, length, candidates, sample };
+  root.DubinsSphere = { WORDS, R_MAX, axis, rot, mul, transpose, frame, length, candidates, sample };
 })();

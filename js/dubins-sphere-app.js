@@ -3,12 +3,17 @@
 (function () {
   const $ = id => document.getElementById(id);
   const canvas = $('canvas'), ctx = canvas.getContext('2d');
-  const COLORS = { LGL: '#a4450f', RGR: '#0b5394', LGR: '#2e6b30', RGL: '#6a3d9a', LRL: '#b8860b', RLR: '#c2185b' };
+  const COLORS = {
+    LGL: '#a4450f', RGR: '#0b5394', LGR: '#2e6b30', RGL: '#6a3d9a', LRL: '#b8860b', RLR: '#c2185b',
+    LRLR: '#00796b', RLRL: '#5d4037', LRLRL: '#455a64', RLRLR: '#827717',
+  };
   const IDS = ['radius', 'start-head', 'goal-lat', 'goal-lon', 'goal-head'];
   const DEFAULTS = IDS.map(id => $(id).defaultValue);
-  const hidden = new Set();
+  // Values of the sliders, in the order of IDS.
+  const EXAMPLES = { 'ex-cccc': [0.55, 0, 50, 170, -159], 'ex-pi': [0.75, 0, 40, -101, -110] };
   const rad = d => d * Math.PI / 180;
-  let yaw = rad(30), pitch = rad(20), size = 0, drag = null;
+  // selected is null while the shortest candidate is followed.
+  let yaw = rad(30), pitch = rad(20), size = 0, drag = null, selected = null, travel = null, playing = null;
 
   // Returns screen coordinates and whether the point faces the viewer.
   function project(p) {
@@ -41,18 +46,45 @@
     for (let lon = 0; lon < 360; lon += 30) curve(Array.from({ length: 61 }, (_, i) => pt(rad(3 * i - 90), rad(lon))), '#cccccc', 1);
   }
 
-  // Position marker with a short great circle arc along the heading.
+  function dot(p, radius, fill, stroke) {
+    const q = project(p);
+    ctx.globalAlpha = q.front ? 1 : 0.3;
+    ctx.beginPath(); ctx.arc(q.x, q.y, radius, 0, 7);
+    ctx.fillStyle = fill; ctx.fill();
+    ctx.strokeStyle = stroke || fill; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.globalAlpha = 1;
+    return q;
+  }
+
+  const position = R => [R[0][0], R[1][0], R[2][0]];
+  // Point a short great circle distance from R along its heading.
+  const ahead = (R, d) => [0, 1, 2].map(j => Math.cos(d) * R[j][0] + Math.sin(d) * R[j][1]);
+
   function marker(R, label) {
-    const X = [R[0][0], R[1][0], R[2][0]], T = [R[0][1], R[1][1], R[2][1]];
-    const tip = Array.from({ length: 11 }, (_, i) => X.map((x, j) => Math.cos(0.02 * i) * x + Math.sin(0.02 * i) * T[j]));
-    curve(tip, '#1c1c1c', 3);
-    const p = project(X);
+    curve(Array.from({ length: 11 }, (_, i) => ahead(R, 0.02 * i)), '#1c1c1c', 3);
+    const p = dot(position(R), 5, '#1c1c1c');
     ctx.globalAlpha = p.front ? 1 : 0.3;
     ctx.fillStyle = '#1c1c1c';
-    ctx.beginPath(); ctx.arc(p.x, p.y, 5, 0, 7); ctx.fill();
     ctx.font = '13px serif';
     ctx.fillText(label, p.x + 8, p.y + 16);
     ctx.globalAlpha = 1;
+  }
+
+  // Configuration after the arc length s along a path.
+  function along(R, sol, r, s) {
+    for (let i = 0; i < sol.angles.length; i++) {
+      const rate = sol.word[i] === 'G' ? 1 : r, phi = Math.min(sol.angles[i], s / rate);
+      R = DubinsSphere.mul(R, DubinsSphere.rot(DubinsSphere.axis(sol.word[i], r), phi));
+      s -= phi * rate;
+      if (s <= 0) break;
+    }
+    return R;
+  }
+
+  function stop() {
+    if (playing) cancelAnimationFrame(playing);
+    playing = null; travel = null;
+    $('play-btn').textContent = 'Animate';
   }
 
   function draw() {
@@ -61,27 +93,69 @@
     IDS.slice(1).forEach(id => { $(id + '-val').textContent = $(id).value + ' deg'; });
     const R0 = DubinsSphere.frame(0, 0, rad(h0)), R1 = DubinsSphere.frame(rad(lat), rad(lon), rad(h1));
     const sols = DubinsSphere.candidates(R0, R1, r);
+    const chosen = sols.find(s => s.word === selected) || sols[0];
+    const showAll = $('show-all').checked;
 
     ctx.clearRect(0, 0, size, size);
     graticule();
-    const list = $('solutions');
+    const list = $('cand-list');
     list.textContent = '';
     sols.forEach((s, i) => {
       const lab = document.createElement('label'), box = document.createElement('input'), txt = document.createElement('span');
-      box.type = 'checkbox'; box.checked = !hidden.has(s.word);
-      box.addEventListener('change', () => { box.checked ? hidden.delete(s.word) : hidden.add(s.word); draw(); });
+      box.type = 'radio'; box.name = 'cand'; box.checked = s === chosen;
+      box.addEventListener('change', () => { selected = i === 0 ? null : s.word; stop(); draw(); });
       txt.textContent = ' ' + s.word + ': ' + s.cost.toFixed(3) + (i === 0 ? ' (shortest)' : '');
-      txt.style.color = COLORS[s.word]; txt.style.fontWeight = i === 0 ? '600' : '400';
+      txt.style.color = COLORS[s.word]; txt.style.fontWeight = s === chosen ? '600' : '400';
       lab.style.display = 'block';
       lab.append(box, txt); list.append(lab);
     });
-    sols.map((s, i) => ({ s, i })).reverse().forEach(({ s, i }) => {
-      if (!hidden.has(s.word)) curve(DubinsSphere.sample(R0, s.word, s.angles, r, 0.02), COLORS[s.word], i === 0 ? 4 : 1.5);
+    if (showAll) sols.forEach(s => {
+      if (s !== chosen) curve(DubinsSphere.sample(R0, s.word, s.angles, r, 0.02), COLORS[s.word], 1.5);
     });
-    $('detail').textContent = sols.length
-      ? 'shortest path arc angles: ' + sols[0].angles.map((a, i) => sols[0].word[i] + ' ' + (a * 180 / Math.PI).toFixed(1) + ' deg').join(', ')
+    if (chosen) {
+      curve(DubinsSphere.sample(R0, chosen.word, chosen.angles, r, 0.02), COLORS[chosen.word], 4);
+      // Switching points between arcs.
+      let s = 0;
+      chosen.angles.slice(0, -1).forEach((phi, i) => {
+        s += phi * (chosen.word[i] === 'G' ? 1 : r);
+        dot(position(along(R0, chosen, r, s)), 3.5, '#ffffff', '#1c1c1c');
+      });
+    }
+    $('word-out').textContent = chosen ? chosen.word : '–';
+    $('len-out').textContent = chosen ? chosen.cost.toFixed(3) : '–';
+    $('seg-out').textContent = chosen
+      ? 'arc angles: ' + chosen.angles.map((a, i) => chosen.word[i] + ' ' + (a * 180 / Math.PI).toFixed(1) + ' deg').join(', ')
       : '';
     marker(R0, 'start'); marker(R1, 'goal');
+    if (chosen && travel !== null) {
+      const R = along(R0, chosen, r, travel * chosen.cost);
+      curve(Array.from({ length: 11 }, (_, i) => ahead(R, 0.012 * i)), '#d32f2f', 3);
+      dot(position(R), 6, '#d32f2f');
+    }
+  }
+
+  // In the animation, the vehicle moves 0.8 length units per second.
+  function play() {
+    if (playing) { stop(); draw(); return; }
+    let last = null;
+    travel = 0;
+    $('play-btn').textContent = 'Stop';
+    const tick = t => {
+      const length = parseFloat($('len-out').textContent) || 1;
+      if (last !== null) travel = Math.min(1, travel + 0.8 * (t - last) / 1000 / length);
+      last = t;
+      draw();
+      if (travel < 1) playing = requestAnimationFrame(tick);
+      else { playing = null; $('play-btn').textContent = 'Animate'; }
+    };
+    playing = requestAnimationFrame(tick);
+  }
+
+  function set(values) {
+    IDS.forEach((id, i) => { $(id).value = values[i]; });
+    yaw = rad(30); pitch = rad(20); selected = null;
+    stop();
+    draw();
   }
 
   function resize() {
@@ -103,13 +177,11 @@
   canvas.addEventListener('pointerup', () => { drag = null; });
   canvas.addEventListener('pointercancel', () => { drag = null; });
 
-  IDS.forEach(id => $(id).addEventListener('input', draw));
-  $('reset-btn').addEventListener('click', () => {
-    IDS.forEach((id, i) => { $(id).value = DEFAULTS[i]; });
-    yaw = rad(30); pitch = rad(20);
-    hidden.clear();
-    draw();
-  });
+  IDS.forEach(id => $(id).addEventListener('input', () => { stop(); draw(); }));
+  $('show-all').addEventListener('change', draw);
+  $('play-btn').addEventListener('click', play);
+  Object.keys(EXAMPLES).forEach(id => $(id).addEventListener('click', () => set(EXAMPLES[id])));
+  $('reset-btn').addEventListener('click', () => { $('show-all').checked = true; set(DEFAULTS); });
   window.addEventListener('resize', resize);
   resize();
 })();
