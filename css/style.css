@@ -391,3 +391,12 @@ button.btn { background: var(--panel-raised); color: var(--ink); border: 1px sol
 .timeline details p { font-size: 0.9rem; margin: 0.4em 0; }
 
 [hidden] { display: none !important; }
+
+/* curve gallery */
+.curve-stage { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 20px; }
+@media (max-width: 720px) { .curve-stage { grid-template-columns: 1fr; } }
+#curve-canvas { width: 100%; max-width: max(320px, calc(100vh - 260px)); aspect-ratio: 1; border-radius: 6px; }
+.curve-label { opacity: 0; animation: curve-pop 0.8s ease-out forwards; }
+.curve-label.title { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.2em; }
+.curve-label.eq { font-family: var(--font-mono); color: var(--accent); }
+@keyframes curve-pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
