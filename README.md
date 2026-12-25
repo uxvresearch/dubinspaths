@@ -11,6 +11,9 @@ Website: https://dubinspaths.com
 - `dubins-wind.html`: convected Dubins (uniform wind)
 - `reeds-shepp.html`: Reeds-Shepp car (2D)
 - `robust-dubins.html`: robust Dubins (bounded disturbance)
+- `multiradius.html`: multi-radius Dubins (2D)
+- `chitsaz.html`: time-optimal Dubins airplane (3D)
+- `dubins-sphere.html`: Dubins paths on a sphere
 - `implementations.html`: implementations in planning software
 - `mindmap.html`: planned extensions
 - `js/`: path computations and visualizations

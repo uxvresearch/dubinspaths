@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dubins airplane (3D) | Dubins Paths</title>
+<meta name="description" content="Time-optimal paths for a Dubins airplane (Chitsaz and LaValle, 2007), with an interactive 3D visualization, Python code, and references.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="site-nav">
+    <a class="brand" href="index.html"><span class="mark">&#9679;</span> Dubins Paths</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="mindmap.html">Extensions map</a>
+      <a href="implementations.html">Implementations</a>
+      <select id="planner-jump" onchange="if(this.value) location.href=this.value;">
+        <option value="">Jump to a planner&hellip;</option>
+        <optgroup label="2D">
+          <option value="dubins-2d.html">Dubins car</option>
+          <option value="dubins-wind.html">Convected Dubins (wind)</option>
+          <option value="reeds-shepp.html">Reeds–Shepp (2D)</option>
+          <option value="robust-dubins.html">Robust Dubins (2D)</option>
+          <option value="multiradius.html">Multi-radius Dubins</option>
+        </optgroup>
+        <optgroup label="3D">
+          <option value="chitsaz.html" selected>Dubins airplane (time-optimal)</option>
+          <option value="dubins-sphere.html">Dubins on a sphere</option>
+        </optgroup>
+      </select>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Time-optimal paths for a Dubins airplane</h1>
+  <p class="lede">A Dubins car with an altitude coordinate and a bounded vertical speed, following Chitsaz and LaValle (2007).</p>
+</div>
+
+<main>
+
+  <h2>1. The model</h2>
+  <p>The Dubins airplane has a position (x, y, z) and a heading &theta;. Its horizontal speed V is constant, and its vertical speed and turn rate are bounded independently:</p>
+  <p class="mono">dx/dt = V cos &theta;, &nbsp; dy/dt = V sin &theta;, &nbsp; dz/dt = w u<sub>z</sub>, &nbsp; d&theta;/dt = (V / r) u<sub>&theta;</sub></p>
+  <p class="mono">|u<sub>z</sub>| &le; 1, &nbsp; |u<sub>&theta;</sub>| &le; 1</p>
+  <p>where w is the maximum vertical speed and r is the minimum turn radius. The paper states the model in units where V, w, and r are each equal to one. The objective is to reach a goal position and heading in minimum time.</p>
+
+  <h2>2. Method</h2>
+  <p>Let D be the length of the shortest Dubins car path to the goal position and heading, and let h = |&Delta;z| V / w be the horizontal distance needed to change altitude by &Delta;z at the maximum vertical speed. Since the travel time is at least max(D, h) / V, a feasible path of horizontal length max(D, h) is time-optimal. The paper distinguishes three cases.</p>
+  <table class="words">
+    <tr><th>Altitude</th><th>Condition</th><th>Path</th></tr>
+    <tr><td>Low</td><td>h &le; D</td><td>Shortest Dubins path, with |u<sub>z</sub>| = h / D</td></tr>
+    <tr><td>Medium</td><td>D &lt; h &lt; D + 2&pi;r</td><td>A car path of length h with |u<sub>z</sub>| = 1, when one exists; otherwise a longer path with |u<sub>z</sub>| &lt; 1</td></tr>
+    <tr><td>High</td><td>h &ge; D + 2&pi;r</td><td>Shortest Dubins path and a circle of radius (h &minus; D) / 2&pi;, with |u<sub>z</sub>| = 1</td></tr>
+  </table>
+  <p>The low and high cases are implemented as stated in the paper. In the high case, the path menu also includes paths with the circle at the start and with several smaller circles (each of radius at least r). These paths have the same length and are therefore also time-optimal.</p>
+  <p>The medium case is implemented only in part. The paper characterizes these paths using turns, straight segments, and pieces of planar elastica. Instead of the elastica construction, a path of length h is searched for numerically among four families: a Dubins word with an enlarged turn radius, a turn before or after a Dubins word, a straight segment before or after a Dubins word, and (if needed) a turn and a straight segment before a Dubins word. A path found in this way is time-optimal because its length equals h. In some cases no such path is found. Then the shortest longer path found by the search is shown, which is feasible but has not been shown to be optimal. Such a path was returned in 19 of 1,000 random medium-altitude cases (r between 0.5 and 1.5, goal x and y between &minus;6 and 6).</p>
+
+  <h2>3. Interactive visualization</h2>
+  <p>Choose an altitude case or move the sliders. When several paths of the same length are found, select among them with the path menu. Drag the 3D view to rotate it. In the top view, drag the goal marker to move it, or drag the small dot to change the goal heading.</p>
+
+  <div class="viz-wrap">
+    <div class="viz-layout">
+      <div>
+        <canvas id="canvas"></canvas>
+        <canvas id="profile" style="width:100%;border:1px solid var(--panel-border);margin-top:8px;"></canvas>
+      </div>
+      <div class="controls">
+        <div class="control">
+          <label for="preset">Altitude case</label>
+          <select id="preset">
+            <option value="">Set by sliders</option>
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+        <div class="control">
+          <label for="solution">Path</label>
+          <select id="solution"></select>
+        </div>
+        <div class="readout">
+          <div>case: <span class="word" id="regime-out">&ndash;</span></div>
+          <div class="len">length: <span id="len-out">&ndash;</span></div>
+          <div>segments: <span id="word-out">&ndash;</span></div>
+          <div>D: <span id="d-out">&ndash;</span></div>
+          <div>h: <span id="h-out">&ndash;</span></div>
+          <div>|u<sub>z</sub>|: <span id="uz-out">&ndash;</span></div>
+          <div id="status-out" style="margin-top:6px;color:var(--ink-faint);"></div>
+        </div>
+        <div class="control"><label><input type="checkbox" id="show-all" checked> Show all paths found</label></div>
+        <div class="control"><label><input type="checkbox" id="show-dubins" checked> Show shortest Dubins path (ground)</label></div>
+        <div class="control"><label><input type="checkbox" id="show-shadow" checked> Show ground projection</label></div>
+        <div class="btn-row">
+          <button class="btn secondary" id="view-3d">3D view</button>
+          <button class="btn secondary" id="view-top">Top view</button>
+          <button class="btn secondary" id="reset-btn">Reset</button>
+        </div>
+        <div class="control">
+          <label for="dz">Goal altitude change <span class="val" id="dz-val">2.4</span></label>
+          <input type="range" id="dz" min="-8" max="8" step="0.01" value="2.4">
+        </div>
+        <div class="control">
+          <label for="gx">Goal x <span class="val" id="gx-val">4</span></label>
+          <input type="range" id="gx" min="-6" max="6" step="0.01" value="4">
+        </div>
+        <div class="control">
+          <label for="gy">Goal y <span class="val" id="gy-val">2</span></label>
+          <input type="range" id="gy" min="-6" max="6" step="0.01" value="2">
+        </div>
+        <div class="control">
+          <label for="gth">Goal heading (deg) <span class="val" id="gth-val">90</span></label>
+          <input type="range" id="gth" min="-180" max="180" step="1" value="90">
+        </div>
+        <div class="control">
+          <label for="th0">Start heading (deg) <span class="val" id="th0-val">0</span></label>
+          <input type="range" id="th0" min="-180" max="180" step="1" value="0">
+        </div>
+        <div class="control">
+          <label for="r">Minimum turn radius <span class="val" id="r-val">1</span></label>
+          <input type="range" id="r" min="0.3" max="3" step="0.01" value="1">
+        </div>
+        <div class="control">
+          <label for="climb">Max. vertical / horizontal speed <span class="val" id="climb-val">0.3</span></label>
+          <input type="range" id="climb" min="0.05" max="1" step="0.01" value="0.3">
+        </div>
+        <p class="hint">The horizontal speed is one unit, so the travel time equals the horizontal path length. The lower plot shows altitude against horizontal path length, with D and h marked.</p>
+      </div>
+    </div>
+  </div>
+  <p class="hint"><strong>Reference:</strong> H. Chitsaz and S. M. LaValle, &ldquo;Time-optimal paths for a Dubins airplane,&rdquo; 46th IEEE Conference on Decision and Control, 2007, pp. 2379&ndash;2384. <a href="https://doi.org/10.1109/cdc.2007.4434966">doi:10.1109/cdc.2007.4434966</a><br><strong>Paper (authors' copy):</strong> <a href="https://lavalle.pl/papers/ChiLav07b.pdf">ChiLav07b.pdf</a><br><strong>Code for this page:</strong> <a href="code/chitsaz.py">chitsaz.py</a>, <a href="js/chitsaz.js">chitsaz.js</a></p>
+
+  <h2>4. Reference code</h2>
+  <p>The Python implementation requires <code>dubins_2d.py</code> in the same directory. In 3,000 random cases (1,000 for each altitude case), every returned path reached the goal position and heading to within 1e-12 and respected the minimum turn radius. In all cases reported as time-optimal, the path length matched max(D, h) to within 1e-12.</p>
+  <div class="btn-row">
+    <a class="btn" href="code/chitsaz.py" download>&darr; chitsaz.py</a>
+    <a class="btn secondary" href="code/dubins_2d.py" download>&darr; dubins_2d.py</a>
+  </div>
+
+  <h2>5. References</h2>
+  <ul class="refs">
+    <li><div class="cite">H. Chitsaz and S. M. LaValle, &ldquo;Time-optimal paths for a Dubins airplane,&rdquo; 46th IEEE Conference on Decision and Control, 2007, pp. 2379&ndash;2384. <a href="https://doi.org/10.1109/cdc.2007.4434966">doi:10.1109/cdc.2007.4434966</a></div></li>
+  </ul>
+
+</main>
+
+<footer class="site">
+  Dubins Paths &middot; <a href="index.html">home</a> &middot; <a href="mindmap.html">extensions map</a>
+<div style="margin:16px auto;text-align:center"><a href="https://mapmyvisitors.com/web/1ca8f" title="Visit tracker" target="_blank" rel="noopener"><img data-src="https://mapmyvisitors.com/map.png?d=fUvlu91DDUM05zu-YXgsbx-9x0_EHMPWky8WVrmj2K0&amp;cl=ffffff" alt="World map of site visitors" style="max-width:100%;height:auto"><script>if (location.hostname.endsWith("dubinspaths.com")) document.currentScript.previousElementSibling.src = document.currentScript.previousElementSibling.dataset.src;</script></a><div style="font-size:12px;opacity:.7">Visitor map by MapMyVisitors (receives your IP address)</div></div>
+<p style="text-align:center">This website was developed by Artur Wolek, <a href="https://uxvresearch.com" target="_blank" rel="noopener">UxV Applied Research L.L.C.</a></p>
+<p style="text-align:center">Please send suggestions to <a href="mailto:awolek@uxvresearch.com?subject=Dubins%20Paths%20suggestion">awolek@uxvresearch.com</a>.</p>
+<p style="text-align:center">AI disclosure: Claude Code was used to implement all aspects of this website.</p>
+</footer>
+
+<script src="js/dubins-core.js"></script>
+<script src="js/chitsaz.js"></script>
+<script src="js/chitsaz-app.js"></script>
+</body>
+</html>

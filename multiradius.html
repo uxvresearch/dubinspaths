@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multi-radius Dubins (2D) | Dubins Paths</title>
+<meta name="description" content="Dubins paths with an independent radius for each turn, ranked by travel time, with an interactive visualization, Python code, and the reference.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="site-nav">
+    <a class="brand" href="index.html"><span class="mark">&#9679;</span> Dubins Paths</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="mindmap.html">Extensions map</a>
+      <a href="implementations.html">Implementations</a>
+      <select id="planner-jump" onchange="if(this.value) location.href=this.value;">
+        <option value="">Jump to a planner&hellip;</option>
+        <optgroup label="2D">
+          <option value="dubins-2d.html">Dubins car</option>
+          <option value="dubins-wind.html">Convected Dubins (wind)</option>
+          <option value="multiradius.html" selected>Multi-radius Dubins</option>
+          <option value="reeds-shepp.html">Reeds–Shepp (2D)</option>
+          <option value="robust-dubins.html">Robust Dubins (2D)</option>
+        </optgroup>
+        <optgroup label="3D">
+          <option value="dubins-sphere.html">Dubins on a sphere</option>
+          <option value="chitsaz.html">Dubins airplane (time-optimal)</option>
+        </optgroup>
+      </select>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Multi-radius Dubins paths</h1>
+  <p class="lede">Paths whose two turns have different radii, which trades path length for speed.</p>
+</div>
+
+<main>
+
+  <h2>1. The model</h2>
+  <p>Consider a vehicle that moves forward in the plane with speed v along a path with curvature &kappa;,</p>
+  <p class="mono">dx/dt = v cos &theta;, &nbsp; dy/dt = v sin &theta;, &nbsp; d&theta;/dt = v&kappa;, &nbsp; |&kappa;| &le; 1/R<sub>min</sub></p>
+  <p>where (x, y) is the position and &theta; is the heading. The speed in a turn of radius R is limited by the maximum bank angle &phi;<sub>max</sub>,</p>
+  <p class="mono">v &le; min( v<sub>max</sub>, &radic;(g R tan &phi;<sub>max</sub>) )</p>
+  <p>where g is the gravitational acceleration v<sub>max</sub> is the maximum speed, and the forward acceleration is also bounded. Intuitively, a wider turn is longer but can be flown faster.</p>
+
+  <h2>2. Method</h2>
+  <p>The method assigns an independent radius to each of the two turns of a CSC path (LSL, RSR, LSR, or RSL), and the path with the smallest travel time is selected [1]. CCC paths, which may occur only if the two configurations are very close, are not considered in [1]. The radii are chosen from a discrete set or by numerical optimization, and the result is a heuristic solution of the time-optimal problem.</p>
+  <p>Here, the radii are taken from n equally spaced values between R<sub>min</sub> and R<sub>max</sub>. Each turn is flown at constant speed, and the straight segment accelerates and then decelerates. If the straight segment is too short for the speed change between the two turns, then the faster turn is flown at a reduced speed. This rule and the closed-form segment geometry were derived for this page and may differ from the authors&rsquo; code.</p>
+
+  <h2>3. Interactive visualization</h2>
+  <p>Drag the <strong>start</strong> and <strong>goal</strong> markers to move them, and drag the small handle at each marker to change its heading. The fastest candidate is drawn thick, and the shortest path with both radii equal to R<sub>min</sub> is drawn dashed.</p>
+
+  <div class="viz-wrap">
+    <div class="viz-layout">
+      <canvas id="canvas"></canvas>
+      <div class="controls">
+        <div class="control">
+          <label>Minimum radius (canvas units) <span class="val" id="radius-val">1.00</span></label>
+          <input type="range" id="radius" min="0.3" max="2" step="0.01" value="1">
+        </div>
+        <div class="control">
+          <label>Number of radii n <span class="val" id="count-val">10</span></label>
+          <input type="range" id="count" min="2" max="20" step="1" value="10">
+        </div>
+        <div class="control">
+          <label>Maximum acceleration <span class="val" id="accel-val">2.6 m/s&sup2;</span></label>
+          <input type="range" id="accel" min="0.5" max="6" step="0.1" value="2.6">
+        </div>
+        <div class="control">
+          <label>Maximum deceleration <span class="val" id="decel-val">4.0 m/s&sup2;</span></label>
+          <input type="range" id="decel" min="0.5" max="8" step="0.1" value="4">
+        </div>
+        <div class="control">
+          <label><input type="checkbox" id="show-base" checked> Show minimum-radius path</label>
+        </div>
+        <div class="readout">
+          <div id="solutions"></div>
+          <div id="detail" style="margin-top:6px;"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn secondary" id="reset-btn">Reset configuration</button>
+        </div>
+        <p class="hint">The canvas is scaled so that the minimum radius equals 65.7 m, and the maximum radius is 264.2 m.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>Reference</h2>
+  <ul class="refs">
+    <li><div class="cite">[1] K. Ku&#269;erov&aacute;, P. V&aacute;&#328;a, and J. Faigl, &ldquo;On finding time-efficient trajectories for fixed-wing aircraft using Dubins paths with multiple radii,&rdquo; <em>Proceedings of the 35th Annual ACM Symposium on Applied Computing</em>, 2020, pp. 829&ndash;831. <a href="https://doi.org/10.1145/3341105.3374112">doi:10.1145/3341105.3374112</a></div>
+    <div class="meta"><a href="https://comrob.fel.cvut.cz/papers/sac20dubins.pdf" target="_blank" rel="noopener">Authors&rsquo; PDF</a> &middot; <a href="https://github.com/comrob/AcceleratedDubins.jl" target="_blank" rel="noopener">Authors&rsquo; Julia code</a> (BSD-2-Clause license)</div></li>
+  </ul>
+
+  <h2>4. Parameters</h2>
+  <p>The maximum bank angle (60 degrees), the maximum speed (67 m/s), and the two radius limits are from [1]. The default acceleration (2.6 m/s&sup2;) and deceleration (4 m/s&sup2;) are from the examples in the authors&rsquo; repository. Note that [1] also lists a minimum speed of 30 m/s, but the bank-angle limit above gives a radius of 53.0 m at that speed (the speed at 65.7 m is 33.4 m/s).</p>
+
+  <h2>5. Reference code</h2>
+  <p>The Python implementation is independent of the authors&rsquo; code and has no third-party dependencies. The following checks were performed:</p>
+  <ul>
+    <li>Segment lengths with two equal radii matched the constant-radius Dubins formulas to within 1e-12 m in 2,000 random cases.</li>
+    <li>Travel times matched numerical quadrature of the speed profile to within 1e-8 s in 60 random cases.</li>
+    <li>In 500 random cases with endpoint separations of 1 to 6 minimum radii and n = 10, the travel time of the minimum-radius path divided by that of the multi-radius path had a mean of 1.07 and a maximum of 1.88.</li>
+  </ul>
+  <p>These ratios depend on the speed-profile rule and the sampling of the random cases, and they should not be compared directly with the results in [1].</p>
+  <div class="btn-row">
+    <a class="btn" href="code/multiradius.py" download>&darr; multiradius.py</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  Dubins Paths &middot; <a href="index.html">home</a> &middot; <a href="mindmap.html">extensions map</a>
+<div style="margin:16px auto;text-align:center"><a href="https://mapmyvisitors.com/web/1ca8f" title="Visit tracker" target="_blank" rel="noopener"><img data-src="https://mapmyvisitors.com/map.png?d=fUvlu91DDUM05zu-YXgsbx-9x0_EHMPWky8WVrmj2K0&amp;cl=ffffff" alt="World map of site visitors" style="max-width:100%;height:auto"><script>if (location.hostname.endsWith("dubinspaths.com")) document.currentScript.previousElementSibling.src = document.currentScript.previousElementSibling.dataset.src;</script></a><div style="font-size:12px;opacity:.7">Visitor map by MapMyVisitors (receives your IP address)</div></div>
+<p style="text-align:center">This website was developed by Artur Wolek, <a href="https://uxvresearch.com" target="_blank" rel="noopener">UxV Applied Research L.L.C.</a></p>
+<p style="text-align:center">Please send suggestions to <a href="mailto:awolek@uxvresearch.com?subject=Dubins%20Paths%20suggestion">awolek@uxvresearch.com</a>.</p>
+<p style="text-align:center">AI disclosure: Claude Code was used to implement all aspects of this website.</p>
+</footer>
+
+<script src="js/multiradius.js"></script>
+<script src="js/multiradius-app.js"></script>
+</body>
+</html>
