@@ -24,6 +24,17 @@ from path_to_circle import WORDS, golden, words
 GRID = 720   # samples of the middle heading
 
 
+def _arc_headings(p0, mid, p1, r):
+    """Headings at mid if it lies on a turning circle of the start or goal."""
+    out = []
+    for x, y, th in (p0, p1):
+        for sigma in (1, -1):
+            cx, cy = x - sigma * r * math.sin(th), y + sigma * r * math.cos(th)
+            if abs(math.hypot(mid[0] - cx, mid[1] - cy) - r) < 1e-9 * r:
+                out.append(math.atan2(mid[1] - cy, mid[0] - cx) + sigma * math.pi / 2)
+    return out
+
+
 def candidates(p0, mid, p1, r):
     """The best path of each pair of words, sorted by length.
 
@@ -51,6 +62,11 @@ def candidates(p0, mid, p1, r):
                         th, value = i * step, v
                     if best is None or value < best[0]:
                         best = (value, th)
+            # An isolated minimum at these headings is missed by the sampling.
+            for th in _arc_headings(p0, mid, p1, r):
+                value = length(th)
+                if value < math.inf and (best is None or value < best[0] - 1e-9):
+                    best = (value, th)
             if best:
                 m = (mid[0], mid[1], best[1])
                 found.append({"words": (w1, w2), "heading": best[1] % TWO_PI,

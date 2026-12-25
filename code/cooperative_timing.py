@@ -37,6 +37,7 @@ from dubins_2d import _candidates, mod2pi
 TWO_PI = 2.0 * math.pi
 SIGN = {"L": 1, "S": 0, "R": -1}
 WORDS = ("LSL", "RSR", "LSR", "RSL", "RLR", "LRL")
+TIE = 1e-6      # word lengths closer than this are treated as equal
 
 
 def _wrap(a):
@@ -130,29 +131,80 @@ def _short_ccc(p0, p1, r, sigma):
     return best
 
 
+def _same_pose(p0, p1):
+    turn = math.remainder(p1[2] - p0[2], TWO_PI)
+    return math.hypot(p1[0] - p0[0], p1[1] - p0[1]) < 1e-9 and abs(turn) < 1e-9
+
+
+def _words_all(p0, p1, r):
+    """Dubins words as {word: segments}, including the degenerate cases.
+
+    The general formulas are ill-conditioned if a turning circle of the goal
+    coincides with the circle of the same direction at the start (the shortest
+    path is then one arc) or touches the circle of the opposite direction (two
+    arcs). These two words are set from the geometry.
+    """
+    words = dubins_words(p0, p1, r)
+    for sigma, turn, other in ((1, "L", "R"), (-1, "R", "L")):
+        c1 = _center(p0, sigma, r)
+        same, opposite = _center(p1, sigma, r), _center(p1, -sigma, r)
+        if math.dist(c1, same) < 1e-9 * r:
+            angle = (sigma * (p1[2] - p0[2])) % TWO_PI
+            words[turn + "S" + turn] = [(turn, angle * r, r), ("S", 0.0, r), (turn, 0.0, r)]
+        if abs(math.dist(c1, opposite) - 2 * r) < 1e-9 * r:
+            # heading at the point where the two circles touch
+            h = math.atan2(opposite[1] - c1[1], opposite[0] - c1[0]) + sigma * math.pi / 2
+            a, b = ((sigma * (h - p0[2])) % TWO_PI, (-sigma * (p1[2] - h)) % TWO_PI)
+            a, b = (0.0 if v > TWO_PI - TIE else v for v in (a, b))
+            words[turn + "S" + other] = [(turn, a * r, r), ("S", 0.0, r), (other, b * r, r)]
+    return words
+
+
+def classify(p0, p1, r):
+    """(lm, word, reason, l1, l2) of the set of reachable lengths.
+
+    reason is "gap" if lengths in (l1, l2) are missing. Otherwise l1 and l2
+    are None and reason names the condition of Theorem 1 of Chen, Wang, and
+    Shi that applies: "ccc", "turn", "straight", "circles", or "order".
+    """
+    if _same_pose(p0, p1):
+        return 0.0, "", "gap", 0.0, TWO_PI * r
+    words = _words_all(p0, p1, r)
+    word, best = min(words.items(), key=lambda kv: path_length(kv[1]))
+    lm = path_length(best)
+
+    # Several words can have the shortest length. Each of them is tested.
+    for name, segs in words.items():
+        if path_length(segs) > lm + TIE:
+            continue
+        (_, a, _), (_, m, _), (_, b, _) = segs
+        if max(a, b) >= math.pi * r - 1e-9:
+            return lm, word, "turn", None, None
+        if name[1] != "S" and m >= math.pi * r - 1e-9:
+            return lm, word, "ccc", None, None
+        if name[1] == "S" and m >= 4 * r - 1e-9:
+            return lm, word, "straight", None, None
+    for sigma in (1, -1):
+        if math.dist(_center(p0, sigma, r), _center(p1, sigma, r)) >= 4 * r - 1e-9:
+            return lm, word, "circles", None, None
+
+    short = [_short_ccc(p0, p1, r, s) for s in (1, -1)]
+    l1 = max(path_length(q) for q in short if q)
+    longer = [path_length(q) for q in words.values()]
+    l2 = min([lm + TWO_PI * r] + [v for v in longer if v > lm + TIE])
+    if l2 <= l1 + 1e-9:
+        return lm, word, "order", None, None
+    return lm, word, "gap", l1, l2
+
+
 def reachable_lengths(p0, p1, r):
     """(lm, l1, l2): lengths in [lm, l1] or [l2, inf) are reachable.
 
     l1 and l2 are None when every length >= lm is reachable
     (Theorem 1 of Chen, Wang, and Shi).
     """
-    word, segs = shortest(p0, p1, r)
-    lm = path_length(segs)
-    free = (lm, None, None)
-    if word[1] != "S":
-        return free
-    if max(segs[0][1], segs[2][1]) >= math.pi * r or segs[1][1] >= 4 * r:
-        return free
-    for sigma in (1, -1):
-        c1, c2 = _center(p0, sigma, r), _center(p1, sigma, r)
-        if math.dist(c1, c2) >= 4 * r:
-            return free
-    l1 = max(path_length(q) for q in
-             (_short_ccc(p0, p1, r, 1), _short_ccc(p0, p1, r, -1)) if q)
-    others = [path_length(q) for w, q in dubins_words(p0, p1, r).items()
-              if w != word]
-    l2 = min([lm + TWO_PI * r] + others)
-    return (lm, l1, l2) if l1 < l2 else free
+    lm, _, _, l1, l2 = classify(p0, p1, r)
+    return lm, l1, l2
 
 
 def _span_points(p0, segs):
@@ -296,6 +348,10 @@ def _stretch_first_turn(p0, p1, r, target):
 
 def elongate_exact(p0, p1, r, target):
     """Curvature-bounded path of length `target`, or None."""
+    if _same_pose(p0, p1):               # one circle of circumference `target`
+        if target < 1e-9:
+            return []
+        return [("L", target, target / TWO_PI)] if target >= TWO_PI * r - 1e-9 else None
     word, base = shortest(p0, p1, r)
     lm = path_length(base)
     if target < lm - 1e-9:

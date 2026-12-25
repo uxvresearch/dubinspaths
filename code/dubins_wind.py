@@ -26,6 +26,7 @@ def convected_path(p0, p1, r, wind, step=0.05):
         raise ValueError("wind speed must be less than the airspeed (1)")
     Tmax = (math.hypot(p1[0] - p0[0], p1[1] - p0[1]) + 8 * math.pi * r) / (1 - W)
     words = ["LSL", "RSR", "LSR", "RSL", "RLR", "LRL"]
+    arc = _single_arc(p0, p1, r, wind)
     prev = {k: _word(p0, p1, r, wind, 0.0, k)[0] for k in words}
     T = 0.0
     while T < Tmax:
@@ -50,8 +51,23 @@ def convected_path(p0, p1, r, wind, step=0.05):
                 roots.append((hi, k, tpq))
         if roots:
             t, k, tpq = min(roots)
-            return k, t, tpq
-    return None
+            return arc if arc and arc[1] < t else (k, t, tpq)
+    return arc
+
+
+def _single_arc(p0, p1, r, wind):
+    """(word, T, tpq) if one arc reaches the goal, else None.
+
+    L(T) jumps at such a time, so the sign test above can miss it.
+    """
+    found = []
+    for sigma, word in ((1, "LSL"), (-1, "RSR")):
+        a = mod2pi(sigma * (p1[2] - p0[2]))
+        x = p0[0] + sigma * r * (math.sin(p1[2]) - math.sin(p0[2])) + wind[0] * r * a
+        y = p0[1] - sigma * r * (math.cos(p1[2]) - math.cos(p0[2])) + wind[1] * r * a
+        if a > 0 and math.hypot(x - p1[0], y - p1[1]) < 1e-9 * r:
+            found.append((word, r * a, (a, 0.0, 0.0)))
+    return min(found, key=lambda c: c[1], default=None)
 
 
 def ground_path(p0, word, tpq, r, wind, step=0.05):

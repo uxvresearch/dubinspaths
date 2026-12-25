@@ -40,10 +40,14 @@ def csc(start, goal, word, r1, r2):
     dy = (y1 + s3 * r2 * math.cos(th1)) - (y0 + s1 * r1 * math.cos(th0))
     k = s3 * r2 - s1 * r1
     sq = dx * dx + dy * dy - k * k
-    if sq < 0.0:
+    if sq < -1e-10 * max(r1, r2) ** 2:      # allow for round-off
         return None
+    sq = max(sq, 0.0)
     straight = math.sqrt(sq)
-    psi = math.atan2(dy, dx) - math.atan2(k, straight)
+    if dx * dx + dy * dy < 1e-16 * max(r1, r2) ** 2:    # one circle
+        psi = th0
+    else:
+        psi = math.atan2(dy, dx) - math.atan2(k, straight)
 
     def wrap(a):
         a %= TWO_PI

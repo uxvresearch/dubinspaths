@@ -157,6 +157,16 @@ def candidates(p0, p1, rmin, gmin, gmax):
     ref = reference_search(p0, p1, rmin, gmin, gmax)
     if ref and (ref["word"] not in out or ref["length"] < out[ref["word"]]["length"]):
         out[ref["word"]] = ref
+    # Level flight needs no vertical curvature, so the radius can be rmin (m = 1).
+    if max(abs(p1[2] - p0[2]), abs(p0[4]), abs(p1[4])) < 1e-9:
+        options = horizontal_words(p0, p1, rmin)
+        word = min(options, key=lambda w: options[w][1])
+        segs, h = options[word]
+        if h > 0:
+            # A shorter result would be round-off.
+            out = {w: c for w, c in out.items() if c["length"] > h}
+            out[word] = dict(word=word, vword="S", m=1.0, rh=rmin, rv=math.inf, hsegs=segs,
+                             horizontal=h, vsegs=[("S", h, rmin)], length=h)
     return sorted(out.values(), key=lambda c: c["length"])
 
 
