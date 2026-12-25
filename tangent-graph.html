@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tangent Graph for Dubins Paths | Dubins Paths Encyclopedia</title>
+<meta name="description" content="A tangent graph for Dubins paths among circular obstacles, with an interactive visualization and Python code.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261225zi">
+</head>
+<body>
+
+<header class="site">
+  <div class="site-nav">
+    <a class="brand" href="index.html"><span class="mark">&#9679;</span> Dubins Paths Encyclopedia</a>
+    <nav>
+      <a class="home" href="index.html">&#8962; Home</a>
+      <div class="menu"><button type="button">More &#9662;</button><div class="drop">
+        <a href="mindmap.html">All planners</a>
+        <a href="curves.html">Geometry of curves</a>
+        <a href="submit.html">Submit a planner or comment</a>
+        <a href="about.html">About this site</a>
+      </div></div>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Tangent graph among circular obstacles</h1>
+  <p class="lede">Paths with a bounded turning radius built from tangent segments and arcs around circular obstacles.</p>
+</div>
+
+<main>
+
+  <h2>1. The model</h2>
+  <p>Consider a Dubins car that moves forward at unit speed with minimum turning radius r:</p>
+  <p class="mono">dx/dt = cos &theta;, &nbsp; dy/dt = sin &theta;, &nbsp; d&theta;/dt = u, &nbsp; |u| &le; 1/r</p>
+  <p>where (x, y) is the position, &theta; is the heading, and u is the turn rate. The path must connect the start pose to the goal pose, remain in the square |x|, |y| &le; 6, and not enter any disk i with center p<sub>i</sub> and radius &rho;<sub>i</sub> &ge; r. Since &rho;<sub>i</sub> &ge; r, the vehicle can follow the boundary of each disk.</p>
+
+  <h2>2. Method</h2>
+  <p>A visibility graph gives shortest paths among polygons by joining vertices that can be connected by a straight line. The graph on this page applies the same idea to a vehicle with a turning radius, and it is constructed as follows:</p>
+  <ul>
+    <li>The start and goal poses each have a left and a right turning circle of radius r.</li>
+    <li>Each obstacle boundary is a circle that can be traveled counterclockwise or clockwise.</li>
+    <li>For each ordered pair of directed circles, the tangent segment that matches both directions of travel is added if it is free of collisions. Edges from the start include the arc on the start circle, and edges to the goal include the arc on the goal circle.</li>
+    <li>Consecutive tangent points on an obstacle boundary are joined by arcs.</li>
+    <li>The shortest collision-free Dubins path from start to goal is added as one edge.</li>
+  </ul>
+  <p>Dijkstra&rsquo;s algorithm then returns the shortest path in the graph. Every segment is checked by computing the exact distance from each obstacle center to the arc or line segment.</p>
+  <p><a href="https://doi.org/10.1145/237218.237393">Boissonnat and Lazard (1996)</a> gave a polynomial-time exact algorithm for disjoint convex obstacles whose boundaries consist of line segments and arcs of radius r. The method on this page is simpler than their algorithm because arcs of radius r appear only at the start and goal (and in the direct Dubins path), and so the path returned is not guaranteed to be the shortest path of bounded curvature.</p>
+
+  <h2>3. Interactive visualization</h2>
+  <p>Drag the <strong>start</strong> and <strong>goal</strong> markers to move them, and drag the small handle at each marker to change its heading. Obstacles can be dragged, and a selected obstacle can be resized or removed. The orange curve is the shortest path in the graph, the blue curves are the graph edges, and the dashed circles are the turning circles at the start and goal.</p>
+
+  <div class="viz-wrap">
+    <div class="viz-layout">
+      <canvas id="canvas"></canvas>
+      <div class="controls">
+        <div class="control">
+          <label>Turning radius <span class="val" id="radius-val"></span></label>
+          <input type="range" id="radius" min="0.3" max="1.5" step="0.05" value="0.8">
+        </div>
+        <div class="control">
+          <label>Selected obstacle radius <span class="val" id="obs-radius-val"></span></label>
+          <input type="range" id="obs-radius" min="0.3" max="2.5" step="0.05" value="1">
+        </div>
+        <div class="btn-row">
+          <button class="btn secondary" id="add-btn">Add obstacle</button>
+          <button class="btn secondary" id="remove-btn">Remove selected</button>
+        </div>
+        <div class="control">
+          <label><input type="checkbox" id="show-graph" checked> Show graph</label>
+        </div>
+        <div class="readout">
+          <div>path: <span class="word" id="word-out">&ndash;</span></div>
+          <div class="len">length: <span id="len-out">&ndash;</span></div>
+          <div id="graph-out" style="margin-top:6px;color:var(--ink-faint);"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn secondary" id="reset-btn">Reset</button>
+        </div>
+        <p class="hint">The canvas spans &plusmn;6 length units. Obstacle radii are kept at least as large as the turning radius.</p>
+      </div>
+    </div>
+  </div>
+  <p class="hint"><strong>Reference:</strong> J.-D. Boissonnat and S. Lazard, &ldquo;A polynomial-time algorithm for computing a shortest path of bounded curvature amidst moderate obstacles,&rdquo; <em>Proceedings of the Twelfth Annual Symposium on Computational Geometry</em>, pp. 242&ndash;251, 1996. <a href="https://doi.org/10.1145/237218.237393">doi:10.1145/237218.237393</a></p>
+
+  <h2>4. Reference code</h2>
+  <p>The Python implementation was written for this site and requires <code>dubins_2d.py</code> in the same directory.</p>
+  <div class="btn-row">
+    <a class="btn" href="code/tangent_graph.py" download>&darr; tangent_graph.py</a>
+    <a class="btn secondary" href="code/dubins_2d.py" download>&darr; dubins_2d.py</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  Dubins Paths Encyclopedia &middot; <a href="index.html">home</a> &middot; <a href="mindmap.html">extensions map</a>
+<div style="margin:16px auto;text-align:center"><a href="https://mapmyvisitors.com/web/1ca8f" title="Visit tracker" target="_blank" rel="noopener"><img data-src="https://mapmyvisitors.com/map.png?d=fUvlu91DDUM05zu-YXgsbx-9x0_EHMPWky8WVrmj2K0&amp;cl=ffffff" alt="World map of site visitors" style="max-width:100%;height:auto"><script>if (location.hostname.endsWith("dubinspaths.com") && !location.search.includes("embed")) document.currentScript.previousElementSibling.src = document.currentScript.previousElementSibling.dataset.src;</script></a><div style="font-size:12px;opacity:.7">Visitor map by MapMyVisitors (receives your IP address)</div></div>
+<p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code.</p>
+</footer>
+
+<script src="js/embed.js?v=20261225q"></script>
+<script src="js/dubins-core.js?v=20261225q"></script>
+<script src="js/tangent-graph.js?v=20261225q"></script>
+<script src="js/tangent-graph-app.js?v=20261225q"></script>
+</body>
+</html>
