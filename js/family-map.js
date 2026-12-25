@@ -32,6 +32,7 @@
       ['polygon-exit', 'Minimum time to leave a polygon', 'Weintraub et al., 2025'],
       ['arc-to-arc', 'Shortest path from arc to arc', 'Manyam and Casbeer, 2023'],
       ['point-sequence', 'Path through a sequence of points', 'Manyam et al., 2017'],
+      ['moving-circle', 'Shortest path to a moving circle', 'Manyam et al., 2025'],
       ['moving-point', 'Rendezvous with a moving point', 'Manyam et al., 2019'],
       ['racetrack-rendezvous', 'Rendezvous on a racetrack path', 'Manyam and Casbeer, 2020'],
       ['range-fov', 'Range and field of view at the goal', 'Manyam et al., 2025']]],
@@ -47,6 +48,7 @@
     ['Wind and obstacles', [
       ['dubins-wind', 'Minimum time in uniform wind', 'Techy and Woolsey, 2009'],
       ['robust-dubins', 'Feasible paths under disturbances', 'Wolek and Woolsey, 2015'],
+      ['hybrid-theta', 'Integral constraints (Hybrid Theta*)', 'Manyam et al., 2024'],
       ['obstacles', 'Sampling-based planning (RRT*)', 'Karaman and Frazzoli, 2011'],
       ['rrtx', 'Anytime replanning (RRTX)', 'Otte and Frazzoli, 2016'],
       ['tangent-graph', 'Tangent graph among obstacles', 'Boissonnat and Lazard, 1996'],

@@ -1,7 +1,7 @@
 // Shortest forward path with bounded curvature from a pose to a point when the
 // final heading is free. No DOM access.
 //
-// Candidate types (LS, RS, LR, RL): X.-N. Bui, P. Soueres, J.-D. Boissonnat,
+// Candidate types (LS, RS, LR, RL): X.-N. Bui, J.-D. Boissonnat, P. Soueres,
 // and J.-P. Laumond, "Shortest path synthesis for Dubins non-holonomic robot,"
 // IEEE ICRA, 1994. Written for dubinspaths.com.
 

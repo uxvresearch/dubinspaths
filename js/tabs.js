@@ -13,10 +13,10 @@
       ['arc-to-arc.html', 'Arc-to-arc shortest path'], ['point-sequence.html', 'Path through a sequence of points'], ['path-to-circle.html', 'Path to a circle'],
       ['path-to-line.html', 'Path to a line'],
       ['polygon-exit.html', 'Leaving a polygon'],
-      ['moving-point.html', 'Rendezvous with a moving point'], ['racetrack-rendezvous.html', 'Rendezvous on a racetrack path'], ['range-fov.html', 'Range and field of view at the goal'], ['prescribed-length.html', 'Prescribed length'],
+      ['moving-circle.html', 'Path to a moving circle'], ['moving-point.html', 'Rendezvous with a moving point'], ['racetrack-rendezvous.html', 'Rendezvous on a racetrack path'], ['range-fov.html', 'Range and field of view at the goal'], ['prescribed-length.html', 'Prescribed length'],
       ['three-point.html', 'Through three points'],
     ] },
-    { id: 'obstacles', label: 'Obstacles', pages: [['obstacles.html', 'Dubins among obstacles'], ['rrtx.html', 'RRTX replanning'], ['tangent-graph.html', 'Tangent graph'], ['state-lattice.html', 'State lattice']] },
+    { id: 'obstacles', label: 'Obstacles', pages: [['hybrid-theta.html', 'Integral constraints (Hybrid Theta*)'], ['obstacles.html', 'Dubins among obstacles'], ['rrtx.html', 'RRTX replanning'], ['tangent-graph.html', 'Tangent graph'], ['state-lattice.html', 'State lattice']] },
     { id: 'tours', label: 'Dubins TSP', pages: [
       ['dubins-tsp.html', 'Dubins TSP'], ['multi-tsp.html', 'Multi-vehicle TSP'],
       ['dtspn.html', 'Dubins TSP with neighborhoods'],
