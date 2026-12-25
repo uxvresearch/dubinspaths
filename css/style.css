@@ -382,3 +382,10 @@ button.btn { background: var(--panel-raised); color: var(--ink); border: 1px sol
 .scope { font-size: 0.85rem; color: #555; margin: 0 0 0.6em; }
 #panel-p2p > .hint { margin: 0 0 0.5em; }
 #panel-p2p canvas#canvas { max-width: max(360px, calc(100vh - 300px)); justify-self: center; }
+
+/* timeline */
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline li { display: grid; grid-template-columns: 4.5em 1fr; border-left: 3px solid var(--accent); margin-left: 4px; padding: 4px 0 4px 12px; }
+.timeline .year { font-weight: 700; }
+.timeline summary { cursor: pointer; }
+.timeline details p { font-size: 0.9rem; margin: 0.4em 0; }
