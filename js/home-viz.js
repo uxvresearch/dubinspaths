@@ -46,12 +46,13 @@
     ctx.strokeStyle = '#e3e3e3'; ctx.lineWidth = 1;
     for (let g = -H; g <= H; g++) { line(scr(g, -H), scr(g, H)); line(scr(-H, g), scr(H, g)); }
     if (W > 0) {
-      ctx.strokeStyle = '#9ab3cc';
+      ctx.strokeStyle = '#6f93b8';
       for (let x = -5.5; x <= 5.5; x++) for (let y = -5.5; y <= 5.5; y++) {
         const L = 0.25 + 0.6 * W, u = Math.cos(a), v = Math.sin(a);
         const tip = scr(x + u * L / 2, y + v * L / 2);
         line(scr(x - u * L / 2, y - v * L / 2), tip);
-        ctx.beginPath(); ctx.arc(tip.x, tip.y, 2, 0, 7); ctx.stroke();
+        const barb = o => ({ x: tip.x - 6 * Math.cos(o - a), y: tip.y - 6 * Math.sin(o - a) });
+        line(barb(0.5), tip); line(barb(-0.5), tip);
       }
     }
 
