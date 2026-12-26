@@ -307,7 +307,10 @@ const DTSPN = (() => {
   function makeSubIntervals(waypoints, halfAngle, k) {
     return waypoints.map((w) => {
       const center = w.th || 0;
-      if (halfAngle <= 1e-11 || k <= 1) {
+      if (halfAngle <= 1e-11) {
+        return { bounds: [center], ivs: [{ mid: modPi(center), half: 0 }] };
+      }
+      if (k <= 1 && halfAngle >= PI - 1e-9) {
         return { bounds: [center], ivs: [{ mid: modPi(center), half: halfAngle }] };
       }
       const bounds = [];

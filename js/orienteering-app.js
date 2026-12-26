@@ -124,6 +124,8 @@
   window.addEventListener('touchmove', move, { passive: false });
   window.addEventListener('touchend', up);
   window.addEventListener('resize', resize);
+  $('radius').addEventListener('input', () => { $('radius-val').textContent = parseFloat($('radius').value).toFixed(2); });
+  $('budget').addEventListener('input', () => { $('budget-val').textContent = parseFloat($('budget').value).toFixed(1); });
   ['radius', 'budget'].forEach((id) => $(id).addEventListener('change', update));
   if ($('sensing-mode')) $('sensing-mode').addEventListener('change', update);
   if ($('rho')) {

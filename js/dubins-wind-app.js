@@ -161,11 +161,13 @@ const TechyWindCC = (() => {
           recordIfValid(d1, d2, thA, thB);
         }
       }
-      // Golden-section polish near local minima of |F| to catch tangent roots.
+      // Golden-section polish near local minima of |F| (without an adjacent sign change) to catch tangent roots.
       const gr = 0.5 * (Math.sqrt(5) - 1);
+      const minGate = 0.25 * Math.max(1, Math.hypot(goal.x - start.x, goal.y - start.y));
       for (let i = 1; i < nSteps; i++) {
+        if ((fs[i - 1] > 0) !== (fs[i] > 0) || (fs[i] > 0) !== (fs[i + 1] > 0)) continue;
         const af = Math.abs(fs[i]);
-        if (af <= Math.abs(fs[i - 1]) && af <= Math.abs(fs[i + 1]) && af < 0.25) {
+        if (af <= Math.abs(fs[i - 1]) && af <= Math.abs(fs[i + 1]) && af < minGate) {
           let a = us[i - 1], b = us[i + 1];
           let c = b - gr * (b - a), d = a + gr * (b - a);
           let fc = Math.abs(evalF(c)), fd = Math.abs(evalF(d));
@@ -496,6 +498,10 @@ if (typeof window !== 'undefined') window.TechyWindCC = TechyWindCC;
 
   function convectedPath() {
     const s = state.start, g = state.goal, step = 0.05;
+    if (Math.hypot(g.x - s.x, g.y - s.y) < 1e-9 &&
+        Math.abs(Math.atan2(Math.sin(g.th - s.th), Math.cos(g.th - s.th))) < 1e-6) {
+      return { word: 'LSL', length: 0, tpq: [0, 0, 0] };
+    }
     const words = ['LSL', 'RSR', 'LSR', 'RSL', 'RLR', 'LRL'];
     const arc = singleArc();
     const Tmax = (Math.hypot(g.x - s.x, g.y - s.y) + 8 * Math.PI * state.r) / (1 - Math.hypot(state.wx, state.wy));
@@ -678,6 +684,12 @@ if (typeof window !== 'undefined') window.TechyWindCC = TechyWindCC;
       ccCtx.beginPath();
       cache.pts.forEach((p, i) => (i ? ccCtx.lineTo(xOf(p.t), yOf(p.omega)) : ccCtx.moveTo(xOf(p.t), yOf(p.omega))));
       ccCtx.stroke();
+    } else {
+      ccCtx.setLineDash([]);
+      ccCtx.fillStyle = cssVar('--ink-faint') || '#666';
+      const msg = 'No feasible continuous-curvature TST path';
+      const mw = ccCtx.measureText(msg).width;
+      ccCtx.fillText(msg, Math.max(padL, 0.5 * (padL + w - padR - mw)), yOf(0) - 8);
     }
 
     if (cursorT !== null && cache.best) {
@@ -866,14 +878,7 @@ if (typeof window !== 'undefined') window.TechyWindCC = TechyWindCC;
     draw();
   });
 
-  resetBtn.addEventListener('click', () => {
-    state.start = { x: -3, y: -1.5, th: 0.3 };
-    state.goal = { x: 3, y: 2, th: Math.PI * 0.75 };
-    state.r = 1.2;
-    radiusSlider.value = state.r;
-    radiusVal.textContent = state.r.toFixed(2);
-    draw();
-  });
+  // Reset is handled in a single unified listener below after all controls are bound.
 
   const spd = document.getElementById('wind-speed'), dir = document.getElementById('wind-dir');
   function setWind() {
@@ -918,6 +923,11 @@ if (typeof window !== 'undefined') window.TechyWindCC = TechyWindCC;
     });
   }
   resetBtn.addEventListener('click', () => {
+    state.start = { x: -3, y: -1.5, th: 0.3 };
+    state.goal = { x: 3, y: 2, th: Math.PI * 0.75 };
+    state.r = 1.2;
+    radiusSlider.value = state.r;
+    radiusVal.textContent = state.r.toFixed(2);
     if (smaxSlider) {
       smaxSlider.value = smaxSlider.defaultValue;
       state.smax = parseFloat(smaxSlider.value);

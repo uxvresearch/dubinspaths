@@ -32,6 +32,8 @@
 
   function syncModeUi() {
     const en = isEnergyMode();
+    if ($('radius-label-time')) $('radius-label-time').hidden = en;
+    if ($('radius-label-energy')) $('radius-label-energy').hidden = !en;
     if ($('ratio-control')) $('ratio-control').hidden = en;
     if ($('show-others-label')) $('show-others-label').hidden = en;
     if ($('energy-controls')) $('energy-controls').hidden = !en;
@@ -106,11 +108,11 @@
     profile.width = w * d; profile.height = h * d;
     pctx.setTransform(d, 0, 0, d, 0, 0);
     pctx.font = '15px serif'; pctx.fillStyle = '#1c1c1c';
-    const x0 = 34, x1 = w - 8, y0 = h - 26, y1 = 12;
+    const x0 = 34, x1 = w - 8, y0 = h - 26, y1 = 22;
     const Y = v => y0 - v * (y0 - y1);
     pctx.strokeStyle = '#999'; pctx.lineWidth = 1;
     line(pctx, { x: x0, y: y0 }, { x: x1, y: y0 }); line(pctx, { x: x0, y: y0 }, { x: x0, y: y1 });
-    pctx.fillText('speed', 2, 10); pctx.fillText('1', x0 - 10, Y(1) + 4); pctx.fillText('0', x0 - 10, y0 + 4);
+    pctx.fillText('speed', 2, 12); pctx.fillText('1', x0 - 12, Y(1) + 4); pctx.fillText('0', x0 - 12, y0 + 4);
     pctx.fillText('time', (x0 + x1) / 2 - 10, h - 4); pctx.fillText('0', x0, y0 + 14);
     if (!s) return;
     pctx.fillText(s.cost.toFixed(2), x1 - 30, y0 + 14);
@@ -158,12 +160,12 @@
     profile.width = w * d; profile.height = h * d;
     pctx.setTransform(d, 0, 0, d, 0, 0);
     pctx.font = '15px serif'; pctx.fillStyle = '#1c1c1c';
-    const x0 = 34, x1 = w - 8, y0 = h - 26, y1 = 18;
+    const x0 = 34, x1 = w - 8, y0 = h - 26, y1 = 22;
     const vScale = 1.0;
     const Y = v => y0 - Math.min(1, Math.max(0, v / vScale)) * (y0 - y1);
     pctx.strokeStyle = '#999'; pctx.lineWidth = 1;
     line(pctx, { x: x0, y: y0 }, { x: x1, y: y0 }); line(pctx, { x: x0, y: y0 }, { x: x0, y: y1 });
-    pctx.fillText('speed', 2, 11); pctx.fillText('1', x0 - 12, Y(1) + 4); pctx.fillText('0', x0 - 12, y0 + 4);
+    pctx.fillText('speed', 2, 12); pctx.fillText('1', x0 - 12, Y(1) + 4); pctx.fillText('0', x0 - 12, y0 + 4);
     pctx.fillText('time', (x0 + x1) / 2 - 10, h - 4); pctx.fillText('0', x0, y0 + 14);
     if (!sol || !sol.optimal || !(sol.optimal.tf > 0)) return;
     const opt = sol.optimal, dub = sol.dubins;
@@ -250,7 +252,7 @@
         $('e-len-out').textContent = opt.length.toFixed(2);
         const rList = opt.turnRadii.length
           ? opt.turnRadii.map(v => v.toFixed(2)).join(', ')
-          : 'straight';
+          : (opt.length > 1e-9 ? 'straight' : '\u2013');
         $('e-rad-out').textContent = rList;
         const vmMin = Math.sqrt(sol.params.aLat * R);
         $('e-vm-out').textContent = vmMin.toFixed(3);

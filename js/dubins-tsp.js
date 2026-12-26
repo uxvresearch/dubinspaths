@@ -300,54 +300,84 @@ const DubinsTSP = (() => {
     return { f: r * (t + q) + p - T, tpq: [t, p / r, q] };
   }
 
-  function evalCccFull(a, b, s1, r, wx, wy, T) {
-    const dx = b.x - wx * T - a.x, dy = b.y - wy * T - a.y;
-    const dist = Math.hypot(dx, dy);
-    const D = dist / r;
-    const line = dist > 0 ? Math.atan2(dy, dx) : 0;
-    const alpha = wrap(a.th - line), beta = wrap(b.th - line);
-    const sa = Math.sin(alpha), ca = Math.cos(alpha);
-    const sb = Math.sin(beta), cb = Math.cos(beta);
-    const cab = Math.cos(alpha - beta);
-    if (s1 < 0) {
-      const tmp = (6 - D * D + 2 * cab + 2 * D * (sa - sb)) / 8;
-      if (Math.abs(tmp) > 1 + 1e-9) return null;
-      const p = snap(DubinsCore.mod2pi(TAU - Math.acos(Math.max(-1, Math.min(1, tmp)))));
-      const t = snap(DubinsCore.mod2pi(alpha - Math.atan2(ca - cb, D - sa + sb) + p / 2));
-      const q = snap(DubinsCore.mod2pi(alpha - beta - t + p));
-      return { f: (t + p + q) * r - T, tpq: [t, p, q] };
-    }
-    const tmp = (6 - D * D + 2 * cab + 2 * D * (sb - sa)) / 8;
-    if (Math.abs(tmp) > 1 + 1e-9) return null;
-    const p = snap(DubinsCore.mod2pi(TAU - Math.acos(Math.max(-1, Math.min(1, tmp)))));
-    const t = snap(DubinsCore.mod2pi(-alpha - Math.atan2(ca - cb, D + sa - sb) + p / 2));
-    const q = snap(DubinsCore.mod2pi(DubinsCore.mod2pi(beta) - alpha - t + p));
+  // Direct world-frame CCC (LRL when s1 > 0, RLR when s1 < 0) evaluation
+  // from circle-center offset d0 = c2(0) - c1: eliminates redundant trig.
+  function evalCccVecFull(d0x, d0y, ath, bth, s1, r, wx, wy, T) {
+    const vx = d0x - wx * T, vy = d0y - wy * T;
+    const v2 = vx * vx + vy * vy;
+    const tmp = 1 - v2 / (8 * r * r);
+    if (tmp < -1 - 1e-9) return null;
+    const p = snap(TAU - Math.acos(Math.max(-1, Math.min(1, tmp))));
+    const phiv = v2 > 1e-24 ? Math.atan2(vy, vx) : 0;
+    const t = angMod(s1 * (phiv - ath) + 0.5 * p);
+    const q = angMod(s1 * (bth - ath) - t + p);
     return { f: (t + p + q) * r - T, tpq: [t, p, q] };
   }
 
-  function evalCccF(ax, ay, ath, bx, by, bth, s1, r, wx, wy, T) {
-    const dx = bx - wx * T - ax, dy = by - wy * T - ay;
-    const dist = Math.hypot(dx, dy);
-    const D = dist / r;
-    const line = dist > 0 ? Math.atan2(dy, dx) : 0;
-    const alpha = wrap(ath - line), beta = wrap(bth - line);
-    const sa = Math.sin(alpha), ca = Math.cos(alpha);
-    const sb = Math.sin(beta), cb = Math.cos(beta);
-    const cab = Math.cos(alpha - beta);
-    if (s1 < 0) {
-      const tmp = (6 - D * D + 2 * cab + 2 * D * (sa - sb)) / 8;
-      if (Math.abs(tmp) > 1 + 1e-9) return NaN;
-      const p = snap(DubinsCore.mod2pi(TAU - Math.acos(Math.max(-1, Math.min(1, tmp)))));
-      const t = snap(DubinsCore.mod2pi(alpha - Math.atan2(ca - cb, D - sa + sb) + p / 2));
-      const q = snap(DubinsCore.mod2pi(alpha - beta - t + p));
-      return (t + p + q) * r - T;
-    }
-    const tmp = (6 - D * D + 2 * cab + 2 * D * (sb - sa)) / 8;
-    if (Math.abs(tmp) > 1 + 1e-9) return NaN;
-    const p = snap(DubinsCore.mod2pi(TAU - Math.acos(Math.max(-1, Math.min(1, tmp)))));
-    const t = snap(DubinsCore.mod2pi(-alpha - Math.atan2(ca - cb, D + sa - sb) + p / 2));
-    const q = snap(DubinsCore.mod2pi(DubinsCore.mod2pi(beta) - alpha - t + p));
+  function evalCccVecF(d0x, d0y, ath, bth, s1, r, wx, wy, T) {
+    const vx = d0x - wx * T, vy = d0y - wy * T;
+    const v2 = vx * vx + vy * vy;
+    const tmp = 1 - v2 / (8 * r * r);
+    if (tmp < -1 - 1e-9) return NaN;
+    const p = snap(TAU - Math.acos(Math.max(-1, Math.min(1, tmp))));
+    const phiv = v2 > 1e-24 ? Math.atan2(vy, vx) : 0;
+    const t = angMod(s1 * (phiv - ath) + 0.5 * p);
+    const q = angMod(s1 * (bth - ath) - t + p);
     return (t + p + q) * r - T;
+  }
+
+  function bisectCcc(d0x, d0y, ath, bth, s1, r, wx, wy, lo, hi, fa) {
+    let mid = hi, fm = NaN;
+    for (let it = 0; it < 42; it++) {
+      mid = 0.5 * (lo + hi);
+      fm = evalCccVecF(d0x, d0y, ath, bth, s1, r, wx, wy, mid);
+      if (isNaN(fm) || Math.abs(fm) < 1e-11 || hi - lo < 1e-12 * Math.max(1, hi)) break;
+      if ((fm > 0) === (fa > 0)) { lo = mid; fa = fm; } else { hi = mid; }
+    }
+    return (!isNaN(fm) && Math.abs(fm) < 1e-6 * Math.max(1, r)) ? mid : -1;
+  }
+
+  // Locate the smallest CCC root on [ia, ib], handling roots adjacent to
+  // 2*pi*r angle-wrap jump discontinuities so windPath and windTime agree.
+  function scanCccRoot(d0x, d0y, ath, bth, s1, r, wx, wy, ia, ib) {
+    const jumpThr = Math.PI * r;
+    const tol = 1e-7 * Math.max(1, r);
+    const steps = Math.max(10, Math.min(36, Math.ceil((ib - ia) / (0.28 * r))));
+    const dt = (ib - ia) / steps;
+    let prevT = ia, prevF = evalCccVecF(d0x, d0y, ath, bth, s1, r, wx, wy, ia);
+    if (!isNaN(prevF) && Math.abs(prevF) < tol) return ia;
+    for (let i = 1; i <= steps; i++) {
+      const curT = i === steps ? ib : ia + i * dt;
+      const curF = evalCccVecF(d0x, d0y, ath, bth, s1, r, wx, wy, curT);
+      if (!isNaN(prevF) && !isNaN(curF)) {
+        if ((prevF > 0) !== (curF > 0) || Math.abs(curF) < 1e-8 * Math.max(1, r)) {
+          const root = Math.abs(curF) < 1e-8 * Math.max(1, r)
+            ? curT
+            : bisectCcc(d0x, d0y, ath, bth, s1, r, wx, wy, prevT, curT, prevF);
+          if (root >= 0) return root;
+        } else if (curF - prevF > jumpThr) {
+          // An upward 2*pi*r wrap occurred in (prevT, curT); check both sides.
+          let jLo = prevT, jHi = curT, fLo = prevF, fHi = curF;
+          for (let it = 0; it < 26; it++) {
+            const jm = 0.5 * (jLo + jHi);
+            const fm = evalCccVecF(d0x, d0y, ath, bth, s1, r, wx, wy, jm);
+            if (isNaN(fm)) break;
+            if (fm - fLo > jumpThr) { jHi = jm; fHi = fm; }
+            else { jLo = jm; fLo = fm; }
+          }
+          if (prevF > 0 && fLo <= tol) {
+            const root = bisectCcc(d0x, d0y, ath, bth, s1, r, wx, wy, prevT, jLo, prevF);
+            if (root >= 0) return root;
+          }
+          if (fHi >= -tol && curF < 0) {
+            const root = bisectCcc(d0x, d0y, ath, bth, s1, r, wx, wy, jHi, curT, fHi);
+            if (root >= 0) return root;
+          }
+        }
+      }
+      prevT = curT; prevF = curF;
+    }
+    return -1;
   }
 
   // Minimum-time steady-wind trochoid leg (unit airspeed V=1, |w| < 1),
@@ -400,7 +430,7 @@ const DubinsTSP = (() => {
           const pLen = Math.hypot(vx, vy);
           let t, q, Tchk;
           if (pLen < 1e-9 * r) {
-            if (m === 0 && Math.abs(A - T) < 1e-6 * r) { t = dTh0; q = 0; Tchk = A; } else continue;
+            if (Math.abs(A - T) < 1e-6 * r) { t = dTh0 + m * TAU; q = 0; Tchk = A; } else continue;
           } else {
             const phi = Math.atan2(vy, vx);
             t = angMod(s1 * (phi - a.th));
@@ -492,34 +522,24 @@ const DubinsTSP = (() => {
       }
     }
 
-    // 3. RLR and LRL pruned to ||c2(T) - c1|| <= 4r.
-    for (let s1 = 1; s1 >= -1; s1 -= 2) {
-      const word = s1 > 0 ? 'LRL' : 'RLR';
-      const d0x = s1 > 0 ? c2Lx - c1Lx : c2Rx - c1Rx;
-      const d0y = s1 > 0 ? c2Ly - c1Ly : c2Ry - c1Ry;
-      const d02 = d0x * d0x + d0y * d0y;
-      const d0w = d0x * wx + d0y * wy;
-      const disc = d0w * d0w - W2 * (d02 - 16 * r * r);
-      if (disc < 0) continue;
-      const sq = Math.sqrt(disc);
-      const ia = Math.max(Tlo, (d0w - sq) / W2);
-      const ib = Math.min(Tcap, (d0w + sq) / W2);
-      if (ib <= ia) continue;
-      const steps = Math.max(16, Math.min(100, Math.ceil((ib - ia) / (0.14 * r))));
-      const dt = (ib - ia) / steps;
-      let prevT = ia, prevE = evalCccFull(a, b, s1, r, wx, wy, ia);
-      for (let i = 1; i <= steps; i++) {
-        const curT = i === steps ? ib : ia + i * dt;
-        if (best && prevT >= best.time) break;
-        const curE = evalCccFull(a, b, s1, r, wx, wy, curT);
-        if (prevE && curE && ((prevE.f > 0) !== (curE.f > 0) || Math.abs(curE.f) < 1e-8)) {
-          let lo = prevT, hi = curT, fa = prevE.f, mid = curT, em = curE;
-          for (let it = 0; it < 44; it++) {
-            mid = 0.5 * (lo + hi);
-            em = evalCccFull(a, b, s1, r, wx, wy, mid);
-            if (!em || Math.abs(em.f) < 1e-11 || hi - lo < 1e-12 * Math.max(1, hi)) break;
-            if ((em.f > 0) === (fa > 0)) { lo = mid; fa = em.f; } else { hi = mid; }
-          }
+    // 3. RLR and LRL pruned to ||c2(T) - c1|| <= 4r and T >= pi*r.
+    const minCcc = Math.PI * r;
+    if (!best || best.time > minCcc) {
+      for (let s1 = 1; s1 >= -1; s1 -= 2) {
+        const word = s1 > 0 ? 'LRL' : 'RLR';
+        const d0x = s1 > 0 ? c2Lx - c1Lx : c2Rx - c1Rx;
+        const d0y = s1 > 0 ? c2Ly - c1Ly : c2Ry - c1Ry;
+        const d02 = d0x * d0x + d0y * d0y;
+        const d0w = d0x * wx + d0y * wy;
+        const disc = d0w * d0w - W2 * (d02 - 16 * r * r);
+        if (disc < 0) continue;
+        const sq = Math.sqrt(disc);
+        const ia = Math.max(Tlo, minCcc, (d0w - sq) / W2);
+        const ib = Math.min(Tcap, (d0w + sq) / W2);
+        if (ib <= ia) continue;
+        const root = scanCccRoot(d0x, d0y, a.th, b.th, s1, r, wx, wy, ia, ib);
+        if (root >= 0) {
+          const em = evalCccVecFull(d0x, d0y, a.th, b.th, s1, r, wx, wy, root);
           if (em && Math.abs(em.f) < 1e-6 * Math.max(1, r)) {
             const Tsol = (em.tpq[0] + em.tpq[1] + em.tpq[2]) * r;
             if (!best || Tsol < best.time) {
@@ -528,7 +548,6 @@ const DubinsTSP = (() => {
             }
           }
         }
-        prevT = curT; prevE = curE;
       }
     }
     return best;
@@ -568,7 +587,7 @@ const DubinsTSP = (() => {
           const vx = d0x - wx * T, vy = d0y - wy * T, pLen = Math.hypot(vx, vy);
           let Tchk;
           if (pLen < 1e-9 * r) {
-            if (m === 0 && Math.abs(A - T) < 1e-6 * r) Tchk = A; else continue;
+            if (Math.abs(A - T) < 1e-6 * r) Tchk = A; else continue;
           } else {
             const phi = Math.atan2(vy, vx);
             Tchk = r * (angMod(s1 * (phi - a.th)) + angMod(s1 * (b.th - phi))) + pLen;
@@ -645,33 +664,19 @@ const DubinsTSP = (() => {
       }
     }
 
-    for (let s1 = 1; s1 >= -1; s1 -= 2) {
-      const d0x = s1 > 0 ? c2Lx - c1Lx : c2Rx - c1Rx;
-      const d0y = s1 > 0 ? c2Ly - c1Ly : c2Ry - c1Ry;
-      const d02 = d0x * d0x + d0y * d0y, d0w = d0x * wx + d0y * wy;
-      const disc = d0w * d0w - W2 * (d02 - 16 * r * r);
-      if (disc < 0) continue;
-      const sq = Math.sqrt(disc);
-      const ia = Math.max(Tlo, (d0w - sq) / W2), ib = Math.min(Tcap, (d0w + sq) / W2);
-      if (ib <= ia) continue;
-      const steps = Math.max(16, Math.min(80, Math.ceil((ib - ia) / (0.15 * r))));
-      const dt = (ib - ia) / steps;
-      let prevT = ia, prevF = evalCccF(a.x, a.y, a.th, b.x, b.y, b.th, s1, r, wx, wy, ia);
-      for (let i = 1; i <= steps; i++) {
-        const curT = i === steps ? ib : ia + i * dt;
-        if (prevT >= best) break;
-        const curF = evalCccF(a.x, a.y, a.th, b.x, b.y, b.th, s1, r, wx, wy, curT);
-        if (!isNaN(prevF) && !isNaN(curF) && ((prevF > 0) !== (curF > 0) || Math.abs(curF) < 1e-8)) {
-          let lo = prevT, hi = curT, fa = prevF, mid = curT, fm = curF;
-          for (let it = 0; it < 40; it++) {
-            mid = 0.5 * (lo + hi);
-            fm = evalCccF(a.x, a.y, a.th, b.x, b.y, b.th, s1, r, wx, wy, mid);
-            if (isNaN(fm) || Math.abs(fm) < 1e-10 || hi - lo < 1e-10 * Math.max(1, hi)) break;
-            if ((fm > 0) === (fa > 0)) { lo = mid; fa = fm; } else { hi = mid; }
-          }
-          if (!isNaN(fm) && Math.abs(fm) < 1e-6 * Math.max(1, r) && mid < best) { best = mid; Tcap = mid; }
-        }
-        prevT = curT; prevF = curF;
+    const minCcc = Math.PI * r;
+    if (best > minCcc) {
+      for (let s1 = 1; s1 >= -1; s1 -= 2) {
+        const d0x = s1 > 0 ? c2Lx - c1Lx : c2Rx - c1Rx;
+        const d0y = s1 > 0 ? c2Ly - c1Ly : c2Ry - c1Ry;
+        const d02 = d0x * d0x + d0y * d0y, d0w = d0x * wx + d0y * wy;
+        const disc = d0w * d0w - W2 * (d02 - 16 * r * r);
+        if (disc < 0) continue;
+        const sq = Math.sqrt(disc);
+        const ia = Math.max(Tlo, minCcc, (d0w - sq) / W2), ib = Math.min(Tcap, (d0w + sq) / W2);
+        if (ib <= ia) continue;
+        const root = scanCccRoot(d0x, d0y, a.th, b.th, s1, r, wx, wy, ia, ib);
+        if (root >= 0 && root < best) { best = root; Tcap = root; }
       }
     }
     return best;

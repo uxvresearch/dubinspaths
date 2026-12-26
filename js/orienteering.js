@@ -45,69 +45,83 @@ const Orienteering = (() => {
   }
 
   const SNAP = 1e-7;
-  const snap = (a) => (a > TAU - SNAP ? 0 : a);
   const angMod = (a) => { const v = ((a % TAU) + TAU) % TAU; return TAU - v < 1e-9 ? 0 : v; };
+  const mod2 = (a) => {
+    let v = a % TAU;
+    if (v < 0) v += TAU;
+    return TAU - v < 1e-6 ? 0 : v;
+  };
 
-  // Fast scalar shortest Dubins path length matching DTSPN.leg.
-  function dubinsLen(ax, ay, ath, bx, by, bth, r) {
+  // Fast scalar shortest Dubins path length matching DTSPN.leg using precomputed
+  // cos/sin of the two headings to avoid redundant trig calls in pairwise tables.
+  function dubinsLenTrig(ax, ay, ath, cau, sau, bx, by, bth, cav, sav, r) {
     const dx = bx - ax, dy = by - ay;
     const dist = Math.hypot(dx, dy);
     if (dist < 1e-12 && angMod(bth - ath) < SNAP) return 0;
     const D = dist / r;
-    const line = dist > 0 ? Math.atan2(dy, dx) : 0;
-    const alpha = DubinsCore.mod2pi(ath - line);
-    const beta = DubinsCore.mod2pi(bth - line);
-    const sa = Math.sin(alpha), ca = Math.cos(alpha);
-    const sb = Math.sin(beta), cb = Math.cos(beta);
-    const cab = Math.cos(alpha - beta);
+    let line = 0, cl = 1, sl = 0;
+    if (dist > 0) {
+      line = Math.atan2(dy, dx);
+      cl = dx / dist;
+      sl = dy / dist;
+    }
+    const alpha = mod2(ath - line);
+    const beta = mod2(bth - line);
+    const ca = cau * cl + sau * sl, sa = sau * cl - cau * sl;
+    const cb = cav * cl + sav * sl, sb = sav * cl - cav * sl;
+    const cab = cau * cav + sau * sav;
     let best = Infinity, pSq, p, tmp, t, q, L;
     pSq = 2 + D * D - 2 * cab + 2 * D * (sa - sb);
     if (pSq >= -1e-10) {
-      p = Math.sqrt(Math.max(0, pSq));
+      p = pSq > 0 ? Math.sqrt(pSq) : 0;
       tmp = Math.atan2(cb - ca, D + sa - sb);
-      t = snap(DubinsCore.mod2pi(-alpha + tmp));
-      q = snap(DubinsCore.mod2pi(beta - tmp));
+      t = mod2(-alpha + tmp); if (t > TAU - SNAP) t = 0;
+      q = mod2(beta - tmp); if (q > TAU - SNAP) q = 0;
       L = t + p + q; if (L < best) best = L;
     }
     pSq = 2 + D * D - 2 * cab + 2 * D * (sb - sa);
     if (pSq >= -1e-10) {
-      p = Math.sqrt(Math.max(0, pSq));
+      p = pSq > 0 ? Math.sqrt(pSq) : 0;
       tmp = Math.atan2(ca - cb, D - sa + sb);
-      t = snap(DubinsCore.mod2pi(alpha - tmp));
-      q = snap(DubinsCore.mod2pi(-beta + tmp));
+      t = mod2(alpha - tmp); if (t > TAU - SNAP) t = 0;
+      q = mod2(-beta + tmp); if (q > TAU - SNAP) q = 0;
       L = t + p + q; if (L < best) best = L;
     }
     pSq = -2 + D * D + 2 * cab + 2 * D * (sa + sb);
     if (pSq >= -1e-10) {
-      p = Math.sqrt(Math.max(0, pSq));
+      p = pSq > 0 ? Math.sqrt(pSq) : 0;
       tmp = Math.atan2(-ca - cb, D + sa + sb) - Math.atan2(-2, p);
-      t = snap(DubinsCore.mod2pi(-alpha + tmp));
-      q = snap(DubinsCore.mod2pi(-DubinsCore.mod2pi(beta) + tmp));
+      t = mod2(-alpha + tmp); if (t > TAU - SNAP) t = 0;
+      q = mod2(-beta + tmp); if (q > TAU - SNAP) q = 0;
       L = t + p + q; if (L < best) best = L;
     }
     pSq = D * D - 2 + 2 * cab - 2 * D * (sa + sb);
     if (pSq >= -1e-10) {
-      p = Math.sqrt(Math.max(0, pSq));
+      p = pSq > 0 ? Math.sqrt(pSq) : 0;
       tmp = Math.atan2(ca + cb, D - sa - sb) - Math.atan2(2, p);
-      t = snap(DubinsCore.mod2pi(alpha - tmp));
-      q = snap(DubinsCore.mod2pi(beta - tmp));
+      t = mod2(alpha - tmp); if (t > TAU - SNAP) t = 0;
+      q = mod2(beta - tmp); if (q > TAU - SNAP) q = 0;
       L = t + p + q; if (L < best) best = L;
     }
     tmp = (6 - D * D + 2 * cab + 2 * D * (sa - sb)) / 8;
-    if (Math.abs(tmp) <= 1) {
-      p = snap(DubinsCore.mod2pi(TAU - Math.acos(tmp)));
-      t = snap(DubinsCore.mod2pi(alpha - Math.atan2(ca - cb, D - sa + sb) + p / 2));
-      q = snap(DubinsCore.mod2pi(alpha - beta - t + p));
+    if (tmp >= -1 && tmp <= 1) {
+      p = mod2(TAU - Math.acos(tmp)); if (p > TAU - SNAP) p = 0;
+      t = mod2(alpha - Math.atan2(ca - cb, D - sa + sb) + p * 0.5); if (t > TAU - SNAP) t = 0;
+      q = mod2(alpha - beta - t + p); if (q > TAU - SNAP) q = 0;
       L = t + p + q; if (L < best) best = L;
     }
     tmp = (6 - D * D + 2 * cab + 2 * D * (sb - sa)) / 8;
-    if (Math.abs(tmp) <= 1) {
-      p = snap(DubinsCore.mod2pi(TAU - Math.acos(tmp)));
-      t = snap(DubinsCore.mod2pi(-alpha - Math.atan2(ca - cb, D + sa - sb) + p / 2));
-      q = snap(DubinsCore.mod2pi(DubinsCore.mod2pi(beta) - alpha - t + p));
+    if (tmp >= -1 && tmp <= 1) {
+      p = mod2(TAU - Math.acos(tmp)); if (p > TAU - SNAP) p = 0;
+      t = mod2(-alpha - Math.atan2(ca - cb, D + sa - sb) + p * 0.5); if (t > TAU - SNAP) t = 0;
+      q = mod2(beta - alpha - t + p); if (q > TAU - SNAP) q = 0;
       L = t + p + q; if (L < best) best = L;
     }
     return best * r;
+  }
+
+  function dubinsLen(ax, ay, ath, bx, by, bth, r) {
+    return dubinsLenTrig(ax, ay, ath, Math.cos(ath), Math.sin(ath), bx, by, bth, Math.cos(bth), Math.sin(bth), r);
   }
 
   // Clamp point (x, y) to the closed sensing disk of radius rho around c.
@@ -155,15 +169,23 @@ const Orienteering = (() => {
             const cost = segCost(prev, cand) + segCost(cand, next);
             if (cost < bestC - 1e-9) { q = cand; bestC = cost; }
           }
-          // Optimize angular position on circle at current radius and boundary
+          // Optimize angular position on circle at current radius, boundary, and interior half-radius
           const rx = q.x - c.x, ry = q.y - c.y;
           const rad = Math.hypot(rx, ry);
           const phi0 = rad > 1e-9 ? Math.atan2(ry, rx) : Math.atan2(prev.y - c.y, prev.x - c.x);
-          const rads = rad > 1e-6 && rad < rSafe * 0.99 ? [rad, rSafe] : [rSafe];
+          const rads = rad > 1e-6 && rad < rSafe * 0.99 ? [rad, rSafe, 0.5 * rad] : [rSafe, 0.5 * rSafe];
           for (const rr of rads) {
             for (const sgn of [1, -1]) {
               const phi = phi0 + sgn * sAng;
               const cand = { x: c.x + rr * Math.cos(phi), y: c.y + rr * Math.sin(phi), th: q.th };
+              const cost = segCost(prev, cand) + segCost(cand, next);
+              if (cost < bestC - 1e-9) { q = cand; bestC = cost; }
+            }
+          }
+          // Check radial contraction toward target center
+          if (rad > 1e-6) {
+            for (const rr of [0, 0.5 * rad]) {
+              const cand = { x: c.x + rr * Math.cos(phi0), y: c.y + rr * Math.sin(phi0), th: q.th };
               const cost = segCost(prev, cand) + segCost(cand, next);
               if (cost < bestC - 1e-9) { q = cand; bestC = cost; }
             }
@@ -289,18 +311,30 @@ const Orienteering = (() => {
       return { score, length: built.length, order, poses, legs: built.legs };
     }
 
-    // Precompute pairwise Dubins distances.
+    // Precompute pairwise Dubins distances (skipping same-target pairs and reusing heading trig).
+    const targetOf = new Int32Array(totalNodes);
+    const nodeCos = new Float64Array(totalNodes);
+    const nodeSin = new Float64Array(totalNodes);
+    for (let i = 0; i < n; i++) {
+      for (let u = offsets[i]; u < offsets[i + 1]; u++) {
+        targetOf[u] = i;
+        nodeCos[u] = Math.cos(node[u].th);
+        nodeSin[u] = Math.sin(node[u].th);
+      }
+    }
+    const dCos = Math.cos(depot.th), dSin = Math.sin(depot.th);
     const out = new Float64Array(totalNodes);
     const home = new Float64Array(totalNodes);
     const lenMat = new Float64Array(totalNodes * totalNodes);
     for (let u = 0; u < totalNodes; u++) {
-      const a = node[u];
-      out[u] = dubinsLen(depot.x, depot.y, depot.th, a.x, a.y, a.th, r);
-      home[u] = dubinsLen(a.x, a.y, a.th, depot.x, depot.y, depot.th, r);
+      const a = node[u], cau = nodeCos[u], sau = nodeSin[u], ti = targetOf[u];
+      out[u] = dubinsLenTrig(depot.x, depot.y, depot.th, dCos, dSin, a.x, a.y, a.th, cau, sau, r);
+      home[u] = dubinsLenTrig(a.x, a.y, a.th, cau, sau, depot.x, depot.y, depot.th, dCos, dSin, r);
       const row = u * totalNodes;
       for (let v = 0; v < totalNodes; v++) {
+        if (targetOf[v] === ti) continue;
         const b = node[v];
-        lenMat[row + v] = dubinsLen(a.x, a.y, a.th, b.x, b.y, b.th, r);
+        lenMat[row + v] = dubinsLenTrig(a.x, a.y, a.th, cau, sau, b.x, b.y, b.th, nodeCos[v], nodeSin[v], r);
       }
     }
 
@@ -309,10 +343,8 @@ const Orienteering = (() => {
     const relax = budget * 1.45;
     const cost = new Float64Array(size * totalNodes).fill(Infinity);
     const from = new Int32Array(size * totalNodes).fill(-1);
-    const targetOf = new Int32Array(totalNodes);
     for (let i = 0; i < n; i++) {
       for (let u = offsets[i]; u < offsets[i + 1]; u++) {
-        targetOf[u] = i;
         cost[(1 << i) * totalNodes + u] = out[u];
       }
     }
@@ -351,6 +383,44 @@ const Orienteering = (() => {
       }
     }
 
+    // Fast center-only subset DP (n*H nodes) so large-rho boundary samples never
+    // trap a subset in a worse visiting order than a smaller-radius interior tour.
+    const cN = n * H;
+    const cCost = new Float64Array(size * cN).fill(Infinity);
+    const cFrom = new Int32Array(size * cN).fill(-1);
+    const cBestLen = new Float64Array(size).fill(Infinity);
+    const cBestEnd = new Int32Array(size).fill(-1);
+    for (let i = 0; i < n; i++) {
+      for (let h = 0; h < H; h++) {
+        const u = offsets[i] + h;
+        cCost[(1 << i) * cN + i * H + h] = out[u];
+      }
+    }
+    for (let mask = 1; mask < size; mask++) {
+      const base = mask * cN;
+      for (let i = 0; i < n; i++) {
+        if (!((mask >> i) & 1)) continue;
+        for (let h = 0; h < H; h++) {
+          const a = i * H + h, c = cCost[base + a];
+          if (c === Infinity) continue;
+          const u = offsets[i] + h;
+          const tot = c + home[u];
+          if (tot < cBestLen[mask]) { cBestLen[mask] = tot; cBestEnd[mask] = a; }
+          const row = u * totalNodes;
+          for (let j = 0; j < n; j++) {
+            if ((mask >> j) & 1) continue;
+            const nBase = (mask | (1 << j)) * cN;
+            const jOff = offsets[j];
+            for (let hb = 0; hb < H; hb++) {
+              const b = j * H + hb;
+              const nv = c + lenMat[row + jOff + hb];
+              if (nv < cCost[nBase + b]) { cCost[nBase + b] = nv; cFrom[nBase + b] = a; }
+            }
+          }
+        }
+      }
+    }
+
     function extractMask(mask) {
       const poses = [], order = [];
       for (let u = maskBestEnd[mask], m = mask; u >= 0;) {
@@ -364,52 +434,135 @@ const Orienteering = (() => {
       return { order, poses };
     }
 
+    function extractCenterMask(mask) {
+      const poses = [], order = [];
+      for (let a = cBestEnd[mask], m = mask; a >= 0;) {
+        const ti = (a / H) | 0, h = a - ti * H;
+        poses.unshift(node[offsets[ti] + h]);
+        order.unshift(ti);
+        const prev = cFrom[m * cN + a];
+        m ^= 1 << ti;
+        a = prev;
+      }
+      return { order, poses };
+    }
+
     // Stage 2: Continuous LIO on top candidate subsets.
     let best = { score: 0, length: 0, order: [], poses: [] };
     const cands = [];
     for (let mask = 1; mask < size; mask++) {
-      if (maskBestEnd[mask] >= 0 && maskBestLen[mask] <= relax) {
+      if ((maskBestEnd[mask] >= 0 && maskBestLen[mask] <= relax) || (cBestEnd[mask] >= 0 && cBestLen[mask] <= relax * 1.4)) {
         cands.push(mask);
       }
     }
-    cands.sort((a, b) => (maskScore[b] - maskScore[a]) || (maskBestLen[a] - maskBestLen[b]));
+    cands.sort((a, b) => (maskScore[b] - maskScore[a]) || (Math.min(maskBestLen[a], cBestLen[a]) - Math.min(maskBestLen[b], cBestLen[b])));
 
-    const consider = (sc, ord, pos) => {
-      const ref = refineSequence(depot, targets, ord, pos, r, rho, 8);
+    const consider = (sc, ord, pos, passes = 8) => {
+      const ref = refineSequence(depot, targets, ord, pos, r, rho, passes);
       if (ref.length <= budget + 1e-9) {
         if (sc > best.score || (sc === best.score && ref.length < best.length - 1e-9)) {
-          best = { score: sc, length: ref.length, order: ord.slice(), poses: ref.poses };
+          const full = passes < 8 ? refineSequence(depot, targets, ord, ref.poses, r, rho, 8) : ref;
+          if (full.length <= budget + 1e-9 && (sc > best.score || (sc === best.score && full.length < best.length - 1e-9))) {
+            best = { score: sc, length: full.length, order: ord.slice(), poses: full.poses };
+          }
+          return full;
         }
-        return ref;
       }
       return ref;
     };
 
-    let refinedEqual = 0;
+    const tryOrderNeighbors = (sc, seedOrd, seedPos, stopOnBeat, withReloc, passes) => {
+      const m = seedOrd.length;
+      if (m < 2) return;
+      for (let a = 0; a < m && (!stopOnBeat || sc > best.score); a++) {
+        for (let b = a + 1; b < m && (!stopOnBeat || sc > best.score); b++) {
+          const ord = seedOrd.slice(), pos = seedPos.slice();
+          const tO = ord[a]; ord[a] = ord[b]; ord[b] = tO;
+          const tP = pos[a]; pos[a] = pos[b]; pos[b] = tP;
+          consider(sc, ord, pos, passes);
+        }
+      }
+      if (!withReloc) return;
+      for (let a = 0; a < m && (!stopOnBeat || sc > best.score); a++) {
+        for (let b = 0; b < m && (!stopOnBeat || sc > best.score); b++) {
+          if (b === a || b === a - 1) continue;
+          const ord = seedOrd.slice(), pos = seedPos.slice();
+          const [oA] = ord.splice(a, 1);
+          const [pA] = pos.splice(a, 1);
+          ord.splice(b > a ? b - 1 : b, 0, oA);
+          pos.splice(b > a ? b - 1 : b, 0, pA);
+          consider(sc, ord, pos, passes);
+        }
+      }
+    };
+
+    let refinedEqual = 0, rescues = 0;
     for (let ci = 0; ci < cands.length; ci++) {
       const mask = cands[ci];
       const sc = maskScore[mask];
       if (sc < best.score) break;
       if (sc === best.score && refinedEqual >= 6 && maskBestLen[mask] > best.length * 1.15) continue;
       if (sc === best.score) refinedEqual++;
-      const ext = extractMask(mask);
-      const ref = consider(sc, ext.order, ext.poses);
-      // If a strictly higher-scoring subset is slightly over budget, try pairwise order swaps.
-      if (sc > best.score && ref.length > budget + 1e-9 && ref.length <= budget * 1.15 && ext.order.length > 1) {
-        const m = ext.order.length;
-        for (let a = 0; a < m && sc > best.score; a++) {
-          for (let b = a + 1; b < m && sc > best.score; b++) {
-            const ord = ext.order.slice();
-            const pos = ref.poses.slice();
-            const tO = ord[a]; ord[a] = ord[b]; ord[b] = tO;
-            const tP = pos[a]; pos[a] = pos[b]; pos[b] = tP;
-            consider(sc, ord, pos);
-          }
+      let ref = null, refOrd = null;
+      if (maskBestEnd[mask] >= 0) {
+        const ext = extractMask(mask);
+        ref = consider(sc, ext.order, ext.poses, 8);
+        refOrd = ext.order;
+      }
+      if (cBestEnd[mask] >= 0) {
+        const cExt = extractCenterMask(mask);
+        const sameOrd = refOrd && cExt.order.length === refOrd.length && cExt.order.every((v, k) => v === refOrd[k]);
+        if (!sameOrd || sc > best.score) {
+          const cRef = consider(sc, cExt.order, cExt.poses, 6);
+          if (!ref || cRef.length < ref.length) { ref = cRef; refOrd = cExt.order; }
+        }
+      }
+      if (ref && refOrd && refOrd.length > 1) {
+        if (sc > best.score && rescues < 2 && ref.length > budget + 1e-9 && ref.length <= budget * 1.15) {
+          rescues++;
+          tryOrderNeighbors(sc, refOrd, ref.poses, true, true, 5);
         }
       }
     }
 
-    const built = buildLegs(depot, best.poses, r);
+    // Stage 3: Claim any unvisited target whose sensing disk is crossed by the tour at zero extra length.
+    let built = buildLegs(depot, best.poses, r);
+    const visited = new Uint8Array(n);
+    for (const ti of best.order) visited[ti] = 1;
+    let addedFree = true;
+    while (addedFree && built.legs.length) {
+      addedFree = false;
+      for (let legIdx = 0; legIdx < built.legs.length && !addedFree; legIdx++) {
+        const leg = built.legs[legIdx];
+        if (leg.length <= 1e-9) continue;
+        const pts = DubinsCore.samplePath(leg.start, leg.word, leg.tpq, r, 0.05);
+        for (let ti = 0; ti < n && !addedFree; ti++) {
+          if (visited[ti]) continue;
+          const c = targets[ti];
+          let bestPt = null, bestD = rho * (1 - 1e-6);
+          for (let pi = 0; pi < pts.length; pi++) {
+            const d = Math.hypot(pts[pi].x - c.x, pts[pi].y - c.y);
+            if (d <= bestD) { bestD = d; bestPt = pts[pi]; }
+          }
+          if (bestPt) {
+            const candOrder = best.order.slice(0, legIdx).concat([ti], best.order.slice(legIdx));
+            const candPoses = best.poses.slice(0, legIdx).concat([{ x: bestPt.x, y: bestPt.y, th: angMod(bestPt.th) }], best.poses.slice(legIdx));
+            const candBuilt = buildLegs(depot, candPoses, r);
+            if (candBuilt.length <= budget + 1e-7) {
+              visited[ti] = 1;
+              best = { score: best.score + targets[ti].score, length: candBuilt.length, order: candOrder, poses: candPoses };
+              const refFree = refineSequence(depot, targets, best.order, best.poses, r, rho, 4);
+              if (refFree.length <= best.length + 1e-9) {
+                best.poses = refFree.poses;
+                best.length = refFree.length;
+              }
+              built = buildLegs(depot, best.poses, r);
+              addedFree = true;
+            }
+          }
+        }
+      }
+    }
     if (built.length > budget + 1e-7) {
       // Safety fallback if rounding pushed slightly past budget: fall back to exact baseline.
       const base = solve(depot, targets, budget, r);

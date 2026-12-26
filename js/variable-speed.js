@@ -543,7 +543,7 @@
 
       // Case B: Unconstrained H(tf) = 0 profile (vm >= vc, or D too short to hit vm).
       const vAvg = 0.5 * (v0c + vfc);
-      let lo = 1e-9, hi;
+      let lo = vAvg > 1e-12 ? Math.min(1e-9, 0.25 * D / vAvg) : 1e-9, hi;
       if (vAvg > 1e-12) {
         const tLin = D / vAvg;
         const aLin = evalUnconstrainedArc(D, v0c, vfc, tLin, P);

@@ -241,10 +241,14 @@ const Clothoid = (() => {
       if (Math.abs(ratio - nm) < 1e-12) nm += 1;
       if (nm < 1) nm = 1;
 
+      const stepMax = 2 * M * Math.hypot(ET112, ET212);
       for (const eps of [1, -1]) {
         const sBeta = d * eps;
+        const nStart = (-sBeta * ET212 > 0)
+          ? Math.max(1, Math.min(nm, Math.floor(dist / stepMax)))
+          : nm;
         let sol = null;
-        for (let n = nm; n <= nm + 4 && !sol; n++) {
+        for (let n = nStart; n <= nm + 4 && !sol; n++) {
           for (const mode of ['minor', 'major']) {
             const residual = (rr) => {
               if (2 * rr <= dist) return null;

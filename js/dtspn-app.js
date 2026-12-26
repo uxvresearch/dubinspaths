@@ -209,6 +209,7 @@
   canvas.addEventListener('touchstart', down, { passive: false });
   window.addEventListener('touchmove', move, { passive: false });
   window.addEventListener('touchend', up);
+  window.addEventListener('touchcancel', up);
   window.addEventListener('resize', resize);
   ['radius', 'rho'].forEach((id) => { $(id).addEventListener('input', () => { read(); sol = plain = fovSol = null; render(); }); $(id).addEventListener('change', update); });
   if ($('fov-half')) {
