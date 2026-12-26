@@ -25,6 +25,7 @@
       <a class="home" href="index.html">&#8962; Home</a>
       <div class="menu"><button type="button">More &#9662;</button><div class="drop">
         <a href="mindmap.html">All planners</a>
+        <a href="glossary.html">Glossary</a>
         <a href="submit.html">Submit a planner or comment</a>
         <a href="about.html">About this site</a>
       </div></div>
@@ -129,6 +130,12 @@
     </div>
   </div>
 
+  <h3>Related work on the same problem</h3>
+  <ul class="refs">
+    <li><div class="cite">L. Xu, Y. Baryshnikov, and C. Sung, &ldquo;Reparametrization of 3D CSC Dubins paths enabling 2D search,&rdquo; <em>Algorithmic Foundations of Robotics XVI</em>, Springer, 2025, pp. 417&ndash;435. <a href="https://doi.org/10.1007/978-3-032-09967-9_21">doi:10.1007/978-3-032-09967-9_21</a> (<a href="https://arxiv.org/abs/2503.11560">arXiv:2503.11560</a>)</div>
+    <div class="meta">A parameterization reduces the 3D CSC problem to a numerical search over two variables, and the authors report solutions for most of their test cases.</div></li>
+  </ul>
+
   <h2>4. Reference code</h2>
   <p>Authors&rsquo; code: <a href="https://github.com/aabecker/dubins3D">dubins3D</a> (Mathematica). The visualizer was written from the paper referenced above.</p>
   <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
@@ -144,5 +151,6 @@
 <script src="js/csc-3d.js?v=20261225a"></script>
 <script src="js/csc-3d-app.js?v=20261225a"></script>
 <script src="js/math.js?v=20261225zt"></script>
+<script defer src="js/search.js"></script>
 </body>
 </html>

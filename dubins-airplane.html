@@ -25,6 +25,7 @@
       <a class="home" href="index.html">&#8962; Home</a>
       <div class="menu"><button type="button">More &#9662;</button><div class="drop">
         <a href="mindmap.html">All planners</a>
+        <a href="glossary.html">Glossary</a>
         <a href="submit.html">Submit a planner or comment</a>
         <a href="about.html">About this site</a>
       </div></div>
@@ -132,6 +133,14 @@
   </div>
 
 
+  <h3>Related work on the same problem</h3>
+  <ul class="refs">
+    <li><div class="cite">J. Lim and G. Loianno, &ldquo;Minimum time Dubins airplane paths with asymmetric climb rates,&rdquo; <em>IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)</em>, 2026, pp. 11057&ndash;11062. <a href="https://doi.org/10.1109/iros61738.2026.11776059">doi:10.1109/iros61738.2026.11776059</a> (<a href="https://arxiv.org/abs/2607.15863">arXiv:2607.15863</a>)</div>
+    <div class="meta">Different climb and descent limits are allowed, and the active limit is determined by the sign of the altitude change. Code by the authors: <a href="https://github.com/ompl/ompl/pull/1470">OMPL pull request 1470</a> (C++, BSD 3-Clause).</div></li>
+    <li><div class="cite">Y. Liu, J. Ma, N. Ma, and G. Zhang, &ldquo;Path planning for underwater glider under control constraint,&rdquo; <em>Advances in Mechanical Engineering</em>, vol. 9, no. 8, 2017. <a href="https://doi.org/10.1177/1687814017717187">doi:10.1177/1687814017717187</a></div>
+    <div class="meta">A three-dimensional path planner for underwater gliders uses unidirectional turning arcs and extends the turning radius in the intermediate-depth case to reach the target state.</div></li>
+  </ul>
+
   <h2>4. Reference code</h2>
   <p>Code: <a href="https://github.com/ompl/ompl/blob/main/src/ompl/base/spaces/src/OwenStateSpace.cpp">OMPL OwenStateSpace</a> (C++, BSD 3-Clause). The visualizer is an unofficial adaptation of this code.</p>
   <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
@@ -149,5 +158,6 @@
 <script src="js/dubins3d-view.js?v=20261225q"></script>
 <script src="js/dubins-airplane-app.js?v=20261225q"></script>
 <script src="js/math.js?v=20261225zt"></script>
+<script defer src="js/search.js"></script>
 </body>
 </html>

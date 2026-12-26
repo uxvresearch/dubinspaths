@@ -25,6 +25,7 @@
       <a class="home" href="index.html">&#8962; Home</a>
       <div class="menu"><button type="button">More &#9662;</button><div class="drop">
         <a href="mindmap.html">All planners</a>
+        <a href="glossary.html">Glossary</a>
         <a href="submit.html">Submit a planner or comment</a>
         <a href="about.html">About this site</a>
       </div></div>
@@ -108,6 +109,14 @@
   <p>The plot shows the curvature of each path as a function of arc length. The dotted lines mark \(\pm\kappa_{\max}\), and values beyond \(\pm 2\kappa_{\max}\) are clipped.</p>
   <canvas id="chart" style="width:100%;height:220px;border:1px solid var(--panel-border);"></canvas>
 
+  <h3>Related work on the same problem</h3>
+  <ul class="refs">
+    <li><div class="cite">E. Bakolas and P. Tsiotras, &ldquo;On the generation of nearly optimal, planar paths of bounded curvature and bounded curvature gradient,&rdquo; <em>2009 American Control Conference</em>, 2009, pp. 385&ndash;390. <a href="https://doi.org/10.1109/ACC.2009.5160269">doi:10.1109/ACC.2009.5160269</a></div>
+    <div class="meta">Paths with pointwise bounds on both curvature and its derivative are constructed by concatenating line segments, circular arcs, and clothoid segments.</div></li>
+    <li><div class="cite">H. Choi and E. Atkins, &ldquo;Smooth transitions for a turning Dubins vehicle,&rdquo; <em>AIAA Guidance, Navigation, and Control Conference</em>, 2010. <a href="https://doi.org/10.2514/6.2010-7551">doi:10.2514/6.2010-7551</a></div>
+    <div class="meta">When straight flight is not possible, landing paths are constructed from alternating turning arcs with piecewise-linear transitions between turning radii.</div></li>
+  </ul>
+
   <h2>4. Reference code</h2>
   <p>Code: <a href="https://github.com/hbanzhaf/steering_functions">steering_functions</a> (C++, Apache 2.0) and <a href="https://github.com/ebertolazzi/Clothoids">Clothoids</a> (C++, BSD 2-Clause). The visualizer was written from the paper referenced above.</p>
   <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
@@ -125,5 +134,6 @@
 <script src="js/clothoid.js?v=20261225q"></script>
 <script src="js/clothoid-app.js?v=20261225q"></script>
 <script src="js/math.js?v=20261225zt"></script>
+<script defer src="js/search.js"></script>
 </body>
 </html>

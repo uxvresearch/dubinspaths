@@ -25,6 +25,7 @@
       <a class="home" href="index.html">&#8962; Home</a>
       <div class="menu"><button type="button">More &#9662;</button><div class="drop">
         <a href="mindmap.html">All planners</a>
+        <a href="glossary.html">Glossary</a>
         <a href="submit.html">Submit a planner or comment</a>
         <a href="about.html">About this site</a>
       </div></div>
@@ -98,6 +99,14 @@
     <tr><td>Preset polygons and poses</td><td>as drawn</td><td>chosen for this page</td></tr>
   </table>
 
+  <h3>Related work on the same problem</h3>
+  <ul class="refs">
+    <li><div class="cite">H.-K. Ahn, O. Cheong, J. Matou&scaron;ek, and A. Vigneron, &ldquo;Reachability by paths of bounded curvature in a convex polygon,&rdquo; <em>Computational Geometry</em>, vol. 45, no. 1&ndash;2, pp. 21&ndash;32, 2012. <a href="https://doi.org/10.1016/j.comgeo.2011.07.003">doi:10.1016/j.comgeo.2011.07.003</a> (<a href="https://arxiv.org/abs/1008.4244">arXiv:1008.4244</a>)</div>
+    <div class="meta">The region of a convex \(n\)-gon reachable from a given starting pose by a forward path of bounded curvature is computed in \(O(n^2)\) time, and every reachable point can be reached by a path of type CCSCS.</div></li>
+    <li><div class="cite">J.-D. Boissonnat, S. K. Ghosh, T. Kavitha, and S. Lazard, &ldquo;An algorithm for computing a convex and simple path of bounded curvature in a simple polygon,&rdquo; <em>Algorithmica</em>, vol. 34, no. 2, pp. 109&ndash;156, 2002. <a href="https://doi.org/10.1007/s00453-002-0950-0">doi:10.1007/s00453-002-0950-0</a></div>
+    <div class="meta">An \(O(n^4)\)-time algorithm computes a convex, simple path of bounded curvature between two poses inside an \(n\)-sided simple polygon.</div></li>
+  </ul>
+
   <h2>4. Reference code</h2>
   <p>A code release by the authors was not found.</p>
 
@@ -114,5 +123,6 @@
 <script src="js/convex-polygon.js?v=20261225a"></script>
 <script src="js/convex-polygon-app.js?v=20261225a"></script>
 <script src="js/math.js?v=20261225zt"></script>
+<script defer src="js/search.js"></script>
 </body>
 </html>

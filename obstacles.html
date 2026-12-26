@@ -25,6 +25,7 @@
       <a class="home" href="index.html">&#8962; Home</a>
       <div class="menu"><button type="button">More &#9662;</button><div class="drop">
         <a href="mindmap.html">All planners</a>
+        <a href="glossary.html">Glossary</a>
         <a href="submit.html">Submit a planner or comment</a>
         <a href="about.html">About this site</a>
       </div></div>
@@ -119,6 +120,14 @@
   <p>The plot shows the length of the best path found by the selected sampling-based planner as the number of iterations increases. It begins at the iteration at which the first path is found.</p>
   <canvas id="chart" style="width:100%;height:170px;border:1px solid var(--panel-border);"></canvas>
 
+  <h3>Related work on the same problem</h3>
+  <ul class="refs">
+    <li><div class="cite">J.-P. Laumond, P. E. Jacobs, M. Taix, and R. M. Murray, &ldquo;A motion planner for nonholonomic mobile robots,&rdquo; <em>IEEE Transactions on Robotics and Automation</em>, vol. 10, no. 5, pp. 577&ndash;593, 1994. <a href="https://doi.org/10.1109/70.326564">doi:10.1109/70.326564</a></div>
+    <div class="meta">A path for a car-like robot among polygonal obstacles is obtained by recursively subdividing a collision-free path that ignores the motion constraints.</div></li>
+    <li><div class="cite">C. Parkinson and I. Boyle, &ldquo;Efficient and scalable path-planning algorithms for curvature constrained motion in the Hamilton-Jacobi formulation,&rdquo; <em>Journal of Computational Physics</em>, vol. 509, 113050, 2024. <a href="https://doi.org/10.1016/j.jcp.2024.113050">doi:10.1016/j.jcp.2024.113050</a> (<a href="https://par.nsf.gov/servlets/purl/10522243">open-access copy</a>)</div>
+    <div class="meta">Curvature-constrained path planning in two and three dimensions is formulated with Hamilton-Jacobi-Bellman level-set equations in which obstacles are enforced by setting the vehicle speed to zero inside obstacle regions.</div></li>
+  </ul>
+
 
   <h2>4. Reference code</h2>
   <p>Code: <a href="https://github.com/ompl/ompl">OMPL</a> (C++, BSD 3-Clause). The visualizer was written from the paper referenced above.</p>
@@ -136,5 +145,6 @@
 <script src="js/obstacles.js?v=20261225q"></script>
 <script src="js/obstacles-app.js?v=20261225q"></script>
 <script src="js/math.js?v=20261225zt"></script>
+<script defer src="js/search.js"></script>
 </body>
 </html>

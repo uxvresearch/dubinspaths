@@ -25,6 +25,7 @@
       <a class="home" href="index.html">&#8962; Home</a>
       <div class="menu"><button type="button">More &#9662;</button><div class="drop">
         <a href="mindmap.html">All planners</a>
+        <a href="glossary.html">Glossary</a>
         <a href="submit.html">Submit a planner or comment</a>
         <a href="about.html">About this site</a>
       </div></div>
@@ -106,6 +107,12 @@
     <canvas id="curvature" style="width:100%;height:180px;margin-top:14px;border:1px solid var(--panel-border);" aria-label="Curvature against arc length"></canvas>
   </div>
 
+  <h3>Related work on the same problem</h3>
+  <ul class="refs">
+    <li><div class="cite">P. Pastorelli, S. Dagnino, E. Saccon, M. Frego, and L. Palopoli, &ldquo;Fast shortest path polyline smoothing with \(G^1\) continuity and bounded curvature,&rdquo; <em>IEEE Robotics and Automation Letters</em>, vol. 10, pp. 3182&ndash;3189, 2025. <a href="https://doi.org/10.1109/LRA.2025.3540531">doi:10.1109/LRA.2025.3540531</a> (<a href="https://arxiv.org/abs/2409.09816">arXiv:2409.09816</a>)</div>
+    <div class="meta">A polyline is smoothed into a shortest \(G^1\)-continuous path with bounded curvature, while curvature discontinuities are permitted.</div></li>
+  </ul>
+
   <h2>4. Reference code</h2>
   <p>Code: <a href="https://github.com/MithunNallana/path-smoothing">path-smoothing by Nallana and Balaji</a> (MATLAB, MIT). The visualizer was written from the paper referenced above.</p>
   <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
@@ -121,5 +128,6 @@
 <script src="js/path-smoothing.js?v=20261225"></script>
 <script src="js/path-smoothing-app.js?v=20261225"></script>
 <script src="js/math.js?v=20261225zt"></script>
+<script defer src="js/search.js"></script>
 </body>
 </html>

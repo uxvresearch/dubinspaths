@@ -26,6 +26,7 @@
       <a class="home" href="index.html">&#8962; Home</a>
       <div class="menu"><button type="button">More &#9662;</button><div class="drop">
         <a href="mindmap.html">All planners</a>
+        <a href="glossary.html">Glossary</a>
         <a href="submit.html">Submit a planner or comment</a>
         <a href="about.html">About this site</a>
       </div></div>
@@ -97,6 +98,16 @@
     </div>
   </div>
 
+  <h3>Related work on the same problem</h3>
+  <ul class="refs">
+    <li><div class="cite">E. Bakolas and P. Tsiotras, &ldquo;Time-optimal synthesis for the Zermelo-Markov-Dubins problem: the constant wind case,&rdquo; <em>American Control Conference</em>, 2010, pp. 6163&ndash;6168. <a href="https://doi.org/10.1109/ACC.2010.5531602">doi:10.1109/ACC.2010.5531602</a></div>
+    <div class="meta">The structure of the optimal paths is characterized with optimal control theory, and the time-optimal synthesis problem is solved.</div></li>
+    <li><div class="cite">K. Mittal, J. Song, S. Gupta, and T. A. Wettergren, &ldquo;Rapid path planning for Dubins vehicles under environmental currents,&rdquo; <em>Robotics and Autonomous Systems</em>, vol. 134, 103646, 2020. <a href="https://doi.org/10.1016/j.robot.2020.103646">doi:10.1016/j.robot.2020.103646</a> (<a href="https://arxiv.org/abs/1909.04105">arXiv:1909.04105</a>)</div>
+    <div class="meta">Only LSL and RSR paths are used because they admit analytical solutions in a current, with circular arcs of up to \(4\pi\) so that every goal pose is reachable. The resulting path can take longer than the best of all six path types.</div></li>
+    <li><div class="cite">B. Moon, S. Sachdev, J. Yuan, and S. Scherer, &ldquo;Time-optimal path planning in a constant wind for uncrewed aerial vehicles using Dubins set classification,&rdquo; <em>IEEE Robotics and Automation Letters</em>, vol. 9, pp. 2176&ndash;2183, 2024. <a href="https://doi.org/10.1109/LRA.2023.3333167">doi:10.1109/LRA.2023.3333167</a> (<a href="https://arxiv.org/abs/2306.11845">arXiv:2306.11845</a>)</div>
+    <div class="meta">The number of candidate paths is reduced by classifying the problem in the air-relative frame. Code by the authors: <a href="https://github.com/castacks/trochoids">castacks/trochoids</a> (C++, BSD 3-Clause Clear).</div></li>
+  </ul>
+
   <h2>4. Reference code</h2>
   <p>Code: <a href="https://github.com/robotics-uncc/ConvectedDubins">ConvectedDubins</a> (C++). The visualizer was written from the paper referenced above.</p>
   <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
@@ -112,5 +123,6 @@
 <script src="js/dubins-wind-app.js?v=20261225zj"></script>
 <script src="js/reachable-sets.js?v=20261225a"></script>
 <script src="js/math.js?v=20261225zt"></script>
+<script defer src="js/search.js"></script>
 </body>
 </html>

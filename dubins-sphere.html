@@ -25,6 +25,7 @@
       <a class="home" href="index.html">&#8962; Home</a>
       <div class="menu"><button type="button">More &#9662;</button><div class="drop">
         <a href="mindmap.html">All planners</a>
+        <a href="glossary.html">Glossary</a>
         <a href="submit.html">Submit a planner or comment</a>
         <a href="about.html">About this site</a>
       </div></div>
@@ -41,30 +42,33 @@
 
   <h2>1. The model</h2>
   <div class="refblock">
-  <h3>Reference</h3>
+  <h3>References</h3>
   <ul class="refs">
     <li><div class="cite">D. P. Kumar, S. Darbha, S. G. Manyam, and D. W. Casbeer, &ldquo;A new approach to motion planning in 3-D for a Dubins vehicle: Special case on a sphere,&rdquo; <em>IEEE Transactions on Robotics</em>, vol. 42, pp. 2068&ndash;2086, 2026. <a href="https://doi.org/10.1109/tro.2026.3688102" target="_blank" rel="noopener">doi:10.1109/tro.2026.3688102</a> (<a href="https://arxiv.org/abs/2504.01215" target="_blank" rel="noopener">arXiv:2504.01215</a>)</div>
-    <div class="meta">Authors&rsquo; code: <a href="https://github.com/DeepakPrakashKumar/Motion-planning-on-sphere" target="_blank" rel="noopener">DeepakPrakashKumar/Motion-planning-on-sphere</a> (Python)</div></li>
+    <div class="meta">Authors&rsquo; code (fixed final heading): <a href="https://github.com/DeepakPrakashKumar/Motion-planning-on-sphere" target="_blank" rel="noopener">DeepakPrakashKumar/Motion-planning-on-sphere</a> (Python)</div></li>
+    <li><div class="cite">D. P. Kumar, S. Darbha, S. G. Manyam, D. Tran, and D. W. Casbeer, &ldquo;Optimal geodesic curvature constrained Dubins&rsquo; path on sphere with free terminal orientation,&rdquo; <em>2023 Ninth Indian Control Conference (ICC)</em>, 2023, pp. 377&ndash;382. <a href="https://doi.org/10.1109/ICC61519.2023.10441900" target="_blank" rel="noopener">doi:10.1109/ICC61519.2023.10441900</a> (<a href="https://arxiv.org/abs/2409.10363" target="_blank" rel="noopener">arXiv:2409.10363</a>)</div>
+    <div class="meta">Free final heading option (no separate code from the authors was found for this variant).</div></li>
   </ul>
   <p class="hint also-cited"><strong>Also cited on this page:</strong> S. Darbha, A. Pavan, K. R. Rajagopal, S. Rathinam, D. W. Casbeer, and S. G. Manyam, &ldquo;Optimal geodesic curvature constrained Dubins&rsquo; paths on a sphere,&rdquo; <em>Journal of Optimization Theory and Applications</em>, vol. 197, no. 3, pp. 966&ndash;992, 2023. <a href="https://doi.org/10.1007/s10957-023-02206-3">doi:10.1007/s10957-023-02206-3</a> (<a href="https://arxiv.org/abs/2203.16426">preprint</a>)</p>
   </div>
   <p>Consider a vehicle that moves at unit speed on the unit sphere. Let \(X\) be its position, \(T\) its unit tangent, and \(N = X \times T\). With arc length \(s\) as the independent variable, the equations of motion are (<a href="https://doi.org/10.1007/s10957-023-02206-3">Darbha et al.</a>; <a href="https://arxiv.org/abs/2203.16426">preprint</a> used for this page)</p>
   <p>$$dX/ds = T, \quad dT/ds = -X + u_g N, \quad dN/ds = -u_g T, \quad |u_g| \le U_{\max}$$</p>
-  <p>where \(u_g\) is the geodesic curvature, which is the control input. The problem is to find the shortest path between two configurations \(R = [X\ T\ N]\).</p>
+  <p>where \(u_g\) is the geodesic curvature, which is the control input. The problem is to find the shortest path between two configurations \(R = [X\ T\ N]\), or, when the final heading is free, from an initial configuration to a prescribed final position \(X_f\).</p>
 
   <h2>2. Path types</h2>
-  <p>A turn with \(|u_g| = U_{\max}\) is an arc of a small circle of radius \(r = 1/\sqrt{1 + U_{\max}^2}\), denoted C, and \(u_g = 0\) gives a great circle arc, denoted G. On this page, L and R denote turns to the left and right as seen from outside the sphere. The set of candidate types for a shortest path depends on \(r\). Subpaths of the listed types are also candidates.</p>
+  <p>A turn with \(|u_g| = U_{\max}\) is an arc of a small circle of radius \(r = 1/\sqrt{1 + U_{\max}^2}\), denoted C, and \(u_g = 0\) gives a great circle arc, denoted G. On this page, L and R denote turns to the left and right as seen from outside the sphere. For a prescribed final heading, the set of candidate types for a shortest path depends on \(r\). Subpaths of the listed types are also candidates.</p>
   <ul>
     <li>\(r \le 1/2\): CGC and CCC (Darbha et al.)</li>
     <li>\(1/2 \lt r \le 1/\sqrt{2}\): CGC, CCC, and CCCC (Kumar et al.)</li>
     <li>\(1/\sqrt{2} \lt r \le \sqrt{3}/2\): CGC, CCC, CCCC, and CCCCC (Kumar et al.)</li>
   </ul>
   <p>In CCCC and CCCCC paths, the middle arcs have equal angles greater than \(\pi\). For \(r \gt 1/\sqrt{2}\), the candidates also include \(\mathrm{CC}_\pi\mathrm{C}\), which is a CCC path with a middle angle of \(\pi\). Kumar et al. did not find an example in which a CCCCC path is shortest. A finite set of candidates for \(r \gt \sqrt{3}/2\) is identified as an open problem in that paper, and the radius on this page is therefore limited to 0.86.</p>
-  <p>Each segment is a rotation of the frame about a fixed axis in the body frame: \((\pm\sqrt{1 - r^2}, 0, r)\) for a turn and \((0, 0, 1)\) for a great circle arc. In this implementation, the arc angles of CGC and CCC paths are obtained in closed form from the product of the three rotation matrices. For CCCC and CCCCC paths, the common middle angle is the root of a scalar trigonometric equation that is solved numerically, after which the first and last angles follow in closed form. These computations were derived for this page from the model and the path types in the two papers.</p>
+  <p>When the final heading is free, Kumar, Darbha, Manyam, Tran, and Casbeer show that for \(r \le 1/2\), the shortest path is of type CG (LG or RG), CC (LR or RL), or a degenerate single-segment path (C or G), and that the second arc of an LR or RL candidate has an angle of at least \(\pi\). Extending the candidate set to \(r \gt 1/2\) is left as future work in that paper, and the turn radius is therefore limited to \(0.50\) when the free final heading option is selected.</p>
+  <p>Each segment is a rotation of the frame about a fixed axis in the body frame: \((\pm\sqrt{1 - r^2}, 0, r)\) for a turn and \((0, 0, 1)\) for a great circle arc. In this implementation, the arc angles of CGC and CCC paths are obtained in closed form from the product of the three rotation matrices. For CCCC and CCCCC paths, the common middle angle is the root of a scalar trigonometric equation that is solved numerically, after which the first and last angles follow in closed form. For the free final heading option, the two arc angles \(\phi_1\) and \(\phi_2\) of each CG and CC word are solved in closed form from \(R_{S_1}(\phi_1) R_{S_2}(\phi_2) e_1 = R_0^T X_f\), where \(R_{S_i}\) is the segment rotation matrix, \(R_0\) is the initial configuration, and \(e_1 = [1, 0, 0]^T\). The shorter branch is retained for each CG word, and the branch with \(\phi_2 \ge \pi\) (or \(\phi_2 = 0\) for a single turn) is retained for each CC word. These computations were derived for this page from the models and candidate sets in the cited papers, on a unit sphere with the start fixed at zero latitude and longitude.</p>
 
   <figure class="method-fig"><img src="img/method/dubins-sphere.svg" alt="A path on a sphere with a right turn, a great circle arc, and a left turn." width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>A path of type CGC on the sphere with turn radius 0.4. The turns are arcs of small circles, and the middle segment is an arc of a great circle.</figcaption></figure>
   <h2>3. Interactive visualization</h2>
-  <p>Drag the sphere to rotate the view. The sliders set the turn radius, the start heading, and the goal configuration. The start position is at zero latitude and longitude, and headings are measured counterclockwise from east. The selected candidate (by default, the shortest) is drawn thick with open circles at the switching points, and parts on the far side of the sphere are faint. Select Animate to move a vehicle along the selected path.</p>
+  <p>Drag the sphere to rotate the view. The sliders set the turn radius, the start heading, and the goal configuration. The start position is at zero latitude and longitude, and headings are measured counterclockwise from east. Select Free final heading to compute paths to a prescribed goal position with a free final heading (\(r \le 0.50\)). When this option is selected, the goal heading slider is disabled and the goal marker points along the arrival heading of the selected path. The selected candidate (by default, the shortest) is drawn thick with open circles at the switching points, and parts on the far side of the sphere are faint. Select Animate to move a vehicle along the selected path.</p>
 
   <div class="viz-wrap">
     <div class="viz-layout">
@@ -86,16 +90,20 @@
           <label>Goal longitude <span class="val" id="goal-lon-val">70 deg</span></label>
           <input type="range" id="goal-lon" min="-180" max="180" step="1" value="70">
         </div>
-        <div class="control">
+        <div class="control" id="goal-head-control">
           <label>Goal heading <span class="val" id="goal-head-val">120 deg</span></label>
           <input type="range" id="goal-head" min="-180" max="180" step="1" value="120">
         </div>
         <div class="control">
-          <label><input type="checkbox" id="show-all" checked> Show all candidates</label>
+          <label style="justify-content:flex-start;gap:6px;"><input type="checkbox" id="free-heading"> <span>Free final heading</span></label>
+        </div>
+        <div class="control">
+          <label style="justify-content:flex-start;gap:6px;"><input type="checkbox" id="show-all" checked> <span>Show all candidates</span></label>
         </div>
         <div class="readout">
           <div>path word: <span class="word" id="word-out">&ndash;</span></div>
           <div class="len">path length: <span id="len-out">&ndash;</span></div>
+          <div id="head-row" hidden>arrival heading: <span id="head-out">&ndash;</span></div>
           <div id="seg-out" style="margin-top:6px;color:var(--ink-faint);"></div>
         </div>
         <div class="control">
@@ -116,7 +124,7 @@
 
 
   <h2>4. Reference code</h2>
-  <p>Authors&rsquo; code: <a href="https://github.com/DeepakPrakashKumar/Motion-planning-on-sphere">Motion-planning-on-sphere</a> (Python). The visualizer was written from the paper referenced above.</p>
+  <p>Authors&rsquo; code (fixed final heading): <a href="https://github.com/DeepakPrakashKumar/Motion-planning-on-sphere">Motion-planning-on-sphere</a> (Python). No separate code from the authors was found for the free final heading variant. The visualizer was written from the papers referenced above.</p>
   <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 
@@ -127,8 +135,9 @@
 </footer>
 
 <script defer src="js/embed.js?v=20261225x"></script>
-<script src="js/dubins-sphere.js?v=20261225q"></script>
-<script src="js/dubins-sphere-app.js?v=20261225q"></script>
+<script src="js/dubins-sphere.js?v=20261226a"></script>
+<script src="js/dubins-sphere-app.js?v=20261226a"></script>
 <script src="js/math.js?v=20261225zt"></script>
+<script defer src="js/search.js"></script>
 </body>
 </html>

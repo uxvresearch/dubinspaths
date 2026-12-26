@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
+<title>Euler elastica paths | Dubins Paths Explorer</title>
+<meta name="description" content="Globally optimal planar Euler-Mumford elastica paths penalizing squared curvature, solved with Mirebeau's Fast-Marching method, with an interactive visualization.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261226c">
+<!-- seo -->
+<link rel="canonical" href="https://dubinspaths.com/elastica.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Euler elastica paths | Dubins Paths Explorer">
+<meta property="og:description" content="Globally optimal planar Euler-Mumford elastica paths penalizing squared curvature, solved with Mirebeau's Fast-Marching method, with an interactive visualization.">
+<meta property="og:url" content="https://dubinspaths.com/elastica.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Euler elastica paths", "description": "Globally optimal planar Euler-Mumford elastica paths penalizing squared curvature, solved with Mirebeau's Fast-Marching method, with an interactive visualization.", "url": "https://dubinspaths.com/elastica.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
+<!-- /seo -->
+</head>
+<body>
+
+<header class="site">
+  <div class="site-nav">
+    <a class="brand" href="index.html"><span class="mark">&#9679;</span> Dubins Paths Explorer</a>
+    <nav>
+      <a class="home" href="index.html">&#8962; Home</a>
+      <div class="menu"><button type="button">More &#9662;</button><div class="drop">
+        <a href="mindmap.html">All planners</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="submit.html">Submit a planner or comment</a>
+        <a href="about.html">About this site</a>
+      </div></div>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Euler elastica paths</h1>
+  <p class="lede">Smooth forward paths that balance arc length against squared curvature, solved globally on the space of positions and headings by Jean-Marie Mirebeau&rsquo;s Fast-Marching method.</p>
+</div>
+
+<main>
+
+  <h2>1. The model</h2>
+  <div class="refblock">
+  <p class="hint"><strong>Reference:</strong> J.-M. Mirebeau, &ldquo;Fast-Marching Methods for Curvature Penalized Shortest Paths,&rdquo; <em>Journal of Mathematical Imaging and Vision</em>, vol. 60, no. 6, pp. 784&ndash;815, 2018. <a href="https://doi.org/10.1007/s10851-017-0778-5">doi:10.1007/s10851-017-0778-5</a> (<a href="https://hal.science/hal-01538482">open-access preprint</a>)</p>
+  </div>
+  <p>The Dubins vehicle model imposes a hard bound on curvature, so its shortest paths switch discontinuously between zero and maximum curvature. In the Euler&ndash;Mumford elastica model, this hard bound is replaced by a quadratic penalty on curvature corresponding to the bending energy of an elastic rod. Consider a smooth planar path \(x(s)\) in \(\mathbb{R}^2\), parametrized by arc length \(s \in [0, T]\) at unit speed, with heading \(\theta(s)\) and signed curvature \(\kappa(s) = d\theta/ds\):</p>
+  <p>$$ \frac{dx}{ds} = \cos\theta, \quad \frac{dy}{ds} = \sin\theta, \quad \frac{d\theta}{ds} = \kappa. $$</p>
+  <p>With prescribed start and goal poses and free total length \(T\), the Euler&ndash;Mumford elastica cost in Mirebeau&rsquo;s formulation is</p>
+  <p>$$ J(x) = \int_0^T \alpha(x(s), \dot{x}(s)) \left(1 + (\xi \kappa(s))^2\right) ds, $$</p>
+  <p>where \(\alpha : \mathbb{R}^2 \times \mathbb{S}^1 \to (0, \infty)\) is a positive local cost weight (equal to \(1\) in free space and infinite inside obstacles) and \(\xi &gt; 0\) is a characteristic radius of curvature (with units of length). Decreasing \(\xi\) reduces the curvature penalty and produces shorter paths with tighter bends, whereas increasing \(\xi\) produces wider, gentler turns.</p>
+  <p>In the three-dimensional configuration space \(M = \mathbb{R}^2 \times \mathbb{S}^1\) of poses \(p = (x, \theta)\), with tangent vector \(\dot{p} = (\dot{x}, \dot{\theta})\) and unit heading vector \(n(\theta) = (\cos\theta, \sin\theta)\), the homogenized local metric is</p>
+  <p>$$ F_p^{\mathrm{EM}}(\dot{p}) = \begin{cases} \|\dot{x}\| + \dfrac{|\xi \dot{\theta}|^2}{\|\dot{x}\|}, &amp; \text{if } \dot{x} = \|\dot{x}\| n(\theta), \\ +\infty, &amp; \text{otherwise.} \end{cases} $$</p>
+  <p>The minimal cost \(u(q)\) from the start pose to any pose \(q \in \Omega \subset M\) is the viscosity solution of the static Hamilton&ndash;Jacobi&ndash;Bellman (generalized eikonal) equation \(H_p^{\mathrm{EM}}(du(p)) = \frac{1}{2}\alpha(p)^2\), whose Hamiltonian for a co-vector \(\hat{p} = (\hat{x}, \hat{\theta})\) is</p>
+  <p>$$ 2 H_p^{\mathrm{EM}}(\hat{p}) = \frac{1}{4} \left( \langle \hat{x}, n(\theta) \rangle + \sqrt{\langle \hat{x}, n(\theta) \rangle^2 + |\hat{\theta}/\xi|^2} \right)^2. $$</p>
+
+  <h2>2. Method</h2>
+  <p>To compute globally minimal elastica paths in a single Fast-Marching pass, Mirebeau rewrites the Euler&ndash;Mumford Hamiltonian in an integral form over \(\phi \in [-\pi/2, \pi/2]\),</p>
+  <p>$$ 2 H_p^{\mathrm{EM}}(\hat{p}) = \frac{3}{4} \int_{-\pi/2}^{\pi/2} \left\langle \hat{p},\; \bigl(n(\theta)\cos\phi,\; \xi^{-1}\sin\phi\bigr) \right\rangle_+^2 \cos\phi\, d\phi, $$</p>
+  <p>where \(a_+ = \max(0, a)\). Approximating this integral with a positive-weight \(K\)-point quadrature rule \((\alpha_k, \phi_k)\) gives a weighted sum of squared positive linear forms. Each direction is then discretized on the Cartesian grid in \(\mathbb{R}^2 \times \mathbb{S}^1\) using Voronoi&rsquo;s first reduction of quadratic forms (implemented via Selling&rsquo;s algorithm in three dimensions) with a small relaxation parameter \(\varepsilon &gt; 0\). This discretization yields sparse, orientation-dependent finite-difference stencils that are monotone and causal.</p>
+  <p>Because the discrete scheme is causal, the value function \(U\) on the entire grid is solved in one pass with the Fast-Marching algorithm (dynamic programming with a binary heap), where each local node update consists of solving a piecewise-quadratic equation. Once \(U\) is computed from the start pose, the optimal elastica to any goal pose is extracted by integrating the upwind geodesic flow \(\dot{\gamma} = dH_\gamma(du(\gamma))\) backward in time with a second-order Euler (Heun) scheme.</p>
+
+  <figure class="method-fig"><img src="img/method/elastica.svg" alt="Two Euler elastica paths between the same start and goal poses for larger and smaller bend penalties, and their smooth curvature profiles." width="640" height="360" style="max-width:100%;height:auto"><figcaption>Two Euler elastica paths between the same poses (top) and their curvature profiles (bottom). Increasing the bend penalty lowers the peak curvature and widens the turn while keeping the curvature smooth.</figcaption></figure>
+
+  <p><strong>Simplifications in this demo:</strong> The interactive implementation sets a uniform free-space cost \(\alpha \equiv 1\) outside rectangular obstacles (blocking grid nodes and stencil segments that intersect obstacles) and uses a spatially constant penalty scale \(\xi\). Computations are performed on grids up to \(61 \times 61 \times 48\) with \(K = 5\) Gauss&ndash;Legendre quadrature nodes, relaxation \(\varepsilon = 0.1\), and second-order upwind differences. While the start pose or the \(\xi\) slider is dragged, a coarser preview grid is solved and then refined on release. Within the single grid cell containing the start pose (where the value function is discontinuous), backtracking terminates directly at the exact start pose.</p>
+
+  <h2>3. Interactive visualization</h2>
+  <p>Drag the <strong>start</strong> (blue) and <strong>goal</strong> (orange) markers to move them, and drag the circular handle ahead of each marker to rotate its heading. Moving or rotating the goal reuses the solved value field \(U\) and extracts the path immediately without re-solving the PDE. Blue contour lines show level sets of \(\min_\theta U(x, y, \theta)\).</p>
+
+  <h3>Parameters</h3>
+  <table class="words">
+    <thead>
+      <tr><th>Parameter</th><th>Default</th><th>Role and source</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Characteristic radius \(\xi\)</td><td>\(1.20\)</td><td>Weights squared curvature \((\xi\kappa)^2\) against arc length (scaled to the \(\pm 6\) canvas).</td></tr>
+      <tr><td>Quadrature points \(K\)</td><td>\(5\)</td><td>Cosine-weighted Gauss&ndash;Legendre nodes on \([-\pi/2, \pi/2]\) (Mirebeau, 2018, Figs. 3 and 9).</td></tr>
+      <tr><td>Stencil relaxation \(\varepsilon\)</td><td>\(0.10\)</td><td>Anisotropy tolerance in Selling&rsquo;s 3D decomposition (Mirebeau, 2018, Secs. 2 and 5.2).</td></tr>
+      <tr><td>Grid resolution</td><td>\(45 \times 45 \times 36\)</td><td>Cartesian grid on \([-6, 6]^2 \times \mathbb{S}^1\) (chosen for interactive browser speed).</td></tr>
+    </tbody>
+  </table>
+
+  <div class="viz-wrap">
+    <div class="viz-layout">
+      <canvas id="canvas"></canvas>
+      <div class="controls">
+        <div class="control">
+          <label for="preset">Preset configuration</label>
+          <select id="preset" style="width:100%;max-width:100%"></select>
+        </div>
+        <div class="control">
+          <label><span>Curvature penalty \(\xi\)</span> <span class="val" id="xi-val"></span></label>
+          <input type="range" id="xi" min="0.4" max="2.5" step="0.05" value="1.2">
+        </div>
+        <div class="control">
+          <label for="grid-res">Grid resolution</label>
+          <select id="grid-res" style="width:100%;max-width:100%">
+            <option value="coarse">31 x 31 x 30 (coarse)</option>
+            <option value="medium" selected>45 x 45 x 36 (medium)</option>
+            <option value="fine">61 x 61 x 48 (fine)</option>
+          </select>
+        </div>
+        <div class="control">
+          <label style="justify-content:flex-start;gap:8px;cursor:pointer;"><input type="checkbox" id="show-field" checked> Show cost level sets</label>
+        </div>
+        <div class="readout">
+          <div class="len">elastica cost: <span class="word" id="cost-out">&ndash;</span></div>
+          <div>arc length: <span id="len-out">&ndash;</span></div>
+          <div>bending term: <span id="bend-out">&ndash;</span></div>
+          <div>peak curvature: <span id="kmax-out">&ndash;</span></div>
+          <div>PDE value \(U\): <span id="pde-out">&ndash;</span></div>
+          <div style="margin-top:6px;color:var(--ink-faint);">grid: <span id="grid-out">&ndash;</span></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn secondary" id="reset-btn">Reset configuration</button>
+        </div>
+        <p class="hint">The canvas spans \(\pm 6\) length units. Cost is \(\int (1 + \xi^2 \kappa^2)\,ds\).</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>Curvature</h3>
+  <p>The plot shows the signed curvature \(\kappa(s)\) along the extracted elastica path as a function of arc length \(s\). Dotted horizontal lines mark \(\pm 1/\xi\).</p>
+  <canvas id="chart" style="width:100%;height:220px;border:1px solid var(--panel-border);"></canvas>
+
+  <h2>4. Reference code</h2>
+  <p>Jean-Marie Mirebeau&rsquo;s own implementation is available in <a href="https://github.com/Mirebeau/HamiltonFastMarching">HamiltonFastMarching</a> (C++, GPL-3.0) and in his companion library <a href="https://github.com/Mirebeau/AdaptiveGridDiscretizations">AdaptiveGridDiscretizations</a> (Python, GPL-3.0). The browser visualizer on this page is an independent JavaScript reimplementation written from the equations in the paper.</p>
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
+</main>
+
+<footer class="site">
+  Dubins Paths Explorer &middot; <a href="index.html">home</a> &middot; <a href="mindmap.html">extensions map</a>
+<div style="margin:16px auto;text-align:center"><a href="https://mapmyvisitors.com/web/1ca8f" title="Visit tracker" target="_blank" rel="noopener"><img data-src="https://mapmyvisitors.com/map.png?d=fUvlu91DDUM05zu-YXgsbx-9x0_EHMPWky8WVrmj2K0&amp;cl=ffffff" alt="World map of site visitors" style="max-width:100%;height:auto"><script>if (location.hostname.endsWith("dubinspaths.com") && !location.search.includes("embed")) document.currentScript.previousElementSibling.src = document.currentScript.previousElementSibling.dataset.src;</script></a><div style="font-size:12px;opacity:.7">Visitor map by MapMyVisitors (receives your IP address)</div></div>
+<p style="text-align:center;margin-left:auto;margin-right:auto">AI disclosure: This website was developed with the help of Claude Code. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
+</footer>
+
+<script defer src="js/embed.js?v=20261225x"></script>
+<script src="js/elastica.js"></script>
+<script src="js/elastica-app.js"></script>
+<script src="js/math.js?v=20261225zt"></script>
+<script defer src="js/search.js"></script>
+</body>
+</html>

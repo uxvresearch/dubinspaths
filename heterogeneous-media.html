@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
+<title>Dubins paths in heterogeneous media | Dubins Paths Explorer</title>
+<meta name="description" content="Optimal planar Dubins paths across heterogeneous media: position-varying turn limits (Hérissé and Pepy, 2013) and region-varying forward speeds (Sanfelice and Frazzoli, 2008), with an interactive visualization.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261226c">
+<!-- seo -->
+<link rel="canonical" href="https://dubinspaths.com/heterogeneous-media.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dubins paths in heterogeneous media | Dubins Paths Explorer">
+<meta property="og:description" content="Optimal planar Dubins paths across heterogeneous media: position-varying turn limits (Hérissé and Pepy, 2013) and region-varying forward speeds (Sanfelice and Frazzoli, 2008), with an interactive visualization.">
+<meta property="og:url" content="https://dubinspaths.com/heterogeneous-media.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Dubins paths in heterogeneous media", "description": "Optimal planar Dubins paths across heterogeneous media: position-varying turn limits (Hérissé and Pepy, 2013) and region-varying forward speeds (Sanfelice and Frazzoli, 2008), with an interactive visualization.", "url": "https://dubinspaths.com/heterogeneous-media.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
+<!-- /seo -->
+</head>
+<body>
+
+<header class="site">
+  <div class="site-nav">
+    <a class="brand" href="index.html"><span class="mark">&#9679;</span> Dubins Paths Explorer</a>
+    <nav>
+      <a class="home" href="index.html">&#8962; Home</a>
+      <div class="menu"><button type="button">More &#9662;</button><div class="drop">
+        <a href="mindmap.html">All planners</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="submit.html">Submit a planner or comment</a>
+        <a href="about.html">About this site</a>
+      </div></div>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Dubins paths in heterogeneous media</h1>
+  <p class="lede">Optimal bounded-curvature paths across two planar regions when either the turn limit varies with position or the forward speed differs across terrain.</p>
+</div>
+
+<main>
+
+  <h2>1. The model</h2>
+  <div class="refblock">
+  <p class="hint"><strong>References:</strong></p>
+  <p class="hint">B. H&eacute;riss&eacute; and R. Pepy, &ldquo;Shortest paths for the Dubins&rsquo; vehicle in heterogeneous environments,&rdquo; <em>52nd IEEE Conference on Decision and Control</em>, pp. 4504&ndash;4509, 2013. <a href="https://doi.org/10.1109/CDC.2013.6760583">doi:10.1109/CDC.2013.6760583</a> (<a href="https://hal.science/hal-00861238v2">HAL: hal-00861238v2</a>).</p>
+  <p class="hint">R. G. Sanfelice and E. Frazzoli, &ldquo;On the optimality of Dubins paths across heterogeneous terrain,&rdquo; <em>Hybrid Systems: Computation and Control</em>, Lecture Notes in Computer Science, vol. 4981, pp. 457&ndash;470, 2008. <a href="https://doi.org/10.1007/978-3-540-78929-1_33">doi:10.1007/978-3-540-78929-1_33</a> (<a href="https://hybrid.soe.ucsc.edu/sites/default/files/preprints/23.pdf">preprint</a>).</p>
+  </div>
+
+  <p>A classical <a href="dubins-2d.html">Dubins vehicle</a> travels in a uniform plane with a fixed forward speed and a fixed minimum turning radius. In practice, ground robots and aircraft cross regions with different surface traction, air density, or speed limits. Two planar heterogeneous-media models separated by a horizontal boundary \(y = y_b\) are considered here.</p>
+
+  <p><strong>Position-varying turn limit (H&eacute;riss&eacute; and Pepy, 2013).</strong> The vehicle moves forward at constant speed and minimizes total path length \(s_f\). Parameterized by arc length \(s\) with heading \(\theta\) measured counterclockwise from the \(x\)-axis (writing \(y\) for the coordinate along which the bound varies, denoted \(z\) in the paper), the kinematics are</p>
+  <p>$$ \begin{gathered} \frac{dx}{ds} = \cos\theta, \quad \frac{dy}{ds} = \sin\theta, \\ \frac{d\theta}{ds} = c(y)\,u, \quad |u| \le 1, \end{gathered} $$</p>
+  <p>where \(c(y) &gt; 0\) is the maximum curvature at position \(y\). For two half-planes with different traction limits for a wheeled robot, \(c(y) = c_1 = 1/\rho_1\) below the boundary (\(y &lt; y_b\)) and \(c(y) = c_2 = 1/\rho_2\) above it (\(y &gt; y_b\)). The paper also analyzes a high-altitude glider in the vertical plane whose maximum lift-induced curvature decreases exponentially with altitude.</p>
+
+  <p><strong>Region-varying forward speed (Sanfelice and Frazzoli, 2008).</strong> The plane is partitioned into an upper patch \(P_1 = \{y \ge y_b\}\) with forward speed \(v_1 &gt; 0\) and a lower patch \(P_2 = \{y \le y_b\}\) with forward speed \(v_2 &gt; 0\), while the angular turn rate obeys a common bound \(|u| \le \omega_{\max}\) (\(\omega_{\max} = 1\) in the paper). In the paper&rsquo;s north-referenced heading \(\phi\) measured clockwise from the \(+y\)-axis, the flow in patch \(P_q\) (\(q \in \{1, 2\}\)) is</p>
+  <p>$$ \begin{gathered} \dot{x} = v_q \sin\phi, \quad \dot{y} = v_q \cos\phi, \\ \dot{\phi} = u, \quad |u| \le \omega_{\max}, \end{gathered} $$</p>
+  <p>so the minimum turning radius in patch \(P_q\) scales with speed as \(\rho_q = v_q / \omega_{\max}\), and the objective is to minimize the total transfer time \(T\).</p>
+
+  <h2>2. Method</h2>
+  <p>Because the dynamics are discontinuous across the boundary \(y = y_b\), the classical Pontryagin maximum principle does not apply directly. Both papers use Sussmann&rsquo;s hybrid maximum principle to derive necessary optimality conditions inside each region and at boundary crossings.</p>
+
+  <p><strong>Position-varying turn limit (H&eacute;riss&eacute; and Pepy, 2013).</strong> Every piece lying within a single constant-curvature half-plane is Dubins-optimal (type \(CCC\) or \(CSC\)), and optimal controls take values in \(\{-1, 0, 1\}\). Because path length does not depend on \(c(y)\) when \(u = 0\), a straight segment \(S\) crosses the boundary without changing direction. An arc \(C\) that crosses the boundary keeps the same turn direction while its radius switches between \(\rho_1\) and \(\rho_2\). When \(c(y)\) is monotonic, Theorem 3.4 of H&eacute;riss&eacute; and Pepy proves that an optimal path with straight segments contains at most one <em>reflection</em>: a path of type \(CS_{-\alpha}CS_{+\alpha}C\) whose two straight segments lie in the wider-turn half-plane with opposite angles \(-\alpha\) and \(+\alpha\), joined by a single turn that dips into the tighter-turn half-plane. For two half-planes with \(c_1 &gt; c_2\), the crossing angle \(|\theta_s|\) and line angle \(|\alpha|\) satisfy</p>
+  <p>$$ \sin|\theta_s|\sin|\alpha| = \frac{c_1 - c_2}{c_1}\bigl(1 - \cos|\theta_s|\cos|\alpha|\bigr). $$</p>
+  <p>When the start and goal lie close together in the wide-turn region, dipping into the tight-turn region can yield a shorter path than a wide \(CCC\) loop.</p>
+
+  <p><strong>Region-varying forward speed (Sanfelice and Frazzoli, 2008).</strong> Theorem 1 of Sanfelice and Frazzoli shows that each piece inside patch \(P_q\) is Dubins-optimal with radius \(\rho_q = v_q / \omega_{\max}\), that the path type cannot switch at the boundary (a left turn continues as a left turn, a right turn as a right turn, and a straight segment as a straight segment), and that any straight segment crossing the boundary must do so orthogonally (\(\phi = 0\) or \(\pi\)). Consequently, a single-crossing optimal path belongs to the families \(C_1 L_1 C_2 L_2 C_3\), \(C_1 C_2 C_3 L_1 C_4\), \(C_1 C_2 C_3 C_4 C_5\), \(C_1 L_1 C_2 C_3 C_4\), or orthogonal \(C_1 L_1 C_2\) (Corollary 1, where \(L\) denotes a straight segment). For a curved arc crossing the boundary at angle \(\phi^*\) from the normal between initial angle \(\phi_1\) in \(P_1\) and final angle \(\phi_2\) in \(P_2\), with \(\Delta\phi_1 = \phi^* - \phi_1\) and \(\Delta\phi_2 = \phi_2 - \phi^*\), Theorem 2 gives a generalized Snell refraction law:</p>
+  <p>$$ \frac{v_1}{v_2} = \frac{1 + \cot\phi_2 \cot\!\left(\frac{\Delta\phi_1 - \Delta\phi_2}{2} + \frac{\phi_1 + \phi_2}{2}\right)}{1 + \cot\phi_1 \cot\!\left(\frac{\Delta\phi_1 - \Delta\phi_2}{2} + \frac{\phi_1 + \phi_2}{2}\right)}. $$</p>
+  <p>Along an \(L_1 C L_2\) transition, this condition reduces to classical Snell&rsquo;s law \(v_1 / v_2 = \sin\phi_1 / \sin\phi_2\) together with an equal-angle crossing \(\phi^* = (\phi_1 + \phi_2)/2\) (\(\Delta\phi_1 = \Delta\phi_2\)). When both endpoints lie in the slower region, a two-crossing detour into the faster region near the critical angle \(\sin\phi_c = v_{\text{slow}}/v_{\text{fast}}\) can also reduce travel time.</p>
+
+  <figure class="method-fig"><img src="img/method/heterogeneous-media.svg" alt="Side-by-side comparison of optimal paths under a position-varying turn limit (reflection dip into a tight-turn region) and a region-varying forward speed (refracted crossing between faster and slower regions)." width="640" height="360" style="max-width:100%;height:auto"><figcaption>Left: under a position-varying turn limit (H&eacute;riss&eacute; and Pepy, 2013), dipping into the tight-turn region replaces a wide uniform-region loop. Right: under region-varying forward speed (Sanfelice and Frazzoli, 2008), traveling farther in the faster region and crossing along a curved arc yields a shorter travel time than a straight-crossing baseline.</figcaption></figure>
+
+  <p><strong>Simplifications in this demo:</strong> For the position-varying turn limit (H&eacute;riss&eacute; and Pepy, 2013), the paper treats any finite number of discontinuities as well as smooth curvature profiles such as an exponential altitude glider model. Here, only the two-half-plane discontinuous case (Section IV) with a horizontal boundary is solved, considering paths with at most two boundary crossings by combining 1D root-finding for \(CS_{-\alpha}CS_{+\alpha}C\) reflections and circle-tangent \(CSC\) crossings with numerical Bellman refinement over the crossing states. Paths with three or more crossings are not searched, and numerical refinement is not guaranteed to find the global minimum in all configurations.</p>
+  <p>For the region-varying forward speed model (Sanfelice and Frazzoli, 2008), the paper establishes necessary optimality conditions rather than a closed-form solver for arbitrary boundary values. Here, minimum-time paths with at most two boundary crossings are computed by combining 1D root-finding for generalized-Snell \(CLCLC\) and orthogonal \(CLC\) transitions with numerical Bellman optimization over the crossing states using constrained single-region Dubins sub-paths. Paths with three or more crossings are not considered, and global optimality is not guaranteed in degenerate cases.</p>
+
+  <h2>3. Interactive visualization</h2>
+  <p>Select a model and preset, or drag the <strong>start</strong> and <strong>goal</strong> markers to move them and their round handles to change their headings. The dashed horizontal boundary can also be dragged vertically. The solid orange curve is the computed optimal path, hollow orange rings mark boundary crossings, and the dashed blue curve shows the uniform-region or naive straight-crossing baseline when it differs from the optimum.</p>
+
+  <div class="viz-wrap">
+    <div class="viz-layout">
+      <canvas id="canvas"></canvas>
+      <div class="controls">
+        <div class="control">
+          <label for="mode-select">Model</label>
+          <select id="mode-select" style="width:100%;max-width:100%">
+            <option value="curvature" selected>Position-varying turn limit</option>
+            <option value="speed">Region-varying forward speed</option>
+          </select>
+          <span class="hint" id="mode-hint"></span>
+        </div>
+
+        <div class="control">
+          <label for="preset-select">Preset scenario</label>
+          <select id="preset-select" style="width:100%;max-width:100%"></select>
+        </div>
+
+        <div id="curvature-controls" class="controls">
+          <div class="control">
+            <label><span>Lower turning radius \(\rho_1\)</span> <span class="val" id="r-lo-val"></span></label>
+            <input type="range" id="r-lo" min="0.3" max="3.5" step="0.05" value="0.45">
+          </div>
+          <div class="control">
+            <label><span>Upper turning radius \(\rho_2\)</span> <span class="val" id="r-up-val"></span></label>
+            <input type="range" id="r-up" min="0.3" max="3.5" step="0.05" value="3.0">
+          </div>
+        </div>
+
+        <div id="speed-controls" class="controls" hidden>
+          <div class="control">
+            <label><span>Upper speed \(v_1\)</span> <span class="val" id="v-up-val"></span></label>
+            <input type="range" id="v-up" min="0.5" max="3.0" step="0.05" value="2.0">
+          </div>
+          <div class="control">
+            <label><span>Lower speed \(v_2\)</span> <span class="val" id="v-lo-val"></span></label>
+            <input type="range" id="v-lo" min="0.5" max="3.0" step="0.05" value="1.0">
+          </div>
+          <div class="control">
+            <label><span>Max turn rate \(\omega_{\max}\)</span> <span class="val" id="omega-max-val"></span></label>
+            <input type="range" id="omega-max" min="0.4" max="2.5" step="0.05" value="1.0">
+          </div>
+        </div>
+
+        <div class="control">
+          <label><span>Boundary height \(y_b\)</span> <span class="val" id="y-bound-val"></span></label>
+          <input type="range" id="y-bound" min="-3.0" max="3.0" step="0.05" value="0">
+        </div>
+
+        <div class="control">
+          <label style="justify-content:flex-start;gap:8px"><input type="checkbox" id="show-baseline" checked> Show baseline path</label>
+          <label style="justify-content:flex-start;gap:8px"><input type="checkbox" id="show-marks" checked> Show segment transitions</label>
+        </div>
+
+        <div class="readout">
+          <div>path: <span class="word" id="word-out">&ndash;</span></div>
+          <div class="len"><span id="cost-label">path length:</span> <span id="cost-out">&ndash;</span></div>
+          <div id="aux-row" hidden>path length: <span id="aux-out">&ndash;</span></div>
+          <div>baseline: <span id="base-out">&ndash;</span></div>
+          <div>boundary: <span id="cross-out">&ndash;</span></div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn secondary" id="reset-btn">Reset preset</button>
+        </div>
+        <p class="hint">The canvas spans \(\pm 6\) length units. A vertical bar \(|\) in the path readout marks a crossing of \(y = y_b\).</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>4. Reference code</h2>
+  <p>No public code from H&eacute;riss&eacute; and Pepy or from Sanfelice and Frazzoli was found for these specific planners (related general tools from the authors&rsquo; laboratories include the <a href="https://hybrid.soe.ucsc.edu/software">Hybrid Equations Toolbox</a> and <a href="https://github.com/idsc-frazzoli/owl">idsc-frazzoli/owl</a>). The browser visualizer on this page is an independent JavaScript reimplementation written from the two papers referenced above.</p>
+
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
+</main>
+
+<footer class="site">
+  Dubins Paths Explorer &middot; <a href="index.html">home</a> &middot; <a href="mindmap.html">extensions map</a>
+<div style="margin:16px auto;text-align:center"><a href="https://mapmyvisitors.com/web/1ca8f" title="Visit tracker" target="_blank" rel="noopener"><img data-src="https://mapmyvisitors.com/map.png?d=fUvlu91DDUM05zu-YXgsbx-9x0_EHMPWky8WVrmj2K0&amp;cl=ffffff" alt="World map of site visitors" style="max-width:100%;height:auto"><script>if (location.hostname.endsWith("dubinspaths.com") && !location.search.includes("embed")) document.currentScript.previousElementSibling.src = document.currentScript.previousElementSibling.dataset.src;</script></a><div style="font-size:12px;opacity:.7">Visitor map by MapMyVisitors (receives your IP address)</div></div>
+<p style="text-align:center;margin-left:auto;margin-right:auto">AI disclosure: This website was developed with the help of Claude Code. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
+</footer>
+
+<script defer src="js/embed.js?v=20261225x"></script>
+<script src="js/dubins-core.js?v=20261225q"></script>
+<script src="js/heterogeneous-media.js?v=20261226a"></script>
+<script src="js/heterogeneous-media-app.js?v=20261226a"></script>
+<script src="js/math.js?v=20261225zt"></script>
+<script defer src="js/search.js"></script>
+</body>
+</html>
