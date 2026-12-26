@@ -48,9 +48,9 @@
       ['orienteering', 'Dubins orienteering', 'Pěnička et al., 2017']]],
     ['Timing and length', [
       ['car-like-mapf', 'Car-like multi-vehicle path finding', 'Wen, Liu, and Li, 2022'],
-      ['simultaneous-arrival', 'Simultaneous arrival', 'Shanmugavel et al., 2010'],
+      ['simultaneous-arrival', 'Arrival timing: smooth, separated paths', 'Shanmugavel et al., 2010'],
       ['multi-coverage', 'Coverage with several vehicles', 'Karapetyan et al., 2018'],
-      ['cooperative-timing', 'Cooperative timing by path elongation', 'Chen, Wang, and Shi, 2023'],
+      ['cooperative-timing', 'Arrival timing: path lengthening', 'Chen, Wang, and Shi, 2023'],
       ['prescribed-length', 'Paths of a prescribed length', 'Chen, Wang, and Shi, 2023']]],
     ['Wind and obstacles', [
       ['dubins-wind', 'Minimum time in uniform wind', 'Techy and Woolsey, 2009'],

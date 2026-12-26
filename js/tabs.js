@@ -22,7 +22,7 @@
       ['orienteering.html', 'Dubins orienteering'],
       ['orbiting-dtsp.html', 'Orbiting Dubins TSP'],
     ] },
-    { id: 'team', label: 'Multiple vehicles', pages: [['cooperative-timing.html', 'Cooperative timing'], ['car-like-mapf.html', 'Car-like multi-vehicle path finding'], ['simultaneous-arrival.html', 'Simultaneous arrival'], ['multi-coverage.html', 'Coverage with several vehicles']] },
+    { id: 'team', label: 'Multiple vehicles', pages: [['cooperative-timing.html', 'Arrival timing: path lengthening'], ['car-like-mapf.html', 'Car-like multi-vehicle path finding'], ['simultaneous-arrival.html', 'Arrival timing: smooth, separated paths'], ['multi-coverage.html', 'Coverage with several vehicles']] },
   ];
   FAMILIES.sort((a, b) => a.label.localeCompare(b.label));
   FAMILIES.forEach(f => f.pages.sort((a, b) => a[1].localeCompare(b[1])));
