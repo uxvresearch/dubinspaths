@@ -119,10 +119,10 @@
   </div>
 
   <h2>3. Computation</h2>
-  <p><strong>Within time t.</strong> With a free final heading, the minimum-time path of a forward vehicle to a point is a turn followed by a straight segment, or a turn followed by a turn in the opposite direction. The minimum time is computed from these paths at each point of a grid, and the set consists of the points where it does not exceed t. For the Reeds&ndash;Shepp car, the candidate paths also allow one initial arc followed by a reversal of the direction of motion.</p>
+  <p><strong>Within time t.</strong> With a free final heading, the minimum-time path of a forward vehicle to a point is a turn followed by a straight segment, or a turn followed by a turn in the opposite direction. The minimum time is computed from these paths at each point of a grid, and the set consists of the points where it does not exceed t. For the Reeds&ndash;Shepp car, the candidate paths also allow one initial arc followed by a reversal of the direction of motion. The minimum time is found by a numerical search over the angle of the first arc and is therefore approximate.</p>
   <p><strong>Exactly time t.</strong> The set is drawn as the union of the end points of turn&ndash;straight&ndash;turn and turn&ndash;turn&ndash;turn paths of length t.</p>
   <p><strong>Wind.</strong> In a uniform wind, the set at exactly time t is the set without wind, shifted by the wind velocity multiplied by t. The minimum time to a point is the smallest t for which this shifted set contains the point.</p>
-  <p><strong>Sphere.</strong> Turns are arcs of a small circle of radius r on the unit sphere, and straight segments are replaced by great circle arcs. For r &le; 1/2 and a free final heading, the minimum-time path is a turn followed by a great circle arc or by an opposite turn (<a href="https://doi.org/10.1109/ICC61519.2023.10441900">Kumar et al.</a>).</p>
+  <p><strong>Sphere.</strong> Turns are arcs of a small circle of radius \(r\) on the unit sphere, and straight segments are replaced by great circle arcs. For \(r \le 1/2\) and a free final heading, the minimum-time path is a turn followed by a great circle arc or by an opposite turn (<a href="https://doi.org/10.1109/ICC61519.2023.10441900">Kumar et al.</a>).</p>
 
   <h2>4. References</h2>
   <ul class="refs">

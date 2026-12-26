@@ -49,7 +49,7 @@
 
   <h2>2. Method</h2>
   <p>The method of Yang and Sukkarieh rounds each corner with two mirror-image cubic B&eacute;zier spirals, i.e., curves whose curvature is monotonic. Let \(\gamma\) denote the turn angle at the waypoint \(w\), let \(\beta = \gamma/2\), and let \(u_1\) and \(u_2\) denote the unit vectors from \(w\) toward the previous and next waypoints. The curve leaves each segment at a distance \(d\) from \(w\), where the smallest \(d\) that satisfies the curvature bound is</p>
-  <p>$$ d = \frac{(c_2+4)^2}{54\,c_3} \, \frac{\sin\beta}{\kappa_{\max} \cos^2\beta} \approx \frac{1.1228 \sin\beta}{\kappa_{\max} \cos^2\beta}. $$</p>
+  <p>$$ d = \frac{(c_2+4)^2}{54\,c_3} \, \frac{\sin\beta}{\kappa_{\max} \cos^2\beta} \approx \frac{1.1226 \sin\beta}{\kappa_{\max} \cos^2\beta}. $$</p>
   <p>The lengths of the control polygon are then proportional to \(d\),</p>
   <p>$$ h = c_3 d, \quad g = c_2 h, \quad k = \frac{6 h \cos\beta}{c_2 + 4}. $$</p>
   <p>Next, the control points of the first spiral are</p>
@@ -63,7 +63,7 @@
     <tr><th>Constant</th><th>Value</th><th>Source</th></tr>
     <tr><td>\(c_2 = g/h\)</td><td>\(0.58\), rounded up from \(2(\sqrt{6}-1)/5\)</td><td>Spiral condition of Walton et al., as used by Yang and Sukkarieh</td></tr>
     <tr><td>\(c_3 = h/d\)</td><td>\((c_2+4)/(7.2364+6) \approx 0.346\)</td><td>Yang and Sukkarieh</td></tr>
-    <tr><td>\((c_2+4)^2/(54 c_3)\)</td><td>\(\approx 1.1228\)</td><td>Yang and Sukkarieh</td></tr>
+    <tr><td>\((c_2+4)^2/(54 c_3)\)</td><td>\(\approx 1.1226\)</td><td>Yang and Sukkarieh</td></tr>
     <tr><td>\(\beta\)</td><td>\(\gamma/2\)</td><td>Yang and Sukkarieh</td></tr>
   </table>
   <p>The formulas and constants are taken from the authors&rsquo; 2008 conference paper. They have not been compared with the text of the 2010 journal article.</p>

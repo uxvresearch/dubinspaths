@@ -33,7 +33,6 @@
 - [Gliding (engine-out) Dubins paths](https://dubinspaths.com/gliding-dubins.html): Gliding Dubins paths to a runway after a loss of thrust, with unequal left and right turning radii, an interactive visualization, code, and references.
 - [Gliding with a quadratic glide polar](https://dubinspaths.com/soaring-paths.html): Sailplane paths of least altitude loss with a quadratic glide polar and speed and turn-rate controls, with an interactive visualization.
 - [Heading intervals](https://dubinspaths.com/dubins-interval.html): Shortest curvature-bounded paths with start and goal headings restricted to intervals, with an interactive visualization and references.
-- [Homotopy classes of paths](https://dubinspaths.com/homotopy-classes.html): Shortest path of bounded curvature in each homotopy class between two poses, after Ayala and Rubinstein, with an interactive visualization.
 - [Minimum time to leave a polygon](https://dubinspaths.com/polygon-exit.html): Minimum time for a Dubins car to leave a convex polygon, with an interactive visualization and references.
 - [Multi-agent path finding for car-like vehicles](https://dubinspaths.com/car-like-mapf.html): Conflict-based search for several car-like vehicles (CL-CBS of Wen, Liu, and Li), with an interactive visualization.
 - [Multi-radius Dubins paths](https://dubinspaths.com/multiradius.html): Dubins paths with an independent radius for each turn, ranked by travel time, with an interactive visualization and the reference.
@@ -48,7 +47,7 @@
 - [Rendezvous with a point moving on a circle](https://dubinspaths.com/moving-point.html): Earliest Dubins path rendezvous with a point moving on a circle, with an interactive animation and a reference.
 - [Rendezvous with a point moving on a racetrack](https://dubinspaths.com/racetrack-rendezvous.html): Earliest Dubins path rendezvous with a point moving on a racetrack path, with an interactive animation and a reference.
 - [Rendezvous with a point on a known track](https://dubinspaths.com/track-rendezvous.html): Earliest meeting of a Dubins car with a point that moves on a known track, with a free final heading, an interactive visualization.
-- [Replanning among changing obstacles with \mathrm{RRT}^{\mathrm{X}}](https://dubinspaths.com/rrtx.html): Anytime replanning with RRTX for a vehicle with a bounded turning radius among changing circular obstacles, with an interactive visualization and a reference.
+- [Replanning among changing obstacles with RRTX](https://dubinspaths.com/rrtx.html): Anytime replanning with RRTX for a vehicle with a bounded turning radius among changing circular obstacles, with an interactive visualization and a reference.
 - [Shortest Dubins path through three points](https://dubinspaths.com/three-point.html): Shortest Dubins path through three points with a free heading at the middle point, with an interactive visualization and references.
 - [Shortest Dubins path to a circle](https://dubinspaths.com/path-to-circle.html): Shortest Dubins path from a configuration to a target circle with a tangential arrival, with an interactive visualization and references.
 - [Shortest Dubins path to a line](https://dubinspaths.com/path-to-line.html): Shortest Dubins path onto a directed line, with an interactive visualization and a reference.
