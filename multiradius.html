@@ -6,7 +6,15 @@
 <title>Multi-radius Dubins (2D) | Dubins Paths Encyclopedia</title>
 <meta name="description" content="Dubins paths with an independent radius for each turn, ranked by travel time, with an interactive visualization, Python code, and the reference.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261226ph">
+<link rel="stylesheet" href="css/style.css?v=20261226c">
+<!-- seo -->
+<link rel="canonical" href="https://dubinspaths.com/multiradius.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Multi-radius Dubins (2D) | Dubins Paths Encyclopedia">
+<meta property="og:description" content="Dubins paths with an independent radius for each turn, ranked by travel time, with an interactive visualization, Python code, and the reference.">
+<meta property="og:url" content="https://dubinspaths.com/multiradius.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Multi-radius Dubins paths", "description": "Dubins paths with an independent radius for each turn, ranked by travel time, with an interactive visualization, Python code, and the reference.", "url": "https://dubinspaths.com/multiradius.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Encyclopedia", "url": "https://dubinspaths.com/"}}</script>
+<!-- /seo -->
 </head>
 <body>
 
@@ -46,6 +54,15 @@
 
   <h2>3. Interactive visualization</h2>
   <p>Drag the <strong>start</strong> and <strong>goal</strong> markers to move them, and drag the small handle at each marker to change its heading. The fastest candidate is drawn thick, and the shortest path with both radii equal to \(R_{\min}\) is drawn dashed.</p>
+
+  <div class="hint params" style="border-left:3px solid #c9c4b8;padding-left:12px;margin:12px 0">
+    <strong>Parameters of the default example</strong> (sliders and menus may change them)
+    <ul style="margin:4px 0">
+      <li>\(R_{\min} = 65.7\) m, \(R_{\max} = 264.2\) m, \(v_{\max} = 67\) m/s, and \(\phi_{\max} = 60^\circ\).</li>
+      <li>\(n = 10\) radii, maximum acceleration \(2.6\ \text{m/s}^2\), and maximum deceleration \(4\ \text{m/s}^2\).</li>
+    </ul>
+    <div><strong>Source:</strong> Ku&#269;erov&aacute; et al. (2020), Sec. 4 (p. 2 of the authors&rsquo; PDF) for the radii, speed, and bank angle; 10 radii is one of the cases in Fig. 5. The accelerations are from <code>example/basic_example.jl</code> in the authors&rsquo; repository.</div>
+  </div>
 
   <div class="viz-wrap">
     <div class="viz-layout">

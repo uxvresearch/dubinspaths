@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coverage with several Dubins vehicles | Dubins Paths Encyclopedia</title>
+<meta name="description" content="Coverage of a region by several Dubins vehicles with route clustering and area clustering, with an interactive visualization and Python code.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261226c">
+<!-- seo -->
+<link rel="canonical" href="https://dubinspaths.com/multi-coverage.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Coverage with several Dubins vehicles | Dubins Paths Encyclopedia">
+<meta property="og:description" content="Coverage of a region by several Dubins vehicles with route clustering and area clustering, with an interactive visualization and Python code.">
+<meta property="og:url" content="https://dubinspaths.com/multi-coverage.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Coverage with several Dubins vehicles", "description": "Coverage of a region by several Dubins vehicles with route clustering and area clustering, with an interactive visualization and Python code.", "url": "https://dubinspaths.com/multi-coverage.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Encyclopedia", "url": "https://dubinspaths.com/"}}</script>
+<!-- /seo -->
+</head>
+<body>
+
+<header class="site">
+  <div class="site-nav">
+    <a class="brand" href="index.html"><span class="mark">&#9679;</span> Dubins Paths Encyclopedia</a>
+    <nav>
+      <a class="home" href="index.html">&#8962; Home</a>
+      <div class="menu"><button type="button">More &#9662;</button><div class="drop">
+        <a href="mindmap.html">All planners</a>
+        <a href="curves.html">Geometry of curves</a>
+        <a href="reachable-sets.html">Reachable sets</a>
+        <a href="submit.html">Submit a planner or comment</a>
+        <a href="about.html">About this site</a>
+      </div></div>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Coverage with several Dubins vehicles</h1>
+  <p class="lede">Paths for a team of vehicles with bounded turning radius that together sweep a region, with the work divided among the vehicles.</p>
+</div>
+
+<main>
+
+  <h2>1. The problem</h2>
+  <p>Consider \(k\) identical Dubins cars with minimum turning radius \(r\) and a sensor footprint of width \(s\). The objective is a path for each vehicle, from a common starting point and back to it, such that every point of a region of interest is covered by at least one sensor. The work should be divided evenly, i.e., the longest path should be as short as possible,</p>
+  <p>$$ \min_{\pi_1, \ldots, \pi_k} \; \max_{i = 1, \ldots, k} \, c(\pi_i), $$</p>
+  <p>where \(\pi_i\) is the path of vehicle \(i\) and \(c(\pi_i)\) is its length. Karapetyan et al. consider this problem for autonomous surface vehicles.</p>
+
+  <h2>2. Method</h2>
+  <p>The region is divided into straight parallel passes of width \(s\). A single-vehicle solver (the Dubins coverage solver of Lewis et al.) orders the passes by solving a traveling salesman problem in which the passes are joined by Dubins paths. Karapetyan et al. present two heuristics for \(k\) vehicles:</p>
+  <ul>
+    <li><strong>Dubins coverage with route clustering (DCRC).</strong> One tour over all passes is computed and then cut into \(k\) consecutive pieces. Vehicle \(i\) receives passes while the length of the tour up to that pass is at most $$ (c(R) - 2 c_{\max}) \frac{i}{k} + c_{\max}, $$ where \(c(R)\) is the length of the single tour and \(c_{\max}\) accounts for the travel between the start and the passes.</li>
+    <li><strong>Dubins coverage with area clustering (DCAC).</strong> The passes are first grouped by a breadth-first search, and then the single-vehicle solver is applied to each group.</li>
+  </ul>
+  <p>In the simulations of the paper, DCRC gave a smaller maximum length than DCAC, and DCRC was then used in field trials with up to three boats.</p>
+  <p>This page uses a simplified version of both methods:</p>
+  <ul>
+    <li>The region is a rectangle without obstacles, so no boustrophedon cell decomposition is needed.</li>
+    <li>The tours are found by a local search (reversal and relocation of passes), not by an exact traveling salesman solver. The pass directions are optimal for the order found.</li>
+    <li>In DCRC, \(c_{\max}\) is the largest straight-line distance from the start to the middle of a pass. This differs from the expression for \(c_{\max}\) in the pseudocode of the paper.</li>
+    <li>In DCAC, the passes are taken from left to right (the order of a breadth-first search from the leftmost pass). The group boundaries minimize the largest estimated length, where travel is measured by straight-line distances. This rule was written for this site.</li>
+  </ul>
+
+  <h2>3. Interactive visualization</h2>
+  <p>Drag the black dot to move the start and drag the gray handle to change the starting heading. The shaded rectangle is the region of interest. Thick lines are passes, and dashed lines are the Dubins paths between them. The paths may leave the region while turning.</p>
+
+  <div class="viz-wrap">
+    <div class="viz-layout">
+      <canvas id="canvas"></canvas>
+      <div class="controls">
+        <div class="control">
+          <label for="method">Method</label>
+          <select id="method">
+            <option value="dcac">Area clustering (DCAC)</option>
+            <option value="dcrc" selected>Route clustering (DCRC)</option>
+          </select>
+        </div>
+        <div class="control">
+          <label for="count"><span>Number of vehicles \(k\)</span></label>
+          <select id="count">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3" selected>3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
+        </div>
+        <div class="control">
+          <label><span>Minimum turning radius \(r\)</span> <span class="val" id="radius-val"></span></label>
+          <input type="range" id="radius" min="0.2" max="1.5" step="0.01" value="0.5">
+        </div>
+        <div class="control">
+          <label><span>Sensor footprint \(s\)</span> <span class="val" id="footprint-val"></span></label>
+          <input type="range" id="footprint" min="0.35" max="1.5" step="0.01" value="0.6">
+        </div>
+        <div class="control">
+          <label><span>Region width</span> <span class="val" id="w-val"></span></label>
+          <input type="range" id="w" min="2" max="9" step="0.1" value="8">
+        </div>
+        <div class="control">
+          <label><span>Region height</span> <span class="val" id="h-val"></span></label>
+          <input type="range" id="h" min="1" max="6" step="0.1" value="5">
+        </div>
+        <div class="control">
+          <label for="show">Paths shown</label>
+          <select id="show"><option value="all">All vehicles</option></select>
+        </div>
+        <div class="readout">
+          <div class="len">longest path: <span id="max-out">&ndash;</span></div>
+          <div class="len">ideal length: <span id="ideal-out">&ndash;</span></div>
+          <div>ratio: <span id="ratio-out">&ndash;</span></div>
+          <div>passes: <span id="count-out">&ndash;</span></div>
+          <div id="table-out" style="margin-top:6px;"></div>
+        </div>
+        <div class="btn-row"><button class="btn secondary" id="reset-btn">Reset configuration</button></div>
+        <p class="hint">The canvas spans \(\pm 6\) length units. The ideal length is the length of the single-vehicle tour divided by \(k\).</p>
+      </div>
+    </div>
+  </div>
+  <p class="hint"><strong>Reference:</strong> N. Karapetyan, J. Moulton, J. S. Lewis, A. Quattrini Li, J. M. O&rsquo;Kane, and I. Rekleitis, &ldquo;Multi-robot Dubins coverage with autonomous surface vehicles,&rdquo; <em>IEEE International Conference on Robotics and Automation</em>, 2018. <a href="https://doi.org/10.1109/icra.2018.8460661">doi:10.1109/icra.2018.8460661</a> (preprint: <a href="https://arxiv.org/abs/1808.02552">arXiv:1808.02552</a>)</p>
+
+  <h2>4. Reference code</h2>
+  <p>The research group of the authors maintains a <a href="https://github.com/AutonomousFieldRoboticsLab/coverage_path_planning">collection of coverage path planning code</a>, and the first author provides <a href="https://github.com/nkarapetyan/coverage_utils">coverage scripts</a>. Neither repository stated a license when this page was written, and no code was copied from them. The Python file below was written for this site. It requires dubins_2d.py in the same folder.</p>
+  <div class="btn-row">
+    <a class="btn" href="code/multi_coverage.py" download>&darr; multi_coverage.py</a>
+    <a class="btn secondary" href="code/dubins_2d.py" download>&darr; dubins_2d.py</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  Dubins Paths Encyclopedia &middot; <a href="index.html">home</a> &middot; <a href="mindmap.html">extensions map</a>
+<div style="margin:16px auto;text-align:center"><a href="https://mapmyvisitors.com/web/1ca8f" title="Visit tracker" target="_blank" rel="noopener"><img data-src="https://mapmyvisitors.com/map.png?d=fUvlu91DDUM05zu-YXgsbx-9x0_EHMPWky8WVrmj2K0&amp;cl=ffffff" alt="World map of site visitors" style="max-width:100%;height:auto"><script>if (location.hostname.endsWith("dubinspaths.com") && !location.search.includes("embed")) document.currentScript.previousElementSibling.src = document.currentScript.previousElementSibling.dataset.src;</script></a><div style="font-size:12px;opacity:.7">Visitor map by MapMyVisitors (receives your IP address)</div></div>
+<p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
+</footer>
+
+<script src="js/embed.js?v=20261225zz"></script>
+<script src="js/dubins-core.js?v=20261225zz"></script>
+<script src="js/multi-coverage.js?v=20261225zz"></script>
+<script src="js/multi-coverage-app.js?v=20261225zz"></script>
+<script src="js/math.js?v=20261225zz"></script>
+</body>
+</html>

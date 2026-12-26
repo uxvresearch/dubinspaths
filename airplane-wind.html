@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dubins airplane in wind (3D) | Dubins Paths Encyclopedia</title>
+<meta name="description" content="Three-dimensional Dubins airplane paths in uniform wind with flight performance constraints, with an interactive visualization, Python code, and references.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261226c">
+<!-- seo -->
+<link rel="canonical" href="https://dubinspaths.com/airplane-wind.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dubins airplane in wind (3D) | Dubins Paths Encyclopedia">
+<meta property="og:description" content="Three-dimensional Dubins airplane paths in uniform wind with flight performance constraints, with an interactive visualization, Python code, and references.">
+<meta property="og:url" content="https://dubinspaths.com/airplane-wind.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Dubins airplane in wind", "description": "Three-dimensional Dubins airplane paths in uniform wind with flight performance constraints, with an interactive visualization, Python code, and references.", "url": "https://dubinspaths.com/airplane-wind.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Encyclopedia", "url": "https://dubinspaths.com/"}}</script>
+<!-- /seo -->
+</head>
+<body>
+
+<header class="site">
+  <div class="site-nav">
+    <a class="brand" href="index.html"><span class="mark">&#9679;</span> Dubins Paths Encyclopedia</a>
+    <nav>
+      <a class="home" href="index.html">&#8962; Home</a>
+      <div class="menu"><button type="button">More &#9662;</button><div class="drop">
+        <a href="mindmap.html">All planners</a>
+        <a href="curves.html">Geometry of curves</a>
+        <a href="reachable-sets.html">Reachable sets</a>
+        <a href="submit.html">Submit a planner or comment</a>
+        <a href="about.html">About this site</a>
+      </div></div>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Dubins airplane in wind</h1>
+  <p class="lede">Three-dimensional paths for a fixed-wing aircraft in a uniform wind, with turn rate, climb rate, and thrust related to the flight performance of the aircraft.</p>
+</div>
+
+<main>
+
+  <p>This page follows Schopferer (2026), which extends the Dubins airplane method by combining trochoidal turns in wind with a point-mass flight performance model. The authors' Python package, <a href="https://github.com/DLR-FT/eduplane">EDuPlane</a> (Apache License 2.0), is the recommended implementation.</p>
+
+  <h2>1. The model</h2>
+  <p>Consider an aircraft with horizontal position \((x, y)\), altitude \(h\), and air-relative heading \(\psi\) that flies in a constant horizontal wind of speed \(W\) toward the direction \(\chi_W\). The kinematics are</p>
+  <p>$$\begin{aligned} \dot x &= V_{xy}\cos\psi + W\cos\chi_W, \\ \dot y &= V_{xy}\sin\psi + W\sin\chi_W, \\ \dot h &= V\sin\gamma, \end{aligned}$$</p>
+  <p>where \(V\) is the airspeed, \(\gamma\) is the air-path angle (positive in a climb), and \(V_{xy} = V\cos\gamma\) is the horizontal airspeed. The course \(\chi\) is the direction of the velocity over the ground, and \(V_{xy} \gt W\) is required. The load factor \(n\), the thrust \(T\), and the drag \(D\) satisfy</p>
+  <p>$$n^2 = \left(\cos\gamma + \frac{\dot\gamma V}{g}\right)^2 + \left(\frac{\dot\psi V_{xy}}{g}\right)^2, \quad T = D(V, n) + mg\sin\gamma + m\dot V,$$</p>
+  <p>where \(m\) is the aircraft mass and \(g\) is the gravitational acceleration. The drag follows a quadratic drag polar. A limit on \(n\) gives the largest turn rate</p>
+  <p>$$|\dot\psi| = \frac{g\sqrt{n^2 - \cos^2\gamma}}{V\cos\gamma}.$$</p>
+  <p>The paper is written in north, east, and down coordinates. This page uses altitude up and measures angles counterclockwise from \(x\), so that L denotes a left turn.</p>
+
+  <h2>2. Method</h2>
+  <p>Each path is planned in the horizontal plane and then given a vertical profile, as in the Dubins airplane method. The two parts are solved iteratively because the climb rate changes the horizontal airspeed, the turn rate, and therefore the horizontal path. The candidate paths are of type curve, straight, curve (LSL, LSR, RSL, and RSR), and the candidate with the shortest flight time is selected, for each of the four path types listed below.</p>
+  <ul>
+    <li><strong>Circular turns, constant climb rate.</strong> The ground track is a planar Dubins path. The time on each arc is \(t = R \int d\chi / V_K(\chi)\), where \(R\) is the turn radius and \(V_K\) is the ground speed. The radius keeps the heading rate within its limit at the downwind point, \(R = (V_{xy}+W)^2 / (V_{xy}\,|\dot\psi|_{\max})\).</li>
+    <li><strong>Close-to-constant thrust.</strong> One thrust value is found by bisection so that the goal altitude is reached. The two turns may have different airspeeds, in which case the airspeed changes linearly along the straight segment. The thrust is then only approximately constant.</li>
+    <li><strong>Rapid descent.</strong> After a level turn, the airspeed and the sink rate increase linearly along the straight segment, and the second turn is flown at the final values. The thrust at the start of the straight segment does not exceed the thrust in the first turn, and the air-path angle is bisected to reach the goal altitude.</li>
+    <li><strong>Trochoidal turns, constant climb rate.</strong> The turns have constant heading rate and therefore trace trochoids over the ground (Techy and Woolsey, 2009). The straight segment is tangent to both trochoids.</li>
+  </ul>
+  <p>If the goal altitude cannot be reached within the limits, full turns are added at the start (climb) or at the end (descent). A full trochoidal turn moves the aircraft downwind, and so the remaining path is solved again between the shifted positions.</p>
+
+  <h3>Differences from the paper</h3>
+  <ul>
+    <li>Curve, curve, curve paths and the medium-altitude case are not considered, as in the paper.</li>
+    <li>For the rapid descent, the sink rate is that of steady straight flight at zero thrust (as in EDuPlane), limited by the air-path angle, and the descent starts from level flight.</li>
+    <li>Only full turns are used to lengthen a path. The periodic paths of the paper, which include straight segments, are not implemented.</li>
+    <li>The aircraft parameters are fixed at the values of Table II of the paper: mass 4 kg, wing area \(0.98\ \mathrm{m^2}\), \(C_{D,\min} = 0.032\), induced drag factor 0.06, \(C_{L,\max} = 1.2\), thrust from 0 to 30 N, and air density \(1.225\ \mathrm{kg/m^3}\).</li>
+    <li>The arc time for circular turns is integrated numerically instead of being written with elliptic integrals.</li>
+    <li>The tangency conditions of the trochoidal paths are written as one scalar equation in the first switching time, which is solved by sampling and bisection instead of Newton's method.</li>
+    <li>Thrust and stall limits are not enforced for the constant climb rate paths. A warning is shown if either limit is exceeded.</li>
+  </ul>
+  <p>For the paper's example with circular turns, with the inputs listed in the authors' notebook (turn radius 100 m, path type LSR) and one added turn, the thrust computed here is between 11.1 and 11.4 N, in agreement with the plotted values. The default values below are those of the trochoidal example, converted to the coordinates of this page.</p>
+
+  <h2>3. Interactive visualization</h2>
+  <p>Drag the view to rotate it, and scroll to zoom. The plots show altitude and air-path angle against ground distance, followed by airspeed, climb rate, thrust, and load factor against time. The dashed line in the top view is the ground track.</p>
+
+  <div class="viz-wrap">
+    <div class="viz-layout">
+      <div>
+        <canvas id="canvas" style="aspect-ratio: 5 / 4;"></canvas>
+        <canvas id="profile" style="width:100%; aspect-ratio: 20 / 11;"></canvas>
+        <canvas id="timelines" style="width:100%; aspect-ratio: 10 / 9;"></canvas>
+      </div>
+      <div class="controls">
+        <div class="btn-row">
+          <button class="btn secondary" id="view-3d">3D</button>
+          <button class="btn secondary" id="view-top">Top</button>
+          <button class="btn secondary" id="view-side">Side</button>
+        </div>
+        <div class="control">
+          <label for="mode">Path type</label>
+          <select id="mode" style="width:100%; font-family:inherit;">
+            <option value="circle">Circular turns</option>
+            <option value="thrust">Close-to-constant thrust</option>
+            <option value="descent">Rapid descent</option>
+            <option value="trochoid" selected>Trochoidal turns</option>
+          </select>
+        </div>
+        <div class="control">
+          <label for="solution">Candidate solution</label>
+          <select id="solution" style="width:100%; font-family:inherit;"></select>
+        </div>
+        <div class="control">
+          <label><span><input type="checkbox" id="show-all"> Show all candidates</span></label>
+        </div>
+        <div class="readout" id="readout" style="white-space:pre-line;"></div>
+        <div class="hint" id="message"></div>
+        <div class="control">
+          <label><span>Wind speed (m/s)</span> <span class="val" id="ws-val"></span></label>
+          <input type="range" id="ws" data-key="ws" data-unit="" min="0" max="10" step="0.5" value="5">
+        </div>
+        <div class="control">
+          <label><span>Wind direction (toward)</span> <span class="val" id="wd-val"></span></label>
+          <input type="range" id="wd" data-key="wd" data-unit=" deg" min="-180" max="180" step="5" value="-45">
+          <svg width="60" height="60" viewBox="0 0 60 60" role="img" aria-label="Wind direction in the top view">
+            <circle cx="30" cy="30" r="27" fill="none" stroke="currentColor" stroke-opacity="0.3"/>
+            <path id="wind-arrow" d="M8 30H50M40 23L52 30L40 37" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          </svg>
+        </div>
+        <div class="control">
+          <label><span>Goal \(x\) (m)</span> <span class="val" id="x-val"></span></label>
+          <input type="range" id="x" data-key="x" data-unit="" min="-800" max="800" step="10" value="200">
+        </div>
+        <div class="control">
+          <label><span>Goal \(y\) (m)</span> <span class="val" id="y-val"></span></label>
+          <input type="range" id="y" data-key="y" data-unit="" min="-800" max="800" step="10" value="-200">
+        </div>
+        <div class="control">
+          <label><span>Goal altitude (m)</span> <span class="val" id="h-val"></span></label>
+          <input type="range" id="h" data-key="h" data-unit="" min="-200" max="200" step="5" value="75">
+        </div>
+        <div class="control">
+          <label><span>Start course</span> <span class="val" id="c0-val"></span></label>
+          <input type="range" id="c0" data-key="c0" data-unit=" deg" min="-180" max="180" step="5" value="30">
+        </div>
+        <div class="control">
+          <label><span>Goal course</span> <span class="val" id="c1-val"></span></label>
+          <input type="range" id="c1" data-key="c1" data-unit=" deg" min="-180" max="180" step="5" value="30">
+        </div>
+        <div class="control">
+          <label><span id="v1-label">Airspeed (m/s)</span> <span class="val" id="v1-val"></span></label>
+          <input type="range" id="v1" data-key="v1" data-unit="" min="12" max="25" step="0.5" value="20">
+        </div>
+        <div class="control" data-modes="thrust">
+          <label><span>Final airspeed (m/s)</span> <span class="val" id="v2-val"></span></label>
+          <input type="range" id="v2" data-key="v2" data-unit="" min="12" max="25" step="0.5" value="20">
+        </div>
+        <div class="control" data-modes="descent">
+          <label><span>Largest final airspeed (m/s)</span> <span class="val" id="vmax-val"></span></label>
+          <input type="range" id="vmax" data-key="vmax" data-unit="" min="20" max="50" step="1" value="50">
+        </div>
+        <div class="control">
+          <label><span>Load factor limit</span> <span class="val" id="n-val"></span></label>
+          <input type="range" id="n" data-key="n" data-unit="" min="1.1" max="4" step="0.05" value="1.5">
+        </div>
+        <div class="control" data-modes="circle trochoid">
+          <label><span>Largest climb or sink rate (m/s)</span> <span class="val" id="wmax-val"></span></label>
+          <input type="range" id="wmax" data-key="wmax" data-unit="" min="0.5" max="6" step="0.5" value="2">
+        </div>
+        <div class="btn-row">
+          <button class="btn secondary" id="reset-btn">Reset</button>
+        </div>
+        <p class="hint">The start is at the origin and at zero altitude, and the three axes have equal scale. Dashed lines in the air-path angle plot mark the climb rate limit.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>References</h3>
+  <ul class="refs">
+    <li><div class="cite">S. Schopferer, &ldquo;Extensions to the Dubins airplane method: flight performance constraints in uniform wind,&rdquo; <em>IEEE Transactions on Aerospace and Electronic Systems</em>, 2026. <a href="https://doi.org/10.1109/TAES.2026.3752426">doi:10.1109/TAES.2026.3752426</a> (<a href="https://arxiv.org/abs/2611.08004">free copy, arXiv:2611.08004</a>)</div>
+    <div class="meta">Code by the authors: <a href="https://github.com/DLR-FT/eduplane">DLR-FT/eduplane</a> (Python, Apache License 2.0), <a href="https://doi.org/10.5281/zenodo.24013255">archived version</a></div></li>
+    <li><div class="cite">L. Techy and C. A. Woolsey, &ldquo;Minimum-time path planning for unmanned aerial vehicles in steady uniform winds,&rdquo; <em>Journal of Guidance, Control, and Dynamics</em>, vol. 32, no. 6, pp. 1736&ndash;1746, 2009. <a href="https://doi.org/10.2514/1.44580">doi:10.2514/1.44580</a></div></li>
+  </ul>
+
+  <h2>4. Reference code</h2>
+  <p><strong>Authors' implementation (recommended):</strong> <a href="https://github.com/DLR-FT/eduplane">EDuPlane</a>, Copyright &copy; 2026 DLR e.V. (German Aerospace Center), <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>.</p>
+  <p>The Python file below and the visualizer are unofficial and simplified implementations. Parts of them follow EDuPlane, and the copyright and license notice are included in the source files. The Python file requires <code>dubins_2d.py</code> in the same directory.</p>
+  <div class="btn-row">
+    <a class="btn" href="code/airplane_wind.py" download>&darr; airplane_wind.py</a>
+    <a class="btn secondary" href="code/dubins_2d.py" download>&darr; dubins_2d.py</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  Dubins Paths Encyclopedia &middot; <a href="index.html">home</a> &middot; <a href="mindmap.html">extensions map</a>
+<div style="margin:16px auto;text-align:center"><a href="https://mapmyvisitors.com/web/1ca8f" title="Visit tracker" target="_blank" rel="noopener"><img data-src="https://mapmyvisitors.com/map.png?d=fUvlu91DDUM05zu-YXgsbx-9x0_EHMPWky8WVrmj2K0&amp;cl=ffffff" alt="World map of site visitors" style="max-width:100%;height:auto"><script>if (location.hostname.endsWith("dubinspaths.com")) document.currentScript.previousElementSibling.src = document.currentScript.previousElementSibling.dataset.src;</script></a><div style="font-size:12px;opacity:.7">Visitor map by MapMyVisitors (receives your IP address)</div></div>
+<p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
+</footer>
+
+<script src="js/embed.js?v=20261225zv"></script>
+<script src="js/dubins-core.js?v=20261225q"></script>
+<script src="js/airplane-wind.js?v=20261225a"></script>
+<script src="js/dubins3d-view.js?v=20261225q"></script>
+<script src="js/airplane-wind-app.js?v=20261225a"></script>
+<script src="js/math.js?v=20261225zt"></script>
+</body>
+</html>

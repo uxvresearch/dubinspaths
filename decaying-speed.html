@@ -6,8 +6,16 @@
 <title>Decaying-speed Dubins (2D) | Dubins Paths Encyclopedia</title>
 <meta name="description" content="Maximum terminal speed paths for a Dubins vehicle with a decaying speed, with an interactive visualization, Python code, and references.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261226ph">
+<link rel="stylesheet" href="css/style.css?v=20261226c">
 <script src="js/embed.js?v=20261225zv"></script>
+<!-- seo -->
+<link rel="canonical" href="https://dubinspaths.com/decaying-speed.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Decaying-speed Dubins (2D) | Dubins Paths Encyclopedia">
+<meta property="og:description" content="Maximum terminal speed paths for a Dubins vehicle with a decaying speed, with an interactive visualization, Python code, and references.">
+<meta property="og:url" content="https://dubinspaths.com/decaying-speed.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Decaying-speed Dubins paths", "description": "Maximum terminal speed paths for a Dubins vehicle with a decaying speed, with an interactive visualization, Python code, and references.", "url": "https://dubinspaths.com/decaying-speed.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Encyclopedia", "url": "https://dubinspaths.com/"}}</script>
+<!-- /seo -->
 </head>
 <body>
 
@@ -48,6 +56,16 @@
 
   <h2>3. Interactive visualization</h2>
   <p>Drag the <strong>start</strong> and <strong>goal</strong> markers to move them, and drag the small handle at each marker to change its heading. The color along the selected path indicates the speed. Use the list to select a candidate path, and the check boxes to show or hide the candidates.</p>
+
+  <div class="hint params" style="border-left:3px solid #c9c4b8;padding-left:12px;margin:12px 0">
+    <strong>Parameters of the default example</strong> (sliders and menus may change them)
+    <ul style="margin:4px 0">
+      <li>Default: initial turn radius \(1.2\), \(k/(u_{\max}v_0) = 0.02\), \(\delta/v_0 = 0.06\).</li>
+      <li>Paper examples: \(v_0 = 50\), \(u_{\max} = 1\), \(k = 1\), \(\delta = 3\), and goals \((0, -150, \pi)\), \((8, -25, 3\pi/4)\), and \((-600, 0, \pi/2)\), scaled by the initial turn radius on the canvas.</li>
+      <li>Each turn angle is at most \(4\pi\).</li>
+    </ul>
+    <div><strong>Source:</strong> Wolek et al. (2025): goals from Figs. 1 and 7, and the turn bound from Sec. V.C. The value \(\delta = 3\) gives the terminal speed of 24.87 reported for case (b) in Sec. V.D. The default start, goal, and turn radius were chosen for this site.</div>
+  </div>
 
   <div class="viz-wrap">
     <div class="btn-row" style="margin-bottom:12px">

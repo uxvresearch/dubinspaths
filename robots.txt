@@ -1,3 +1,4 @@
+# Search engines and AI agents are welcome. A page index is in llms.txt.
 User-agent: *
 Allow: /
 

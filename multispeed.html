@@ -6,7 +6,15 @@
 <title>Multispeed Dubins | Dubins Paths Encyclopedia</title>
 <meta name="description" content="The generalized multispeed Dubins motion model, in which each segment of a Dubins path has its own speed, with an interactive visualization, Python code, and references.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261226ph">
+<link rel="stylesheet" href="css/style.css?v=20261226c">
+<!-- seo -->
+<link rel="canonical" href="https://dubinspaths.com/multispeed.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Multispeed Dubins | Dubins Paths Encyclopedia">
+<meta property="og:description" content="The generalized multispeed Dubins motion model, in which each segment of a Dubins path has its own speed, with an interactive visualization, Python code, and references.">
+<meta property="og:url" content="https://dubinspaths.com/multispeed.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Multispeed Dubins", "description": "The generalized multispeed Dubins motion model, in which each segment of a Dubins path has its own speed, with an interactive visualization, Python code, and references.", "url": "https://dubinspaths.com/multispeed.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Encyclopedia", "url": "https://dubinspaths.com/"}}</script>
+<!-- /seo -->
 </head>
 <body>
 
@@ -44,7 +52,15 @@
 
   <h2>3. Interactive visualization</h2>
   <p>Drag the <strong>start</strong> and <strong>goal</strong> markers to move them, and drag the small handle at each marker to change its heading. The selected path is orange, a pale band marks the parts below \(v_{\max}\), and the dashed gray path is the Dubins path at \(v_{\max}\). In a path name, \(+\) denotes \(v_{\max}\) and \(-\) denotes \(v_{\min}\) (for \(k = 2\)).</p>
-  <p class="hint">Each combination of word and speeds is solved in closed form, and the combinations are sorted by travel time. Fixed values (from the paper): \(v_{\max} = 1\) m/s, \(\omega_{\max} = 1\) rad/s (turning radius 1 m at \(v_{\max}\)), and \(v_{\min} = 0.3\) m/s by default. The canvas spans \(\pm 6\) m.</p>
+  <p class="hint">Each combination of word and speeds is solved in closed form, and the combinations are sorted by travel time. The canvas spans \(\pm 6\) m.</p>
+
+  <div class="hint params" style="border-left:3px solid #c9c4b8;padding-left:12px;margin:12px 0">
+    <strong>Parameters of the default example</strong> (sliders and menus may change them)
+    <ul style="margin:4px 0">
+      <li>\(v_{\max} = 1\) m/s, \(\omega_{\max} = 1\) rad/s, and \(v_{\min} = 0.3\) m/s, with \(k = 2\) speeds.</li>
+    </ul>
+    <div><strong>Source:</strong> Wilson, Gupta, and Wettergren, Sec. V (p. 7 of the arXiv preprint). The start and goal were chosen for this site.</div>
+  </div>
 
   <div class="viz-wrap">
     <div class="viz-layout">

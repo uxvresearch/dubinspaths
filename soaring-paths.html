@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sailplane paths with a quadratic glide polar | Dubins Paths Encyclopedia</title>
+<meta name="description" content="Sailplane paths of least altitude loss with a quadratic glide polar and speed and turn-rate controls, with an interactive visualization and Python code.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261226c">
+<!-- seo -->
+<link rel="canonical" href="https://dubinspaths.com/soaring-paths.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sailplane paths with a quadratic glide polar | Dubins Paths Encyclopedia">
+<meta property="og:description" content="Sailplane paths of least altitude loss with a quadratic glide polar and speed and turn-rate controls, with an interactive visualization and Python code.">
+<meta property="og:url" content="https://dubinspaths.com/soaring-paths.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Sailplane paths with a quadratic glide polar", "description": "Sailplane paths of least altitude loss with a quadratic glide polar and speed and turn-rate controls, with an interactive visualization and Python code.", "url": "https://dubinspaths.com/soaring-paths.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Encyclopedia", "url": "https://dubinspaths.com/"}}</script>
+<!-- /seo -->
+</head>
+<body>
+
+<header class="site">
+  <div class="site-nav">
+    <a class="brand" href="index.html"><span class="mark">&#9679;</span> Dubins Paths Encyclopedia</a>
+    <nav>
+      <a class="home" href="index.html">&#8962; Home</a>
+      <div class="menu"><button type="button">More &#9662;</button><div class="drop">
+        <a href="mindmap.html">All planners</a>
+        <a href="curves.html">Geometry of curves</a>
+        <a href="reachable-sets.html">Reachable sets</a>
+        <a href="submit.html">Submit a planner or comment</a>
+        <a href="about.html">About this site</a>
+      </div></div>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Sailplane paths with a quadratic glide polar</h1>
+  <p class="lede">Paths to a nearby position and heading with the least altitude loss, for a sailplane in still air whose speed and turn rate are controls.</p>
+</div>
+
+<main>
+
+  <h2>1. The model</h2>
+  <p>Consider a sailplane in still air, viewed from above, with position \((x, y)\) and heading \(\psi\). The controls are the speed \(v\) and the turn rate \(u\),</p>
+  <p>$$ \dot{x} = v\cos\psi, \quad \dot{y} = v\sin\psi, \quad \dot{\psi} = u, \quad |u| \le u_{\max}, \quad v_{\text{stall}} \le v \le v_{\max}. $$</p>
+  <p>The sink rate is a quadratic function of the speed (the glide polar), and the cost is the altitude lost,</p>
+  <p>$$ w(v) = a v^2 + b v + c, \qquad J = \int_0^{t_1} w(v)\, dt. $$</p>
+  <p>The sink rate is assumed to be independent of the turn rate, which is reasonable only for shallow bank angles. Two speeds are used below, the minimum sink speed \(v_{\text{ms}} = -b/(2a)\) and the best-glide speed (speed to fly) \(v_{\text{stf}} = \sqrt{c/a}\). The minimum turning radius \(v/u_{\max}\) grows with the speed.</p>
+
+  <h2>2. Method</h2>
+  <p>The Minimum Principle shows that the optimal path consists of straight segments flown at \(v_{\text{stf}}\) and turns at the maximum turn rate. Along the turns denoted \(\mathcal{B}\), the speed depends on the heading,</p>
+  <p>$$ v = v_{\text{ms}} - \lambda\cos(\psi - \theta), $$</p>
+  <p>where \(\lambda\) and \(\theta\) are constants. Turns at the stall speed or at the minimum sink speed are also extremals. The paper shows that the optimal control belongs to the finite set \(\{\mathcal{BSB}, \mathcal{BBBB}, \mathcal{B}_{\text{ms}}, \mathcal{B}_{\text{stall}}\mathcal{B}_{\text{stall}}\mathcal{B}_{\text{stall}}\mathcal{B}_{\text{stall}}\}\), including shorter sequences, where \(\mathcal{S}\) is a straight segment.</p>
+  <p>For \(\mathcal{BSB}\) paths, \(\lambda = v_{\text{stf}} - v_{\text{ms}}\), and the straight heading is found by a root search in one variable, as in the paper. For paths of turns only, the paper solves a constrained optimization problem in MATLAB. Here, \(\lambda\) is instead scanned over its range, the two remaining angles are found by Newton's method from random starting points, and the best \(\lambda\) is refined. The single turns at the stall speed, which reach only special end states, are not computed. This numerical step was written for this site, and some solutions may be missed.</p>
+  <p>For the endpoints of Figs. 6, 7, and 8, the altitude losses computed here agree with those printed in the figures to within 0.1 m. Wind, lift, roll dynamics, and obstacles are not modeled. The page is for study only and is not intended for flight use.</p>
+
+  <h2>3. Interactive visualization</h2>
+  <p>The sailplane starts at the green point with heading to the right. Drag the blue goal point or use the sliders. Coordinates are in units of the turning radius at the speed to fly, \(R_{\text{stf}}\). The orange path is the selected candidate, and the dashed gray path is the Dubins path flown at \(v_{\text{stf}}\).</p>
+
+  <div class="viz-wrap">
+    <div class="viz-layout">
+      <div style="min-width:0">
+        <canvas id="canvas" aria-label="Top view of the sailplane path"></canvas>
+        <canvas id="history" style="width:100%; aspect-ratio: 20 / 11;" aria-label="Speed and turn rate versus time"></canvas>
+      </div>
+      <div class="controls">
+        <div class="btn-row">
+          <button class="btn secondary" id="fig6">Fig. 6</button>
+          <button class="btn secondary" id="fig7">Fig. 7</button>
+          <button class="btn secondary" id="fig8">Fig. 8</button>
+        </div>
+        <div class="control">
+          <label for="cand">Candidate path</label>
+          <select id="cand" style="width:100%; font-family:inherit;"></select>
+        </div>
+        <div class="hint" id="status"></div>
+        <div class="readout">
+          <div>class: <span class="word" id="class-out"></span></div>
+          <div class="len">altitude loss: <span id="loss-out"></span></div>
+          <div>Dubins path: <span id="dubins-out"></span></div>
+        </div>
+        <div class="control">
+          <label><span>Goal \(x / R_{\text{stf}}\)</span> <span class="val" id="x-val"></span></label>
+          <input type="range" id="x" min="-5" max="5" step="0.05" value="0">
+        </div>
+        <div class="control">
+          <label><span>Goal \(y / R_{\text{stf}}\)</span> <span class="val" id="y-val"></span></label>
+          <input type="range" id="y" min="-5" max="5" step="0.05" value="1">
+        </div>
+        <div class="control">
+          <label><span>Goal heading</span> <span class="val" id="th-val"></span></label>
+          <input type="range" id="th" min="-180" max="180" step="5" value="120">
+        </div>
+        <div class="control">
+          <label><span>Maximum turn rate \(u_{\max}\)</span> <span class="val" id="rate-val"></span></label>
+          <input type="range" id="rate" min="6" max="20" step="1" value="12">
+        </div>
+        <p class="hint">In the class names and words, L and R are left and right turns, and S is a straight segment.</p>
+      </div>
+    </div>
+  </div>
+
+  <table class="words">
+    <tr><th>Parameter</th><th>Value in use</th><th>Source (Wolek and Woolsey)</th></tr>
+    <tr><td>\(a, b, c\) (speed in km/h, sink rate in m/s)</td><td>0.0002093, &minus;0.0381, 2.3146</td><td>Eq. (27), p. 17 (fit to the DG-1001M motorglider)</td></tr>
+    <tr><td>\(v_{\text{stall}}\)</td><td>75.6 km/h</td><td>p. 18 and Table 2</td></tr>
+    <tr><td>\(v_{\text{ms}}, v_{\text{stf}}\)</td><td>91.0 and 105.2 km/h</td><td>Table 2, p. 18 (91.1 and 105.2)</td></tr>
+    <tr><td>\(u_{\max}\)</td><td id="use-rate"></td><td>\(\pi/15\) rad/s (12 deg/s), p. 18</td></tr>
+    <tr><td>\(R_{\text{stf}} = v_{\text{stf}}/u_{\max}\)</td><td id="use-r"></td><td>139 m at the default, p. 18</td></tr>
+  </table>
+
+  <p class="hint"><strong>Reference:</strong> A. Wolek and C. Woolsey, &ldquo;Optimal paths in still air for a sailplane with a quadratic glide polar,&rdquo; <em>Technical Soaring</em>, vol. 40, no. 2, pp. 9&ndash;23, 2016. <a href="https://ts.journals.publicknowledgeproject.org/index.php/ts/article/view/1246">Open access article</a></p>
+
+  <h2>4. Reference code</h2>
+  <p>No code released by the authors for this paper was found. The Python file below was written for this site. The Dubins comparison also requires <code>dubins_2d.py</code> in the same folder.</p>
+  <div class="btn-row">
+    <a class="btn" href="code/soaring_paths.py" download>&darr; soaring_paths.py</a>
+    <a class="btn secondary" href="code/dubins_2d.py" download>&darr; dubins_2d.py</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  Dubins Paths Encyclopedia &middot; <a href="index.html">home</a> &middot; <a href="mindmap.html">extensions map</a>
+<div style="margin:16px auto;text-align:center"><a href="https://mapmyvisitors.com/web/1ca8f" title="Visit tracker" target="_blank" rel="noopener"><img data-src="https://mapmyvisitors.com/map.png?d=fUvlu91DDUM05zu-YXgsbx-9x0_EHMPWky8WVrmj2K0&amp;cl=ffffff" alt="World map of site visitors" style="max-width:100%;height:auto"><script>if (location.hostname.endsWith("dubinspaths.com") && !location.search.includes("embed")) document.currentScript.previousElementSibling.src = document.currentScript.previousElementSibling.dataset.src;</script></a><div style="font-size:12px;opacity:.7">Visitor map by MapMyVisitors (receives your IP address)</div></div>
+<p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
+</footer>
+
+<script src="js/embed.js?v=20261225zv"></script>
+<script src="js/dubins-core.js"></script>
+<script src="js/soaring-paths.js"></script>
+<script src="js/soaring-paths-app.js"></script>
+<script src="js/math.js?v=20261225zt"></script>
+</body>
+</html>

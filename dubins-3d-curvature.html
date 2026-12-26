@@ -6,7 +6,15 @@
 <title>3D curvature and pitch | Dubins Paths Encyclopedia</title>
 <meta name="description" content="3D Dubins paths with bounded curvature and pitch angle (Vana et al., ICRA 2020), with an interactive visualization, Python code, and references.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261226ph">
+<link rel="stylesheet" href="css/style.css?v=20261226c">
+<!-- seo -->
+<link rel="canonical" href="https://dubinspaths.com/dubins-3d-curvature.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="3D curvature and pitch | Dubins Paths Encyclopedia">
+<meta property="og:description" content="3D Dubins paths with bounded curvature and pitch angle (Vana et al., ICRA 2020), with an interactive visualization, Python code, and references.">
+<meta property="og:url" content="https://dubinspaths.com/dubins-3d-curvature.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "3D paths with bounded curvature and pitch angle", "description": "3D Dubins paths with bounded curvature and pitch angle (Vana et al., ICRA 2020), with an interactive visualization, Python code, and references.", "url": "https://dubinspaths.com/dubins-3d-curvature.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Encyclopedia", "url": "https://dubinspaths.com/"}}</script>
+<!-- /seo -->
 </head>
 <body>
 
@@ -46,6 +54,15 @@
 
   <h2>3. Interactive visualization</h2>
   <p>Drag the view to rotate it, and scroll to zoom. The candidates are the best path found for each horizontal word. Clear the box "Optimize \(m\)" to set the radius multiplier by hand and observe the trade-off between turning and climbing.</p>
+
+  <div class="hint params" style="border-left:3px solid #c9c4b8;padding-left:12px;margin:12px 0">
+    <strong>Parameters of the default example</strong> (sliders and menus may change them)
+    <ul style="margin:4px 0">
+      <li>Minimum turn radius \(1\) and pitch angle limits \([-15^\circ, 20^\circ]\).</li>
+      <li>Start heading \(0^\circ\), goal \((4, 2, 3)\), heading \(90^\circ\), and zero start and goal pitch angles.</li>
+    </ul>
+    <div><strong>Source:</strong> The pitch limits are those of V&aacute;&#328;a et al. (2020), Sec. V (p. 5 of the authors&rsquo; PDF, where the minimum radius is 40 m). The radius, start, and goal were chosen for this site.</div>
+  </div>
 
   <div class="viz-wrap">
     <div class="viz-layout">

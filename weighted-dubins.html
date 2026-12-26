@@ -6,7 +6,15 @@
 <title>Weighted Markov-Dubins problem | Dubins Paths Encyclopedia</title>
 <meta name="description" content="Planar paths of bounded curvature with penalties on left and right turns, with an interactive visualization, Python code, and a reference.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261226ph">
+<link rel="stylesheet" href="css/style.css?v=20261226c">
+<!-- seo -->
+<link rel="canonical" href="https://dubinspaths.com/weighted-dubins.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Weighted Markov-Dubins problem | Dubins Paths Encyclopedia">
+<meta property="og:description" content="Planar paths of bounded curvature with penalties on left and right turns, with an interactive visualization, Python code, and a reference.">
+<meta property="og:url" content="https://dubinspaths.com/weighted-dubins.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Weighted Markov–Dubins problem", "description": "Planar paths of bounded curvature with penalties on left and right turns, with an interactive visualization, Python code, and a reference.", "url": "https://dubinspaths.com/weighted-dubins.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Encyclopedia", "url": "https://dubinspaths.com/"}}</script>
+<!-- /seo -->
 </head>
 <body>
 
@@ -65,6 +73,15 @@
 
   <h2>4. Interactive visualization</h2>
   <p>The solid path has the least cost. The dashed path has the least length, with its cost under the same penalties shown for comparison. Drag the <strong>start</strong> and <strong>goal</strong> markers to move them, and drag the gray handles to change their headings. The initial setting is the example of the paper, in which both markers are at the same point.</p>
+
+  <div class="hint params" style="border-left:3px solid #c9c4b8;padding-left:12px;margin:12px 0">
+    <strong>Parameters of the default example</strong> (sliders and menus may change them)
+    <ul style="margin:4px 0">
+      <li>\(r_L = r_R = 1\) and turn penalties \(\mu_L = \mu_R = 1\).</li>
+      <li>Start and goal at the same point, with headings \(0^\circ\) and \(180^\circ\).</li>
+    </ul>
+    <div><strong>Source:</strong> Kumar et al., Sec. IV (p. 8 of the arXiv preprint).</div>
+  </div>
 
   <div class="viz-wrap">
     <div class="viz-layout">

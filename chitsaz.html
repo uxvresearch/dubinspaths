@@ -6,8 +6,16 @@
 <title>Dubins airplane (3D) | Dubins Paths Encyclopedia</title>
 <meta name="description" content="Time-optimal paths for a Dubins airplane (Chitsaz and LaValle, 2007), with an interactive 3D visualization, Python code, and references.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261226ph">
+<link rel="stylesheet" href="css/style.css?v=20261226c">
 <script src="js/embed.js?v=20261225zv"></script>
+<!-- seo -->
+<link rel="canonical" href="https://dubinspaths.com/chitsaz.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dubins airplane (3D) | Dubins Paths Encyclopedia">
+<meta property="og:description" content="Time-optimal paths for a Dubins airplane (Chitsaz and LaValle, 2007), with an interactive 3D visualization, Python code, and references.">
+<meta property="og:url" content="https://dubinspaths.com/chitsaz.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Time-optimal paths for a Dubins airplane", "description": "Time-optimal paths for a Dubins airplane (Chitsaz and LaValle, 2007), with an interactive 3D visualization, Python code, and references.", "url": "https://dubinspaths.com/chitsaz.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Encyclopedia", "url": "https://dubinspaths.com/"}}</script>
+<!-- /seo -->
 </head>
 <body>
 
@@ -53,6 +61,15 @@
 
   <h2>3. Interactive visualization</h2>
   <p>Choose an altitude case or move the sliders. When several paths of the same length are found, select among them with the path menu. Drag the 3D view to rotate it. In the top view, drag the goal marker to move it, or drag the small dot to change the goal heading.</p>
+
+  <div class="hint params" style="border-left:3px solid #c9c4b8;padding-left:12px;margin:12px 0">
+    <strong>Parameters of the default example</strong> (sliders and menus may change them)
+    <ul style="margin:4px 0">
+      <li>Horizontal speed \(V = 1\), minimum turn radius \(r = 1\), and \(w/V = 0.3\).</li>
+      <li>Start heading \(0^\circ\); goal \((4, 2)\), heading \(90^\circ\), altitude change \(2.4\).</li>
+    </ul>
+    <div><strong>Source:</strong> The paper takes \(r = 1\) and a maximum altitude rate of \(1\) (Chitsaz and LaValle, Sec. II). The value \(w/V = 0.3\), the start and goal, and the altitude cases were chosen for this site.</div>
+  </div>
 
   <div class="viz-wrap">
     <div class="viz-layout">

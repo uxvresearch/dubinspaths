@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Engine-out landing glide | Dubins Paths Encyclopedia</title>
+<meta name="description" content="Glide of least altitude loss to a landing site after an engine failure, with constant wind and obstacles, an interactive visualization, and Python code.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261226c">
+<!-- seo -->
+<link rel="canonical" href="https://dubinspaths.com/engine-out-landing.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Engine-out landing glide | Dubins Paths Encyclopedia">
+<meta property="og:description" content="Glide of least altitude loss to a landing site after an engine failure, with constant wind and obstacles, an interactive visualization, and Python code.">
+<meta property="og:url" content="https://dubinspaths.com/engine-out-landing.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Engine-out landing glide with wind and obstacles", "description": "Glide of least altitude loss to a landing site after an engine failure, with constant wind and obstacles, an interactive visualization, and Python code.", "url": "https://dubinspaths.com/engine-out-landing.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Encyclopedia", "url": "https://dubinspaths.com/"}}</script>
+<!-- /seo -->
+</head>
+<body>
+
+<header class="site">
+  <div class="site-nav">
+    <a class="brand" href="index.html"><span class="mark">&#9679;</span> Dubins Paths Encyclopedia</a>
+    <nav>
+      <a class="home" href="index.html">&#8962; Home</a>
+      <div class="menu"><button type="button">More &#9662;</button><div class="drop">
+        <a href="mindmap.html">All planners</a>
+        <a href="curves.html">Geometry of curves</a>
+        <a href="reachable-sets.html">Reachable sets</a>
+        <a href="submit.html">Submit a planner or comment</a>
+        <a href="about.html">About this site</a>
+      </div></div>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Engine-out landing glide with wind and obstacles</h1>
+  <p class="lede">The glide of least altitude loss from an engine failure to a landing site, in constant wind and around obstacles.</p>
+</div>
+
+<main>
+
+  <h2>1. The model</h2>
+  <p>Consider a fixed-wing aircraft without thrust in a constant wind \((W_x, W_y)\). Let \(x\) be east, \(y\) north, \(V\) the airspeed, and \(\psi\) the air heading, so that</p>
+  <p>$$ \dot{X} = V\cos\psi + W_x, \qquad \dot{Y} = V\sin\psi + W_y. $$</p>
+  <p>Turns are first treated as instantaneous and free of altitude loss. On a straight ground track, let \(W_\parallel\) and \(W_\perp\) be the wind components along and across the track, and \(V_0\) the best-glide airspeed in still air. The altitude lost per unit of distance over the ground is</p>
+  <p>$$ f_g(V) = \frac{1}{2 E V_0^2} \, \frac{V^4 + V_0^4}{V \left( \sqrt{V^2 - W_\perp^2} + W_\parallel \right)}, $$</p>
+  <p>where \(E\) is the best glide ratio in still air. The airspeed is limited to \(V_{\text{stall}} \le V \le V_{\max}\). The obstacles must be passed with a given height clearance.</p>
+
+  <h2>2. Method</h2>
+  <p>Segal et al. show that without obstacles the glide of least altitude loss between two points is a straight ground track flown at a constant heading and at the airspeed that minimizes \(f_g\). With obstacles, the optimal trajectory consists of such segments between points on the obstacle outlines, and it is found with the A* algorithm. The heuristic is the altitude loss of a direct glide to the landing site.</p>
+  <p>The altitude lost in a turn of \(\Delta\psi\) is then estimated for a turn at the stall speed with bank angle \(\phi\), which is least for \(\phi = 45\) deg,</p>
+  <p>$$ \Delta z = \frac{\left( V_{\text{stall}}^4 + V_0^4 \right) |\Delta\psi|}{E V_0^2\, g \sin 2\phi} + \frac{V_2^2 - V_1^2}{2g}, $$</p>
+  <p>where \(V_{\text{stall}}\) is the stall speed in straight flight, and \(V_1\) and \(V_2\) are the airspeeds before and after the turn.</p>
+  <h3>Simplifications of this page</h3>
+  <p>The paper builds the obstacles from a digital terrain map and searches only the two essential tangent points of each obstacle. Here, the obstacles are three rectangular prisms on flat ground, and all of their corners and the points where the glide meets their height are searched. The energy term of the turn estimate uses airspeeds, which is a choice of this site (the paper writes it with ground speeds). The turn estimate is computed after the search, as one of the two uses described in the paper, and it does not change the path; a message is shown if a height limit is then violated. The turn radius, the initial heading, the landing approach heading, excess altitude at the landing site, and changes of wind or air density with altitude are not modeled. The page is for study only and is not intended for flight use.</p>
+
+  <h2>3. Interactive visualization</h2>
+  <p>Drag the engine-out point (green), the landing site (blue), or an obstacle. The orange line is the glide of least altitude loss. The shaded blue region can be reached with one straight glide. In the lower plot, the dashed line includes the turn estimates, and the gray blocks are the obstacles under the path.</p>
+
+  <div class="viz-wrap">
+    <div class="viz-layout">
+      <div style="min-width:0">
+        <canvas id="canvas" aria-label="Map of the glide path and obstacles"></canvas>
+        <canvas id="profile" style="width:100%; aspect-ratio: 20 / 9;" aria-label="Altitude versus distance"></canvas>
+      </div>
+      <div class="controls">
+        <div class="readout" id="readout" style="white-space:pre-line;"></div>
+        <div class="control">
+          <label><span>Altitude at engine out</span> <span class="val" id="alt-val"></span></label>
+          <input type="range" id="alt" min="200" max="2500" step="50" value="1100">
+        </div>
+        <div class="control">
+          <label><span>Wind speed</span> <span class="val" id="wind-val"></span></label>
+          <input type="range" id="wind" min="0" max="20" step="1" value="6">
+        </div>
+        <div class="control">
+          <label><span>Wind direction (toward, from east)</span> <span class="val" id="dir-val"></span></label>
+          <input type="range" id="dir" min="-180" max="180" step="5" value="180">
+        </div>
+        <div class="control">
+          <label><span>Obstacle clearance</span> <span class="val" id="clearance-val"></span></label>
+          <input type="range" id="clearance" min="0" max="200" step="10" value="50">
+        </div>
+        <div class="control">
+          <label><span>Height of obstacle 1</span> <span class="val" id="h1-val"></span></label>
+          <input type="range" id="h1" min="0" max="1500" step="50" value="750">
+        </div>
+        <div class="control">
+          <label><span>Height of obstacle 2</span> <span class="val" id="h2-val"></span></label>
+          <input type="range" id="h2" min="0" max="1500" step="50" value="500">
+        </div>
+        <div class="control">
+          <label><span>Height of obstacle 3</span> <span class="val" id="h3-val"></span></label>
+          <input type="range" id="h3" min="0" max="1500" step="50" value="900">
+        </div>
+        <div class="btn-row">
+          <button class="btn secondary" id="reset-btn">Reset</button>
+        </div>
+        <p class="hint">Grid lines are 1 km apart. Heights are measured from the flat ground, which includes the landing site.</p>
+      </div>
+    </div>
+  </div>
+
+  <table class="words">
+    <tr><th>Parameter (Cessna 172)</th><th>Value in use</th><th>Source</th></tr>
+    <tr><td>Zero-lift drag coefficient \(C_{D0}\)</td><td>0.0329</td><td rowspan="5">Segal et al., Appendix C, p. 23 of arXiv version 1</td></tr>
+    <tr><td>Induced drag factor \(K\)</td><td>0.0599</td></tr>
+    <tr><td>Mass</td><td>907 kg</td></tr>
+    <tr><td>Wing area</td><td>15.9793 m&sup2;</td></tr>
+    <tr><td>Stall speed \(V_{\text{stall}}\)</td><td>27.27 m/s</td></tr>
+    <tr><td>Bank angle of turns</td><td>45 deg</td><td>Appendix B, p. 22</td></tr>
+    <tr><td>\(E\) and \(V_0\)</td><td>11.3 and 35.0 m/s</td><td>Computed from the values above</td></tr>
+    <tr><td>Air density, gravity</td><td>1.225 kg/m&sup3;, 9.81 m/s&sup2;</td><td>This site (the paper states a standard sea-level atmosphere)</td></tr>
+    <tr><td>Maximum airspeed \(V_{\max}\)</td><td>65 m/s</td><td>This site</td></tr>
+    <tr><td>Obstacle clearance</td><td id="use-clearance"></td><td>This site</td></tr>
+    <tr><td>Obstacles, wind, and altitude</td><td>See the sliders</td><td>This site</td></tr>
+  </table>
+
+  <p class="hint"><strong>Reference:</strong> D. Segal, A. Bar-Gill, and N. Shimkin, &ldquo;Altitude-loss optimal glides in engine failure emergencies, accounting for ground obstacles and wind,&rdquo; arXiv:2304.06499, 2023. <a href="https://arxiv.org/abs/2304.06499">arXiv</a> (CC BY 4.0)<br><strong>Related work by the same group:</strong> D. Segal, A. Bar-Gill, and N. Shimkin, &ldquo;Max-range glides in engine cutoff emergencies under severe wind,&rdquo; <em>Journal of Guidance, Control, and Dynamics</em>, 2019, <a href="https://doi.org/10.2514/1.G003681">doi:10.2514/1.G003681</a>; A. Adler, A. Bar-Gill, and N. Shimkin, &ldquo;Optimal flight paths for engine-out emergency landing,&rdquo; <em>Chinese Control and Decision Conference</em>, 2012, <a href="https://doi.org/10.1109/CCDC.2012.6244461">doi:10.1109/CCDC.2012.6244461</a>. The method on this page follows the arXiv paper.</p>
+
+  <h2>4. Reference code</h2>
+  <p>No code released by the authors for this paper was found. The Python file below was written for this site.</p>
+  <div class="btn-row">
+    <a class="btn" href="code/engine_out_glide.py" download>&darr; engine_out_glide.py</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  Dubins Paths Encyclopedia &middot; <a href="index.html">home</a> &middot; <a href="mindmap.html">extensions map</a>
+<div style="margin:16px auto;text-align:center"><a href="https://mapmyvisitors.com/web/1ca8f" title="Visit tracker" target="_blank" rel="noopener"><img data-src="https://mapmyvisitors.com/map.png?d=fUvlu91DDUM05zu-YXgsbx-9x0_EHMPWky8WVrmj2K0&amp;cl=ffffff" alt="World map of site visitors" style="max-width:100%;height:auto"><script>if (location.hostname.endsWith("dubinspaths.com") && !location.search.includes("embed")) document.currentScript.previousElementSibling.src = document.currentScript.previousElementSibling.dataset.src;</script></a><div style="font-size:12px;opacity:.7">Visitor map by MapMyVisitors (receives your IP address)</div></div>
+<p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
+</footer>
+
+<script src="js/embed.js?v=20261225zv"></script>
+<script src="js/engine-out.js"></script>
+<script src="js/engine-out-app.js"></script>
+<script src="js/math.js?v=20261225zt"></script>
+</body>
+</html>

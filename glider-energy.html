@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Energy-optimal glider paths | Dubins Paths Encyclopedia</title>
+<meta name="description" content="Glider paths of least altitude loss with speed and load factor controls, with an interactive visualization, Python code, and the reference.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261226c">
+<!-- seo -->
+<link rel="canonical" href="https://dubinspaths.com/glider-energy.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Energy-optimal glider paths | Dubins Paths Encyclopedia">
+<meta property="og:description" content="Glider paths of least altitude loss with speed and load factor controls, with an interactive visualization, Python code, and the reference.">
+<meta property="og:url" content="https://dubinspaths.com/glider-energy.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Energy-optimal glider paths", "description": "Glider paths of least altitude loss with speed and load factor controls, with an interactive visualization, Python code, and the reference.", "url": "https://dubinspaths.com/glider-energy.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Encyclopedia", "url": "https://dubinspaths.com/"}}</script>
+<!-- /seo -->
+</head>
+<body>
+
+<header class="site">
+  <div class="site-nav">
+    <a class="brand" href="index.html"><span class="mark">&#9679;</span> Dubins Paths Encyclopedia</a>
+    <nav>
+      <a class="home" href="index.html">&#8962; Home</a>
+      <div class="menu"><button type="button">More &#9662;</button><div class="drop">
+        <a href="mindmap.html">All planners</a>
+        <a href="curves.html">Geometry of curves</a>
+        <a href="reachable-sets.html">Reachable sets</a>
+        <a href="submit.html">Submit a planner or comment</a>
+        <a href="about.html">About this site</a>
+      </div></div>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Energy-optimal glider paths</h1>
+  <p class="lede">Paths to a given position and heading with the least altitude loss, for a glider whose speed and load factor are both controls.</p>
+</div>
+
+<main>
+
+  <h2>1. The model</h2>
+  <p>Consider a glider in still air that is viewed from above as a kinematic car with position \((x, y)\), heading \(\psi\), and horizontal distance traveled \(s\). The controls are the speed \(v\), measured in units of the best-glide speed \(\hat{V}\), and the load factor \(n\), i.e., the ratio of lift to weight. Lengths are measured in units of \(\hat{V}^2/g\). The paper gives the equations of motion</p>
+  <p>$$ \frac{dx}{ds} = \cos\psi, \quad \frac{dy}{ds} = \sin\psi, \quad \frac{d\psi}{ds} = \frac{c\sqrt{n^2 - 1}}{v^2}, $$</p>
+  <p>where \(c \in \{-1, 1\}\) is the sense of the turn. The altitude lost along a path of length \(s_1\) is</p>
+  <p>$$ J = \int_0^{s_1} p_1 \left( v^2 + \frac{n^2}{v^2} \right) ds, \qquad p_1 = \frac{1}{2\,(L/D)_{\max}}, $$</p>
+  <p>where \((L/D)_{\max}\) is the best lift-to-drag ratio. The controls must satisfy \(1 \le n \le n_{\max}\), \(n \le p_2 v^2\) (stall), and \(v \le v_{\max}\), where \(p_2 = 1/v_{\min}^2\) and \(v_{\min}\) is the stall speed in straight flight. The goal is to reach a given position and heading with the least altitude loss.</p>
+
+  <h2>2. Method</h2>
+  <p>The paper applies the Minimum Principle and shows that, as a turn tightens from wings-level flight, the optimal controls follow the locus \(v^4 + n^2 = 2\) and then the stall boundary, possibly up to the corner where \(n = n_{\max}\). Thus, the controls are functions of the heading adjoint variable alone. The paper solves the path synthesis problem numerically with a pseudospectral optimal control package.</p>
+  <p>Here, the boundary value problem is instead solved by shooting on the extremals, in two ways. First, a single extremal is defined by three numbers (the initial heading adjoint, one constant of the position adjoint, and the path length), which are found from the goal position and heading by a Levenberg-Marquardt iteration that starts from a table of extremals. Second, paths to distant goals are approximated by their limit, which is a turn, a straight segment flown at \(v = n = 1\), and a second turn. In that limit the turns have the closed-form control law of the paper, and the straight heading is found by a search in one variable. Each turn is ended 0.02 rad short of the straight heading. The path with the least altitude loss is shown.</p>
+  <p>These numerical steps were written for this site. Some solutions may be missed, and so the path shown is not guaranteed to be globally optimal. For the parameters of the paper, the endpoints of Figs. 9, 11, and 12 give path lengths of 5.01, 8.38, and 2.78, which agree with the lengths that can be read from those figures. Wind, thermals, buoyancy, and roll and speed transients are not modeled. The page is for study only and is not intended for flight use.</p>
+
+  <h2>3. Interactive visualization</h2>
+  <p>The glider starts at the green point with heading to the right. Drag the blue goal point or use the sliders; the path is computed when the slider or point is released. The orange path is the computed solution, and the dashed gray path, shown for comparison, is a Dubins path with one load factor on the stall boundary in both turns, chosen for the least altitude loss, and best-glide speed on the straight segment.</p>
+
+  <div class="viz-wrap">
+    <div class="viz-layout">
+      <div style="min-width:0">
+        <canvas id="canvas" aria-label="Top view of the glide path"></canvas>
+        <canvas id="history" style="width:100%; aspect-ratio: 2 / 1;" aria-label="Speed and load factor versus arc length"></canvas>
+        <canvas id="vn" style="width:100%; aspect-ratio: 2 / 1;" aria-label="Controls on the constraint set"></canvas>
+      </div>
+      <div class="controls">
+        <div class="btn-row">
+          <button class="btn secondary" id="fig9">Fig. 9</button>
+          <button class="btn secondary" id="fig11">Fig. 11</button>
+          <button class="btn secondary" id="fig12">Fig. 12</button>
+        </div>
+        <div class="hint" id="status"></div>
+        <div class="readout">
+          <div>path type: <span id="type-out"></span></div>
+          <div class="len">altitude loss: <span id="loss-out"></span></div>
+          <div class="len">path length: <span id="length-out"></span></div>
+          <div>Dubins comparison: <span id="dubins-out"></span></div>
+        </div>
+        <div class="control">
+          <label><span>Goal \(x\)</span> <span class="val" id="x-val"></span></label>
+          <input type="range" id="x" min="-6" max="6" step="0.05" value="-2">
+        </div>
+        <div class="control">
+          <label><span>Goal \(y\)</span> <span class="val" id="y-val"></span></label>
+          <input type="range" id="y" min="-6" max="6" step="0.05" value="4">
+        </div>
+        <div class="control">
+          <label><span>Goal heading</span> <span class="val" id="th-val"></span></label>
+          <input type="range" id="th" min="-180" max="180" step="5" value="-45">
+        </div>
+        <div class="control">
+          <label><span>\((L/D)_{\max}\)</span> <span class="val" id="ld-val"></span></label>
+          <input type="range" id="ld" min="10" max="60" step="1" value="30">
+        </div>
+        <div class="control">
+          <label><span>Maximum load factor \(n_{\max}\)</span> <span class="val" id="nmax-val"></span></label>
+          <input type="range" id="nmax" min="1.5" max="3" step="0.1" value="2">
+        </div>
+        <div class="control">
+          <label><span>Stall speed \(v_{\min}\)</span> <span class="val" id="vmin-val"></span></label>
+          <input type="range" id="vmin" min="0.6" max="0.9" step="0.01" value="0.75">
+        </div>
+        <p class="hint">The lower plot is the speed and load factor plane (Fig. 3 of the paper). The dashed curve is the locus \(v^4 + n^2 = 2\), and the orange points are the controls of the path.</p>
+      </div>
+    </div>
+  </div>
+
+  <table class="words">
+    <tr><th>Parameter</th><th>Value in use</th><th>Source of the default</th></tr>
+    <tr><td>\((L/D)_{\max}\)</td><td id="use-ld"></td><td>30, Wolek et al., Eq. (19), p. 399</td></tr>
+    <tr><td>\(n_{\max}\)</td><td id="use-nmax"></td><td>2, Eq. (19), p. 399</td></tr>
+    <tr><td>\(v_{\min}\)</td><td id="use-vmin"></td><td>0.75, Eq. (19), p. 399</td></tr>
+    <tr><td>\(v_{\max}\)</td><td>2 (never active)</td><td>Eq. (19), p. 399</td></tr>
+  </table>
+
+  <p class="hint"><strong>Reference:</strong> A. Wolek, E. M. Cliff, and C. A. Woolsey, &ldquo;Energy-optimal paths for a glider with speed and load factor controls,&rdquo; <em>Journal of Guidance, Control, and Dynamics</em>, vol. 39, no. 2, pp. 397&ndash;405, 2016. <a href="https://doi.org/10.2514/1.G001345">doi:10.2514/1.G001345</a></p>
+
+  <h2>4. Reference code</h2>
+  <p>No code released by the authors for this paper was found. The Python file below was written for this site and requires NumPy.</p>
+  <div class="btn-row">
+    <a class="btn" href="code/glider_energy.py" download>&darr; glider_energy.py</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  Dubins Paths Encyclopedia &middot; <a href="index.html">home</a> &middot; <a href="mindmap.html">extensions map</a>
+<div style="margin:16px auto;text-align:center"><a href="https://mapmyvisitors.com/web/1ca8f" title="Visit tracker" target="_blank" rel="noopener"><img data-src="https://mapmyvisitors.com/map.png?d=fUvlu91DDUM05zu-YXgsbx-9x0_EHMPWky8WVrmj2K0&amp;cl=ffffff" alt="World map of site visitors" style="max-width:100%;height:auto"><script>if (location.hostname.endsWith("dubinspaths.com") && !location.search.includes("embed")) document.currentScript.previousElementSibling.src = document.currentScript.previousElementSibling.dataset.src;</script></a><div style="font-size:12px;opacity:.7">Visitor map by MapMyVisitors (receives your IP address)</div></div>
+<p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
+</footer>
+
+<script src="js/embed.js?v=20261225zv"></script>
+<script src="js/dubins-core.js"></script>
+<script src="js/glider-energy.js"></script>
+<script src="js/glider-energy-app.js"></script>
+<script src="js/math.js?v=20261225zt"></script>
+</body>
+</html>

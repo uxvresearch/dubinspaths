@@ -6,7 +6,15 @@
 <title>Orbiting Dubins TSP | Dubins Paths Encyclopedia</title>
 <meta name="description" content="The orbiting Dubins traveling salesman problem: a tour that inspects planar targets along circular arcs, with an interactive visualization, Python code, and references.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261226ph">
+<link rel="stylesheet" href="css/style.css?v=20261226c">
+<!-- seo -->
+<link rel="canonical" href="https://dubinspaths.com/orbiting-dtsp.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Orbiting Dubins TSP | Dubins Paths Encyclopedia">
+<meta property="og:description" content="The orbiting Dubins traveling salesman problem: a tour that inspects planar targets along circular arcs, with an interactive visualization, Python code, and references.">
+<meta property="og:url" content="https://dubinspaths.com/orbiting-dtsp.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Orbiting Dubins traveling salesman problem", "description": "The orbiting Dubins traveling salesman problem: a tour that inspects planar targets along circular arcs, with an interactive visualization, Python code, and references.", "url": "https://dubinspaths.com/orbiting-dtsp.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Encyclopedia", "url": "https://dubinspaths.com/"}}</script>
+<!-- /seo -->
 </head>
 <body>
 
@@ -49,6 +57,15 @@
 
   <h2>3. Interactive visualization</h2>
   <p>Drag a target to move it, click on an empty part of the canvas to add one (up to 12), and shift-click a target to remove it. Gray arcs are the inspections and colored curves are the Dubins paths between them.</p>
+
+  <div class="hint params" style="border-left:3px solid #c9c4b8;padding-left:12px;margin:12px 0">
+    <strong>Parameters of the default example</strong> (sliders and menus may change them)
+    <ul style="margin:4px 0">
+      <li>Speed \(v = 1\), \(s_{\min} = 1\), and \(s_{\max} = 4\).</li>
+      <li>Turn radius \(R = 0.6\), orbit angle \(\theta = 180^\circ\), \(\phi_{\max} = 45^\circ\), \(n_e = 8\), and no current.</li>
+    </ul>
+    <div><strong>Source:</strong> Wolek et al. (2021), Sec. 3.3, for \(v = 1\), \(s_{\min} = 1\), and \(\theta = 180^\circ\) (where \(R = 0.5\)). The other values and the targets were chosen for this site.</div>
+  </div>
 
   <div class="viz-wrap">
     <div class="viz-layout">

@@ -1,52 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://dubinspaths.com/</loc></url>
-  <url><loc>https://dubinspaths.com/mindmap.html</loc></url>
-  <url><loc>https://dubinspaths.com/dubins-2d.html</loc></url>
-  <url><loc>https://dubinspaths.com/dubins-wind.html</loc></url>
-  <url><loc>https://dubinspaths.com/reeds-shepp.html</loc></url>
-  <url><loc>https://dubinspaths.com/robust-dubins.html</loc></url>
-  <url><loc>https://dubinspaths.com/variable-speed.html</loc></url>
-  <url><loc>https://dubinspaths.com/decaying-speed.html</loc></url>
-  <url><loc>https://dubinspaths.com/dubins-airplane.html</loc></url>
-  <url><loc>https://dubinspaths.com/dubins-3d-curvature.html</loc></url>
-  <url><loc>https://dubinspaths.com/clothoid.html</loc></url>
-  <url><loc>https://dubinspaths.com/dubins-tsp.html</loc></url>
-  <url><loc>https://dubinspaths.com/orbiting-dtsp.html</loc></url>
-  <url><loc>https://dubinspaths.com/obstacles.html</loc></url>
-  <url><loc>https://dubinspaths.com/cooperative-timing.html</loc></url>
-  <url><loc>https://dubinspaths.com/vana-owen.html</loc></url>
-  <url><loc>https://dubinspaths.com/submit.html</loc></url>
-  <url><loc>https://dubinspaths.com/asymmetric-dubins.html</loc></url>
-  <url><loc>https://dubinspaths.com/multispeed.html</loc></url>
-  <url><loc>https://dubinspaths.com/free-heading.html</loc></url>
-  <url><loc>https://dubinspaths.com/dubins-interval.html</loc></url>
-  <url><loc>https://dubinspaths.com/path-to-circle.html</loc></url>
-  <url><loc>https://dubinspaths.com/three-point.html</loc></url>
-  <url><loc>https://dubinspaths.com/about.html</loc></url>
-  <url><loc>https://dubinspaths.com/curves.html</loc></url>
-  <url><loc>https://dubinspaths.com/gliding-dubins.html</loc></url>
-<url><loc>https://dubinspaths.com/moving-point.html</loc></url>
-<url><loc>https://dubinspaths.com/dtspn.html</loc></url>
-<url><loc>https://dubinspaths.com/orienteering.html</loc></url>
-<url><loc>https://dubinspaths.com/path-to-line.html</loc></url>
-<url><loc>https://dubinspaths.com/diff-drive.html</loc></url>
-<url><loc>https://dubinspaths.com/weighted-dubins.html</loc></url>
-<url><loc>https://dubinspaths.com/prescribed-length.html</loc></url>
-<url><loc>https://dubinspaths.com/tangent-graph.html</loc></url>
-<url><loc>https://dubinspaths.com/state-lattice.html</loc></url>
-<url><loc>https://dubinspaths.com/multi-tsp.html</loc></url>
-<url><loc>https://dubinspaths.com/reachable-sets.html</loc></url>
-<url><loc>https://dubinspaths.com/rrtx.html</loc></url>
-<url><loc>https://dubinspaths.com/racetrack-rendezvous.html</loc></url>
-<url><loc>https://dubinspaths.com/range-fov.html</loc></url>
-<url><loc>https://dubinspaths.com/polygon-exit.html</loc></url>
-<url><loc>https://dubinspaths.com/pitch-yaw-dubins.html</loc></url>
-<url><loc>https://dubinspaths.com/arc-to-arc.html</loc></url>
-<url><loc>https://dubinspaths.com/point-sequence.html</loc></url>
-<url><loc>https://dubinspaths.com/moving-circle.html</loc></url>
-<url><loc>https://dubinspaths.com/hybrid-theta.html</loc></url>
-<url><loc>https://dubinspaths.com/chitsaz.html</loc></url>
-<url><loc>https://dubinspaths.com/dubins-sphere.html</loc></url>
-<url><loc>https://dubinspaths.com/multiradius.html</loc></url>
+  <url><loc>https://dubinspaths.com/vana-owen.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/dubins-3d-curvature.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/about.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/arc-to-arc.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/asymmetric-dubins.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/clothoid.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/dubins-wind.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/cooperative-timing.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/multi-coverage.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/decaying-speed.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/dubins-airplane.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/airplane-wind.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/orienteering.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/prescribed-length.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/obstacles.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/dubins-sphere.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/pitch-yaw-dubins.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/dubins-tsp.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/dtspn.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/glider-energy.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/engine-out-landing.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/robust-dubins.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/free-heading.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/curves.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/gliding-dubins.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/dubins-interval.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/polygon-exit.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/car-like-mapf.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/multiradius.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/multi-tsp.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/multispeed.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/orbiting-dtsp.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/point-sequence.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/moving-circle.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/hybrid-theta.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/reachable-sets.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/reeds-shepp.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/moving-point.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/racetrack-rendezvous.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/rrtx.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/soaring-paths.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/three-point.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/path-to-circle.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/path-to-line.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/simultaneous-arrival.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/state-lattice.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/submit.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/tangent-graph.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/range-fov.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/dubins-2d.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/mindmap.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/diff-drive.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/chitsaz.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/variable-speed.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dubinspaths.com/weighted-dubins.html</loc><lastmod>2026-12-25</lastmod></url>
 </urlset>

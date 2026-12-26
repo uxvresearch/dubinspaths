@@ -6,12 +6,20 @@
 <title>Reachable sets | Dubins Paths Encyclopedia</title>
 <meta name="description" content="Animated sets of positions reachable within time t or at exactly time t by a Dubins car and related vehicle models.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261226ph">
+<link rel="stylesheet" href="css/style.css?v=20261226c">
 <style>
-  canvas#canvas { background: #0e1020; cursor: crosshair; }
+  canvas#canvas { background: #faf8f2; cursor: crosshair; }
   .controls .radio { display: block; justify-content: flex-start; }
   .controls select { font: inherit; padding: 4px; }
 </style>
+<!-- seo -->
+<link rel="canonical" href="https://dubinspaths.com/reachable-sets.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Reachable sets | Dubins Paths Encyclopedia">
+<meta property="og:description" content="Animated sets of positions reachable within time t or at exactly time t by a Dubins car and related vehicle models.">
+<meta property="og:url" content="https://dubinspaths.com/reachable-sets.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Reachable sets", "description": "Animated sets of positions reachable within time t or at exactly time t by a Dubins car and related vehicle models.", "url": "https://dubinspaths.com/reachable-sets.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Encyclopedia", "url": "https://dubinspaths.com/"}}</script>
+<!-- /seo -->
 </head>
 <body>
 
@@ -43,7 +51,7 @@
   <p>A forward vehicle cannot stop or reverse, so the set at exactly time t is smaller than the set within time t. It is a thin crescent for small t. A vehicle that can reverse can use spare time by driving forward and back along the same arc, and the two sets are then the same.</p>
 
   <h2>2. Animation</h2>
-  <p>The triangle (or dot, on the sphere) marks the start. The highlighted path is a minimum-time path to a point on the edge of the set within time t. Click or drag on the plane to choose the direction of that point. On the sphere, drag to rotate the view and click to choose the direction. Colors give the minimum travel time, and the thin bands are one time unit apart (half a time unit on the sphere).</p>
+  <p>The triangle (or dot, on the sphere) marks the start. The highlighted path is a minimum-time path to a point on the edge of the set within time t. Click or drag on the plane to choose the direction of that point. On the sphere, drag to rotate the view and click to choose the direction. Darker shades are reached sooner, and the thin bands are one time unit apart (half a time unit on the sphere).</p>
 
   <div class="viz-wrap">
     <div class="viz-layout">
@@ -146,8 +154,9 @@
 </footer>
 
 <script src="js/reachable-sets.js?v=20261225a"></script>
-<script src="js/reachable-sets-app.js?v=20261225zs"></script>
-<script src="js/reachable-more.js?v=20261225zv"></script>
+<script src="js/reachable-sets-app.js?v=20261226c"></script>
+<script src="js/picker.js?v=20261226c"></script>
+<script src="js/reachable-more.js?v=20261226c"></script>
 <script src="js/math.js?v=20261225zt"></script>
 </body>
 </html>

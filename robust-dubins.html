@@ -6,8 +6,16 @@
 <title>Robust Dubins (2D) | Dubins Paths Encyclopedia</title>
 <meta name="description" content="Dubins paths with an inflated turn radius that remain feasible under a bounded velocity disturbance, with an interactive visualization, Python code, and references.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261226ph">
+<link rel="stylesheet" href="css/style.css?v=20261226c">
 <script src="js/embed.js?v=20261225zv"></script>
+<!-- seo -->
+<link rel="canonical" href="https://dubinspaths.com/robust-dubins.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Robust Dubins (2D) | Dubins Paths Encyclopedia">
+<meta property="og:description" content="Dubins paths with an inflated turn radius that remain feasible under a bounded velocity disturbance, with an interactive visualization, Python code, and references.">
+<meta property="og:url" content="https://dubinspaths.com/robust-dubins.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Feasible Dubins paths under disturbances", "description": "Dubins paths with an inflated turn radius that remain feasible under a bounded velocity disturbance, with an interactive visualization, Python code, and references.", "url": "https://dubinspaths.com/robust-dubins.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Encyclopedia", "url": "https://dubinspaths.com/"}}</script>
+<!-- /seo -->
 </head>
 <body>
 
@@ -50,6 +58,14 @@
 
   <h2>3. Interactive visualization</h2>
   <p>Drag the <strong>start</strong> and <strong>goal</strong> markers to move them, and drag the small handle at each marker to change its heading. The orange path is planned with \(R_0'\) and the gray path with \(R_0\). The arrows show a constant disturbance of magnitude \(\epsilon\).</p>
+
+  <div class="hint params" style="border-left:3px solid #c9c4b8;padding-left:12px;margin:12px 0">
+    <strong>Parameters of the default example</strong> (sliders and menus may change them)
+    <ul style="margin:4px 0">
+      <li>Airspeed \(1\), nominal turn radius \(0.9\), and disturbance speed \(0.4\).</li>
+    </ul>
+    <div><strong>Source:</strong> Chosen for this site.</div>
+  </div>
 
   <div class="viz-wrap">
     <div class="viz-layout">

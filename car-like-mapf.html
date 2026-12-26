@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multi-agent path finding for car-like vehicles | Dubins Paths Encyclopedia</title>
+<meta name="description" content="Conflict-based search for several car-like vehicles (CL-CBS of Wen, Liu, and Li), with an interactive visualization and Python code.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261226c">
+<!-- seo -->
+<link rel="canonical" href="https://dubinspaths.com/car-like-mapf.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Multi-agent path finding for car-like vehicles | Dubins Paths Encyclopedia">
+<meta property="og:description" content="Conflict-based search for several car-like vehicles (CL-CBS of Wen, Liu, and Li), with an interactive visualization and Python code.">
+<meta property="og:url" content="https://dubinspaths.com/car-like-mapf.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Multi-agent path finding for car-like vehicles", "description": "Conflict-based search for several car-like vehicles (CL-CBS of Wen, Liu, and Li), with an interactive visualization and Python code.", "url": "https://dubinspaths.com/car-like-mapf.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Encyclopedia", "url": "https://dubinspaths.com/"}}</script>
+<!-- /seo -->
+</head>
+<body>
+
+<header class="site">
+  <div class="site-nav">
+    <a class="brand" href="index.html"><span class="mark">&#9679;</span> Dubins Paths Encyclopedia</a>
+    <nav>
+      <a class="home" href="index.html">&#8962; Home</a>
+      <div class="menu"><button type="button">More &#9662;</button><div class="drop">
+        <a href="mindmap.html">All planners</a>
+        <a href="curves.html">Geometry of curves</a>
+        <a href="reachable-sets.html">Reachable sets</a>
+        <a href="submit.html">Submit a planner or comment</a>
+        <a href="about.html">About this site</a>
+      </div></div>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Multi-agent path finding for car-like vehicles</h1>
+  <p class="lede">Paths for several vehicles with a minimum turning radius that do not collide with each other or with obstacles.</p>
+</div>
+
+<main>
+
+  <h2>1. The model</h2>
+  <p>Consider \(N\) car-like vehicles (e.g., delivery robots in a warehouse) that can drive forward, drive in reverse, or wait. Vehicle \(i\) has a position \((x_i, y_i)\), a heading \(\theta_i\), a speed \(v_i\), and a minimum turning radius \(R\),</p>
+  <p>$$ \dot x_i = v_i \cos\theta_i, \quad \dot y_i = v_i \sin\theta_i, \quad |\dot\theta_i| \le \frac{|v_i|}{R}. $$</p>
+  <p>Each vehicle has a rectangular body, a start pose, and a goal pose. Time is divided into steps, and a vehicle remains at its goal after it arrives. The objective is to find one path for each vehicle such that no two bodies overlap and no body meets an obstacle. Wen, Liu, and Li call this problem multi-agent path finding for car-like robots (CL-MAPF).</p>
+
+  <h2>2. Method</h2>
+  <p>Wen, Liu, and Li propose a two-level search called car-like conflict-based search (CL-CBS). The high level searches a binary tree. Each node of the tree holds one path per vehicle and a set of constraints. The node with the smallest total path length is expanded first. If two bodies overlap at time step \(t\), two child nodes are created. In each child, one of the two vehicles must avoid the body of the other during the steps \([t - k, t + k]\), and only that vehicle is replanned. The integer \(k\) allows for an execution delay. The search stops at the first node without overlaps.</p>
+  <p>The low level is a hybrid-state A* search over position, heading, and time. In one time step a vehicle drives straight, turns left, or turns right, forward or in reverse, or it waits. Turning, reversing, and changing direction carry penalties. Near the goal, the search tries to finish with a Reeds-Shepp path, which is accepted if it satisfies all constraints.</p>
+  <p>The version on this page has the following simplifications.</p>
+  <ul>
+    <li>The map is 30 m by 30 m with at most four vehicles and circular obstacles. Each body is 3 m long and 2 m wide, \(R = 3\) m, and one step covers about 2.1 m.</li>
+    <li>Overlaps are tested with rectangles, enlarged by 0.15 m, at four instants in each time step. The authors' code tests at each time step and by default compares the distance between vehicles.</li>
+    <li>The heuristic is the larger of the Reeds-Shepp length and the straight-line distance. The grid-based obstacle heuristic of the authors' code is not used.</li>
+    <li>The search stops after 20,000 low-level or 200 high-level expansions. A failure on this page does not show that no solution exists.</li>
+    <li>The sequential (batched) version of CL-CBS from the paper is not included.</li>
+  </ul>
+  <p>The paths are not guaranteed to be the shortest, since the search uses a discrete set of motions and accepts the first Reeds-Shepp path that reaches the goal.</p>
+
+  <h2>3. Interactive visualization</h2>
+  <p>Drag a start, goal, or obstacle to move it, and drag the small handle to change a heading. The paths are computed when the marker is released. Reverse segments are drawn as dashed lines. Select Play to animate the vehicles.</p>
+
+  <div class="hint params" style="border-left:3px solid #c9c4b8;padding-left:12px;margin:12px 0">
+    <strong>Parameters of the default example</strong> (sliders and menus may change them)
+    <ul style="margin:4px 0">
+      <li>Body 3 m by 2 m (2 m ahead of and 1 m behind the reference point) and turn radius \(R = 3\) m.</li>
+      <li>One step turns \(40.5^\circ\) (about 2.1 m). Penalties: turning 1.5, reversing 2, change of direction 2.</li>
+      <li>30 m map, margin 0.15 m, four overlap tests per step, and at most 20,000 low-level and 200 high-level expansions.</li>
+    </ul>
+    <div><strong>Source:</strong> Body and radius: Wen et al., Sec. V.A (p. 5 of the preprint). Step angle and penalties: <code>src/config.yaml</code> in the authors&rsquo; repository (step angle rounded). The values in the last line were chosen for this site.</div>
+  </div>
+
+  <div class="viz-wrap">
+    <div class="viz-layout">
+      <div>
+        <canvas id="canvas"></canvas>
+        <div class="control">
+          <label><span>Time step</span> <span class="val" id="time-val">&ndash;</span></label>
+          <input type="range" id="time" min="0" max="1000" step="1" value="1000">
+        </div>
+      </div>
+      <div class="controls">
+        <div class="control">
+          <label for="preset">Example</label>
+          <select id="preset">
+            <option value="crossing">Crossing</option>
+            <option value="four">Four vehicles</option>
+            <option value="headon">Head-on</option>
+          </select>
+        </div>
+        <div class="control">
+          <label for="delay"><span>Delay allowance \(k\) (steps)</span></label>
+          <select id="delay">
+            <option value="0">0</option>
+            <option value="1" selected>1</option>
+            <option value="2">2</option>
+          </select>
+        </div>
+        <div class="readout">
+          <div class="len" id="status-out">&ndash;</div>
+          <div>total length: <span id="total-out">&ndash;</span></div>
+          <div>last arrival: <span id="make-out">&ndash;</span></div>
+          <div>tree nodes examined: <span id="node-out">&ndash;</span></div>
+          <div id="veh-out" style="margin-top:6px;"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="play-btn">Play</button>
+          <button class="btn secondary" id="reset-btn">Reset</button>
+        </div>
+        <p class="hint">The grid spacing is 5 m.</p>
+      </div>
+    </div>
+  </div>
+  <p class="hint"><strong>Reference:</strong> L. Wen, Y. Liu, and H. Li, &ldquo;CL-MAPF: Multi-agent path finding for car-like robots with kinematic and spatiotemporal constraints,&rdquo; <em>Robotics and Autonomous Systems</em>, vol. 150, art. 103997, 2022. <a href="https://doi.org/10.1016/j.robot.2021.103997">doi:10.1016/j.robot.2021.103997</a> (preprint: <a href="https://arxiv.org/abs/2011.00441">arXiv:2011.00441</a>)</p>
+
+  <h2>4. Reference code</h2>
+  <p><strong>Authors' code (recommended):</strong> <a href="https://github.com/APRIL-ZJU/CL-CBS">github.com/APRIL-ZJU/CL-CBS</a> (C++, MIT License), with the benchmark used in the paper.</p>
+  <p>The files of this site are an unofficial, simplified version of that code, and they keep its license notice. The Python file requires <code>reeds_shepp.py</code> in the same folder.</p>
+  <div class="btn-row">
+    <a class="btn" href="code/car_like_mapf.py" download>&darr; car_like_mapf.py</a>
+    <a class="btn secondary" href="code/reeds_shepp.py" download>&darr; reeds_shepp.py</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  Dubins Paths Encyclopedia &middot; <a href="index.html">home</a> &middot; <a href="mindmap.html">extensions map</a>
+<div style="margin:16px auto;text-align:center"><a href="https://mapmyvisitors.com/web/1ca8f" title="Visit tracker" target="_blank" rel="noopener"><img data-src="https://mapmyvisitors.com/map.png?d=fUvlu91DDUM05zu-YXgsbx-9x0_EHMPWky8WVrmj2K0&amp;cl=ffffff" alt="World map of site visitors" style="max-width:100%;height:auto"><script>if (location.hostname.endsWith("dubinspaths.com") && !location.search.includes("embed")) document.currentScript.previousElementSibling.src = document.currentScript.previousElementSibling.dataset.src;</script></a><div style="font-size:12px;opacity:.7">Visitor map by MapMyVisitors (receives your IP address)</div></div>
+<p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
+</footer>
+
+<script src="js/embed.js?v=20261226r"></script>
+<script src="js/reeds-shepp.js?v=20261226r"></script>
+<script src="js/car-like-mapf.js?v=20261226r"></script>
+<script src="js/car-like-mapf-app.js?v=20261226r"></script>
+<script src="js/math.js?v=20261226r"></script>
+</body>
+</html>

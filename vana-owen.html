@@ -6,7 +6,15 @@
 <title>3D Dubins, Underwater (Vana-Owen) | Dubins Paths Encyclopedia</title>
 <meta name="description" content="3D Dubins paths with bounded turn radius and pitch angle (the VanaOwenStateSpace of OMPL), with an interactive visualization, code, and reference.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261226ph">
+<link rel="stylesheet" href="css/style.css?v=20261226c">
+<!-- seo -->
+<link rel="canonical" href="https://dubinspaths.com/vana-owen.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="3D Dubins, Underwater (Vana-Owen) | Dubins Paths Encyclopedia">
+<meta property="og:description" content="3D Dubins paths with bounded turn radius and pitch angle (the VanaOwenStateSpace of OMPL), with an interactive visualization, code, and reference.">
+<meta property="og:url" content="https://dubinspaths.com/vana-owen.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "3D Dubins paths for underwater vehicles", "description": "3D Dubins paths with bounded turn radius and pitch angle (the VanaOwenStateSpace of OMPL), with an interactive visualization, code, and reference.", "url": "https://dubinspaths.com/vana-owen.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Encyclopedia", "url": "https://dubinspaths.com/"}}</script>
+<!-- /seo -->
 </head>
 <body>
 
@@ -51,6 +59,15 @@
 
   <h2>3. Interactive visualization</h2>
   <p>Select an example or move the goal with the sliders. The start is at the origin with zero yaw.</p>
+
+  <div class="hint params" style="border-left:3px solid #c9c4b8;padding-left:12px;margin:12px 0">
+    <strong>Parameters of the default example</strong> (sliders and menus may change them)
+    <ul style="margin:4px 0">
+      <li>Turn radius \(\rho = 1\), pitch limit \(30^\circ\), and start pitch \(0^\circ\).</li>
+      <li>Goals \((x, y, z, \text{yaw}, \text{pitch})\): low \((-5, 4, 4, -15^\circ, 0^\circ)\), intermediate \((4, -1, -5, -45^\circ, -15^\circ)\), high \((1, 4, 8, 150^\circ, -30^\circ)\).</li>
+    </ul>
+    <div><strong>Source:</strong> These settings were chosen for this site.</div>
+  </div>
 
   <div class="viz-wrap">
     <div class="viz-layout">
