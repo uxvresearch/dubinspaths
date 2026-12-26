@@ -4,25 +4,25 @@
   // Entries ending in .html are planner pages shown in a frame. The 2D and 3D
   // tabs also list the planners of the front-page canvas, read from Planners.
   const FAMILIES = [
-    { id: '2d', label: '2D', dim: 2, pages: [['clothoid.html', 'Continuous curvature (clothoids)'], ['weighted-dubins.html', 'Weighted turns']] },
-    { id: '3d', label: '3D', dim: 3, pages: [['engine-out-landing.html', 'Gliding to a landing with wind and obstacles'], ['glider-energy.html', 'Gliding with minimum energy loss'], ['soaring-paths.html', 'Gliding with a quadratic glide polar'], ['gliding-dubins.html', 'Gliding with asymmetric turns'], ['airplane-wind.html', '3D Dubins airplane in wind'], ['pitch-yaw-dubins.html', '3D Dubins with pitch and yaw rate limits'], ['vana-owen.html', '3D Dubins, underwater']] },
-    { id: 'waypoints', label: 'Circles and waypoints', pages: [
+    { id: '2d', label: '2D', dim: 2, pages: [['clothoid.html', 'Continuous curvature (clothoids)'], ['weighted-dubins.html', 'Weighted turns'], ['homotopy-classes.html', 'Homotopy classes of paths'], ['path-smoothing.html', 'Path smoothing with Bézier spirals']] },
+    { id: '3d', label: '3D', dim: 3, pages: [['engine-out-landing.html', 'Gliding to a landing with wind and obstacles'], ['glider-energy.html', 'Gliding with minimum energy loss'], ['soaring-paths.html', 'Gliding with a quadratic glide polar'], ['gliding-dubins.html', 'Gliding with asymmetric turns'], ['airplane-wind.html', '3D Dubins airplane in wind'], ['pitch-yaw-dubins.html', '3D Dubins with pitch and yaw rate limits'], ['vana-owen.html', '3D Dubins, underwater'], ['csc-3d.html', '3D CSC paths (all solutions)'], ['sphere-reeds-shepp.html', 'Reeds–Shepp on a sphere']] },
+    { id: 'waypoints', label: 'Goals and waypoints', pages: [
       ['free-heading.html', 'Free final heading'],
       ['dubins-interval.html', 'Heading intervals'],
       ['arc-to-arc.html', 'Arc-to-arc shortest path'], ['point-sequence.html', 'Path through a sequence of points'], ['path-to-circle.html', 'Path to a circle'],
       ['path-to-line.html', 'Path to a line'],
       ['polygon-exit.html', 'Leaving a polygon'],
       ['moving-circle.html', 'Path to a moving circle'], ['moving-point.html', 'Rendezvous with a moving point'], ['racetrack-rendezvous.html', 'Rendezvous on a racetrack path'], ['range-fov.html', 'Range and field of view at the goal'], ['prescribed-length.html', 'Prescribed length'],
-      ['three-point.html', 'Through three points'],
+      ['three-point.html', 'Through three points'], ['track-rendezvous.html', 'Rendezvous on a known track'],
     ] },
-    { id: 'obstacles', label: 'Obstacles', pages: [['hybrid-theta.html', 'Integral constraints (Hybrid Theta*)'], ['obstacles.html', 'Dubins among obstacles'], ['rrtx.html', 'RRTX replanning'], ['tangent-graph.html', 'Tangent graph'], ['state-lattice.html', 'State lattice']] },
+    { id: 'obstacles', label: 'Obstacles', pages: [['hybrid-theta.html', 'Integral constraints (Hybrid Theta*)'], ['obstacles.html', 'Dubins among obstacles'], ['rrtx.html', 'RRTX replanning'], ['tangent-graph.html', 'Tangent graph'], ['state-lattice.html', 'State lattice'], ['convex-polygon.html', 'Path inside a convex polygon']] },
     { id: 'tours', label: 'Dubins TSP', pages: [
       ['dubins-tsp.html', 'Dubins TSP'], ['multi-tsp.html', 'Multi-vehicle TSP'],
       ['dtspn.html', 'Dubins TSP with neighborhoods'],
       ['orienteering.html', 'Dubins orienteering'],
       ['orbiting-dtsp.html', 'Orbiting Dubins TSP'],
     ] },
-    { id: 'team', label: 'Multiple vehicles', pages: [['cooperative-timing.html', 'Arrival timing: path lengthening'], ['car-like-mapf.html', 'Car-like multi-vehicle path finding'], ['simultaneous-arrival.html', 'Arrival timing: smooth, separated paths'], ['multi-coverage.html', 'Coverage with several vehicles']] },
+    { id: 'team', label: 'Multiple vehicles', pages: [['cooperative-timing.html', 'Arrival timing: path lengthening'], ['car-like-mapf.html', 'Car-like multi-vehicle path finding'], ['simultaneous-arrival.html', 'Arrival timing: smooth, separated paths'], ['multi-coverage.html', 'Coverage with several vehicles'], ['field-coverage.html', 'Field coverage with headland turns']] },
   ];
   FAMILIES.sort((a, b) => a.label.localeCompare(b.label));
   FAMILIES.forEach(f => f.pages.sort((a, b) => a[1].localeCompare(b[1])));

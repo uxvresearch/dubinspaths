@@ -5,6 +5,8 @@
   // [page, method, authors and year of the reference on that page]
   const FAMILIES = [
     ['3D and sphere', [
+      ['sphere-reeds-shepp', 'Reeds–Shepp vehicle on a sphere', 'Li et al., 2025'],
+      ['csc-3d', '3D CSC paths (all solutions)', 'Baez, Navkar, and Becker, 2024'],
       ['airplane-wind', 'Dubins airplane in wind', 'Schopferer, 2026'],
       ['pitch-yaw-dubins', '3D path with pitch and yaw rate limits', 'Kumar et al., 2026'],
       ['dubins-airplane', 'Dubins airplane with climb limit', 'Owen, Beard, and McLain, 2015'],
@@ -17,6 +19,7 @@
       ['gliding-dubins', 'Gliding after loss of thrust', 'Atkins et al., 2006'],
       ['dubins-sphere', 'Dubins vehicle on a sphere', 'Kumar et al., 2025']]],
     ['Turning and speed', [
+      ['homotopy-classes', 'Homotopy classes of paths', 'Ayala and Rubinstein, 2016'],
       ['variable-speed', 'Time-optimal variable speed', 'Wolek, Cliff, and Woolsey, 2016'],
       ['multiradius', 'Multiple turn radii', 'Kučerová et al., 2020'],
       ['multispeed', 'Multispeed motion model', 'Wilson et al., 2025'],
@@ -24,9 +27,11 @@
       ['asymmetric-dubins', 'Different left and right radii', 'Bakolas and Tsiotras, 2011'],
       ['weighted-dubins', 'Weighted turn costs', 'Kumar et al., 2023']]],
     ['Reverse and smoothness', [
+      ['path-smoothing', 'Path smoothing with Bézier spirals', 'Yang and Sukkarieh, 2010'],
       ['reeds-shepp', 'Forward and reverse motion', 'Reeds and Shepp, 1990'],
       ['clothoid', 'Continuous curvature with clothoids', 'Fraichard and Scheuer, 2004']]],
     ['Goals and waypoints', [
+      ['track-rendezvous', 'Rendezvous on a known track', 'Zheng et al., 2021'],
       ['free-heading', 'Free final heading', 'Bui et al., 1994'],
       ['dubins-interval', 'Heading intervals', 'Váňa and Faigl, 2018'],
       ['three-point', 'Through three points', 'Chen and Shima, 2019'],
@@ -46,12 +51,14 @@
       ['orbiting-dtsp', 'Orbiting Dubins TSP', 'Wolek et al., 2021'],
       ['orienteering', 'Dubins orienteering', 'Pěnička et al., 2017']]],
     ['Timing and length', [
+      ['field-coverage', 'Field coverage with headland turns', 'Mier, Valente, and de Bruin, 2023'],
       ['car-like-mapf', 'Car-like multi-vehicle path finding', 'Wen, Liu, and Li, 2022'],
       ['simultaneous-arrival', 'Arrival timing: smooth, separated paths', 'Shanmugavel et al., 2010'],
       ['multi-coverage', 'Coverage with several vehicles', 'Karapetyan et al., 2018'],
       ['cooperative-timing', 'Arrival timing: path lengthening', 'Chen, Wang, and Shi, 2023'],
       ['prescribed-length', 'Paths of a prescribed length', 'Chen, Wang, and Shi, 2023']]],
     ['Wind and obstacles', [
+      ['convex-polygon', 'Path inside a convex polygon', 'Agarwal et al., 2002'],
       ['dubins-wind', 'Minimum time in uniform wind', 'Techy and Woolsey, 2009'],
       ['robust-dubins', 'Feasible paths under disturbances', 'Wolek and Woolsey, 2015'],
       ['hybrid-theta', 'Integral constraints (Hybrid Theta*)', 'Manyam et al., 2024'],
