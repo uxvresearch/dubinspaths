@@ -1,4 +1,3 @@
-// Dubins path core math (2D). JavaScript version of code/dubins_2d.py. The
 // closed-form expressions for the six words follow src/dubins.c of Andrew
 // Walker's dubins-curves (https://github.com/AndrewWalker/Dubins-Curves), and
 // this file is an unofficial adaptation of that code. The parametrization is

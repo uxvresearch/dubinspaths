@@ -1,6 +1,5 @@
 // Multi-radius Dubins paths (Kucerova, Vana, and Faigl, ACM SAC 2020,
 // doi:10.1145/3341105.3374112). CSC paths with independent turn radii,
-// ranked by travel time. Independent implementation; see code/multiradius.py.
 
 (function () {
   const root = typeof window !== 'undefined' ? window : globalThis;

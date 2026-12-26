@@ -1,5 +1,4 @@
 // Shortest path in each homotopy class of bounded-curvature paths between two
-// poses. JavaScript version of code/homotopy_classes.py. Requires
 // dubins-core.js. References:
 // J. Ayala and J. H. Rubinstein, Israel J. Math. 213, 2016,
 // doi:10.1007/s11856-016-1321-x (classification of the classes);

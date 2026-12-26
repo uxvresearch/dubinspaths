@@ -2,7 +2,7 @@
 // Minimum turn radius in the horizontal plane, maximum flight path angle, and a
 // constant flight path angle along each path. The altitude cases are organized
 // as in OwenStateSpace of OMPL (https://github.com/ompl/ompl) by Mark Moll.
-// Requires dubins-core.js. Same method as code/dubins_airplane.py.
+// Requires dubins-core.js.
 // Parts that follow OMPL are under the BSD 3-Clause License:
 // Copyright (c) 2024, Metron, Inc. All rights reserved.
 // Redistribution and use in source and binary forms, with or without

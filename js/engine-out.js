@@ -1,7 +1,6 @@
 // Glide of least altitude loss to a landing site in constant wind with
 // obstacles. Method: D. Segal, A. Bar-Gill, and N. Shimkin, arXiv:2304.06499,
 // 2023. Obstacles are simplified here to convex prisms. JavaScript version of
-// code/engine_out_glide.py. Units: meters, seconds, radians. x is east and y is
 // north.
 
 const EngineOut = (() => {

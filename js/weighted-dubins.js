@@ -5,7 +5,6 @@
 // The candidate path types follow D. P. Kumar, S. Darbha, S. G. Manyam, and
 // D. Casbeer, "The weighted Markov-Dubins problem", IEEE Robotics and
 // Automation Letters, 2023, doi:10.1109/LRA.2023.3239316. This is a port of
-// code/weighted_dubins.py and is not the code of the authors.
 
 const WeightedDubins = (() => {
   const TAU = 2 * Math.PI, EPS = 1e-7, GRID = 1500;

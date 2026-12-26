@@ -1,6 +1,5 @@
 // Shortest Dubins path ending with a point of interest inside a range interval
 // and a camera field of view. No DOM access. Requires dubins-core.js.
-// JavaScript version of code/range_fov.py.
 
 const RangeFov = (() => {
   const TAU = 2 * Math.PI;

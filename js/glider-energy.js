@@ -2,7 +2,6 @@
 // extremal controls: A. Wolek, E. M. Cliff, and C. A. Woolsey, JGCD, 2016,
 // doi:10.2514/1.G001345. Equation numbers below refer to that paper. The
 // numerical solution of the boundary value problem was written for this site.
-// JavaScript version of code/glider_energy.py.
 //
 // Units are those of the paper: speed is divided by the best-glide speed and
 // length by (best-glide speed)^2 / g.

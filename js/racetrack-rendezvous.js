@@ -1,6 +1,5 @@
 // Earliest rendezvous of a Dubins car (unit speed) with a point moving on a
 // racetrack, matching its heading. No DOM access. Requires dubins-core.js.
-// JavaScript version of code/racetrack_rendezvous.py.
 
 const Racetrack = (() => {
   const WORDS = ['LSL', 'RSR', 'LSR', 'RSL', 'RLR', 'LRL'];

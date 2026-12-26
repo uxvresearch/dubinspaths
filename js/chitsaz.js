@@ -1,5 +1,4 @@
 // Time-optimal Dubins airplane paths (Chitsaz and LaValle, 2007).
-// A JavaScript version of code/chitsaz.py; see that file for the model and
 // the regime definitions. Requires js/dubins-core.js. No DOM access.
 
 const Chitsaz = (() => {

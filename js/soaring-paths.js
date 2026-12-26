@@ -1,7 +1,6 @@
 // Paths of least altitude loss for a sailplane with a quadratic glide polar.
 // Method: A. Wolek and C. Woolsey, Technical Soaring 40(2), 9-23, 2016.
 // Equation numbers refer to that paper. JavaScript version of
-// code/soaring_paths.py. Units: meters, seconds, radians.
 
 const SoaringPaths = (() => {
   const TAU = 2 * Math.PI;

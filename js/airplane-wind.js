@@ -14,7 +14,7 @@
 // (https://www.apache.org/licenses/LICENSE-2.0). This file is a modified, simplified
 // rewrite in JavaScript and is not the authors' software.
 //
-// Requires dubins-core.js. Same method as code/airplane_wind.py.
+// Requires dubins-core.js.
 // Coordinates: x, y horizontal, h altitude (up), courses counterclockwise from x.
 // Units: m, s, kg, N, rad.
 

@@ -4,7 +4,7 @@
 // horizontal word optimized separately, a grid search over the radius
 // multiplier, and pitch limits checked on both vertical arcs.
 // Requires dubins-core.js and dubins-airplane.js (planar primitives).
-// Same method as code/dubins_3d_curvature.py.
+//
 // Notice for Dubins3D.jl (BSD 2-Clause License):
 // Copyright (c) 2020, Petr Vana. All rights reserved.
 // Redistribution and use in source and binary forms, with or without

@@ -1,6 +1,5 @@
 // Earliest meeting of a Dubins car (unit speed) with a point moving on a known
 // track, final heading free. No DOM access.
-// JavaScript version of code/track_rendezvous.py.
 // Problem and candidate paths: Y. Zheng, Z. Chen, X. Shao, and W. Zhao,
 // Automatica, vol. 128, art. 109557, 2021, doi:10.1016/j.automatica.2021.109557.
 

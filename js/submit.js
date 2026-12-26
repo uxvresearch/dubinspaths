@@ -3,7 +3,7 @@
 // a draft opens in the visitor's email program instead.
 (function () {
   const $ = id => document.getElementById(id);
-  const TO = ['awolek', 'uxvresearch.com'].join('@');
+  const TO = ['awolek', 'charlotte.edu'].join('@');
   const say = text => { $('status').textContent = text; };
 
   $('submit-form').addEventListener('submit', async e => {

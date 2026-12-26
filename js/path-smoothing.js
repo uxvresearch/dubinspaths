@@ -1,6 +1,5 @@
 // Continuous-curvature smoothing of a waypoint path with cubic Bezier spirals
 // (K. Yang and S. Sukkarieh, IEEE T-RO, 2010). Same formulas as
-// code/path_smoothing.py.
 
 (function (root) {
   const C2 = 0.58;                            // g / h

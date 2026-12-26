@@ -1,5 +1,4 @@
 // Path of prescribed length for one Dubins car (no DOM). Port of
-// code/prescribed_length.py, which gives the source of the attainable set.
 // Requires js/dubins-core.js and js/cooperative-timing.js.
 
 const PrescribedLength = (() => {

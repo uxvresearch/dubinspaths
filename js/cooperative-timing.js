@@ -1,5 +1,4 @@
 // Cooperative timing of several Dubins vehicles (no DOM). JavaScript version
-// of this site's code/cooperative_timing.py, which lists the sources of each
 // method. No code from DubinsFleetPlanner (GPL-3.0) is used.
 // Requires DubinsCore (js/dubins-core.js). Poses are {x, y, th}, a path is
 // a list of segments [kind, length, radius], and speeds lie in [vmin, 1].

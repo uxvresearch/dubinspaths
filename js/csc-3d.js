@@ -2,7 +2,6 @@
 // A. T. Becker, "An analytic solution to the 3D CSC Dubins path problem,"
 // ICRA 2024, arXiv:2405.08710. Authors' code: github.com/aabecker/dubins3D
 // Please cite the authors. This file was written for dubinspaths.com and is a
-// port of code/csc_3d.py, which lists the differences from the paper.
 
 const CSC3D = (() => {
   const TAU = 2 * Math.PI, GRID = [0, 1, 2, 3].map(k => k * Math.PI / 2);
