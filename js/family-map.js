@@ -19,7 +19,6 @@
       ['gliding-dubins', 'Gliding after loss of thrust', 'Atkins et al., 2006'],
       ['dubins-sphere', 'Dubins vehicle on a sphere', 'Kumar et al., 2025']]],
     ['Turning and speed', [
-      ['homotopy-classes', 'Homotopy classes of paths', 'Ayala and Rubinstein, 2016'],
       ['variable-speed', 'Time-optimal variable speed', 'Wolek, Cliff, and Woolsey, 2016'],
       ['multiradius', 'Multiple turn radii', 'Kučerová et al., 2020'],
       ['multispeed', 'Multispeed motion model', 'Wilson et al., 2025'],
@@ -61,7 +60,7 @@
       ['convex-polygon', 'Path inside a convex polygon', 'Agarwal et al., 2002'],
       ['dubins-wind', 'Minimum time in uniform wind', 'Techy and Woolsey, 2009'],
       ['robust-dubins', 'Feasible paths under disturbances', 'Wolek and Woolsey, 2015'],
-      ['hybrid-theta', 'Integral constraints (Hybrid Theta*)', 'Manyam et al., 2024'],
+      ['hybrid-theta', 'Integral constraints (Hybrid Theta*)', 'Manyam et al., 2025'],
       ['obstacles', 'Sampling-based planning (RRT*)', 'Karaman and Frazzoli, 2011'],
       ['rrtx', 'Anytime replanning (RRTX)', 'Otte and Frazzoli, 2016'],
       ['tangent-graph', 'Tangent graph among obstacles', 'Boissonnat and Lazard, 1996'],

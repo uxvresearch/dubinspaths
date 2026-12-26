@@ -4,7 +4,7 @@
   // Entries ending in .html are planner pages shown in a frame. The 2D and 3D
   // tabs also list the planners of the front-page canvas, read from Planners.
   const FAMILIES = [
-    { id: '2d', label: '2D', dim: 2, pages: [['clothoid.html', 'Continuous curvature (clothoids)'], ['weighted-dubins.html', 'Weighted turns'], ['homotopy-classes.html', 'Homotopy classes of paths'], ['path-smoothing.html', 'Path smoothing with Bézier spirals']] },
+    { id: '2d', label: '2D', dim: 2, pages: [['clothoid.html', 'Continuous curvature (clothoids)'], ['weighted-dubins.html', 'Weighted turns'], ['path-smoothing.html', 'Path smoothing with Bézier spirals']] },
     { id: '3d', label: '3D', dim: 3, pages: [['engine-out-landing.html', 'Gliding to a landing with wind and obstacles'], ['glider-energy.html', 'Gliding with minimum energy loss'], ['soaring-paths.html', 'Gliding with a quadratic glide polar'], ['gliding-dubins.html', 'Gliding with asymmetric turns'], ['airplane-wind.html', '3D Dubins airplane in wind'], ['pitch-yaw-dubins.html', '3D Dubins with pitch and yaw rate limits'], ['vana-owen.html', '3D Dubins, underwater'], ['csc-3d.html', '3D CSC paths (all solutions)'], ['sphere-reeds-shepp.html', 'Reeds–Shepp on a sphere']] },
     { id: 'waypoints', label: 'Goals and waypoints', pages: [
       ['free-heading.html', 'Free final heading'],
@@ -61,9 +61,7 @@
     const isPage = select.value.endsWith('.html');
     title.textContent = select.options[select.selectedIndex].text;
     read.href = isPage ? select.value : PAGES[select.value] + '.html';
-    // Under the Method paragraph when there is one, else beside the title.
-    if (isPage) head.append(read);
-    else $('info-how').closest('p').after(read);
+    head.append(read);  // beside the title for every planner
     canvasPanel.hidden = isPage;
     other.hidden = !isPage;
     if (isPage) {
