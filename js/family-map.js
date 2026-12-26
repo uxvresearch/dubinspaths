@@ -5,6 +5,9 @@
   // [page, method]. No author names: each planner page lists its references.
   const FAMILIES = [
     ['3D and sphere', [
+      ['parafoil-guidance', 'Parafoil terminal guidance'],
+      ['hyperbolic-dubins', 'Dubins paths on the hyperbolic plane'],
+      ['curvature-3d', 'Shortest 3D paths with a curvature bound'],
       ['sphere-reeds-shepp', 'Reeds–Shepp vehicle on a sphere'],
       ['csc-3d', '3D CSC paths (all solutions)'],
       ['airplane-wind', 'Dubins airplane in wind'],
@@ -26,10 +29,14 @@
       ['asymmetric-dubins', 'Different left and right radii'],
       ['weighted-dubins', 'Weighted turn costs']]],
     ['Reverse and smoothness', [
+      ['sharpness-continuous', 'Sharpness-continuous paths'],
+      ['minimax-curvature', 'Curves of minimax curvature'],
       ['path-smoothing', 'Path smoothing with Bézier spirals'],
       ['reeds-shepp', 'Forward and reverse motion'],
       ['clothoid', 'Continuous curvature with clothoids']]],
     ['Goals and waypoints', [
+      ['waypoint-gates', 'Lower bounds with Dubins gates'],
+      ['forced-landing', 'Forced landing with free heading'],
       ['track-rendezvous', 'Rendezvous on a known track'],
       ['free-heading', 'Free final heading'],
       ['dubins-interval', 'Heading intervals'],
@@ -44,12 +51,18 @@
       ['racetrack-rendezvous', 'Rendezvous on a racetrack path'],
       ['range-fov', 'Range and field of view at the goal']]],
     ['Tours', [
+      ['variable-speed-tsp', 'Variable-speed Dubins TSP'],
+      ['dynamic-routing', 'Dynamic routing for a Dubins vehicle'],
+      ['dubins-airplane-tsp', 'Dubins airplane inspection tour'],
+      ['bezier-surveillance', 'Inspection tour with Bézier curves'],
       ['dubins-tsp', 'Dubins traveling salesman problem'],
       ['multi-tsp', 'Multi-vehicle Dubins TSP'],
       ['dtspn', 'TSP with neighborhoods'],
       ['orbiting-dtsp', 'Orbiting Dubins TSP'],
       ['orienteering', 'Dubins orienteering']]],
     ['Timing and length', [
+      ['multi-rendezvous', 'Rendezvous of several vehicles'],
+      ['dubins-coverage', 'Coverage of a region with holes'],
       ['field-coverage', 'Field coverage with headland turns'],
       ['car-like-mapf', 'Car-like multi-vehicle path finding'],
       ['simultaneous-arrival', 'Arrival timing: smooth, separated paths'],
@@ -57,6 +70,8 @@
       ['cooperative-timing', 'Arrival timing: path lengthening'],
       ['prescribed-length', 'Paths of a prescribed length']]],
     ['Wind and obstacles', [
+      ['polygon-car', 'Shortest path to obstacles for a polygonal car'],
+      ['moving-obstacles', 'Moving obstacles (Hamilton–Jacobi)'],
       ['convex-polygon', 'Path inside a convex polygon'],
       ['dubins-wind', 'Minimum time in uniform wind'],
       ['robust-dubins', 'Feasible paths under disturbances'],
