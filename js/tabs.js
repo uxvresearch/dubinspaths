@@ -61,6 +61,9 @@
     const isPage = select.value.endsWith('.html');
     title.textContent = select.options[select.selectedIndex].text;
     read.href = isPage ? select.value : PAGES[select.value] + '.html';
+    // Under the Method paragraph when there is one, else beside the title.
+    if (isPage) head.append(read);
+    else $('info-how').closest('p').after(read);
     canvasPanel.hidden = isPage;
     other.hidden = !isPage;
     if (isPage) {
