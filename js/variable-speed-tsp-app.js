@@ -66,12 +66,13 @@
       tOff += leg.time;
     });
 
+    const tDen = tTot > 1e-9 ? tTot : 1;
     pCtx.lineWidth = 2.4;
     for (let i = 1; i < allPts.length; i++) {
       const a = allPts[i - 1], b = allPts[i];
-      const x1 = padL + (a.t / tTot) * pw;
+      const x1 = padL + (a.t / tDen) * pw;
       const y1 = padT + ph - ((a.v - vMin) / Math.max(1e-6, vMax - vMin)) * ph;
-      const x2 = padL + (b.t / tTot) * pw;
+      const x2 = padL + (b.t / tDen) * pw;
       const y2 = padT + ph - ((b.v - vMin) / Math.max(1e-6, vMax - vMin)) * ph;
       pCtx.strokeStyle = speedColor(0.5 * (a.v + b.v), vMin, vMax);
       pCtx.beginPath(); pCtx.moveTo(x1, y1); pCtx.lineTo(x2, y2); pCtx.stroke();

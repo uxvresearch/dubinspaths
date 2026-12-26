@@ -44,8 +44,13 @@
     if (s1 === s2) {
       const dr = r1 - r2;
       if (dist < Math.abs(dr) - 1e-9) return null;
-      straight = Math.sqrt(Math.max(0, dist * dist - dr * dr));
-      ang = Math.atan2(dy, dx) + Math.atan2(s1 * dr, straight);
+      if (dist < 1e-12 && Math.abs(dr) < 1e-12) {
+        straight = 0;
+        ang = p0.th;
+      } else {
+        straight = Math.sqrt(Math.max(0, dist * dist - dr * dr));
+        ang = Math.atan2(dy, dx) + Math.atan2(s1 * dr, straight);
+      }
     } else {
       const sr = r1 + r2;
       if (dist < sr - 1e-9) return null;

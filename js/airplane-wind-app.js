@@ -87,7 +87,7 @@
       ctx.strokeStyle = css(i % 2 ? '--accent2' : '--accent');
       ctx.lineWidth = 2;
       ctx.beginPath();
-      pts.forEach((p, k) => ctx[k ? 'lineTo' : 'moveTo'](x0 + w * p.t / tmax, Y(p[key])));
+      pts.forEach((p, k) => ctx[k ? 'lineTo' : 'moveTo'](x0 + (tmax > 0 ? w * p.t / tmax : 0), Y(p[key])));
       ctx.stroke();
       ctx.fillStyle = css('--ink-faint');
       ctx.fillText(label, x0 + 4, top - 4);

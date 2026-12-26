@@ -31,7 +31,7 @@
           'length: ' + c.length.toFixed(3),
           'radius multiplier \\(m\\): ' + c.m.toFixed(4),
           'horizontal radius: ' + c.rh.toFixed(3),
-          'vertical radius: ' + c.rv.toFixed(3),
+          'vertical radius: ' + (Number.isFinite(c.rv) ? c.rv.toFixed(3) : '∞'),
           'pitch limits: ' + deg(gmin).toFixed(0) + ' to ' + deg(gmax).toFixed(0) + ' deg'
         ]
       }));

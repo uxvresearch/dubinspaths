@@ -15,7 +15,7 @@
   const goal = () => ({ x: state.gx, y: state.gy, z: state.dz, th: state.gth * DEG });
 
   function sample(segs) {
-    const total = Chitsaz.pathLength(segs), n = Math.max(2, Math.ceil(total / 0.05));
+    const total = Chitsaz.pathLength(segs), n = Math.min(600, Math.max(2, Math.ceil(total / 0.05)));
     const p0 = start(), pts = [];
     for (let i = 0; i <= n; i++) {
       const s = total * i / n, p = Chitsaz.poseAt(p0, segs, s);
@@ -43,9 +43,14 @@
 
   // Scale and center that fit all drawn points in the canvas.
   function fit(points, w) {
-    const q = points.map(rotate);
-    const us = q.map((p) => p.u), vs = q.map((p) => p.v);
-    const u0 = Math.min(...us), u1 = Math.max(...us), v0 = Math.min(...vs), v1 = Math.max(...vs);
+    let u0 = Infinity, u1 = -Infinity, v0 = Infinity, v1 = -Infinity;
+    for (let i = 0; i < points.length; i++) {
+      const p = rotate(points[i]);
+      if (p.u < u0) u0 = p.u;
+      if (p.u > u1) u1 = p.u;
+      if (p.v < v0) v0 = p.v;
+      if (p.v > v1) v1 = p.v;
+    }
     const k = 0.86 * w / Math.max(u1 - u0, v1 - v0, 6);
     return { k, cu: (u0 + u1) / 2, cv: (v0 + v1) / 2 };
   }
@@ -82,9 +87,16 @@
 
   function ground(points) {
     const zf = Math.min(0, state.dz);
-    const xs = points.map((p) => p.x), ys = points.map((p) => p.y);
-    const x0 = Math.floor(Math.min(...xs)) - 1, x1 = Math.ceil(Math.max(...xs)) + 1;
-    const y0 = Math.floor(Math.min(...ys)) - 1, y1 = Math.ceil(Math.max(...ys)) + 1;
+    let xmin = Infinity, xmax = -Infinity, ymin = Infinity, ymax = -Infinity;
+    for (let i = 0; i < points.length; i++) {
+      const p = points[i];
+      if (p.x < xmin) xmin = p.x;
+      if (p.x > xmax) xmax = p.x;
+      if (p.y < ymin) ymin = p.y;
+      if (p.y > ymax) ymax = p.y;
+    }
+    const x0 = Math.floor(xmin) - 1, x1 = Math.ceil(xmax) + 1;
+    const y0 = Math.floor(ymin) - 1, y1 = Math.ceil(ymax) + 1;
     const step = Math.max(1, Math.ceil(Math.max(x1 - x0, y1 - y0) / 24));
     for (let x = x0; x <= x1; x += step) line([{ x, y: y0, z: zf }, { x, y: y1, z: zf }], '#dddddd', 1, 1);
     for (let y = y0; y <= y1; y += step) line([{ x: x0, y, z: zf }, { x: x1, y, z: zf }], '#dddddd', 1, 1);

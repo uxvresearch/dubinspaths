@@ -87,7 +87,6 @@ const Obstacles = (() => {
   // world = {obstacles: [{x, y, rad}], clearance, half}
   function free(segs, world, r) {
     for (const g of segs) {
-      if (g.len <= 0) continue;
       if (!inside(g, r, world.half)) return false;
       for (const o of world.obstacles) {
         if (distance(g, o.x, o.y, r) < o.rad + world.clearance) return false;

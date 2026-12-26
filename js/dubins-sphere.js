@@ -47,7 +47,7 @@
 
   const wrap = a => {
     a = ((a % TWO_PI) + TWO_PI) % TWO_PI;
-    return a > TWO_PI - 1e-7 ? 0 : a;
+    return a > TWO_PI - 1e-11 ? 0 : a;
   };
 
   // Angle about the unit vector a that carries v onto w.

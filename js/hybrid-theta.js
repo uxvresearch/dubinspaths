@@ -33,6 +33,7 @@ const HybridTheta = (() => {
   // rule with steps of at most ds. Infinity if the path leaves the square.
   function exposure(p, path, r, sources, ds = DS) {
     let { x, y, th } = p, total = 0, prev = rate(x, y, sources);
+    if (Math.abs(x) > HALF || Math.abs(y) > HALF) return Infinity;
     for (let i = 0; i < path.word.length; i++) {
       const length = path.tpq[i] * r;
       if (length <= 0) continue;
@@ -107,6 +108,9 @@ const HybridTheta = (() => {
 
   // Returns {found, segments: [{from, word, tpq}], length, exposure, expanded}.
   function search(start, goal, r, sources, budget, select = 'label') {
+    if (Math.abs(start.x) > HALF || Math.abs(start.y) > HALF || Math.abs(goal.x) > HALF || Math.abs(goal.y) > HALF) {
+      return { found: false, segments: [], expanded: 0, exhausted: true };
+    }
     const cells = new Map(), heap = [];
     const key = (p) => Math.floor((p.x + HALF) / CELL) + ',' + Math.floor((p.y + HALF) / CELL) + ','
       + Math.floor(DubinsCore.mod2pi(p.th) / (TAU / HEADINGS));

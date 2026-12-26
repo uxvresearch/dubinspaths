@@ -194,8 +194,18 @@ const AirplaneWind = (() => {
       for (let i = 0; i < 25; i++) {
         const path = build(hd, k0, kf);
         if (!path) break;
-        const x1 = dz / path.time;
-        if (Math.abs(x1) > wmax) break;
+        const x1 = path.time > 1e-9 ? dz / path.time : (Math.abs(dz) < 1e-9 ? 0 : Infinity);
+        if (Math.abs(x1) > wmax) {
+          if (i === 0) {
+            const hdEdge = Math.sign(dz) * wmax;
+            const edge = build(hdEdge, k0, kf);
+            if (edge && edge.time > 1e-9 && Math.abs(dz / edge.time) <= wmax) {
+              hd = dz / edge.time;
+              continue;
+            }
+          }
+          break;
+        }
         if (Math.abs(x1 - hd) < 1e-4) {
           path.rates = { turn1: [hd, hd], straight: [hd, hd], turn2: [hd, hd] };
           path.h0 = p0.h;
@@ -204,8 +214,9 @@ const AirplaneWind = (() => {
         }
         const next = build(x1, k0, kf);   // Aitken acceleration of the fixed-point iteration
         if (!next) break;
-        const x2 = dz / next.time, den = x2 - 2 * x1 + hd;
-        let guess = Math.abs(den) > 1e-12 ? hd - (x1 - hd) ** 2 / den : x2;
+        const x2 = next.time > 1e-9 ? dz / next.time : (Math.abs(dz) < 1e-9 ? 0 : Infinity);
+        const den = x2 - 2 * x1 + hd;
+        let guess = Number.isFinite(x2) && Math.abs(den) > 1e-12 ? hd - (x1 - hd) ** 2 / den : x2;
         if (!(Math.abs(guess) <= wmax)) guess = (hd + x1) / 2;
         hd = guess;
       }
@@ -389,6 +400,16 @@ const AirplaneWind = (() => {
                    hdot, T: thrust(V, gam, load, Vdot), n: load, CL: 2 * load * AC.m * G / (AC.rho * V * V * AC.S) });
       }
       x = px; y = py; h += 0.5 * (wa + wb) * g.dur; t += g.dur;
+    }
+    if (!pts.length) {
+      const g0 = path.segs[0] || {};
+      const Vhor = g0.V || g0.Va || 1;
+      const wa = (path.rates && path.rates[g0.part]) ? path.rates[g0.part][0] : 0;
+      const psi = heading(p0.chi, Vhor, w);
+      const V = Math.hypot(Vhor, wa), gam = Math.atan2(wa, Vhor);
+      pts.push({ t: 0, x: p0.x, y: p0.y, h: path.h0, chi: p0.chi, psi, gamma: gam, s: 0, V, Vh: Vhor,
+                 hdot: wa, T: thrust(V, gam, Math.cos(gam), 0), n: Math.cos(gam),
+                 CL: 2 * Math.cos(gam) * AC.m * G / (AC.rho * V * V * AC.S) });
     }
     return pts;
   }

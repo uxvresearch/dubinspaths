@@ -18,7 +18,8 @@
     const dx = p1.x - p0.x, dy = p1.y - p0.y;
     const dist = Math.hypot(dx, dy);
     const d = dist / r;
-    if (d < 1e-7 && Math.abs(mod2pi(p1.th - p0.th)) < 1e-7) {
+    const dth = mod2pi(p1.th - p0.th);
+    if (d < 1e-7 && Math.min(dth, TAU - dth) < 1e-7) {
       return { word: 'LSL', t: 0, p: 0, q: 0, length: 0, r };
     }
     const th = Math.atan2(dy, dx);
@@ -503,9 +504,11 @@
           }
         }
       }
+      if (!bestVerts) return null;
       const poses = bisectingAngleHeuristic(bestVerts, rhoMin, gMin, gMax);
       const chosen = poses.map((p) => ({ inPose: p, outPose: p }));
       const legs = poses.map((p, i) => dubins3D(p, poses[(i + 1) % n], rhoMin, gMin, gMax));
+      if (legs.some((l) => !l)) return null;
       const totalLength = legs.reduce((acc, l) => acc + l.length, 0);
       return { order, chosen, legs, totalLength, dwellLength: 0, lowerBound: bestMetsp };
     }
@@ -557,9 +560,11 @@
       }
     }
 
+    if (!bestIdxs) return null;
     const chosen = bestIdxs.map((ci, k) => orderedSamples[k][ci]);
     const legs = bestIdxs.map((ci, k) => legTables[k][ci][bestIdxs[(k + 1) % n]]);
-    const dwellLength = n * dDwell;
+    const dwellLength = chosen.reduce((acc, c) =>
+      acc + Math.hypot(c.outPose.x - c.inPose.x, c.outPose.y - c.inPose.y, c.outPose.z - c.inPose.z), 0);
     const totalLength = bestTotal + dwellLength;
     let lb = dwellLength;
     for (let k = 0; k < n; k++) {

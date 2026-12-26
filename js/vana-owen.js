@@ -131,10 +131,12 @@ const VanaOwen = (() => {
   }
 
   // True if the vertical path is turn-straight-turn and respects the pitch limits.
-  function pitchOk(sz, pitch0, lo, hi) {
+  function pitchOk(sz, pitch0, pitch1, lo, hi) {
     if (sz.word[1] !== 'S') return false;
     const straight = pitch0 + SIGN[sz.word[0]] * sz.p[0];
     if (straight < lo - 1e-9 || straight > hi + 1e-9) return false;
+    const endPitch = straight + SIGN[sz.word[2]] * sz.p[2];
+    if (Math.abs(endPitch - pitch1) > 1e-6) return false;
     return true;
   }
 
@@ -148,7 +150,7 @@ const VanaOwen = (() => {
     const base = { R, xy, phi: 0, turns: 0, from, to };
 
     if (!Number.isFinite(rv)) {
-      if (Math.abs(dz) < 1e-8 && Math.abs(to.pitch - from.pitch) < 1e-8) {
+      if (Math.abs(dz) < 1e-8 && Math.abs(from.pitch) < 1e-8 && Math.abs(to.pitch) < 1e-8) {
         return Object.assign(base, { rv: 0, sz: { word: 'LSL', p: [0, 0, 0] }, endS: R * xy.len, length: R * xy.len });
       }
       return null;
@@ -161,7 +163,7 @@ const VanaOwen = (() => {
       Object.assign(path, { rv: radiusV, sz, endS, length: radiusV * (sz.p[0] + sz.p[1] + sz.p[2]) });
 
     let sz = szTo(len);
-    if (pitchOk(sz, from.pitch, lo, hi)) return make(base, sz, rv, len);   // low altitude
+    if (pitchOk(sz, from.pitch, to.pitch, lo, hi)) return make(base, sz, rv, len);   // low altitude
 
     const pitch = dz < 0 ? lo : hi, tanPitch = Math.tan(pitch);
     // Horizontal and vertical extent of the two arcs that reach the limiting pitch.
@@ -191,23 +193,34 @@ const VanaOwen = (() => {
       xy = dubins(q0, q1, r);
       const endS = (xy.len + TWO_PI * turns) * r;
       sz = szTo2(s0, to, endS, radiusV);
+      if (!pitchOk(sz, from.pitch, to.pitch, lo, hi)) return null;
       return make(Object.assign(base, { R: r, xy, turns }), sz, radiusV, endS);
     }
 
     // medium altitude: an initial turn through phi lengthens the horizontal path
+    const sNeed = ext.s + (dz - ext.z) / tanPitch + 1e-5;
     const f = (a) => {
       if (Math.abs(a) > TWO_PI) return null;
       const zi = turn(q0, R, a);
-      return (Math.abs(a) + dubins(zi, q1, rho).len) * R * Math.abs(tanPitch) - Math.abs(dz);
+      return (Math.abs(a) + dubins(zi, q1, R).len) * R - sNeed;
     };
     let phi = bracketSolve(f, 0.1);
-    if (phi === null || !(Math.abs(f(phi)) <= 0.01)) phi = bracketSolve(f, -0.1);
-    if (phi === null) return null;
-    xy = dubins(turn(q0, R, phi), q1, R);
-    const endS = (xy.len + phi) * R;
-    sz = szTo(endS);
-    if (!(Math.abs(f(phi)) < 0.01) || !pitchOk(sz, from.pitch, lo, hi)) return null;
-    return make(Object.assign(base, { xy, phi }), sz, rv, endS);
+    if (phi === null || !(Math.abs(f(phi)) <= 0.01)) {
+      const neg = bracketSolve((a) => f(-a), 0.1);
+      phi = neg !== null ? -neg : null;
+    }
+    if (phi !== null && Math.abs(f(phi)) < 0.01) {
+      const xyMed = dubins(turn(q0, R, phi), q1, R);
+      const endS = (xyMed.len + Math.abs(phi)) * R;
+      sz = szTo(endS);
+      if (pitchOk(sz, from.pitch, to.pitch, lo, hi)) return make(Object.assign(base, { xy: xyMed, phi }), sz, rv, endS);
+    }
+    // Fallback when no intermediate turn achieves exact altitude (e.g. coincident xy):
+    // one full turn at reduced pitch.
+    const endS1 = len + TWO_PI * R;
+    const sz1 = szTo(endS1);
+    if (pitchOk(sz1, from.pitch, to.pitch, lo, hi)) return make(Object.assign(base, { turns: 1 }), sz1, rv, endS1);
+    return null;
   }
 
   function szTo2(s0, to, s, radiusV) {
@@ -245,7 +258,7 @@ const VanaOwen = (() => {
   }
 
   // States {x, y, z, pitch, yaw, s} at n+1 points; s is the horizontal distance.
-  // Both paths advance by the same fraction, as in VanaOwenStateSpace::interpolate.
+  // Horizontal progress is synchronized with v.x so ds/dl = cos(pitch) holds.
   function sample(path, n = 400) {
     const s0 = { x: 0, y: path.from.z, th: path.from.pitch };
     const szLen = path.rv * (path.sz.p[0] + path.sz.p[1] + path.sz.p[2]);
@@ -253,7 +266,7 @@ const VanaOwen = (() => {
     for (let i = 0; i <= n; i++) {
       const t = i / n;
       const v = path.rv > 0 ? along(s0, path.sz, path.rv, t * szLen) : { x: t * path.endS, y: path.from.z, th: path.from.pitch };
-      const s = t * path.horizontalLength;
+      const s = Math.max(0, Math.min(path.horizontalLength, v.x));
       const h = horizontalAt(path, s);
       out.push({ x: h.x, y: h.y, z: v.y, pitch: Math.atan2(Math.sin(v.th), Math.cos(v.th)), yaw: h.th, s });
     }

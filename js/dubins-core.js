@@ -29,7 +29,7 @@
 const DubinsCore = (() => {
   const TWO_PI = 2 * Math.PI;
   // Round-off can give 2*pi for an angle that is zero.
-  const mod2pi = (theta) => { const a = ((theta % TWO_PI) + TWO_PI) % TWO_PI; return TWO_PI - a < 1e-6 ? 0 : a; };
+  const mod2pi = (theta) => { const a = ((theta % TWO_PI) + TWO_PI) % TWO_PI; return TWO_PI - a < 1e-12 ? 0 : a; };
 
   function candidates(alpha, beta, D) {
     const sa = Math.sin(alpha), ca = Math.cos(alpha);
@@ -41,9 +41,9 @@ const DubinsCore = (() => {
     {
       const tmp0 = D + sa - sb;
       const pSq = 2 + D * D - 2 * cab + 2 * D * (sa - sb);
-      if (pSq >= -1e-10) {
+      if (pSq >= -1e-12) {
         const p = Math.sqrt(Math.max(0, pSq));
-        const tmp1 = Math.atan2(cb - ca, tmp0);
+        const tmp1 = Math.hypot(cb - ca, tmp0) < 1e-12 ? alpha : Math.atan2(cb - ca, tmp0);
         const t = mod2pi(-alpha + tmp1);
         const q = mod2pi(beta - tmp1);
         out.LSL = [t, p, q];
@@ -53,9 +53,9 @@ const DubinsCore = (() => {
     {
       const tmp0 = D - sa + sb;
       const pSq = 2 + D * D - 2 * cab + 2 * D * (sb - sa);
-      if (pSq >= -1e-10) {
+      if (pSq >= -1e-12) {
         const p = Math.sqrt(Math.max(0, pSq));
-        const tmp1 = Math.atan2(ca - cb, tmp0);
+        const tmp1 = Math.hypot(ca - cb, tmp0) < 1e-12 ? alpha : Math.atan2(ca - cb, tmp0);
         const t = mod2pi(alpha - tmp1);
         const q = mod2pi(-beta + tmp1);
         out.RSR = [t, p, q];
@@ -64,7 +64,7 @@ const DubinsCore = (() => {
     // LSR
     {
       const pSq = -2 + D * D + 2 * cab + 2 * D * (sa + sb);
-      if (pSq >= -1e-10) {
+      if (pSq >= -1e-15) {
         const p = Math.sqrt(Math.max(0, pSq));
         const tmp2 = Math.atan2(-ca - cb, D + sa + sb) - Math.atan2(-2, p);
         const t = mod2pi(-alpha + tmp2);
@@ -75,7 +75,7 @@ const DubinsCore = (() => {
     // RSL
     {
       const pSq = D * D - 2 + 2 * cab - 2 * D * (sa + sb);
-      if (pSq >= -1e-10) {
+      if (pSq >= -1e-15) {
         const p = Math.sqrt(Math.max(0, pSq));
         const tmp2 = Math.atan2(ca + cb, D - sa - sb) - Math.atan2(2, p);
         const t = mod2pi(alpha - tmp2);
@@ -86,9 +86,11 @@ const DubinsCore = (() => {
     // RLR
     {
       const tmp = (6 - D * D + 2 * cab + 2 * D * (sa - sb)) / 8;
-      if (Math.abs(tmp) <= 1) {
-        const p = mod2pi(TWO_PI - Math.acos(tmp));
-        const t = mod2pi(alpha - Math.atan2(ca - cb, D - sa + sb) + p / 2);
+      if (Math.abs(tmp) <= 1 + 1e-12) {
+        const p = mod2pi(TWO_PI - Math.acos(Math.max(-1, Math.min(1, tmp))));
+        const tmp0 = D - sa + sb;
+        const tmp1 = Math.hypot(ca - cb, tmp0) < 1e-12 ? alpha : Math.atan2(ca - cb, tmp0);
+        const t = mod2pi(alpha - tmp1 + p / 2);
         const q = mod2pi(alpha - beta - t + p);
         out.RLR = [t, p, q];
       }
@@ -96,9 +98,11 @@ const DubinsCore = (() => {
     // LRL
     {
       const tmp = (6 - D * D + 2 * cab + 2 * D * (sb - sa)) / 8;
-      if (Math.abs(tmp) <= 1) {
-        const p = mod2pi(TWO_PI - Math.acos(tmp));
-        const t = mod2pi(-alpha - Math.atan2(ca - cb, D + sa - sb) + p / 2);
+      if (Math.abs(tmp) <= 1 + 1e-12) {
+        const p = mod2pi(TWO_PI - Math.acos(Math.max(-1, Math.min(1, tmp))));
+        const tmp0 = D + sa - sb;
+        const tmp1 = Math.hypot(ca - cb, tmp0) < 1e-12 ? -alpha : Math.atan2(ca - cb, tmp0);
+        const t = mod2pi(-alpha - tmp1 + p / 2);
         const q = mod2pi(mod2pi(beta) - alpha - t + p);
         out.LRL = [t, p, q];
       }

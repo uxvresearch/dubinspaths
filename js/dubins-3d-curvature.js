@@ -121,6 +121,11 @@ const Dubins3DCurvature = (() => {
 
   // Best path for each horizontal word, shortest first. p: {x, y, z, th, pitch}.
   function candidates(p0, p1, rmin, gmin, gmax) {
+    if (Math.hypot(p1.x - p0.x, p1.y - p0.y) < 1e-9 && Math.abs(p1.z - p0.z) < 1e-9
+        && Math.abs(Math.sin((p1.th - p0.th) / 2)) < 1e-9 && Math.abs(p1.pitch - p0.pitch) < 1e-9) {
+      return [{ word: 'S', vword: 'S', m: 1, rh: rmin, rv: Infinity,
+                hsegs: [['S', 0, rmin]], horizontal: 0, vsegs: [['S', 0, rmin]], length: 0 }];
+    }
     const out = {};
     for (const w of ['LSL', 'RSR', 'LSR', 'RSL', 'RLR', 'LRL', 'LLL']) {
       const c = optimise(p0, p1, rmin, gmin, gmax, w);

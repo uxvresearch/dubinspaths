@@ -79,7 +79,7 @@
 
   const wrap = a => {
     a = ((a % TWO_PI) + TWO_PI) % TWO_PI;
-    return a > TWO_PI - 1e-7 ? 0 : a;
+    return a > TWO_PI - 1e-11 ? 0 : a;
   };
 
   // Angle about the unit vector a that carries v onto w.
@@ -142,7 +142,7 @@
       angles.push(end);
       const E = mul(M, rot(last, end));
       const err = Math.max(...[0, 1, 2].flatMap(i => [0, 1, 2].map(j => Math.abs(E[i][j] - Rf[i][j]))));
-      if (err < 1e-6) out.push(word.map(([u, v], i) => [u, v, angles[i]]));
+      if (err < 1e-8) out.push(word.map(([u, v], i) => [u, v, angles[i]]));
     }
     return out;
   }
@@ -151,7 +151,7 @@
   function trim(segs) {
     const out = [];
     for (const [u, v, phi] of segs) {
-      if (phi < 1e-6) continue;
+      if (phi < 1e-9) continue;
       const prev = out[out.length - 1];
       if (prev && prev[0] === u && prev[1] === v) prev[2] += phi;
       else out.push([u, v, phi]);

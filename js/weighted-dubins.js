@@ -9,7 +9,7 @@
 const WeightedDubins = (() => {
   const TAU = 2 * Math.PI, EPS = 1e-7, GRID = 1500;
   const SIGN = { L: 1, R: -1 };
-  const mod2pi = (a) => { a = ((a % TAU) + TAU) % TAU; return a > TAU - EPS ? 0 : a; };
+  const mod2pi = (a) => { a = ((a % TAU) + TAU) % TAU; return a > TAU - 1e-11 ? 0 : a; };
 
   // Move along one segment [kind, value]: an angle for L, R, a length for S.
   function advance(p, kind, v, rl, rr) {
@@ -34,7 +34,7 @@ const WeightedDubins = (() => {
       const dx = c1.x - c0.x, dy = c1.y - c0.y;
       const k = SIGN[b] * (b === 'L' ? rl : rr) - SIGN[a] * (a === 'L' ? rl : rr);
       const d2 = dx * dx + dy * dy;
-      if (d2 - k * k < -1e-9) continue;
+      if (d2 - k * k < -1e-12) continue;
       const len = Math.sqrt(Math.max(d2 - k * k, 0));
       const h = d2 < 1e-18 ? p0.th : Math.atan2(dy, dx) - Math.atan2(k, len);
       out.push([[a, mod2pi(SIGN[a] * (h - p0.th))], ['S', len], [b, mod2pi(SIGN[b] * (p1.th - h))]]);
@@ -50,7 +50,7 @@ const WeightedDubins = (() => {
       const dx = p1.x - p0.x - arc.x, dy = p1.y - p0.y - arc.y;
       const s0 = (dx * Math.sin(p1.th) - dy * Math.cos(p1.th)) / det;
       const s1 = (dy * Math.cos(p0.th) - dx * Math.sin(p0.th)) / det;
-      if (s0 > -EPS && s1 > -EPS) out.push([['S', Math.max(s0, 0)], [c, angle], ['S', Math.max(s1, 0)]]);
+      if (s0 > -1e-9 && s1 > -1e-9) out.push([['S', Math.max(s0, 0)], [c, angle], ['S', Math.max(s1, 0)]]);
     }
   }
 
@@ -146,8 +146,8 @@ const WeightedDubins = (() => {
     for (const cand of all) {
       const q = follow(p0, cand, rl, rr);
       const turn = (((q.th - p1.th + Math.PI) % TAU) + TAU) % TAU - Math.PI;
-      if (Math.hypot(q.x - p1.x, q.y - p1.y) > 1e-6 || Math.abs(turn) > 1e-6) continue;
-      const segs = cand.filter((s) => s[1] > EPS);
+      if (Math.hypot(q.x - p1.x, q.y - p1.y) > 1e-8 || Math.abs(turn) > 1e-8) continue;
+      const segs = cand.filter((s) => s[1] > 1e-9);
       let cost = 0, length = 0;
       for (const [k, v] of segs) {
         const r = k === 'L' ? rl : k === 'R' ? rr : 1;
