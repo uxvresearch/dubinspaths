@@ -9,10 +9,27 @@
   const ctl = {
     count: $('count'), radius: $('radius'), delta: $('delta'), method: $('method'),
     euclid: $('show-euclid'), animate: $('animate'),
+    wind: $('wind-mode'), windSpeed: $('wind-speed'), windDir: $('wind-dir'),
   };
 
-  let seed = 3, targets = [], results = {}, tour = [], cum = [], shown = null;
+  let seed = 3, targets = [], results = {}, tour = [], cum = [], cumT = [], shown = null;
   let drag = null, timer = 0, travelled = 0, last = 0;
+
+  const isWind = () => !!(ctl.wind && ctl.wind.checked);
+  function windVec() {
+    if (!isWind()) return { wx: 0, wy: 0, W: 0, deg: 0 };
+    const W = parseFloat(ctl.windSpeed.value);
+    const deg = parseFloat(ctl.windDir.value);
+    const a = (deg * Math.PI) / 180;
+    return { wx: W * Math.cos(a), wy: W * Math.sin(a), W, deg };
+  }
+  function syncWindUi() {
+    const on = isWind();
+    if ($('wind-controls')) $('wind-controls').hidden = !on;
+    if ($('ground-len-row')) $('ground-len-row').hidden = !on;
+    if ($('metric-label')) $('metric-label').textContent = on ? 'tour time: ' : 'tour length: ';
+    if ($('euclid-label')) $('euclid-label').textContent = on ? 'Euclidean (still air): ' : 'Euclidean: ';
+  }
 
   // Seeded random numbers (mulberry32).
   function random() {
@@ -34,26 +51,56 @@
   // While dragging, only the selected method is computed, and the order search
   // is replaced by the faster heading optimization.
   function compute(quick) {
+    syncWindUi();
     const sel = ctl.method.value;
     const want = quick ? [sel === 'joint' ? 'fixed' : sel] : METHODS;
     const E = DubinsTSP.etsp(targets);
-    const extra = DubinsTSP.alternatingHeadings(targets, E.order);
+    const w = windVec();
+    const activeWind = w.W > 1e-12;
+    const extra = activeWind
+      ? DubinsTSP.windAlternatingHeadings(targets, E.order, w.wx, w.wy)
+      : DubinsTSP.alternatingHeadings(targets, E.order);
     const sets = DubinsTSP.samples(targets, K, extra);
-    const table = DubinsTSP.lengthTable(sets, r());
+    const table = activeWind
+      ? DubinsTSP.windLengthTable(sets, r(), w.wx, w.wy)
+      : DubinsTSP.lengthTable(sets, r());
     results = { etsp: E };
     const need = (m) => want.includes(m);
-    if (need('aa')) results.aa = DubinsTSP.alternating(targets, E.order, r());
-    if (need('nn') || need('joint')) results.nn = DubinsTSP.nearestNeighbor(targets, r());
+    if (need('aa')) {
+      results.aa = activeWind
+        ? DubinsTSP.windAlternating(targets, E.order, r(), w.wx, w.wy)
+        : DubinsTSP.alternating(targets, E.order, r());
+    }
+    if (need('nn') || need('joint')) {
+      results.nn = activeWind
+        ? DubinsTSP.windNearestNeighbor(targets, r(), w.wx, w.wy, 36)
+        : DubinsTSP.nearestNeighbor(targets, r());
+    }
     if (need('fixed') || need('joint')) results.fixed = DubinsTSP.bestHeadings(sets, table, E.order);
-    if (need('joint')) results.joint = DubinsTSP.searchOrder(sets, table, [E.order, results.nn.order]);
+    if (need('joint')) {
+      const starts = activeWind
+        ? [E.order, E.order.slice(0, 1).concat(E.order.slice(1).reverse()), results.nn.order]
+        : [E.order, results.nn.order];
+      results.joint = DubinsTSP.searchOrder(sets, table, starts);
+    }
     if (need('nbhd')) {
-      const disks = DubinsTSP.samples(targets, K, extra, delta());
-      results.nbhd = DubinsTSP.bestHeadings(disks, DubinsTSP.lengthTable(disks, r()), E.order);
+      const nbPts = activeWind ? 4 : 8;
+      const disks = DubinsTSP.samples(targets, K, extra, delta(), nbPts);
+      const dTable = activeWind
+        ? DubinsTSP.windLengthTable(disks, r(), w.wx, w.wy)
+        : DubinsTSP.lengthTable(disks, r());
+      results.nbhd = DubinsTSP.bestHeadings(disks, dTable, E.order);
     }
     shown = results[want.includes(sel) ? sel : 'fixed'];
-    tour = DubinsTSP.sampleTour(shown.configs, r());
+    tour = activeWind
+      ? DubinsTSP.sampleWindTour(shown.configs, r(), w.wx, w.wy)
+      : DubinsTSP.sampleTour(shown.configs, r());
     cum = [0];
-    for (let i = 1; i < tour.length; i++) cum.push(cum[i - 1] + Math.hypot(tour[i].x - tour[i - 1].x, tour[i].y - tour[i - 1].y));
+    cumT = [0];
+    for (let i = 1; i < tour.length; i++) {
+      cum.push(cum[i - 1] + Math.hypot(tour[i].x - tour[i - 1].x, tour[i].y - tour[i - 1].y));
+      cumT.push(activeWind ? tour[i].t : cum[i]);
+    }
     readout(quick);
     draw();
   }
@@ -66,6 +113,9 @@
 
   function readout(quick) {
     $('len-out').textContent = shown.length.toFixed(2);
+    if ($('ground-len-out') && isWind()) {
+      $('ground-len-out').textContent = (cum.length ? cum[cum.length - 1] : 0).toFixed(2);
+    }
     $('word-out').textContent = ctl.method.options[ctl.method.selectedIndex].text;
     $('euclid-out').textContent = results.etsp.length.toFixed(2) + (results.etsp.exact ? ' (lower bound)' : ' (heuristic)');
     for (const m of METHODS) $('t-' + m).textContent = !quick && results[m] ? results[m].length.toFixed(2) : '–';
@@ -112,6 +162,25 @@
       polyline([{ x: g, y: -HALF }, { x: g, y: HALF }], css('--panel-border'), g ? 0.5 : 1.2);
       polyline([{ x: -HALF, y: g }, { x: HALF, y: g }], css('--panel-border'), g ? 0.5 : 1.2);
     }
+    const wv = windVec();
+    if (wv.W > 1e-12) {
+      ctx.save();
+      ctx.strokeStyle = css('--accent2');
+      ctx.globalAlpha = 0.34;
+      ctx.lineWidth = 1.4;
+      const sc = scale(), L = (0.35 + 0.8 * wv.W) * sc, ang = Math.atan2(-wv.wy, wv.wx);
+      for (let gx = -5; gx <= 5; gx += 2) {
+        for (let gy = -5; gy <= 5; gy += 2) {
+          const p = toScreen({ x: gx, y: gy });
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(ang);
+          ctx.beginPath();
+          ctx.moveTo(-L / 2, 0); ctx.lineTo(L / 2, 0);
+          ctx.moveTo(L / 2 - 5, -3.5); ctx.lineTo(L / 2, 0); ctx.lineTo(L / 2 - 5, 3.5);
+          ctx.stroke(); ctx.restore();
+        }
+      }
+      ctx.restore();
+    }
     if (ctl.euclid.checked) {
       ctx.setLineDash([6, 5]);
       const loop = results.etsp.order.map((i) => targets[i]);
@@ -140,10 +209,12 @@
       ctx.fillText(String(i + 1), p.x + 7, p.y - 7);
     });
     if (ctl.animate.checked && tour.length > 1) {
-      const s = travelled % cum[cum.length - 1];
+      const prog = isWind() && cumT.length === tour.length ? cumT : cum;
+      const total = prog[prog.length - 1] || 1;
+      const s = travelled % total;
       let i = 1;
-      while (i < cum.length - 1 && cum[i] < s) i++;
-      const a = tour[i - 1], b = tour[i], f = cum[i] > cum[i - 1] ? (s - cum[i - 1]) / (cum[i] - cum[i - 1]) : 0;
+      while (i < prog.length - 1 && prog[i] < s) i++;
+      const a = tour[i - 1], b = tour[i], f = prog[i] > prog[i - 1] ? (s - prog[i - 1]) / (prog[i] - prog[i - 1]) : 0;
       arrow({ x: a.x + f * (b.x - a.x), y: a.y + f * (b.y - a.y), th: b.th }, 0.4, css('--ok'));
     }
   }
@@ -202,12 +273,17 @@
     $('radius-val').textContent = r().toFixed(2);
     $('delta-val').textContent = delta().toFixed(2);
     $('count-val').textContent = ctl.count.value;
+    if (ctl.windSpeed && $('wind-speed-val')) $('wind-speed-val').textContent = parseFloat(ctl.windSpeed.value).toFixed(2);
+    if (ctl.windDir && $('wind-dir-val')) $('wind-dir-val').textContent = ctl.windDir.value + ' deg';
   }
   ctl.count.addEventListener('input', () => { setCount(+ctl.count.value); labels(); schedule(); });
   ctl.radius.addEventListener('input', () => { labels(); schedule(); });
   ctl.delta.addEventListener('input', () => { labels(); schedule(); });
   ctl.method.addEventListener('change', schedule);
   ctl.euclid.addEventListener('change', draw);
+  if (ctl.wind) ctl.wind.addEventListener('change', () => { syncWindUi(); labels(); schedule(); });
+  if (ctl.windSpeed) ctl.windSpeed.addEventListener('input', () => { labels(); schedule(); });
+  if (ctl.windDir) ctl.windDir.addEventListener('input', () => { labels(); schedule(); });
   ctl.animate.addEventListener('change', () => {
     if (ctl.animate.checked) { last = performance.now(); requestAnimationFrame(frame); } else draw();
   });
@@ -224,6 +300,8 @@
     ctl.radius.value = 0.8;
     ctl.delta.value = 0.5;
     ctl.method.value = 'joint';
+    if (ctl.windSpeed) ctl.windSpeed.value = ctl.windSpeed.defaultValue;
+    if (ctl.windDir) ctl.windDir.value = ctl.windDir.defaultValue;
     setCount(10);
     labels();
     schedule();
