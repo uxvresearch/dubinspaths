@@ -10,7 +10,7 @@
     e.preventDefault();
     const message = $('notes').value.trim(), contact = $('contact').value.trim();
     if (!message) return;
-    const subject = 'Dubins Paths Encyclopedia comment: ' + message.split('\n')[0].slice(0, 80);
+    const subject = 'Dubins Paths Explorer comment: ' + message.split('\n')[0].slice(0, 80);
     const button = e.target.querySelector('button');
     button.disabled = true;
     say('Sending...');
