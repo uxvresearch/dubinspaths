@@ -16,6 +16,64 @@
   };
   const START = { x: 1.9, y: -1.7, th: 6.04 }, GOAL = { x: 0.45, y: -2.15, th: 2.44 };
   let poly, start, goal, path = null, open = null, drag = null;
+  let reach = null, reachRaster = null, reachPct = null;
+  const reachBuf = document.createElement('canvas');
+  const REACH_N = 220;
+
+  function buildReachRaster() {
+    if (!reach) { reachRaster = null; reachPct = null; return; }
+    reachBuf.width = REACH_N;
+    reachBuf.height = REACH_N;
+    const bctx = reachBuf.getContext('2d');
+    const img = bctx.createImageData(REACH_N, REACH_N);
+    const data = img.data;
+    const grid = new Uint8Array(REACH_N * REACH_N);
+    const E = reach.E, R = reach.R;
+    let tot = 0, ok = 0;
+    for (let py = 0; py < REACH_N; py++) {
+      const wy = HALF - (py + 0.5) * (2 * HALF) / REACH_N;
+      const sy = wy / R;
+      for (let px = 0; px < REACH_N; px++) {
+        const wx = -HALF + (px + 0.5) * (2 * HALF) / REACH_N;
+        const sx = wx / R;
+        let insideP = true;
+        for (let i = 0; i < E.length; i++) {
+          if (E[i].nx * sx + E[i].ny * sy > E[i].d + 1e-8) { insideP = false; break; }
+        }
+        if (!insideP) continue;
+        tot++;
+        const hit = ConvexPolygon.isPointReachable(reach, { x: wx, y: wy });
+        const idx = py * REACH_N + px;
+        grid[idx] = hit ? 2 : 1;
+        if (hit) ok++;
+      }
+    }
+    for (let py = 0; py < REACH_N; py++) {
+      for (let px = 0; px < REACH_N; px++) {
+        const idx = py * REACH_N + px;
+        const v = grid[idx];
+        if (!v) continue;
+        let edge = false;
+        if (v === 2) {
+          if ((px > 0 && grid[idx - 1] === 1) || (px + 1 < REACH_N && grid[idx + 1] === 1)
+            || (py > 0 && grid[idx - REACH_N] === 1) || (py + 1 < REACH_N && grid[idx + REACH_N] === 1)) {
+            edge = true;
+          }
+        }
+        const off = idx * 4;
+        if (edge) {
+          data[off] = 11; data[off + 1] = 83; data[off + 2] = 148; data[off + 3] = 180;
+        } else if (v === 2) {
+          data[off] = 11; data[off + 1] = 83; data[off + 2] = 148; data[off + 3] = 44;
+        } else {
+          data[off] = 164; data[off + 1] = 69; data[off + 2] = 15; data[off + 3] = 36;
+        }
+      }
+    }
+    bctx.putImageData(img, 0, 0);
+    reachRaster = reachBuf;
+    reachPct = tot ? (100 * ok / tot) : 0;
+  }
 
   function load() {
     poly = SHAPES[$('shape').value].map((p) => ({ ...p }));
@@ -54,6 +112,15 @@
       line([{ x: g, y: -HALF }, { x: g, y: HALF }], g ? '#dddddd' : '#888888', 1);
       line([{ x: -HALF, y: g }, { x: HALF, y: g }], g ? '#dddddd' : '#888888', 1);
     }
+    if ($('show-reach') && $('show-reach').checked && reachRaster) {
+      ctx.save();
+      ctx.beginPath();
+      poly.forEach((v, i) => { const p = toScreen(v); if (i) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y); });
+      ctx.closePath();
+      ctx.clip();
+      ctx.drawImage(reachRaster, 0, 0, width(), width());
+      ctx.restore();
+    }
     line([...poly, poly[0]], '#2e6b30', 3);
     poly.forEach((v) => disc(v, '#2e6b30', 6));
     const R = r();
@@ -79,6 +146,18 @@
     $('word-out').textContent = path ? path.segments.map((s) => s.type).join(' ') : '\u2013';
     $('count-out').textContent = path ? path.segments.length : '\u2013';
     $('open-out').textContent = open.length.toFixed(3) + ' units';
+    const showReach = !!($('show-reach') && $('show-reach').checked);
+    if ($('reach-out')) $('reach-out').hidden = !showReach;
+    if (showReach) {
+      reach = ConvexPolygon.reachableRegion(poly, start, R);
+      buildReachRaster();
+      $('reach-area').textContent = reachPct.toFixed(1) + '% of polygon';
+      $('reach-goal').textContent = ConvexPolygon.isPointReachable(reach, goal) ? 'reachable' : 'unreachable';
+    } else {
+      reach = null;
+      reachRaster = null;
+      reachPct = null;
+    }
     render();
   }
 
@@ -164,6 +243,7 @@
   window.addEventListener('resize', resize);
   $('radius').addEventListener('input', schedule);
   $('show-open').addEventListener('change', render);
+  if ($('show-reach')) $('show-reach').addEventListener('change', update);
   $('shape').addEventListener('change', () => { load(); update(); });
   $('reset-btn').addEventListener('click', () => {
     $('radius').value = $('radius').defaultValue;

@@ -4,7 +4,10 @@
 // Method: P. K. Agarwal, T. Biedl, S. Lazard, S. Robbins, S. Suri, and
 // S. Whitesides, "Curvature-constrained shortest paths in a convex polygon,"
 // SIAM J. Computing, 2002. Candidate paths follow Theorem 3.1 and the simple
-// algorithm of Section 4. Written for dubinspaths.com.
+// algorithm of Section 4.
+// Reachable region: H.-K. Ahn, O. Cheong, J. Matousek, and A. Vigneron,
+// "Reachability by paths of bounded curvature in a convex polygon,"
+// Computational Geometry, 2012 (arXiv:1008.4244). Written for dubinspaths.com.
 //
 // Lengths are scaled by the turning radius, so that every circle has radius 1.
 // A circle is {x, y, s}, with s = +1 for a left turn and -1 for a right turn.
@@ -401,7 +404,323 @@ const ConvexPolygon = (() => {
     return pts;
   }
 
-  return { solve, unbounded, sample, edges, isConvex, inside };
+  // Largest deflection delta in [0, 2 pi] for which the arc of unit circle c
+  // starting at heading h remains inside P.
+  function maxArcAngle(E, c, h) {
+    const a0 = h - c.s * Math.PI / 2;
+    let dmax = TAU;
+    for (const e of E) {
+      const room = e.d - e.nx * c.x - e.ny * c.y;
+      if (room >= 1 - 1e-7) continue;
+      if (room < -1 - 1e-7) return 0;
+      const alphaN = Math.atan2(e.ny, e.nx);
+      const phi = Math.acos(Math.max(-1, Math.min(1, room)));
+      const rel = Math.atan2(Math.sin(a0 - alphaN), Math.cos(a0 - alphaN));
+      if (Math.abs(rel) < phi - 1e-7) return 0;
+      let delta;
+      if (Math.abs(Math.abs(rel) - phi) <= 1e-7) {
+        if (-c.s * Math.sin(rel) > 1e-9) return 0;
+        const entry = alphaN - c.s * phi;
+        delta = ((c.s * (entry - a0)) % TAU + TAU) % TAU;
+        if (delta < 1e-7) delta = TAU;
+      } else {
+        const entry = alphaN - c.s * phi;
+        delta = ((c.s * (entry - a0)) % TAU + TAU) % TAU;
+      }
+      if (delta < dmax) dmax = delta;
+    }
+    return dmax;
+  }
+
+  // Whether (x, y) in P is directly accessible from (c, h, dmax) via a CS path.
+  function inDaOne(d, x, y) {
+    const dx = x - d.x, dy = y - d.y;
+    const dist2 = dx * dx + dy * dy;
+    if (dist2 < (1 - 1e-7) * (1 - 1e-7)) return false;
+    if (d.dmax >= TAU - 1e-6) return true;
+    const dist = Math.sqrt(dist2);
+    const alphaT = Math.atan2(dy, dx);
+    const phi = Math.acos(Math.min(1, 1 / Math.max(1, dist)));
+    const alphaR = alphaT - d.s * phi;
+    const a0 = d.h - d.s * Math.PI / 2;
+    let delta = ((d.s * (alphaR - a0)) % TAU + TAU) % TAU;
+    if (delta > TAU - 1e-7) delta = 0;
+    return delta <= d.dmax + 1e-6;
+  }
+
+  // Vertices of the convex center polygon P_in = { c : e.n . c <= e.d - 1 } of fil(P).
+  function filVertices(E) {
+    let pts = [{ x: -1e4, y: -1e4 }, { x: 1e4, y: -1e4 }, { x: 1e4, y: 1e4 }, { x: -1e4, y: 1e4 }];
+    for (const e of E) {
+      const rhs = e.d - 1;
+      const out = [];
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i], b = pts[(i + 1) % pts.length];
+        const da = e.nx * a.x + e.ny * a.y - rhs;
+        const db = e.nx * b.x + e.ny * b.y - rhs;
+        if (da <= 1e-9) out.push(a);
+        if ((da < -1e-9 && db > 1e-9) || (da > 1e-9 && db < -1e-9)) {
+          const t = da / (da - db);
+          out.push({ x: a.x + t * (b.x - a.x), y: a.y + t * (b.y - a.y) });
+        }
+      }
+      pts = out;
+      if (!pts.length) return [];
+    }
+    const clean = [];
+    for (const p of pts) {
+      if (!clean.length || Math.hypot(p.x - clean[clean.length - 1].x, p.y - clean[clean.length - 1].y) > 1e-7) {
+        clean.push(p);
+      }
+    }
+    if (clean.length > 1 && Math.hypot(clean[0].x - clean[clean.length - 1].x, clean[0].y - clean[clean.length - 1].y) <= 1e-7) {
+      clean.pop();
+    }
+    return clean;
+  }
+
+  // Whether unit disk centered at (cx, cy) lies inside P union D(center, 1).
+  function diskInPUnionD(E, cx, cy, center) {
+    for (const e of E) {
+      const room = e.d - (e.nx * cx + e.ny * cy);
+      if (room >= 1 - 1e-6) continue;
+      if (room <= -1 + 1e-6) {
+        if (Math.hypot(cx - center.x, cy - center.y) > 1e-6) return false;
+        continue;
+      }
+      const alphaN = Math.atan2(e.ny, e.nx);
+      const phi = Math.acos(Math.max(-1, Math.min(1, room)));
+      if (phi > Math.PI / 2 + 1e-6 && Math.hypot(cx - center.x, cy - center.y) > 1e-6) return false;
+      for (const ang of [alphaN - phi, alphaN, alphaN + phi]) {
+        const px = cx + Math.cos(ang), py = cy + Math.sin(ang);
+        if (Math.hypot(px - center.x, py - center.y) > 1 + 1e-6) return false;
+      }
+    }
+    return true;
+  }
+
+  // Whether a CS path from (c1, h1, dmax1) reaches unit circle c2 tangentially inside P.
+  function canCsReachDisk(E, c1, h1, dmax1, c2) {
+    const dx = c2.x - c1.x, dy = c2.y - c1.y, d = Math.hypot(dx, dy), k = c2.s - c1.s;
+    if (d < Math.abs(k) - 1e-7) return false;
+    if (d < 1e-7 && k === 0) return true;
+    const slen = Math.sqrt(Math.max(0, d * d - k * k));
+    const h = Math.atan2(dy, dx) - Math.atan2(k, slen);
+    const delta = turn(c1.s * (h - h1));
+    if (delta > dmax1 + 1e-6) return false;
+    const px = c1.x + c1.s * Math.sin(h), py = c1.y - c1.s * Math.cos(h);
+    const qx = px + slen * Math.cos(h), qy = py + slen * Math.sin(h);
+    return E.every((e) => e.nx * px + e.ny * py <= e.d + 1e-6 && e.nx * qx + e.ny * qy <= e.d + 1e-6);
+  }
+
+  // Whether ray p + t*(cos h, sin h) (t >= 0) intersects the convex polygon P_in = {e.n.c <= e.d - 1}.
+  function rayHitsFil(E, p, h) {
+    const ux = Math.cos(h), uy = Math.sin(h);
+    let tMin = 0, tMax = Infinity;
+    for (const e of E) {
+      const rhs = e.d - 1 - (e.nx * p.x + e.ny * p.y);
+      const den = e.nx * ux + e.ny * uy;
+      if (Math.abs(den) < 1e-12) {
+        if (rhs < -1e-7) return false;
+      } else if (den > 0) {
+        tMax = Math.min(tMax, rhs / den);
+      } else {
+        tMin = Math.max(tMin, rhs / den);
+      }
+    }
+    return tMin <= tMax + 1e-7;
+  }
+
+  // Reachable region from pose I inside convex polygon poly with turning radius R
+  // (Ahn, Cheong, Matousek, and Vigneron, 2012, Propositions 9, 11, 12, Theorem 14).
+  function reachableRegion(poly, I, R) {
+    const scale = (p) => ({ x: p.x / R, y: p.y / R, th: p.th });
+    const E = edges(poly.map(scale)), a = scale(I);
+    if (E.some((e) => e.nx * a.x + e.ny * a.y > e.d + EPS)) {
+      return { R, E, disks: [], filVerts: [], hasFil: false };
+    }
+    const n = E.length;
+    const disks = [];
+    const filVerts = filVertices(E);
+    let addedFil = false;
+
+    function addDisk(c, h, dmax) {
+      for (const q of disks) {
+        if (q.s === c.s && Math.hypot(q.x - c.x, q.y - c.y) < 1e-5) {
+          if (q.dmax >= TAU - 1e-6 && dmax >= TAU - 1e-6) return;
+          if (Math.abs(Math.atan2(Math.sin(q.h - h), Math.cos(q.h - h))) < 1e-5 && Math.abs(q.dmax - dmax) < 1e-5) return;
+        }
+      }
+      disks.push({ x: c.x, y: c.y, s: c.s, h, dmax });
+    }
+
+    function addAllFil() {
+      if (addedFil || !filVerts.length) return;
+      addedFil = true;
+      for (const v of filVerts) addDisk({ x: v.x, y: v.y, s: 1 }, 0, TAU);
+    }
+
+    // Propositions 9 and 11: boundary reachability from edge ei, offset tR, turn sTurn.
+    function addBoundaryReach(ei, tR, sTurn) {
+      const e0 = E[ei];
+      const rx = e0.ax + tR * e0.ux, ry = e0.ay + tR * e0.uy;
+      const hR = Math.atan2(sTurn * e0.uy, sTurn * e0.ux);
+      const cR = { x: rx - sTurn * Math.sin(hR), y: ry + sTurn * Math.cos(hR), s: sTurn };
+      const dmR = maxArcAngle(E, cR, hR);
+      addDisk(cR, hR, dmR);
+
+      const fcEdges = [];
+      let fcHitsInt = false;
+      for (let step = 0; step < n; step++) {
+        const idx = ((ei + sTurn * step) % n + n) % n;
+        const e = E[idx];
+        const angE = Math.atan2(sTurn * e.uy, sTurn * e.ux);
+        const turnAng = ((sTurn * (angE - hR)) % TAU + TAU) % TAU;
+        if (step > 0 && turnAng > Math.PI + 1e-7) break;
+        fcEdges.push(idx);
+        if (step > 0) {
+          const proj = Math.max(0, Math.min(e.len, (cR.x - e.ax) * e.ux + (cR.y - e.ay) * e.uy));
+          const qx = e.ax + proj * e.ux, qy = e.ay + proj * e.uy;
+          if (Math.hypot(qx - cR.x, qy - cR.y) < 1 - 1e-7) fcHitsInt = true;
+        }
+      }
+      if (fcHitsInt) return;
+      addAllFil();
+      if (dmR >= TAU - 1e-6) return;
+
+      // Intersections of boundary of P with boundary of D(cR, 1).
+      const dPts = [];
+      for (const e of E) {
+        const room = e.d - (e.nx * cR.x + e.ny * cR.y);
+        if (Math.abs(room) <= 1 + 1e-7) {
+          const t0 = (cR.x - e.ax) * e.ux + (cR.y - e.ay) * e.uy;
+          const w = Math.sqrt(Math.max(0, 1 - room * room));
+          for (const tv of [t0 - w, t0 + w]) {
+            if (tv >= -1e-6 && tv <= e.len + 1e-6) {
+              const tc = Math.max(0, Math.min(e.len, tv));
+              dPts.push({ x: e.ax + tc * e.ux, y: e.ay + tc * e.uy });
+            }
+          }
+        }
+      }
+
+      for (const fi of fcEdges) {
+        const f = E[fi];
+        const x0 = f.ax - f.nx, y0 = f.ay - f.ny;
+        const tLo = (fi === ei && sTurn === 1) ? tR : 0;
+        const tHi = (fi === ei && sTurn === -1) ? tR : f.len;
+        const cands = [tLo, tHi];
+        for (let gi = 0; gi < n; gi++) {
+          if (gi === fi) continue;
+          const g = E[gi];
+          const det = f.nx * g.ny - f.ny * g.nx;
+          if (Math.abs(det) < 1e-9) continue;
+          const cx = ((f.d - 1) * g.ny - (g.d - 1) * f.ny) / det;
+          const cy = (f.nx * (g.d - 1) - g.nx * (f.d - 1)) / det;
+          const t = (cx - x0) * f.ux + (cy - y0) * f.uy;
+          if (t >= tLo - 1e-6 && t <= tHi + 1e-6) cands.push(Math.max(tLo, Math.min(tHi, t)));
+        }
+        for (const pt of dPts) {
+          const off = (pt.x - x0) * f.nx + (pt.y - y0) * f.ny;
+          if (Math.abs(off) <= 1 + 1e-7) {
+            const t0 = (pt.x - x0) * f.ux + (pt.y - y0) * f.uy;
+            const w = Math.sqrt(Math.max(0, 1 - off * off));
+            for (const tv of [t0 - w, t0 + w]) {
+              if (tv >= tLo - 1e-6 && tv <= tHi + 1e-6) cands.push(Math.max(tLo, Math.min(tHi, tv)));
+            }
+          }
+        }
+        let tMin = Infinity, tMax = -Infinity;
+        for (const t of cands) {
+          const cx = x0 + t * f.ux, cy = y0 + t * f.uy;
+          if (diskInPUnionD(E, cx, cy, cR)) {
+            if (t < tMin) tMin = t;
+            if (t > tMax) tMax = t;
+          }
+        }
+        if (tMin <= tMax) {
+          const hF = Math.atan2(sTurn * f.uy, sTurn * f.ux);
+          for (const t of [tMin, tMax]) {
+            const cF = { x: x0 + t * f.ux, y: y0 + t * f.uy, s: sTurn };
+            addDisk(cF, hF, maxArcAngle(E, cF, hF));
+          }
+        }
+      }
+    }
+
+    // 1. Directly accessible region da(s) and direct CS reach to fil(P) or walls.
+    const cStart = {};
+    for (const s of [1, -1]) {
+      const c = circleAt(a, s);
+      const dm = maxArcAngle(E, c, a.th);
+      cStart[s] = { c, dm };
+      addDisk(c, a.th, dm);
+      if (filVerts.length && !addedFil) {
+        if (dm >= TAU - 1e-6 || rayHitsFil(E, c, a.th) || rayHitsFil(E, c, a.th + s * dm)) {
+          addAllFil();
+        } else {
+          for (const v of filVerts) {
+            if (canCsReachDisk(E, c, a.th, dm, { x: v.x, y: v.y, s: 1 })
+              || canCsReachDisk(E, c, a.th, dm, { x: v.x, y: v.y, s: -1 })) {
+              addAllFil();
+              break;
+            }
+          }
+        }
+      }
+      // Single-arc tangency of D_s(s) to an edge of P.
+      for (let ei = 0; ei < n; ei++) {
+        const e = E[ei];
+        if (Math.abs(e.d - (e.nx * c.x + e.ny * c.y) - 1) <= 1e-6) {
+          const tv = (c.x + e.nx - e.ax) * e.ux + (c.y + e.ny - e.ay) * e.uy;
+          if (tv >= -1e-6 && tv <= e.len + 1e-6) {
+            const hE = Math.atan2(s * e.uy, s * e.ux);
+            const d1 = turn(s * (hE - a.th));
+            if (d1 <= dm + 1e-6) addBoundaryReach(ei, Math.max(0, Math.min(e.len, tv)), s);
+          }
+        }
+      }
+    }
+
+    // 2. Canonical RL-starts and LR-starts (Proposition 12).
+    for (const s1 of [-1, 1]) {
+      const s2 = -s1, c1 = cStart[s1].c;
+      for (let ei = 0; ei < n; ei++) {
+        const e = E[ei];
+        const x0 = e.ax - e.nx, y0 = e.ay - e.ny;
+        const t0 = (c1.x - x0) * e.ux + (c1.y - y0) * e.uy;
+        const off = (c1.x - x0) * e.nx + (c1.y - y0) * e.ny;
+        const q = 4 - off * off;
+        if (q < -1e-7) continue;
+        const w = Math.sqrt(Math.max(0, q));
+        for (const tv of (w < 1e-7 ? [t0] : [t0 - w, t0 + w])) {
+          if (tv < -1e-7 || tv > e.len + 1e-7) continue;
+          const tc = Math.max(0, Math.min(e.len, tv));
+          const c2 = { x: x0 + tc * e.ux, y: y0 + tc * e.uy, s: s2 };
+          const hTan = Math.atan2(c2.y - c1.y, c2.x - c1.x) + s1 * Math.PI / 2;
+          const d1 = turn(s1 * (hTan - a.th));
+          if (!arcInside(E, c1, a.th, d1)) continue;
+          const hE = Math.atan2(s2 * e.uy, s2 * e.ux);
+          const d2 = turn(s2 * (hE - hTan));
+          if (!arcInside(E, c2, hTan, d2)) continue;
+          addBoundaryReach(ei, tc, s2);
+        }
+      }
+    }
+
+    return { R, E, disks, filVerts, hasFil: addedFil };
+  }
+
+  // Exact point-membership test in the reachable region returned by reachableRegion.
+  function isPointReachable(region, p) {
+    if (!region || !region.disks.length) return false;
+    const x = p.x / region.R, y = p.y / region.R;
+    for (const e of region.E) if (e.nx * x + e.ny * y > e.d + EPS) return false;
+    for (const d of region.disks) if (inDaOne(d, x, y)) return true;
+    return false;
+  }
+
+  return { solve, unbounded, sample, edges, isConvex, inside, reachableRegion, isPointReachable };
 })();
 
 if (typeof module !== 'undefined') module.exports = ConvexPolygon;

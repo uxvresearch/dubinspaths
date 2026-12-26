@@ -5,7 +5,10 @@
 // CC turns and tangency conditions: T. Fraichard and A. Scheuer, "From Reeds
 // and Shepp's to continuous-curvature paths," IEEE Trans. Robotics, 2004.
 // G1 fit: E. Bertolazzi and M. Frego, "G1 fitting with clothoids," Math.
-// Methods Appl. Sci., 2015. Written for dubinspaths.com.
+// Methods Appl. Sci., 2015.
+// Turning Dubins Vehicle (TDV) smooth transitions: H. Choi and E. M. Atkins,
+// "Smooth transitions for a turning Dubins vehicle," AIAA GNC, 2010
+// (doi:10.2514/6.2010-7551). Written for dubinspaths.com.
 
 const Clothoid = (() => {
   const TAU = 2 * Math.PI;
@@ -166,7 +169,212 @@ const Clothoid = (() => {
     return { word: 'G1 clothoid', segments, length: L };
   }
 
-  return { mod, wrap, circle, turn, candidates, sample, g1, advance };
+  // Closed-form pose advance along a piecewise-linear radius transition
+  // r(s) = rStart + M * s (M != 0) for turning direction d in {+1, -1}
+  // (Choi and Atkins, 2010, Eqs. 17-25).
+  function tdvTransition(q, rStart, rEnd, M, d) {
+    const L = (rEnd - rStart) / M;
+    const u1 = (d / M) * Math.log(rEnd / rStart);
+    const a = d * M;
+    const denom = 1 + a * a;
+    const th1 = q.th + u1;
+    const dx = d * (rEnd * (a * Math.cos(th1) + Math.sin(th1))
+      - rStart * (a * Math.cos(q.th) + Math.sin(q.th))) / denom;
+    const dy = d * (rEnd * (a * Math.sin(th1) - Math.cos(th1))
+      - rStart * (a * Math.sin(q.th) - Math.cos(q.th))) / denom;
+    return { x: q.x + dx, y: q.y + dy, th: th1, len: L };
+  }
+
+  // Circular arc advance of radius r, turning direction d, deflection ang >= 0.
+  function tdvArc(q, r, d, ang) {
+    const th1 = q.th + d * ang;
+    return {
+      x: q.x + d * r * (Math.sin(th1) - Math.sin(q.th)),
+      y: q.y - d * r * (Math.cos(th1) - Math.cos(q.th)),
+      th: th1,
+      len: r * ang,
+    };
+  }
+
+  // Turning Dubins Vehicle (TDV) smooth-transition candidates connecting p0 to
+  // p1 with turning radius bounded in [rMin, rMax] and linear radius transition
+  // rate mRate = M_T21 = -M_T12 > 0 (Choi and Atkins, 2010, Sections II-V).
+  function tdvCandidates(p0, p1, rMin, rMax, mRate) {
+    const r2 = rMin, r1 = rMax, M = mRate;
+    if (!(r2 > 0 && r1 > r2 + 1e-9 && M > 1e-9)) return [];
+    const MT12 = -M;
+    const ET0 = Math.log(r1 / r2) / M;
+    const denom = 1 + MT12 * MT12;
+    const ET112 = (r2 / denom) * (Math.sin(ET0) + MT12 * Math.cos(ET0) - MT12 * (r1 / r2));
+    const ET212 = (r2 / denom) * (Math.cos(ET0) - MT12 * Math.sin(ET0) - (r1 / r2));
+    const stepStraight = 2 * M * ET112;
+    if (stepStraight <= 1e-9) return [];
+    const out = [];
+
+    for (const d of [1, -1]) {
+      const c1 = { x: p0.x - d * r1 * Math.sin(p0.th), y: p0.y + d * r1 * Math.cos(p0.th) };
+      const cf = { x: p1.x - d * r1 * Math.sin(p1.th), y: p1.y + d * r1 * Math.cos(p1.th) };
+      const dx = cf.x - c1.x, dy = cf.y - c1.y, dist = Math.hypot(dx, dy);
+      const dirName = d > 0 ? 'L' : 'R';
+
+      if (dist < 1e-7) {
+        const ang = mod(d * (p1.th - p0.th));
+        const segments = [{ kind: 'arc', len: r1 * ang, r0: r1, r1, M: 0, d }];
+        out.push({
+          word: 'TDV ' + dirName + ' (n=0)',
+          segments,
+          length: r1 * ang,
+          n: 0,
+          d,
+          r1,
+          r2,
+          r2Eff: r1,
+          refCircle: null,
+          mode: 'coincident',
+        });
+        continue;
+      }
+
+      // Minimum sequence count n_m from Eq. (54).
+      const ratio = dist / stepStraight;
+      let nm = Math.ceil(ratio);
+      if (Math.abs(ratio - nm) < 1e-12) nm += 1;
+      if (nm < 1) nm = 1;
+
+      for (const eps of [1, -1]) {
+        const sBeta = d * eps;
+        let sol = null;
+        for (let n = nm; n <= nm + 4 && !sol; n++) {
+          for (const mode of ['minor', 'major']) {
+            const residual = (rr) => {
+              if (2 * rr <= dist) return null;
+              const d1f = 2 * Math.asin(Math.min(1, dist / (2 * rr)));
+              const totalAng = mode === 'minor' ? d1f : TAU - d1f;
+              const d12p = totalAng / (2 * n);
+              if (d12p <= 1e-9 || d12p >= Math.PI - 1e-9) return null;
+              const actual = 2 * (M * ET112 * Math.cos(d12p / 2)
+                - sBeta * M * ET212 * Math.sin(d12p / 2));
+              return 2 * rr * Math.sin(d12p) - actual;
+            };
+            const lo = (dist / 2) * (1 + 1e-9);
+            const hi = Math.max(dist * 1e5, 1e6);
+            const steps = 320;
+            let prevR = null, prevV = null;
+            for (let i = 0; i <= steps; i++) {
+              const rr = lo * Math.pow(hi / lo, i / steps);
+              const v = residual(rr);
+              if (v !== null && prevV !== null && v * prevV <= 0) {
+                let a = prevR, b = rr, va = prevV;
+                for (let it = 0; it < 72; it++) {
+                  const mid = 0.5 * (a + b);
+                  const vm = residual(mid);
+                  if (vm === null) break;
+                  if (va * vm <= 0) b = mid; else { a = mid; va = vm; }
+                }
+                const rSol = 0.5 * (a + b);
+                const d1f = 2 * Math.asin(Math.min(1, dist / (2 * rSol)));
+                const totalAng = mode === 'minor' ? d1f : TAU - d1f;
+                const d12p = totalAng / (2 * n);
+                const beta = Math.PI + sBeta * d12p;
+                const alpha2 = beta - 2 * ET0;
+                if (alpha2 >= -1e-9 && beta > 1e-9) {
+                  sol = { n, mode, rr: rSol, d12p, beta, alpha2: Math.max(0, alpha2) };
+                  break;
+                }
+              }
+              prevR = rr;
+              prevV = v;
+            }
+            if (sol) break;
+          }
+        }
+        if (!sol) continue;
+
+        const { n, mode, rr, d12p, beta, alpha2 } = sol;
+        const mx = 0.5 * (c1.x + cf.x), my = 0.5 * (c1.y + cf.y);
+        const h = Math.sqrt(Math.max(0, rr * rr - 0.25 * dist * dist));
+        const ocSign = mode === 'minor' ? eps : -eps;
+        const Ox = mx + ocSign * h * (-dy / dist);
+        const Oy = my + ocSign * h * (dx / dist);
+        const angC1 = Math.atan2(c1.y - Oy, c1.x - Ox);
+        const angC3 = angC1 + eps * 2 * d12p;
+        const c3x = Ox + rr * Math.cos(angC3), c3y = Oy + rr * Math.sin(angC3);
+        const phiChord = Math.atan2(c3y - c1.y, c3x - c1.x);
+        const psi1Seq0 = phiChord - d * beta / 2 - Math.PI;
+
+        const segments = [];
+        const initTurn = mod(d * (psi1Seq0 - p0.th));
+        if (initTurn > 1e-9) segments.push({ kind: 'arc', len: r1 * initTurn, r0: r1, r1, M: 0, d });
+        let psi = p0.th + d * initTurn;
+        const tLen = (r1 - r2) / M;
+        for (let seq = 0; seq < n; seq++) {
+          segments.push({ kind: 'trans', len: tLen, r0: r1, r1: r2, M: -M, d });
+          psi += d * ET0;
+          if (alpha2 > 1e-9) {
+            segments.push({ kind: 'arc', len: r2 * alpha2, r0: r2, r1: r2, M: 0, d });
+            psi += d * alpha2;
+          }
+          segments.push({ kind: 'trans', len: tLen, r0: r2, r1, M, d });
+          psi += d * ET0;
+          if (seq < n - 1) {
+            const a1Turn = mod(d * (eps * 2 * d12p - d * beta));
+            if (a1Turn > 1e-9) {
+              segments.push({ kind: 'arc', len: r1 * a1Turn, r0: r1, r1, M: 0, d });
+              psi += d * a1Turn;
+            }
+          }
+        }
+        const finTurn = mod(d * (p1.th - psi));
+        if (finTurn > 1e-9) segments.push({ kind: 'arc', len: r1 * finTurn, r0: r1, r1, M: 0, d });
+        const length = lengthOf(segments);
+        const r2Eff = r1 - 2 * rr * Math.sin(d12p / 2);
+        out.push({
+          word: 'TDV ' + dirName + (eps > 0 ? '+' : '-') + ' (n=' + n + ')',
+          segments,
+          length,
+          n,
+          d,
+          r1,
+          r2,
+          r2Eff,
+          refCircle: { x: Ox, y: Oy, r: rr },
+          mode,
+        });
+      }
+    }
+    return out.sort((u, v) => u.length - v.length);
+  }
+
+  // Poses along a TDV segment list, with arc length s and curvature k = d / r(s).
+  function sampleTdv(p0, segments, step = 0.05) {
+    let q = { x: p0.x, y: p0.y, th: p0.th }, s = 0;
+    const k0 = segments.length ? segments[0].d / segments[0].r0 : 0;
+    const pts = [{ ...q, s, k: k0 }];
+    for (const g of segments) {
+      if (g.len <= 1e-9) continue;
+      const n = Math.max(1, Math.ceil(g.len / step));
+      const h = g.len / n;
+      for (let i = 1; i <= n; i++) {
+        if (g.kind === 'arc') {
+          q = tdvArc(q, g.r0, g.d, h / g.r0);
+          s += h;
+          pts.push({ x: q.x, y: q.y, th: q.th, s, k: g.d / g.r0 });
+        } else {
+          const ra = g.r0 + g.M * (i - 1) * h;
+          const rb = g.r0 + g.M * i * h;
+          q = tdvTransition(q, ra, rb, g.M, g.d);
+          s += h;
+          pts.push({ x: q.x, y: q.y, th: q.th, s, k: g.d / rb });
+        }
+      }
+    }
+    return pts;
+  }
+
+  return {
+    mod, wrap, circle, turn, candidates, sample, g1, advance,
+    tdvTransition, tdvCandidates, sampleTdv,
+  };
 })();
 
 if (typeof module !== 'undefined') module.exports = Clothoid;
