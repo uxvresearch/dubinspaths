@@ -25,8 +25,7 @@
       ['weighted-dubins', 'Weighted turn costs', 'Kumar et al., 2023']]],
     ['Reverse and smoothness', [
       ['reeds-shepp', 'Forward and reverse motion', 'Reeds and Shepp, 1990'],
-      ['clothoid', 'Continuous curvature with clothoids', 'Fraichard and Scheuer, 2004'],
-      ['diff-drive', 'Differential drive, time-optimal', 'Balkcom and Mason, 2002']]],
+      ['clothoid', 'Continuous curvature with clothoids', 'Fraichard and Scheuer, 2004']]],
     ['Goals and waypoints', [
       ['free-heading', 'Free final heading', 'Bui et al., 1994'],
       ['dubins-interval', 'Heading intervals', 'Váňa and Faigl, 2018'],

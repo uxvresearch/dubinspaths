@@ -4,7 +4,7 @@
   // Entries ending in .html are planner pages shown in a frame. The 2D and 3D
   // tabs also list the planners of the front-page canvas, read from Planners.
   const FAMILIES = [
-    { id: '2d', label: '2D', dim: 2, pages: [['clothoid.html', 'Continuous curvature (clothoids)'], ['weighted-dubins.html', 'Weighted turns'], ['diff-drive.html', 'Differential drive']] },
+    { id: '2d', label: '2D', dim: 2, pages: [['clothoid.html', 'Continuous curvature (clothoids)'], ['weighted-dubins.html', 'Weighted turns']] },
     { id: '3d', label: '3D', dim: 3, pages: [['engine-out-landing.html', 'Gliding to a landing with wind and obstacles'], ['glider-energy.html', 'Gliding with minimum energy loss'], ['soaring-paths.html', 'Gliding with a quadratic glide polar'], ['gliding-dubins.html', 'Gliding with asymmetric turns'], ['airplane-wind.html', '3D Dubins airplane in wind'], ['pitch-yaw-dubins.html', '3D Dubins with pitch and yaw rate limits'], ['vana-owen.html', '3D Dubins, underwater']] },
     { id: 'waypoints', label: 'Circles and waypoints', pages: [
       ['free-heading.html', 'Free final heading'],

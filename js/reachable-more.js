@@ -9,7 +9,6 @@
     gliding: ['gliding-dubins', 'Gliding Dubins car'],
     clothoid: ['clothoid', 'Continuous curvature (clothoids)'],
     decaying: ['decaying-speed', 'Decaying speed'],
-    diff: ['diff-drive', 'Differential drive'],
     multiradius: ['multiradius', 'Multiple turn radii'],
     multispeed: ['multispeed', 'Multispeed model'],
     robust: ['robust-dubins', 'Robust Dubins car'],
