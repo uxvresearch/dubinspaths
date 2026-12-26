@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Weighted Markov-Dubins problem | Dubins Paths Explorer</title>
-<meta name="description" content="Planar paths of bounded curvature with penalties on left and right turns, with an interactive visualization, Python code, and a reference.">
+<meta name="description" content="Planar paths of bounded curvature with penalties on left and right turns, with an interactive visualization and a reference.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20261226c">
 <!-- seo -->
 <link rel="canonical" href="https://dubinspaths.com/weighted-dubins.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Weighted Markov-Dubins problem | Dubins Paths Explorer">
-<meta property="og:description" content="Planar paths of bounded curvature with penalties on left and right turns, with an interactive visualization, Python code, and a reference.">
+<meta property="og:description" content="Planar paths of bounded curvature with penalties on left and right turns, with an interactive visualization and a reference.">
 <meta property="og:url" content="https://dubinspaths.com/weighted-dubins.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Weighted Markov–Dubins problem", "description": "Planar paths of bounded curvature with penalties on left and right turns, with an interactive visualization, Python code, and a reference.", "url": "https://dubinspaths.com/weighted-dubins.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Weighted Markov–Dubins problem", "description": "Planar paths of bounded curvature with penalties on left and right turns, with an interactive visualization and a reference.", "url": "https://dubinspaths.com/weighted-dubins.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
 <!-- /seo -->
 </head>
 <body>
@@ -40,6 +40,7 @@
 </div>
 
 <main>
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The problem</h2>
   <p>A vehicle moves forward at unit speed from a given position and heading to another. Its turning radius is at least \(r_L\) to the left and \(r_R\) to the right. Kumar, Darbha, Manyam, and Casbeer (2023) minimize the integral</p>
@@ -122,9 +123,6 @@
 
   <h2>5. Code</h2>
   <p>Code: written for this site from the paper.</p>
-  <div class="btn-row">
-    <a class="btn" href="code/weighted_dubins.py" download>&darr; weighted_dubins.py</a>
-  </div>
 
 </main>
 

@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rendezvous with a point moving on a racetrack | Dubins Paths Explorer</title>
-<meta name="description" content="Earliest Dubins path rendezvous with a point moving on a racetrack path, with an interactive animation, Python code, and a reference.">
+<meta name="description" content="Earliest Dubins path rendezvous with a point moving on a racetrack path, with an interactive animation and a reference.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20261226c">
 <!-- seo -->
 <link rel="canonical" href="https://dubinspaths.com/racetrack-rendezvous.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Rendezvous with a point moving on a racetrack | Dubins Paths Explorer">
-<meta property="og:description" content="Earliest Dubins path rendezvous with a point moving on a racetrack path, with an interactive animation, Python code, and a reference.">
+<meta property="og:description" content="Earliest Dubins path rendezvous with a point moving on a racetrack path, with an interactive animation and a reference.">
 <meta property="og:url" content="https://dubinspaths.com/racetrack-rendezvous.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Rendezvous with a point moving on a racetrack", "description": "Earliest Dubins path rendezvous with a point moving on a racetrack path, with an interactive animation, Python code, and a reference.", "url": "https://dubinspaths.com/racetrack-rendezvous.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Rendezvous with a point moving on a racetrack", "description": "Earliest Dubins path rendezvous with a point moving on a racetrack path, with an interactive animation and a reference.", "url": "https://dubinspaths.com/racetrack-rendezvous.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
 <!-- /seo -->
 </head>
 <body>
@@ -40,6 +40,7 @@
 </div>
 
 <main>
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The problem</h2>
   <p>Consider a Dubins car with unit speed and minimum turning radius \(r\), and a point that moves with constant speed \(v &lt; 1\) on a racetrack made of two straight segments of length \(\ell\) and two semicircles of radius \(\rho\). Let \(\mathbf{q}(t)\) denote the pose (position and heading) of the point at time \(t\). The problem is to find the smallest time \(t\) at which the car can reach \(\mathbf{q}(t)\). An example is a robot that takes the place of another robot on a monitoring loop.</p>
@@ -106,10 +107,7 @@
   <p class="hint"><strong>Reference:</strong> S. G. Manyam and D. W. Casbeer, "Intercepting a target moving on a racetrack path," <em>International Conference on Unmanned Aircraft Systems (ICUAS)</em>, 2020. <a href="https://doi.org/10.1109/icuas48674.2020.9214023">doi:10.1109/icuas48674.2020.9214023</a></p>
 
   <h2>4. Reference code</h2>
-  <p>No code released by the authors was found. The Python file below was written for this site and requires <a href="code/dubins_2d.py" download>dubins_2d.py</a> in the same folder.</p>
-  <div class="btn-row">
-    <a class="btn" href="code/racetrack_rendezvous.py" download>&darr; racetrack_rendezvous.py</a>
-  </div>
+  <p>No code released by the authors was found.</p>
 
 </main>
 

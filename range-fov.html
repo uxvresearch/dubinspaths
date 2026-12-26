@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Terminal range and field-of-view constraints | Dubins Paths Explorer</title>
-<meta name="description" content="Shortest Dubins path that ends with a point of interest within a range interval and a camera field of view, with an interactive animation, Python code, and a reference.">
+<meta name="description" content="Shortest Dubins path that ends with a point of interest within a range interval and a camera field of view, with an interactive animation and a reference.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20261226c">
 <!-- seo -->
 <link rel="canonical" href="https://dubinspaths.com/range-fov.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Terminal range and field-of-view constraints | Dubins Paths Explorer">
-<meta property="og:description" content="Shortest Dubins path that ends with a point of interest within a range interval and a camera field of view, with an interactive animation, Python code, and a reference.">
+<meta property="og:description" content="Shortest Dubins path that ends with a point of interest within a range interval and a camera field of view, with an interactive animation and a reference.">
 <meta property="og:url" content="https://dubinspaths.com/range-fov.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Terminal range and field-of-view constraints", "description": "Shortest Dubins path that ends with a point of interest within a range interval and a camera field of view, with an interactive animation, Python code, and a reference.", "url": "https://dubinspaths.com/range-fov.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Terminal range and field-of-view constraints", "description": "Shortest Dubins path that ends with a point of interest within a range interval and a camera field of view, with an interactive animation and a reference.", "url": "https://dubinspaths.com/range-fov.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
 <!-- /seo -->
 </head>
 <body>
@@ -40,6 +40,7 @@
 </div>
 
 <main>
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The problem</h2>
   <p>Consider a Dubins car with minimum turning radius \(r\) that carries a camera, and a fixed point of interest \(\mathbf{p}\). Let \(\mathbf{x}\) and \(\theta\) denote the position and heading of the car at the end of the path. The camera axis is at the mounting angle \(\beta\) from the heading (counterclockwise), and the field of view has the full angle \(\phi\). The path must end with</p>
@@ -97,10 +98,7 @@
   <p class="hint"><strong>Reference:</strong> S. G. Manyam, D. W. Casbeer, A. Von Moll, and I. E. Weintraub, "Dubins path with terminal range and field-of-view constraints," <em>IEEE Control Systems Letters</em>, 2025. <a href="https://doi.org/10.1109/lcsys.2025.3582622">doi:10.1109/lcsys.2025.3582622</a></p>
 
   <h2>4. Reference code</h2>
-  <p>No code released by the authors was found. The Python file below was written for this site and requires <a href="code/dubins_2d.py" download>dubins_2d.py</a> in the same folder.</p>
-  <div class="btn-row">
-    <a class="btn" href="code/range_fov.py" download>&darr; range_fov.py</a>
-  </div>
+  <p>No code released by the authors was found.</p>
 
 </main>
 

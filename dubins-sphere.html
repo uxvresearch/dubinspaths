@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dubins on a sphere (3D) | Dubins Paths Explorer</title>
-<meta name="description" content="Shortest paths with bounded geodesic curvature on the sphere, with an interactive visualization, Python code, and references.">
+<meta name="description" content="Shortest paths with bounded geodesic curvature on the sphere, with an interactive visualization and references.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20261226c">
 <!-- seo -->
 <link rel="canonical" href="https://dubinspaths.com/dubins-sphere.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dubins on a sphere (3D) | Dubins Paths Explorer">
-<meta property="og:description" content="Shortest paths with bounded geodesic curvature on the sphere, with an interactive visualization, Python code, and references.">
+<meta property="og:description" content="Shortest paths with bounded geodesic curvature on the sphere, with an interactive visualization and references.">
 <meta property="og:url" content="https://dubinspaths.com/dubins-sphere.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Dubins paths on a sphere", "description": "Shortest paths with bounded geodesic curvature on the sphere, with an interactive visualization, Python code, and references.", "url": "https://dubinspaths.com/dubins-sphere.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Dubins paths on a sphere", "description": "Shortest paths with bounded geodesic curvature on the sphere, with an interactive visualization and references.", "url": "https://dubinspaths.com/dubins-sphere.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
 <!-- /seo -->
 </head>
 <body>
@@ -40,6 +40,7 @@
 </div>
 
 <main>
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The model</h2>
   <p>Consider a vehicle that moves at unit speed on the unit sphere. Let \(X\) be its position, \(T\) its unit tangent, and \(N = X \times T\). With arc length \(s\) as the independent variable, the equations of motion are (<a href="https://doi.org/10.1007/s10957-023-02206-3">Darbha et al.</a>; <a href="https://arxiv.org/abs/2203.16426">preprint</a> used for this page)</p>
@@ -118,11 +119,8 @@
   <div class="reach-3d" data-model="sphere"></div>
 
   <h2>4. Reference code</h2>
-  <p><strong>Authors&rsquo; code (recommended):</strong> <a href="https://github.com/DeepakPrakashKumar/Motion-planning-on-sphere">github.com/DeepakPrakashKumar/Motion-planning-on-sphere</a> (Kumar et al.). The Python file below was written for this site.</p>
-  <p>The Python implementation has no third-party dependencies.</p>
-  <div class="btn-row">
-    <a class="btn" href="code/dubins_sphere.py" download>&darr; dubins_sphere.py</a>
-  </div>
+  <p><strong>Authors&rsquo; code (recommended):</strong> <a href="https://github.com/DeepakPrakashKumar/Motion-planning-on-sphere">github.com/DeepakPrakashKumar/Motion-planning-on-sphere</a> (Kumar et al.).</p>
+  
 
 </main>
 

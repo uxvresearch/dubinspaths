@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dubins car (2D) | Dubins Paths Explorer</title>
-<meta name="description" content="Tutorial and interactive visualizer for the 2D Dubins car: the shortest path for a forward-only vehicle with a bounded turning radius, with draggable start/goal, downloadable Python code, and the original references.">
+<meta name="description" content="Tutorial and interactive visualizer for the 2D Dubins car: the shortest path for a forward-only vehicle with a bounded turning radius, with draggable start/goal and the original references.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20261226c">
 <script src="js/embed.js?v=20261225zv"></script>
@@ -12,9 +12,9 @@
 <link rel="canonical" href="https://dubinspaths.com/dubins-2d.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dubins car (2D) | Dubins Paths Explorer">
-<meta property="og:description" content="Tutorial and interactive visualizer for the 2D Dubins car: the shortest path for a forward-only vehicle with a bounded turning radius, with draggable start/goal, downloadable Python code, and the original references.">
+<meta property="og:description" content="Tutorial and interactive visualizer for the 2D Dubins car: the shortest path for a forward-only vehicle with a bounded turning radius, with draggable start/goal and the original references.">
 <meta property="og:url" content="https://dubinspaths.com/dubins-2d.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "The Dubins car", "description": "Tutorial and interactive visualizer for the 2D Dubins car: the shortest path for a forward-only vehicle with a bounded turning radius, with draggable start/goal, downloadable Python code, and the original references.", "url": "https://dubinspaths.com/dubins-2d.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "The Dubins car", "description": "Tutorial and interactive visualizer for the 2D Dubins car: the shortest path for a forward-only vehicle with a bounded turning radius, with draggable start/goal and the original references.", "url": "https://dubinspaths.com/dubins-2d.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
 <!-- /seo -->
 </head>
 <body>
@@ -41,6 +41,7 @@
 </div>
 
 <main>
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The vehicle model</h2>
   <p>
@@ -97,8 +98,7 @@
   </p>
   <p>$$\begin{gathered} p=\sqrt{2+D^2-2\cos(\alpha-\beta)+2D(\sin\alpha-\sin\beta)},\\[4pt] t=\mathrm{mod}_{2\pi}\!\big(\mathrm{atan2}(\cos\beta-\cos\alpha,\,D+\sin\alpha-\sin\beta)-\alpha\big),\\[4pt] q=\mathrm{mod}_{2\pi}\!\big(\beta-\mathrm{atan2}(\cos\beta-\cos\alpha,\,D+\sin\alpha-\sin\beta)\big) \end{gathered}$$</p>
   <p>
-    with length \(L_{LSL} = (t+p+q)\,r\). The other five words are also solved in closed form without iteration. The formulas for all six are implemented in
-    <a href="code/dubins_2d.py">the downloadable reference code</a> below.
+    with length \(L_{LSL} = (t+p+q)\,r\). The other five words are also solved in closed form without iteration.
   </p>
 
   <h2>4. Interactive visualization</h2>
@@ -130,14 +130,8 @@
   <div class="reach-embed" data-model="dubins"></div>
 
   <h2>5. Reference code</h2>
-  <p><strong>Original C library (recommended):</strong> <a href="https://github.com/AndrewWalker/Dubins-Curves">dubins-curves</a> by Andrew Walker (MIT License, Copyright &copy; 2008&ndash;2018 Andrew Walker). The Python file below and the visualizer are unofficial adaptations of its closed-form expressions, and the copyright notice is included in the source files.</p>
-  <p>
-    The Python implementation has no required dependencies and includes the six path words, the shortest-path selection, and a path sampler for plotting or simulation.
-  </p>
-  <div class="btn-row">
-    <a class="btn" href="code/dubins_2d.py" download>&darr; dubins_2d.py</a>
-    <a class="btn secondary" href="code/dubins_2d.py">View source</a>
-  </div>
+  <p><strong>Original C library (recommended):</strong> <a href="https://github.com/AndrewWalker/Dubins-Curves">dubins-curves</a> by Andrew Walker (MIT License, Copyright &copy; 2008&ndash;2018 Andrew Walker). The visualizer is an unofficial adaptation of its closed-form expressions, and the copyright notice is included in the source file.</p>
+  
 
 </main>
 

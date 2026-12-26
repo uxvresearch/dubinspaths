@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Continuous-curvature path smoothing | Dubins Paths Explorer</title>
-<meta name="description" content="Smoothing of a waypoint path with cubic Bézier spirals under a curvature bound, with an interactive visualization and Python code.">
+<meta name="description" content="Smoothing of a waypoint path with cubic Bézier spirals under a curvature bound, with an interactive visualization.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20261226c">
 <!-- seo -->
 <link rel="canonical" href="https://dubinspaths.com/path-smoothing.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Continuous-curvature path smoothing | Dubins Paths Explorer">
-<meta property="og:description" content="Smoothing of a waypoint path with cubic Bézier spirals under a curvature bound, with an interactive visualization and Python code.">
+<meta property="og:description" content="Smoothing of a waypoint path with cubic Bézier spirals under a curvature bound, with an interactive visualization.">
 <meta property="og:url" content="https://dubinspaths.com/path-smoothing.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Continuous-curvature path smoothing", "description": "Smoothing of a waypoint path with cubic Bézier spirals under a curvature bound, with an interactive visualization and Python code.", "url": "https://dubinspaths.com/path-smoothing.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Continuous-curvature path smoothing", "description": "Smoothing of a waypoint path with cubic Bézier spirals under a curvature bound, with an interactive visualization.", "url": "https://dubinspaths.com/path-smoothing.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
 <!-- /seo -->
 </head>
 <body>
@@ -40,6 +40,7 @@
 </div>
 
 <main>
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The model</h2>
   <p>Consider an ordered sequence of waypoints \(w_1, \ldots, w_n\) in the plane (e.g., the output of an obstacle-avoidance planner). The straight segments that join them have a corner at each interior waypoint. A vehicle that moves forward with a turning radius of at least \(\rho\) requires a path with curvature</p>
@@ -107,10 +108,7 @@
   <p class="hint">K. Yang and S. Sukkarieh, &ldquo;An analytical continuous-curvature path-smoothing algorithm,&rdquo; <em>IEEE Transactions on Robotics</em>, 2010. <a href="https://doi.org/10.1109/TRO.2010.2042990">doi:10.1109/TRO.2010.2042990</a></p>
 
   <h2>4. Reference code</h2>
-  <p>No code released by the authors for this paper was found. A <a href="https://github.com/MithunNallana/path-smoothing">MATLAB implementation by M. Nallana and Balaji C. A.</a> (MIT license) is available from other researchers. The Python file below was written for this site.</p>
-  <div class="btn-row">
-    <a class="btn" href="code/path_smoothing.py" download>&darr; path_smoothing.py</a>
-  </div>
+  <p>No code released by the authors for this paper was found. A <a href="https://github.com/MithunNallana/path-smoothing">MATLAB implementation by M. Nallana and Balaji C. A.</a> (MIT license) is available from other researchers.</p>
 
 </main>
 

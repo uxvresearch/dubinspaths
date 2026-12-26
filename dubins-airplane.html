@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dubins airplane (3D) | Dubins Paths Explorer</title>
-<meta name="description" content="Minimum-length 3D Dubins airplane paths with a bounded turn radius and flight path angle, with an interactive visualization, Python code, and references.">
+<meta name="description" content="Minimum-length 3D Dubins airplane paths with a bounded turn radius and flight path angle, with an interactive visualization and references.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20261226c">
 <!-- seo -->
 <link rel="canonical" href="https://dubinspaths.com/dubins-airplane.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dubins airplane (3D) | Dubins Paths Explorer">
-<meta property="og:description" content="Minimum-length 3D Dubins airplane paths with a bounded turn radius and flight path angle, with an interactive visualization, Python code, and references.">
+<meta property="og:description" content="Minimum-length 3D Dubins airplane paths with a bounded turn radius and flight path angle, with an interactive visualization and references.">
 <meta property="og:url" content="https://dubinspaths.com/dubins-airplane.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Dubins airplane", "description": "Minimum-length 3D Dubins airplane paths with a bounded turn radius and flight path angle, with an interactive visualization, Python code, and references.", "url": "https://dubinspaths.com/dubins-airplane.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Dubins airplane", "description": "Minimum-length 3D Dubins airplane paths with a bounded turn radius and flight path angle, with an interactive visualization and references.", "url": "https://dubinspaths.com/dubins-airplane.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
 <!-- /seo -->
 </head>
 <body>
@@ -40,6 +40,7 @@
 </div>
 
 <main>
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The model</h2>
   <p>Consider a vehicle with position \((x, y, z)\) and heading \(\psi\) that moves along its path with flight path angle \(\gamma\):</p>
@@ -138,11 +139,7 @@
 
   <h2>4. Reference code</h2>
   <p><strong>OMPL implementation (recommended):</strong> <a href="https://github.com/ompl/ompl/blob/main/src/ompl/base/spaces/src/OwenStateSpace.cpp">OwenStateSpace</a> in the Open Motion Planning Library by Mark Moll, Copyright &copy; 2024 Metron, Inc., BSD 3-Clause License.</p>
-  <p>The Python file below and the visualizer are unofficial implementations whose case structure follows OwenStateSpace, and the license notice is included in the source files. The Python file requires <code>dubins_2d.py</code> in the same directory.</p>
-  <div class="btn-row">
-    <a class="btn" href="code/dubins_airplane.py" download>&darr; dubins_airplane.py</a>
-    <a class="btn secondary" href="code/dubins_2d.py" download>&darr; dubins_2d.py</a>
-  </div>
+  <p>The visualizer is an unofficial implementation whose case structure follows OwenStateSpace, and the license notice is included in the source file.</p>
 
 </main>
 

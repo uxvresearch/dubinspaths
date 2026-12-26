@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Variable-Speed Dubins Car | Dubins Paths Explorer</title>
-<meta name="description" content="Minimum-time paths for a Dubins car with variable speed, with cornering turns at minimum speed, an interactive visualization, Python code, and the reference.">
+<meta name="description" content="Minimum-time paths for a Dubins car with variable speed, with cornering turns at minimum speed, an interactive visualization and the reference.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20261226c">
 <!-- seo -->
 <link rel="canonical" href="https://dubinspaths.com/variable-speed.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Variable-Speed Dubins Car | Dubins Paths Explorer">
-<meta property="og:description" content="Minimum-time paths for a Dubins car with variable speed, with cornering turns at minimum speed, an interactive visualization, Python code, and the reference.">
+<meta property="og:description" content="Minimum-time paths for a Dubins car with variable speed, with cornering turns at minimum speed, an interactive visualization and the reference.">
 <meta property="og:url" content="https://dubinspaths.com/variable-speed.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Variable-speed Dubins car", "description": "Minimum-time paths for a Dubins car with variable speed, with cornering turns at minimum speed, an interactive visualization, Python code, and the reference.", "url": "https://dubinspaths.com/variable-speed.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Variable-speed Dubins car", "description": "Minimum-time paths for a Dubins car with variable speed, with cornering turns at minimum speed, an interactive visualization and the reference.", "url": "https://dubinspaths.com/variable-speed.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
 <!-- /seo -->
 </head>
 <body>
@@ -40,6 +40,7 @@
 </div>
 
 <main>
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The model</h2>
   <p>$$dx/dt = v \cos\psi, \quad dy/dt = v \sin\psi, \quad d\psi/dt = u$$</p>
@@ -116,12 +117,8 @@
   <div class="reach-embed" data-model="variable"></div>
 
   <h2>4. Reference code</h2>
-  <p><strong>Authors&rsquo; code (recommended):</strong> <a href="https://github.com/robotics-uncc/VariableSpeedDubins">github.com/robotics-uncc/VariableSpeedDubins</a> (C++). The Python file below and the visualizer are unofficial implementations written for this site.</p>
-  <p>The Python implementation uses only the standard library and requires <code>dubins_2d.py</code> in the same directory. The path types, parameter bounds, and linear constraints follow the C++ library cited above (Copyright &copy; 2019 Artur Wolek, MIT License), and the license notice is included in the source files.</p>
-  <div class="btn-row">
-    <a class="btn" href="code/variable_speed.py" download>&darr; variable_speed.py</a>
-    <a class="btn secondary" href="code/dubins_2d.py" download>&darr; dubins_2d.py</a>
-  </div>
+  <p><strong>Authors&rsquo; code (recommended):</strong> <a href="https://github.com/robotics-uncc/VariableSpeedDubins">github.com/robotics-uncc/VariableSpeedDubins</a> (C++). The visualizer is an unofficial implementation written for this site.</p>
+  <p>The path types, parameter bounds, and linear constraints follow the C++ library cited above (Copyright &copy; 2019 Artur Wolek, MIT License), and the license notice is included in the source files.</p>
 
 </main>
 

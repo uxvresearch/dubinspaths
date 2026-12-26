@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>All CSC paths in 3D | Dubins Paths Explorer</title>
-<meta name="description" content="All curve-straight-curve paths of bounded curvature between two positions and directions in 3D (Baez, Navkar, and Becker), with an interactive visualization and Python code.">
+<meta name="description" content="All curve-straight-curve paths of bounded curvature between two positions and directions in 3D (Baez, Navkar, and Becker), with an interactive visualization.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20261226c">
 <!-- seo -->
 <link rel="canonical" href="https://dubinspaths.com/csc-3d.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="All CSC paths in 3D | Dubins Paths Explorer">
-<meta property="og:description" content="All curve-straight-curve paths of bounded curvature between two positions and directions in 3D (Baez, Navkar, and Becker), with an interactive visualization and Python code.">
+<meta property="og:description" content="All curve-straight-curve paths of bounded curvature between two positions and directions in 3D (Baez, Navkar, and Becker), with an interactive visualization.">
 <meta property="og:url" content="https://dubinspaths.com/csc-3d.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "All CSC paths between two poses in 3D", "description": "All curve-straight-curve paths of bounded curvature between two positions and directions in 3D (Baez, Navkar, and Becker), with an interactive visualization and Python code.", "url": "https://dubinspaths.com/csc-3d.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "All CSC paths between two poses in 3D", "description": "All curve-straight-curve paths of bounded curvature between two positions and directions in 3D (Baez, Navkar, and Becker), with an interactive visualization.", "url": "https://dubinspaths.com/csc-3d.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
 <!-- /seo -->
 </head>
 <body>
@@ -40,6 +40,7 @@
 </div>
 
 <main>
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The model</h2>
   <p>Consider a vehicle that moves forward in 3D with a turning radius of at least \(r\). The start is at the origin with direction along \(+z\), and the goal is a position \(x_g\) and a unit direction vector \(v_g\). (Any other start can be reduced to this case by a translation and a rotation.) A CSC path is described by five quantities: the angle \(\psi_1\) of the first arc, the angle \(\phi_1\) of its bending plane, the length \(d \ge 0\) of the straight segment, and the corresponding angles \(\psi_2\) and \(\phi_2\) of the second arc. The path length is</p>
@@ -131,10 +132,7 @@
 
   <h2>4. Reference code</h2>
   <p><strong>Authors&rsquo; code (recommended):</strong> <a href="https://github.com/aabecker/dubins3D">github.com/aabecker/dubins3D</a> (Mathematica). No license file was found in that repository.</p>
-  <p>The Python file below and the visualizer were written for this site from the paper, and they do not use the authors&rsquo; code. The Python file requires only the standard library.</p>
-  <div class="btn-row">
-    <a class="btn" href="code/csc_3d.py" download>&darr; csc_3d.py</a>
-  </div>
+  <p>The visualizer was written for this site from the paper, and it does not use the authors&rsquo; code.</p>
 
 </main>
 

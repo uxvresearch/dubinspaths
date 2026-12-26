@@ -45,6 +45,7 @@
 </div>
 
 <main>
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. Definitions</h2>
   <p>Consider a vehicle that starts at a given position and heading, moves at unit speed, and has a minimum turning radius. Two sets of positions are distinguished according to when a position is reached. The set <strong>within time t</strong> contains every position that can be reached at some time between 0 and t, or equivalently every position whose minimum travel time is at most t. The set <strong>at exactly time t</strong> contains the positions that the vehicle can occupy at time t.</p>
@@ -132,9 +133,8 @@
   <p>Other visualizations of Dubins car reachable sets (which include the final heading): <a href="https://github.com/pavelvasev/vr-dubins">vr-dubins</a> by P. Vasev, and the Wolfram Demonstration <a href="https://demonstrations.wolfram.com/3DReachabilitySetForADubinsCar/">3D Reachability Set for a Dubins Car</a>. The code on this page was written for this site.</p>
 
   <h2>5. Code</h2>
-  <p>The Python file computes the minimum times and plots the two sets (plotting requires <code>matplotlib</code>).</p>
+  
   <div class="btn-row">
-    <a class="btn" href="code/reachable_sets.py" download>&darr; reachable_sets.py</a>
     <a class="btn secondary" href="js/reachable-sets.js" download>&darr; reachable-sets.js</a>
   </div>
   <p>To draw a set on another HTML canvas, include <code>js/reachable-sets.js</code> and call the function below, where <code>toScreen</code> maps world coordinates to canvas coordinates and <code>pose</code> is the start configuration.</p>

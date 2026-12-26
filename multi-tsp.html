@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Multi-vehicle Dubins TSP | Dubins Paths Explorer</title>
-<meta name="description" content="The Dubins traveling salesman problem with several vehicles and depots, with an interactive visualization, Python code, and references.">
+<meta name="description" content="The Dubins traveling salesman problem with several vehicles and depots, with an interactive visualization and references.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20261226c">
 <!-- seo -->
 <link rel="canonical" href="https://dubinspaths.com/multi-tsp.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Multi-vehicle Dubins TSP | Dubins Paths Explorer">
-<meta property="og:description" content="The Dubins traveling salesman problem with several vehicles and depots, with an interactive visualization, Python code, and references.">
+<meta property="og:description" content="The Dubins traveling salesman problem with several vehicles and depots, with an interactive visualization and references.">
 <meta property="og:url" content="https://dubinspaths.com/multi-tsp.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Multi-vehicle Dubins traveling salesman problem", "description": "The Dubins traveling salesman problem with several vehicles and depots, with an interactive visualization, Python code, and references.", "url": "https://dubinspaths.com/multi-tsp.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Multi-vehicle Dubins traveling salesman problem", "description": "The Dubins traveling salesman problem with several vehicles and depots, with an interactive visualization and references.", "url": "https://dubinspaths.com/multi-tsp.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
 <!-- /seo -->
 </head>
 <body>
@@ -40,6 +40,7 @@
 </div>
 
 <main>
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The model</h2>
   <p>Consider \(m\) Dubins cars with unit speed and minimum turning radius \(r\), \(D\) depots, and \(n\) target points in the plane. Vehicle \(k\) starts and ends at its assigned depot, and each target is visited by exactly one vehicle. The kinematics of each vehicle are</p>
@@ -104,13 +105,8 @@
   <p class="hint"><strong>Reference:</strong> A. Nayak and S. Rathinam, &ldquo;Heuristics and learning models for Dubins minmax traveling salesman problem,&rdquo; <em>Sensors</em>, 2023. <a href="https://doi.org/10.3390/s23146432">doi:10.3390/s23146432</a></p>
 
   <h2>4. Reference code</h2>
-  <p>No public code from the authors of this paper was found. The Python file below was written for this site.</p>
-  <p>The Python implementation requires <code>dubins_tsp.py</code> and <code>dubins_2d.py</code> in the same directory.</p>
-  <div class="btn-row">
-    <a class="btn" href="code/multi_tsp.py" download>&darr; multi_tsp.py</a>
-    <a class="btn secondary" href="code/dubins_tsp.py" download>&darr; dubins_tsp.py</a>
-    <a class="btn secondary" href="code/dubins_2d.py" download>&darr; dubins_2d.py</a>
-  </div>
+  <p>No public code from the authors of this paper was found.</p>
+  
 
 </main>
 

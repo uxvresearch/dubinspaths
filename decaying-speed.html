@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Decaying-speed Dubins (2D) | Dubins Paths Explorer</title>
-<meta name="description" content="Maximum terminal speed paths for a Dubins vehicle with a decaying speed, with an interactive visualization, Python code, and references.">
+<meta name="description" content="Maximum terminal speed paths for a Dubins vehicle with a decaying speed, with an interactive visualization and references.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20261226c">
 <script src="js/embed.js?v=20261225zv"></script>
@@ -12,9 +12,9 @@
 <link rel="canonical" href="https://dubinspaths.com/decaying-speed.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Decaying-speed Dubins (2D) | Dubins Paths Explorer">
-<meta property="og:description" content="Maximum terminal speed paths for a Dubins vehicle with a decaying speed, with an interactive visualization, Python code, and references.">
+<meta property="og:description" content="Maximum terminal speed paths for a Dubins vehicle with a decaying speed, with an interactive visualization and references.">
 <meta property="og:url" content="https://dubinspaths.com/decaying-speed.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Decaying-speed Dubins paths", "description": "Maximum terminal speed paths for a Dubins vehicle with a decaying speed, with an interactive visualization, Python code, and references.", "url": "https://dubinspaths.com/decaying-speed.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Decaying-speed Dubins paths", "description": "Maximum terminal speed paths for a Dubins vehicle with a decaying speed, with an interactive visualization and references.", "url": "https://dubinspaths.com/decaying-speed.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
 <!-- /seo -->
 </head>
 <body>
@@ -41,6 +41,7 @@
 </div>
 
 <main>
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The model</h2>
   <p>Consider a planar vehicle with position \((x, y)\), heading \(\psi\), and speed \(v\) that evolve according to</p>
@@ -121,10 +122,7 @@
   <div class="reach-embed" data-model="decaying"></div>
 
   <h2>4. Reference code</h2>
-  <p>The Python implementation requires only the standard library. It solves the terminal conditions for each of the six path types with a multi-start Levenberg&ndash;Marquardt method, which is not guaranteed to find every root.</p>
-  <div class="btn-row">
-    <a class="btn" href="code/decaying_speed.py" download>&darr; decaying_speed.py</a>
-  </div>
+  <p>It solves the terminal conditions for each of the six path types with a multi-start Levenberg&ndash;Marquardt method, which is not guaranteed to find every root.</p>
 
 </main>
 

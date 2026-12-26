@@ -1,13 +1,13 @@
 # Third-party notices
 
-This site's JavaScript and Python files include or follow the third-party code listed below. The versions on this site are unofficial, and the upstream authors have not reviewed or endorsed them. Please use and cite the original software.
+This site's JavaScript files include or follow the third-party code listed below. The versions on this site are unofficial, and the upstream authors have not reviewed or endorsed them. Please use and cite the original software.
 
 ## dubins-curves
 
 - Source: https://github.com/AndrewWalker/Dubins-Curves
 - Author and copyright: Andrew Walker, Copyright (c) 2008-2018 (MIT License)
 - Use: Unofficial adaptation of the closed-form expressions in `src/dubins.c`.
-- Files: `code/dubins_2d.py`, `js/dubins-core.js`. Other files that import or load these two files depend on the adapted code.
+- Files: `js/dubins-core.js`. Other files that import or load these two files depend on the adapted code.
 
 ```
 Copyright (c) 2008-2018, Andrew Walker
@@ -36,7 +36,7 @@ THE SOFTWARE.
 - Source: https://github.com/ompl/ompl (`src/ompl/base/spaces/src/ReedsSheppStateSpace.cpp`)
 - Author and copyright: Rice University, Copyright (c) 2010; source file author Mark Moll (BSD 3-Clause)
 - Use: Unofficial port of the base formulas and symmetry transformations.
-- Files: `code/reeds_shepp.py`, `js/reeds-shepp.js`
+- Files: `js/reeds-shepp.js`
 
 ```
 Copyright (c) 2010, Rice University
@@ -75,7 +75,7 @@ POSSIBILITY OF SUCH DAMAGE.
 - Source: https://github.com/ompl/ompl (`OwenStateSpace.cpp`, `VanaOwenStateSpace.cpp`; the Vana-Owen port is from commit ac1e5f33)
 - Author and copyright: Metron, Inc., Copyright (c) 2024; author Mark Moll (BSD 3-Clause)
 - Use: Unofficial port (Vana-Owen). The altitude cases of the Dubins airplane follow `OwenStateSpace`.
-- Files: `code/vana_owen.py`, `js/vana-owen.js`, `code/dubins_airplane.py`, `js/dubins-airplane.js`
+- Files: `js/vana-owen.js`, `js/dubins-airplane.js`
 
 ```
 Copyright (c) 2024, Metron, Inc.
@@ -114,7 +114,7 @@ POSSIBILITY OF SUCH DAMAGE.
 - Source: https://github.com/comrob/Dubins3D.jl
 - Author and copyright: Petr Vana, Copyright (c) 2020 (BSD 2-Clause)
 - Use: Unofficial port with changes that are described in the file headers.
-- Files: `code/dubins_3d_curvature.py`, `js/dubins-3d-curvature.js`
+- Files: `js/dubins-3d-curvature.js`
 
 ```
 BSD 2-Clause License
@@ -149,7 +149,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 - Source: https://github.com/robotics-uncc/VariableSpeedDubins
 - Author and copyright: Artur Wolek, Copyright (c) 2019 (MIT License)
 - Use: Path types, parameter bounds, and linear constraints follow this library.
-- Files: `code/variable_speed.py`, `js/variable-speed.js`
+- Files: `js/variable-speed.js`
 
 ```
 MIT License
@@ -180,7 +180,7 @@ SOFTWARE.
 - Source: https://github.com/LinksLabUConn/GMDM
 - Author and copyright: LinksLabUConn, Copyright (c) 2025; source file author James P. Wilson (MIT License)
 - Use: Unofficial implementation whose closed-form expressions closely parallel `src/gmdm/GMDM.cpp`.
-- Files: `code/multispeed.py`, `js/multispeed.js`
+- Files: `js/multispeed.js`
 
 ```
 MIT License
@@ -209,7 +209,7 @@ SOFTWARE.
 
 ## CL-CBS
 
-https://github.com/APRIL-ZJU/CL-CBS (MIT License). `code/car_like_mapf.py` and `js/car-like-mapf.js` are a simplified rewrite that follows this code.
+https://github.com/APRIL-ZJU/CL-CBS (MIT License). `js/car-like-mapf.js` are a simplified rewrite that follows this code.
 
 ```
 Copyright (c) 2020 Advanced Perception on Robotics and Intelligent Learning
@@ -236,7 +236,7 @@ SOFTWARE.
 
 ## EDuPlane
 
-https://github.com/DLR-FT/eduplane, Copyright DLR, Apache License 2.0. `js/airplane-wind.js` and `code/airplane_wind.py` are partly derived from it and were modified. The copyright and license notices are at the top of each file.
+https://github.com/DLR-FT/eduplane, Copyright DLR, Apache License 2.0. `js/airplane-wind.js` are partly derived from it and were modified. The copyright and license notices are at the top of each file.
 
 ```
 Apache License
@@ -316,7 +316,7 @@ limitations under the License.
 
 ## Fields2Cover
 
-https://github.com/Fields2Cover/Fields2Cover (BSD 3-Clause License). The swath placement, angle search, and swath orders in `js/field-coverage.js` and `code/field_coverage.py` are adapted from commit 0834ca1.
+https://github.com/Fields2Cover/Fields2Cover (BSD 3-Clause License). The swath placement, angle search, and swath orders in `js/field-coverage.js` are adapted from commit 0834ca1.
 
 ```
 Copyright (c) 2020-2024, Wageningen University

@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Engine-out landing glide | Dubins Paths Explorer</title>
-<meta name="description" content="Glide of least altitude loss to a landing site after an engine failure, with constant wind and obstacles, an interactive visualization, and Python code.">
+<meta name="description" content="Glide of least altitude loss to a landing site after an engine failure, with constant wind and obstacles and an interactive visualization.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20261226c">
 <!-- seo -->
 <link rel="canonical" href="https://dubinspaths.com/engine-out-landing.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Engine-out landing glide | Dubins Paths Explorer">
-<meta property="og:description" content="Glide of least altitude loss to a landing site after an engine failure, with constant wind and obstacles, an interactive visualization, and Python code.">
+<meta property="og:description" content="Glide of least altitude loss to a landing site after an engine failure, with constant wind and obstacles and an interactive visualization.">
 <meta property="og:url" content="https://dubinspaths.com/engine-out-landing.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Engine-out landing glide with wind and obstacles", "description": "Glide of least altitude loss to a landing site after an engine failure, with constant wind and obstacles, an interactive visualization, and Python code.", "url": "https://dubinspaths.com/engine-out-landing.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Engine-out landing glide with wind and obstacles", "description": "Glide of least altitude loss to a landing site after an engine failure, with constant wind and obstacles and an interactive visualization.", "url": "https://dubinspaths.com/engine-out-landing.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
 <!-- /seo -->
 </head>
 <body>
@@ -40,6 +40,7 @@
 </div>
 
 <main>
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The model</h2>
   <p>Consider a fixed-wing aircraft without thrust in a constant wind \((W_x, W_y)\). Let \(x\) be east, \(y\) north, \(V\) the airspeed, and \(\psi\) the air heading, so that</p>
@@ -122,10 +123,7 @@
   <p class="hint"><strong>Reference:</strong> D. Segal, A. Bar-Gill, and N. Shimkin, &ldquo;Altitude-loss optimal glides in engine failure emergencies, accounting for ground obstacles and wind,&rdquo; arXiv:2304.06499, 2023. <a href="https://arxiv.org/abs/2304.06499">arXiv</a> (CC BY 4.0)<br><strong>Related work by the same group:</strong> D. Segal, A. Bar-Gill, and N. Shimkin, &ldquo;Max-range glides in engine cutoff emergencies under severe wind,&rdquo; <em>Journal of Guidance, Control, and Dynamics</em>, 2019, <a href="https://doi.org/10.2514/1.G003681">doi:10.2514/1.G003681</a>; A. Adler, A. Bar-Gill, and N. Shimkin, &ldquo;Optimal flight paths for engine-out emergency landing,&rdquo; <em>Chinese Control and Decision Conference</em>, 2012, <a href="https://doi.org/10.1109/CCDC.2012.6244461">doi:10.1109/CCDC.2012.6244461</a>. The method on this page follows the arXiv paper.</p>
 
   <h2>4. Reference code</h2>
-  <p>No code released by the authors for this paper was found. The Python file below was written for this site.</p>
-  <div class="btn-row">
-    <a class="btn" href="code/engine_out_glide.py" download>&darr; engine_out_glide.py</a>
-  </div>
+  <p>No code released by the authors for this paper was found.</p>
 
 </main>
 

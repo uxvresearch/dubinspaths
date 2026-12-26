@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Orbiting Dubins TSP | Dubins Paths Explorer</title>
-<meta name="description" content="The orbiting Dubins traveling salesman problem: a tour that inspects planar targets along circular arcs, with an interactive visualization, Python code, and references.">
+<meta name="description" content="The orbiting Dubins traveling salesman problem: a tour that inspects planar targets along circular arcs, with an interactive visualization and references.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20261226c">
 <!-- seo -->
 <link rel="canonical" href="https://dubinspaths.com/orbiting-dtsp.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Orbiting Dubins TSP | Dubins Paths Explorer">
-<meta property="og:description" content="The orbiting Dubins traveling salesman problem: a tour that inspects planar targets along circular arcs, with an interactive visualization, Python code, and references.">
+<meta property="og:description" content="The orbiting Dubins traveling salesman problem: a tour that inspects planar targets along circular arcs, with an interactive visualization and references.">
 <meta property="og:url" content="https://dubinspaths.com/orbiting-dtsp.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Orbiting Dubins traveling salesman problem", "description": "The orbiting Dubins traveling salesman problem: a tour that inspects planar targets along circular arcs, with an interactive visualization, Python code, and references.", "url": "https://dubinspaths.com/orbiting-dtsp.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Orbiting Dubins traveling salesman problem", "description": "The orbiting Dubins traveling salesman problem: a tour that inspects planar targets along circular arcs, with an interactive visualization and references.", "url": "https://dubinspaths.com/orbiting-dtsp.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
 <!-- /seo -->
 </head>
 <body>
@@ -40,6 +40,7 @@
 </div>
 
 <main>
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The model</h2>
   <p>Consider a Dubins vehicle with unit speed and minimum turning radius \(R\) that must inspect a set of targets in the plane with a side-looking sensor (e.g., a sonar on an underwater vehicle imaging objects on the seafloor). The kinematics are</p>
@@ -139,11 +140,7 @@
 
   <h2>4. Reference code</h2>
   <p><strong>Authors&rsquo; C++ implementation (recommended):</strong> <a href="https://github.com/robotics-uncc/ODTSP">github.com/robotics-uncc/ODTSP</a>. It includes the clustering algorithms, the variants with a current, and the LKH and GLKH solvers. The source files state that the code is in the public domain; the repository also contains third-party packages with their own license terms.</p>
-  <p>The Python file below was written for this site, and it requires <code>dubins_2d.py</code> in the same directory.</p>
-  <div class="btn-row">
-    <a class="btn" href="code/orbiting_dtsp.py" download>&darr; orbiting_dtsp.py</a>
-    <a class="btn secondary" href="code/dubins_2d.py" download>&darr; dubins_2d.py</a>
-  </div>
+  
 
 </main>
 

@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dubins airplane in wind (3D) | Dubins Paths Explorer</title>
-<meta name="description" content="Three-dimensional Dubins airplane paths in uniform wind with flight performance constraints, with an interactive visualization, Python code, and references.">
+<meta name="description" content="Three-dimensional Dubins airplane paths in uniform wind with flight performance constraints, with an interactive visualization and references.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20261226c">
 <!-- seo -->
 <link rel="canonical" href="https://dubinspaths.com/airplane-wind.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dubins airplane in wind (3D) | Dubins Paths Explorer">
-<meta property="og:description" content="Three-dimensional Dubins airplane paths in uniform wind with flight performance constraints, with an interactive visualization, Python code, and references.">
+<meta property="og:description" content="Three-dimensional Dubins airplane paths in uniform wind with flight performance constraints, with an interactive visualization and references.">
 <meta property="og:url" content="https://dubinspaths.com/airplane-wind.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Dubins airplane in wind", "description": "Three-dimensional Dubins airplane paths in uniform wind with flight performance constraints, with an interactive visualization, Python code, and references.", "url": "https://dubinspaths.com/airplane-wind.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Dubins airplane in wind", "description": "Three-dimensional Dubins airplane paths in uniform wind with flight performance constraints, with an interactive visualization and references.", "url": "https://dubinspaths.com/airplane-wind.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
 <!-- /seo -->
 </head>
 <body>
@@ -40,6 +40,7 @@
 </div>
 
 <main>
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <p>This page follows Schopferer (2026), which extends the Dubins airplane method by combining trochoidal turns in wind with a point-mass flight performance model. The authors' Python package, <a href="https://github.com/DLR-FT/eduplane">EDuPlane</a> (Apache License 2.0), is the recommended implementation.</p>
 
@@ -178,11 +179,7 @@
 
   <h2>4. Reference code</h2>
   <p><strong>Authors' implementation (recommended):</strong> <a href="https://github.com/DLR-FT/eduplane">EDuPlane</a>, Copyright &copy; 2026 DLR e.V. (German Aerospace Center), <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>.</p>
-  <p>The Python file below and the visualizer are unofficial and simplified implementations. Parts of them follow EDuPlane, and the copyright and license notice are included in the source files. The Python file requires <code>dubins_2d.py</code> in the same directory.</p>
-  <div class="btn-row">
-    <a class="btn" href="code/airplane_wind.py" download>&darr; airplane_wind.py</a>
-    <a class="btn secondary" href="code/dubins_2d.py" download>&darr; dubins_2d.py</a>
-  </div>
+  <p>The visualizer is an unofficial and simplified implementation. Parts of them follow EDuPlane, and the copyright and license notice are included in the source files.</p>
 
 </main>
 

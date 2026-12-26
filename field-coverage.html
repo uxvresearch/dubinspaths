@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Field coverage with headland turns | Dubins Paths Explorer</title>
-<meta name="description" content="Coverage of a convex field with parallel swaths and Dubins or Reeds-Shepp turns in the headland, with an interactive visualization and Python code.">
+<meta name="description" content="Coverage of a convex field with parallel swaths and Dubins or Reeds-Shepp turns in the headland, with an interactive visualization.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20261226c">
 <!-- seo -->
 <link rel="canonical" href="https://dubinspaths.com/field-coverage.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Field coverage with headland turns | Dubins Paths Explorer">
-<meta property="og:description" content="Coverage of a convex field with parallel swaths and Dubins or Reeds-Shepp turns in the headland, with an interactive visualization and Python code.">
+<meta property="og:description" content="Coverage of a convex field with parallel swaths and Dubins or Reeds-Shepp turns in the headland, with an interactive visualization.">
 <meta property="og:url" content="https://dubinspaths.com/field-coverage.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Field coverage with headland turns", "description": "Coverage of a convex field with parallel swaths and Dubins or Reeds-Shepp turns in the headland, with an interactive visualization and Python code.", "url": "https://dubinspaths.com/field-coverage.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Field coverage with headland turns", "description": "Coverage of a convex field with parallel swaths and Dubins or Reeds-Shepp turns in the headland, with an interactive visualization.", "url": "https://dubinspaths.com/field-coverage.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
 <!-- /seo -->
 </head>
 <body>
@@ -40,6 +40,7 @@
 </div>
 
 <main>
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The model</h2>
   <p>Consider a vehicle that carries a tool of working width \(w\), turns with a radius of at least \(r\), and must cover a convex field \(F\). A strip of constant width \(h\) along the boundary of \(F\), called the headland, is reserved for turning. The remaining region is the mainland \(M\),</p>
@@ -147,12 +148,9 @@
   <p class="hint"><strong>Reference:</strong> G. Mier, J. Valente, and S. de Bruin, &ldquo;Fields2Cover: An open-source coverage path planning library for unmanned agricultural vehicles,&rdquo; <em>IEEE Robotics and Automation Letters</em>, vol. 8, no. 4, pp. 2166&ndash;2172, 2023. <a href="https://doi.org/10.1109/LRA.2023.3248439">doi:10.1109/LRA.2023.3248439</a></p>
 
   <h2>4. Reference code</h2>
-  <p>The authors' library, <a href="https://github.com/Fields2Cover/Fields2Cover">Fields2Cover</a> (C++ with a Python interface, BSD 3-Clause License), should be used and cited. The Python file below is a smaller, unofficial version for the cases on this page, and parts of it are adapted from the library (the license notice is in the file). It requires the other two files in the same folder.</p>
+  <p>The authors' library, <a href="https://github.com/Fields2Cover/Fields2Cover">Fields2Cover</a> (C++ with a Python interface, BSD 3-Clause License), should be used and cited.</p>
   <div class="btn-row">
     <a class="btn" href="https://github.com/Fields2Cover/Fields2Cover">Fields2Cover on GitHub</a>
-    <a class="btn secondary" href="code/field_coverage.py" download>&darr; field_coverage.py</a>
-    <a class="btn secondary" href="code/dubins_2d.py" download>&darr; dubins_2d.py</a>
-    <a class="btn secondary" href="code/reeds_shepp.py" download>&darr; reeds_shepp.py</a>
   </div>
 
 </main>

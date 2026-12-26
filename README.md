@@ -1,6 +1,6 @@
 # Dubins Paths Explorer
 
-A reference for Dubins path planning (curvature-constrained shortest paths) with tutorials, interactive visualizations, Python code, and references.
+A reference for Dubins path planning (curvature-constrained shortest paths) with tutorials, interactive visualizations, and references.
 
 Website: https://dubinspaths.com
 
@@ -27,7 +27,6 @@ Website: https://dubinspaths.com
 - `implementations.html`: implementations in planning software
 - `mindmap.html`: planned extensions
 - `js/`: path computations and visualizations
-- `code/`: downloadable Python code
 - `css/style.css`: stylesheet
 
 The website is static and requires no build step.

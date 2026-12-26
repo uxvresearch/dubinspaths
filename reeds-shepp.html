@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Reeds-Shepp car (2D) | Dubins Paths Explorer</title>
-<meta name="description" content="Shortest paths for a car that drives forward and in reverse, with an interactive visualization, Python code, and references.">
+<meta name="description" content="Shortest paths for a car that drives forward and in reverse, with an interactive visualization and references.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20261226c">
 <script src="js/embed.js?v=20261225zv"></script>
@@ -12,9 +12,9 @@
 <link rel="canonical" href="https://dubinspaths.com/reeds-shepp.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Reeds-Shepp car (2D) | Dubins Paths Explorer">
-<meta property="og:description" content="Shortest paths for a car that drives forward and in reverse, with an interactive visualization, Python code, and references.">
+<meta property="og:description" content="Shortest paths for a car that drives forward and in reverse, with an interactive visualization and references.">
 <meta property="og:url" content="https://dubinspaths.com/reeds-shepp.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Reeds–Shepp paths", "description": "Shortest paths for a car that drives forward and in reverse, with an interactive visualization, Python code, and references.", "url": "https://dubinspaths.com/reeds-shepp.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Reeds–Shepp paths", "description": "Shortest paths for a car that drives forward and in reverse, with an interactive visualization and references.", "url": "https://dubinspaths.com/reeds-shepp.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
 <!-- /seo -->
 </head>
 <body>
@@ -41,6 +41,7 @@
 </div>
 
 <main>
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The model</h2>
   <p>Consider a car with unit speed that can drive forward and in reverse. The kinematics are</p>
@@ -96,10 +97,7 @@
 
   <h2>4. Reference code</h2>
   <p><strong>Original implementation (recommended):</strong> <a href="https://github.com/ompl/ompl/blob/main/src/ompl/base/spaces/src/ReedsSheppStateSpace.cpp">ReedsSheppStateSpace</a> in the Open Motion Planning Library (OMPL) by Mark Moll, Copyright &copy; 2010 Rice University, BSD 3-Clause License.</p>
-  <p>The Python file below and the visualizer are unofficial ports of the base formulas and symmetry transformations in that file.</p>
-  <div class="btn-row">
-    <a class="btn" href="code/reeds_shepp.py" download>&darr; reeds_shepp.py</a>
-  </div>
+  <p>The visualizer is an unofficial port of the base formulas and symmetry transformations in that file.</p>
 
 </main>
 
