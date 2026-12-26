@@ -25,8 +25,6 @@
       <a class="home" href="index.html">&#8962; Home</a>
       <div class="menu"><button type="button">More &#9662;</button><div class="drop">
         <a href="mindmap.html">All planners</a>
-        <a href="curves.html">Geometry of curves</a>
-        <a href="reachable-sets.html">Reachable sets</a>
         <a href="submit.html">Submit a planner or comment</a>
         <a href="about.html">About this site</a>
       </div></div>
@@ -148,10 +146,6 @@
     <div class="meta">Code: <a href="https://github.com/comrob/Dubins3D.jl">comrob/Dubins3D.jl</a> (authors&rsquo; code, Julia, BSD 2-Clause)</div></li>
   </ul>
 
-  <h3>Reachable set</h3>
-  <p>The set below contains the positions that can be reached from the start (at the origin, level, heading along \(+x\)) within a path length \(T\), with the final heading and pitch angle free. It is computed numerically from the decoupled path family at seven horizontal radii (with a vertical turn and straight segment), and so it may omit reachable positions. The vehicle parameters are taken from the sliders above.</p>
-  <div class="reach-3d" data-model="curvature"></div>
-
   <h2>4. Reference code</h2>
   <p><strong>Authors&rsquo; code (recommended):</strong> <a href="https://github.com/comrob/Dubins3D.jl">github.com/comrob/Dubins3D.jl</a> (Julia) by Petr V&aacute;&#328;a. The visualizer is an unofficial port.</p>
   <p>The implementation is adapted, with changes, from Dubins3D.jl (copyright 2020 Petr Vana, BSD 2-Clause License, notice included in the source files).</p>
@@ -170,7 +164,6 @@
 <script src="js/dubins-3d-curvature.js?v=20261225zj"></script>
 <script src="js/dubins3d-view.js?v=20261225q"></script>
 <script src="js/dubins-3d-curvature-app.js?v=20261225tx"></script>
-<script src="js/reach-embed-3d.js?v=20261225r"></script>
 <script src="js/math.js?v=20261225zt"></script>
 </body>
 </html>

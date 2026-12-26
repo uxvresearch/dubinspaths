@@ -65,7 +65,5 @@
 
 - [About this site](https://dubinspaths.com/about.html): About the Dubins Paths Explorer and its author.
 - [Dubins Paths Explorer](https://dubinspaths.com/): An interactive reference for Dubins path planning: curvature-constrained shortest paths in 2D and 3D, with visualizations, code, and references.
-- [Geometry of curves](https://dubinspaths.com/curves.html): Select a curve to see its role in Dubins path planning.
-- [Reachable sets](https://dubinspaths.com/reachable-sets.html): Animated sets of positions reachable within time t or at exactly time t by a Dubins car and related vehicle models.
 - [Submit a planner or comment](https://dubinspaths.com/submit.html): Suggest a Dubins path planner to be added to the website.
 - [The Dubins path family](https://dubinspaths.com/mindmap.html): Extensions of the Dubins path problem (e.g., reverse motion, 3D motion, or multiple vehicles).

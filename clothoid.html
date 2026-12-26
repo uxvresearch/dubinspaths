@@ -25,8 +25,6 @@
       <a class="home" href="index.html">&#8962; Home</a>
       <div class="menu"><button type="button">More &#9662;</button><div class="drop">
         <a href="mindmap.html">All planners</a>
-        <a href="curves.html">Geometry of curves</a>
-        <a href="reachable-sets.html">Reachable sets</a>
         <a href="submit.html">Submit a planner or comment</a>
         <a href="about.html">About this site</a>
       </div></div>
@@ -109,9 +107,6 @@
   <p>The plot shows the curvature of each path as a function of arc length. The dotted lines mark \(\pm\kappa_{\max}\), and values beyond \(\pm 2\kappa_{\max}\) are clipped.</p>
   <canvas id="chart" style="width:100%;height:220px;border:1px solid var(--panel-border);"></canvas>
 
-  <h3>Reachable set</h3>
-  <div class="reach-embed" data-model="clothoid"></div>
-
   <h2>4. Reference code</h2>
   <p><strong>Library with CC Steer (recommended):</strong> <a href="https://github.com/hbanzhaf/steering_functions">github.com/hbanzhaf/steering_functions</a> (C++, Apache-2.0), by H. Banzhaf et al. It is derived from the CC Steer code of Fraichard and Inria and includes forward-only (CC-Dubins) and reversing (CC-Reeds-Shepp) versions.</p>
   <p>For the clothoid fit, the authors&rsquo; C++ library is <a href="https://github.com/ebertolazzi/Clothoids">github.com/ebertolazzi/Clothoids</a> (BSD-2-Clause).</p>
@@ -130,7 +125,6 @@
 <script src="js/planar-viz.js?v=20261225q"></script>
 <script src="js/clothoid.js?v=20261225q"></script>
 <script src="js/clothoid-app.js?v=20261225q"></script>
-<script src="js/reach-embed.js?v=20261225a"></script>
 <script src="js/math.js?v=20261225zt"></script>
 </body>
 </html>
