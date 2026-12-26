@@ -46,6 +46,7 @@
   <h2>1. The model</h2>
   <div class="refblock">
   <p class="hint"><strong>Reference:</strong> L. Techy and C. A. Woolsey, &ldquo;Minimum-time path planning for unmanned aerial vehicles in steady uniform winds,&rdquo; <em>Journal of Guidance, Control, and Dynamics</em>, 2009. <a href="https://doi.org/10.2514/1.44580">doi:10.2514/1.44580</a><br>Code (C++): <a href="https://github.com/robotics-uncc/ConvectedDubins">github.com/robotics-uncc/ConvectedDubins</a></p>
+  <p class="hint also-cited"><strong>Also cited on this page:</strong> L. Techy, C. A. Woolsey, and K. A. Morgansen, &ldquo;Planar path planning for flight vehicles in wind with turn rate and acceleration bounds,&rdquo; <em>IEEE International Conference on Robotics and Automation (ICRA)</em>, 2010, pp. 3240&ndash;3245. <a href="https://doi.org/10.1109/ROBOT.2010.5509862">doi:10.1109/ROBOT.2010.5509862</a><br>J. Patrikar, V. Dugar, V. Arcot, and S. Scherer, &ldquo;Real-time motion planning of curvature continuous trajectories for urban UAV operations in wind,&rdquo; <em>International Conference on Unmanned Aircraft Systems (ICUAS)</em>, 2020, pp. 854&ndash;861. <a href="https://doi.org/10.1109/ICUAS48674.2020.9213837">doi:10.1109/ICUAS48674.2020.9213837</a></p>
   </div>
   <p>Consider a Dubins car with unit airspeed in a wind with components \((w_x, w_y)\) that are constant in time and space, with wind speed less than the airspeed. The ground-frame kinematics are</p>
   <p>$$ \frac{dx}{dt} = \cos\theta + w_x, \quad \frac{dy}{dt} = \sin\theta + w_y, \quad \frac{d\theta}{dt} = u, \quad |u| \le 1/r $$</p>
@@ -57,6 +58,11 @@
   <p>where \(L_{\text{word}}\) is the length of that word from the start to the displaced goal. The equation is solved numerically (by a scan in \(T\) followed by bisection), and the smallest root over the six words is selected. The ground path is obtained by adding \(wt\) to the air-relative position at time \(t\). The result is the minimum time among the six Dubins words.</p>
   <figure class="method-fig"><img src="img/method/dubins-wind.svg" alt="A path over the ground that ends at the goal and the corresponding path relative to the air that ends at a goal displaced against the wind" width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>Relative to the air, the path is a Dubins path to a goal that has moved against the wind during the travel time. Adding the wind drift gives the path over the ground.</figcaption></figure>
   <p><strong>Simplifications on this page:</strong> Techy and Woolsey (2009) formulate the maximum-rate turns in the ground frame as trochoids and derive analytical and root-finding equations for turn-straight-turn paths. Here, \(L_{\text{word}}(p_1 - wT) = T\) is instead scanned in steps of \(0.05\) over all six Dubins words (plus a direct single-arc check) and refined by bisection, so two roots closer than one step or a tangent touch without a sign change can be missed. Constant unit airspeed, a steady uniform wind slower than the airspeed (capped at \(0.8\) by the slider), and obstacle-free motion are assumed.</p>
+  <h3>Continuous curvature in steady wind</h3>
+  <p>Trochoidal turns switch turn rate instantaneously between \(0\) and \(\pm 1/r\), which a fixed-wing aircraft with a bounded bank rate cannot track exactly. Techy, Woolsey, and Morgansen (2010) extend the steady-wind model by treating the bank angle \(\phi\) as a state with \(\dot\psi = \alpha\phi\) and \(\dot\phi = u\), where \(\alpha = g/V_a\) is the small-angle bank approximation, \(|\phi| \le \bar\phi\), and \(|u| \le \bar u\). Setting \(\omega = \alpha\phi\) and \(\sigma = \alpha u\) at unit airspeed \(V_a = 1\) gives the turn-rate kinematics</p>
+  <p>$$ \frac{dx}{dt} = \cos\psi + w_x, \quad \frac{dy}{dt} = \sin\psi + w_y, \quad \frac{d\psi}{dt} = \omega, \quad \frac{d\omega}{dt} = \sigma, \quad |\omega| \le \frac{1}{r}, \quad |\sigma| \le \sigma_{\max} $$</p>
+  <p>where \(\omega_{\max} = 1/r\) is the maximum turn rate and \(\sigma_{\max}\) is the maximum angular acceleration (equal to the air-relative curvature rate at unit airspeed). Each turn starts and ends at \(\omega = 0\) using bang-singular-bang acceleration \(\sigma \in \{-\sigma_{\max}, 0, +\sigma_{\max}\}\). If the turn deflection reaches \(\Delta\psi_{\text{sat}} = \omega_{\max}^2 / \sigma_{\max}\), the turn saturates at \(\pm\omega_{\max}\) after ramp time \(t_1 = \omega_{\max}/\sigma_{\max}\) (Case 1: clothoid, circular arc, and clothoid in the air-relative frame). Otherwise the turn reverses at half its duration without reaching \(\omega_{\max}\) (Case 2: two symmetric clothoids). An initial turn ending at \(P_A\) and a final turn starting at \(P_B\) are joined by a straight segment whenever \(\psi_1(t_A) \equiv \psi_2(t_B) \pmod{2\pi}\) and the ground velocity \((\cos\psi_S + w_x, \sin\psi_S + w_y)\) aligns from \(P_A\) to \(P_B\) with \(t_S \ge 0\). The optional continuous-curvature mode evaluates all four turn-straight-turn words (LSL, RSR, LSR, RSL) and all four saturation combinations (Types 1 through 4) by Gauss&ndash;Legendre quadrature and 1D root finding, picking the shortest total time \(T = t_A + t_S + t_B\).</p>
+  <p><strong>Simplifications in continuous-curvature mode:</strong> This mode uses normalized unit airspeed \(V_a = 1\) with \(\omega\) and \(\sigma_{\max}\) directly rather than explicit bank angle \(\phi\) and gravitational coupling \(\alpha = g/V_a\) (which itself linearizes \(\dot\psi = (g/V_a)\tan\phi\) for small bank angles). Following Techy, Woolsey, and Morgansen (2010), candidate paths are restricted to turn-straight-turn words with \(\omega(0) = \omega(T) = 0\) and at most two full revolutions per turn, omitting three-turn (LRL, RLR) and chattering extremals; very close start and goal poses may have no feasible turn-straight-turn path. Constant airspeed, steady uniform wind slower than the airspeed, and obstacle-free planar motion are assumed. As companion work, Patrikar et al. (2020) plan curvature- and curvature-rate-continuous trajectories in spatially varying wind around urban obstacles by solving a three-segment polynomial-curvature boundary value problem repaired from a precomputed trajectory library inside BIT*; those obstacle-avoidance, spatially varying wind, and nonlinear optimization stages are not implemented here.</p>
 
   <h2>3. Interactive visualization</h2>
   <p>Drag the <strong>start</strong> and <strong>goal</strong> markers to move them, and drag the small handle at each marker to change its heading.</p>
@@ -87,11 +93,25 @@
         </div>
         <div class="control">
           <label><input type="checkbox" id="show-field" checked> Show vector field</label>
+          <label><span><input type="checkbox" id="cc-mode"> Continuous curvature (bounded bank rate)</span></label>
+        </div>
+        <div id="cc-controls" hidden>
+          <div class="control">
+            <label><span>Max turn accel \(\sigma_{\max}\)</span> <span class="val" id="smax-val">1.00</span></label>
+            <input type="range" id="smax" min="0.2" max="10" step="0.05" value="1">
+          </div>
+          <div class="control" style="margin-top:12px;">
+            <label><span><input type="checkbox" id="cc-show-trochoid" checked> Show discontinuous trochoid</span></label>
+          </div>
+          <div class="control" style="margin-top:12px;">
+            <label><span><input type="checkbox" id="cc-animate"> Animate vehicle</span></label>
+          </div>
         </div>
         <div class="readout">
           <div>path word: <span class="word" id="word-out">&ndash;</span></div>
           <div class="len">travel time: <span id="len-out">&ndash;</span></div>
           <div id="seg-out" style="margin-top:6px;color:var(--ink-faint);"></div>
+          <div id="cc-info-out" style="margin-top:6px;color:var(--ink-faint);" hidden></div>
         </div>
         <div class="btn-row">
           <button class="btn secondary" id="reset-btn">Reset configuration</button>
@@ -101,18 +121,28 @@
     </div>
   </div>
 
+  <div id="cc-chart-wrap" hidden>
+    <h3>Turn-rate profile</h3>
+    <p>Air-relative turn rate \(\omega(t) = \dot\psi(t)\) (equal to air-relative curvature \(\kappa(t)\) at unit airspeed) over travel time \(t \in [0, T]\). Dotted lines mark \(\pm 1/r\), and the dashed gray curve shows the discontinuous trochoid turn rate for comparison.</p>
+    <canvas id="cc-chart" style="width:100%;height:200px;border:1px solid var(--panel-border);display:block;"></canvas>
+  </div>
+
   <h3>Related work on the same problem</h3>
   <ul class="refs">
     <li><div class="cite">E. Bakolas and P. Tsiotras, &ldquo;Time-optimal synthesis for the Zermelo-Markov-Dubins problem: the constant wind case,&rdquo; <em>American Control Conference</em>, 2010, pp. 6163&ndash;6168. <a href="https://doi.org/10.1109/ACC.2010.5531602">doi:10.1109/ACC.2010.5531602</a></div>
     <div class="meta">The structure of the optimal paths is characterized with optimal control theory, and the time-optimal synthesis problem is solved.</div></li>
     <li><div class="cite">K. Mittal, J. Song, S. Gupta, and T. A. Wettergren, &ldquo;Rapid path planning for Dubins vehicles under environmental currents,&rdquo; <em>Robotics and Autonomous Systems</em>, vol. 134, 103646, 2020. <a href="https://doi.org/10.1016/j.robot.2020.103646">doi:10.1016/j.robot.2020.103646</a> (<a href="https://arxiv.org/abs/1909.04105">arXiv:1909.04105</a>)</div>
     <div class="meta">Only LSL and RSR paths are used because they admit analytical solutions in a current, with circular arcs of up to \(4\pi\) so that every goal pose is reachable. The resulting path can take longer than the best of all six path types.</div></li>
+    <li><div class="cite">L. Techy, C. A. Woolsey, and K. A. Morgansen, &ldquo;Planar path planning for flight vehicles in wind with turn rate and acceleration bounds,&rdquo; <em>IEEE International Conference on Robotics and Automation (ICRA)</em>, 2010, pp. 3240&ndash;3245. <a href="https://doi.org/10.1109/ROBOT.2010.5509862">doi:10.1109/ROBOT.2010.5509862</a></div>
+    <div class="meta">Extends steady-wind trochoid paths to continuous-curvature turn-straight-turn paths with bounded turn rate and turn acceleration using clothoid transitions.</div></li>
+    <li><div class="cite">J. Patrikar, V. Dugar, V. Arcot, and S. Scherer, &ldquo;Real-time motion planning of curvature continuous trajectories for urban UAV operations in wind,&rdquo; <em>International Conference on Unmanned Aircraft Systems (ICUAS)</em>, 2020, pp. 854&ndash;861. <a href="https://doi.org/10.1109/ICUAS48674.2020.9213837">doi:10.1109/ICUAS48674.2020.9213837</a></div>
+    <div class="meta">Uses a precomputed library of polynomial-curvature primitives repaired by nonlinear optimization to plan curvature-continuous paths through spatially varying urban wind fields.</div></li>
     <li><div class="cite">B. Moon, S. Sachdev, J. Yuan, and S. Scherer, &ldquo;Time-optimal path planning in a constant wind for uncrewed aerial vehicles using Dubins set classification,&rdquo; <em>IEEE Robotics and Automation Letters</em>, vol. 9, pp. 2176&ndash;2183, 2024. <a href="https://doi.org/10.1109/LRA.2023.3333167">doi:10.1109/LRA.2023.3333167</a> (<a href="https://arxiv.org/abs/2306.11845">arXiv:2306.11845</a>)</div>
     <div class="meta">The number of candidate paths is reduced by classifying the problem in the air-relative frame. Code by the authors: <a href="https://github.com/castacks/trochoids">castacks/trochoids</a> (C++, BSD 3-Clause Clear).</div></li>
   </ul>
 
   <h2>4. Reference code</h2>
-  <p>Code: <a href="https://github.com/robotics-uncc/ConvectedDubins">ConvectedDubins</a> (C++). The visualizer was written from the paper referenced above.</p>
+  <p>Code: <a href="https://github.com/robotics-uncc/ConvectedDubins">ConvectedDubins</a> (C++). No public code release by Techy, Woolsey, and Morgansen (2010) or Patrikar et al. (2020) was found. The visualizer was written from the papers referenced above.</p>
   <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 
@@ -123,7 +153,7 @@
 </footer>
 
 <script src="js/dubins-core.js?v=20261225q"></script>
-<script src="js/dubins-wind-app.js?v=20261225zj"></script>
+<script src="js/dubins-wind-app.js?v=20261226l"></script>
 <script src="js/reachable-sets.js?v=20261225a"></script>
 <script src="js/math.js?v=20261225zt"></script>
 <script defer src="js/search.js"></script>

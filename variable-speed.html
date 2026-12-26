@@ -44,10 +44,11 @@
 
   <h2>1. The model</h2>
   <div class="refblock">
-  <h3>Reference</h3>
+  <h3>References</h3>
   <ul class="refs">
     <li><div class="cite">A. Wolek, E. M. Cliff, and C. A. Woolsey, &ldquo;Time-Optimal Path Planning for a Kinematic Car with Variable Speed,&rdquo; <em>Journal of Guidance, Control, and Dynamics</em>, 39(10), 2374&ndash;2390, 2016. <a href="https://doi.org/10.2514/1.G001317">doi:10.2514/1.G001317</a></div>
     <div class="meta">Author&rsquo;s C++ library (MIT License): <a href="https://github.com/robotics-uncc/VariableSpeedDubins" target="_blank" rel="noopener">github.com/robotics-uncc/VariableSpeedDubins</a></div></li>
+    <li><div class="cite">P. Tokekar, N. Karnad, and V. Isler, &ldquo;Energy-optimal trajectory planning for car-like robots,&rdquo; <em>Autonomous Robots</em>, vol. 37, no. 3, pp. 279&ndash;300, 2014. <a href="https://doi.org/10.1007/s10514-014-9390-3">doi:10.1007/s10514-014-9390-3</a></div></li>
   </ul>
   </div>
   <p>$$dx/dt = v \cos\psi, \quad dy/dt = v \sin\psi, \quad d\psi/dt = u$$</p>
@@ -64,6 +65,10 @@
   <p>An extremal turn is, in general, a sequence \(\mathrm{B}_\alpha \mathrm{C}_\beta \mathrm{B}_\gamma\) of three arcs of the same sense, where the subscripts are the subtended angles. Wolek, Cliff, and Woolsey derived a finite and sufficient set of 84 candidate paths. Eight candidates are Dubins-like paths (BSB and BBB at radius \(R\), and CCC at radius \(r\)). The other 76 candidates have four parameters each and consist of a turn, straight segment, and turn (32 candidates), or of two, three, or four turns (44 candidates). All 84 candidates are included on this page.</p>
   <figure class="method-fig"><img src="img/method/variable-speed.svg" alt="A turn with a slow, tight middle part compared with a longer path at full speed" width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>The vehicle can slow down during part of a turn to reduce its turning radius. In this example the path takes about half the time of the shortest Dubins path at full speed.</figcaption></figure>
   <p>The three boundary conditions on the final position and heading leave one free parameter in each four-parameter candidate. The paper solves each candidate with the nonlinear optimizer IPOPT. In the implementation on this page, the boundary conditions are solved by damped Newton iterations from several starting points, and the travel time is then decreased along the one-dimensional set of solutions, subject to the parameter constraints. As in the paper, the paths are locally optimal, and the lowest-cost path found is not guaranteed to be the global minimum. Wind is not considered.</p>
+  <p>An optional motor-energy mode follows Tokekar, Karnad, and Isler (2014) for a car-like robot driven by a brushed DC motor that starts from and returns to rest, \(v(0) = v(t_f) = 0\). With \(\dot x = v\) and \(\dot v = a\), the electrical energy along a trajectory of free duration \(t_f\) is</p>
+  <p>$$E = \int_0^{t_f} \left(c_1 a^2(t) + c_2 v^2(t) + c_3 v(t) + c_4\right) dt$$</p>
+  <p>$$0 \le v(t) \le v_m(r) = \sqrt{a_{\text{lat}}\, r}$$</p>
+  <p>where \(a_{\text{lat}} = F_{\max}/m\) limits lateral acceleration on turns of radius \(r \ge r_{\min}\). Along each segment, Pontryagin&rsquo;s necessary conditions give exponential velocity curves with rate \(k = \sqrt{c_2/c_1}\) that approach the cruise speed \(v_c = \sqrt{c_4/c_2}\) or saturate on a constrained cruise arc \(v = v_m(r)\) when \(v_m(r) &lt; v_c\). Across multi-segment paths, dynamic programming optimizes the transition speeds at segment junctions. Because tighter turns cap \(v_m(r)\) at lower speeds, taking wider turns (\(r &gt; r_{\min}\)) or adding a straight segment can lower total energy even when path length grows. <strong>Simplifications in this demo:</strong> the motor constants are normalized to \(c_2 = c_3 = c_4 = 1\) (giving cruise speed \(v_c = 1\)) with adjustable \(c_1\) and \(a_{\text{lat}}\), matching the normalized study in Section 6.1 of Tokekar et al. (2014). Instead of searching a full four-dimensional discretized Energy Roadmap over arbitrary multi-arc chains, the browser solver optimizes over planar obstacle-free CSC and CCC paths with variable turning radii \(r \ge r_{\min}\), straight-extended CSC paths, and wider-middle same-sense arcs, with exact rest-to-rest boundary conditions and continuous refinement of junction speeds.</p>
 
   <h2>3. Interactive visualization</h2>
   <p>Drag the <strong>start</strong> and <strong>goal</strong> markers to move them, and drag the gray handles to change the headings. The checked path with the lowest travel time is colored by speed (blue for maximum speed and thicker orange for minimum speed), with open circles at the switching points.</p>
@@ -88,26 +93,50 @@
           <label><span>Turning radius \(R\)</span> <span class="val" id="radius-val">1.00</span></label>
           <input type="range" id="radius" min="0.3" max="3" step="0.01" value="1">
         </div>
-        <div class="control">
+        <div class="control" id="ratio-control">
           <label><span>Speed ratio \(v_{\min}/v_{\max}\)</span> <span class="val" id="ratio-val">0.30</span></label>
           <input type="range" id="ratio" min="0.05" max="0.95" step="0.01" value="0.3">
         </div>
         <div class="control">
-          <label style="justify-content:flex-start;gap:6px"><input type="checkbox" id="show-dubins" checked> Max-speed Dubins path (dashed)</label>
-          <label style="justify-content:flex-start;gap:6px"><input type="checkbox" id="show-others"> Other checked paths (gray)</label>
+          <label><span><input type="checkbox" id="energy-mode"> Minimize motor energy (Tokekar et al., 2014)</span></label>
         </div>
-        <div class="readout">
+        <div id="energy-controls" style="display:flex;flex-direction:column;gap:16px" hidden>
+          <div class="control">
+            <label><span>Lateral limit \(a_{\text{lat}}\)</span> <span class="val" id="alat-val">0.05</span></label>
+            <input type="range" id="alat" min="0.02" max="0.80" step="0.01" value="0.05">
+          </div>
+          <div class="control">
+            <label><span>Accel. weight \(c_1\)</span> <span class="val" id="c1-val">1.0</span></label>
+            <input type="range" id="c1-weight" min="0.1" max="10" step="0.1" value="1">
+          </div>
+        </div>
+        <div class="control">
+          <label style="justify-content:flex-start;gap:6px"><input type="checkbox" id="show-dubins" checked><span id="show-dubins-text"> Max-speed Dubins path (dashed)</span></label>
+          <label id="show-others-label" style="justify-content:flex-start;gap:6px"><input type="checkbox" id="show-others"> Other checked paths (gray)</label>
+        </div>
+        <div class="readout" id="time-readout">
           <div>path: <span class="word" id="word-out">&ndash;</span></div>
           <div class="len">travel time: <span id="len-out">&ndash;</span></div>
           <div>max-speed Dubins: <span id="full-out">&ndash;</span></div>
+        </div>
+        <div class="readout" id="energy-readout" hidden>
+          <div>path: <span class="word" id="e-word-out">&ndash;</span></div>
+          <div class="len">energy: <span id="e-opt-out">&ndash;</span></div>
+          <div>Dubins: <span id="e-dub-out">&ndash;</span></div>
+          <div>time: <span id="e-time-out">&ndash;</span></div>
+          <div>length: <span id="e-len-out">&ndash;</span></div>
+          <div>radii: <span id="e-rad-out">&ndash;</span></div>
+          <div>\(v_m(r_{\min})\): <span id="e-vm-out">&ndash;</span></div>
         </div>
         <div class="readout" id="solutions" style="max-height:260px;overflow:auto"></div>
         <div class="btn-row">
           <button class="btn" id="all-on">Check all</button>
           <button class="btn" id="only-best">Lowest only</button>
           <button class="btn" id="example">Paper example</button>
+          <button class="btn" id="energy-example" hidden>Tokekar Fig. 13(c)</button>
         </div>
-        <p class="hint">Each path is named by its segments followed by the turn directions (e.g., CBSB LSR). Consecutive segments of the same type and direction are merged, and segments of zero length are omitted. The list shows the lowest-cost paths found (up to 16) and the best Dubins path at maximum speed.</p>
+        <p class="hint" id="time-hint">Each path is named by its segments followed by the turn directions (e.g., CBSB LSR). Consecutive segments of the same type and direction are merged, and segments of zero length are omitted. The list shows the lowest-cost paths found (up to 16) and the best Dubins path at maximum speed.</p>
+        <p class="hint" id="energy-hint" hidden>The energy-optimal path is shaded from orange (slow) to blue (cruise speed \(v_c = 1\)), with open circles at segment junctions. The dashed curve shows the minimum-length Dubins path at \(r_{\min}\) with its own optimal velocity profile.</p>
       </div>
     </div>
   </div>
@@ -115,7 +144,7 @@
 
 
   <h2>4. Reference code</h2>
-  <p>Authors&rsquo; code: <a href="https://github.com/robotics-uncc/VariableSpeedDubins">VariableSpeedDubins</a> (C++, MIT). The visualizer is an unofficial adaptation of this code.</p>
+  <p>Authors&rsquo; code for Wolek et al. (2016): <a href="https://github.com/robotics-uncc/VariableSpeedDubins">VariableSpeedDubins</a> (C++, MIT). The time-optimal visualizer is an unofficial adaptation of that library. Tokekar, Karnad, and Isler (2014) posted a C++ implementation (using GSL and OMPL, no GitHub repository or open-source license listed) through the <a href="https://rsn.umn.edu/">University of Minnesota Robotic Sensor Networks Lab</a>; the motor-energy mode on this page is an independent browser implementation written from the paper&rsquo;s equations.</p>
   <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 
@@ -127,8 +156,8 @@
 
 <script defer src="js/embed.js?v=20261225x"></script>
 <script src="js/dubins-core.js?v=20261225q"></script>
-<script src="js/variable-speed.js?v=20261225q"></script>
-<script src="js/variable-speed-app.js?v=20261225q"></script>
+<script src="js/variable-speed.js?v=20261226l"></script>
+<script src="js/variable-speed-app.js?v=20261226l"></script>
 <script src="js/math.js?v=20261225zt"></script>
 <script defer src="js/search.js"></script>
 </body>
