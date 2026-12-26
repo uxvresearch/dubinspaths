@@ -45,6 +45,7 @@
   <h2>1. The problem</h2>
   <div class="refblock">
   <p class="hint"><strong>Reference:</strong> R. P&#283;ni&#269;ka, J. Faigl, P. V&aacute;&#328;a, and M. Saska, &ldquo;Dubins orienteering problem,&rdquo; <em>IEEE Robotics and Automation Letters</em>, 2017. <a href="https://doi.org/10.1109/LRA.2017.2666261">doi:10.1109/LRA.2017.2666261</a></p>
+  <p class="hint also-cited"><strong>Also cited on this page:</strong> R. P&#283;ni&#269;ka, J. Faigl, M. Saska, and P. V&aacute;&#328;a, &ldquo;Data collection planning with non-zero sensing distance for a budget and curvature constrained unmanned aerial vehicle,&rdquo; <em>Autonomous Robots</em>, vol. 43, no. 8, pp. 1937&ndash;1956, 2019. <a href="https://doi.org/10.1007/s10514-019-09844-5">doi:10.1007/s10514-019-09844-5</a></p>
   </div>
   <p>Consider a Dubins car with minimum turning radius \(r\), a depot, and a set of targets, each with a score. The car starts and ends at the depot with a fixed heading, and the tour length may not exceed a budget. The goal is to choose the targets, their order, and the headings that maximize the total score. An example is an aircraft with limited endurance that cannot visit every site.</p>
 
@@ -52,6 +53,7 @@
   <p>Each target is assigned 8 headings. A dynamic program over the sets of visited targets finds the best tour over these headings, and among tours with the same score, the shortest is returned.</p>
   <figure class="method-fig"><img src="img/method/orienteering.svg" alt="A closed tour from a depot that visits three high-scoring targets and skips three others." width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>The tour length is limited, and only some targets can be visited. The tour shown has the largest total score over the sampled headings.</figcaption></figure>
   <p>The result is exact for the sampled headings but not for continuous headings, and the computation grows exponentially with the number of targets. P&#283;ni&#269;ka et al. (2017) introduced the Dubins orienteering problem; the method on this page is not taken from that paper.</p>
+  <p>An optional non-zero sensing radius mode models the Dubins Orienteering Problem with Neighborhoods (DOPN) of P&#283;ni&#269;ka, Faigl, Saska, and V&aacute;&#328;a (2019), where a target's score is collected whenever the path passes through a disk of radius \(\rho\) centered at that target. In that paper, larger instances between distinct start and end locations are solved with a randomized Variable Neighborhood Search (VNS) that alternates sequence operators with continuous Local Iterative Optimization (LIO) of each waypoint on its target circle. <strong>Simplifications in this demo:</strong> all six targets share one uniform sensing radius \(\rho\) on a closed tour from a single fixed-heading depot, and the browser solver runs a deterministic subset dynamic program over 8 boundary samples plus the center (8 headings each) followed by continuous coordinate refinement of the waypoint positions inside each disk and their headings on the top candidate subsets.</p>
 
   <h2>3. Interactive visualization</h2>
   <p>Drag a target to move it. The number beside each target is its score. The tour is recomputed when a target or a slider is released.</p>
@@ -68,9 +70,19 @@
 <label><span>Length budget</span> <span class="val" id="budget-val"></span></label>
 <input type="range" id="budget" min="6" max="45" step="0.5" value="18">
 </div>
+<div class="control">
+<label><span><input type="checkbox" id="sensing-mode"> Non-zero sensing radius (P&#283;ni&#269;ka et al., 2019)</span></label>
+</div>
+<div id="sensing-controls" hidden>
+<div class="control">
+<label><span>Sensing radius \(\rho\)</span> <span class="val" id="rho-val">0.80</span></label>
+<input type="range" id="rho" min="0" max="2" step="0.05" value="0.8">
+</div>
+</div>
 <div class="readout">
 <div>score: <span class="word" id="score-out">&ndash;</span></div>
 <div class="len">tour length: <span id="len-out">&ndash;</span></div>
+<div id="sensing-readout" hidden>visited: <span id="visited-out">&ndash;</span></div>
 </div>
 <div class="btn-row"><button class="btn secondary" id="reset-btn">Reset targets</button></div>
       </div>
@@ -78,7 +90,7 @@
   </div>
 
   <h2>4. Reference code</h2>
-  <p>No code from the authors was found. The visualizer was written from the paper referenced above.</p>
+  <p>No standalone code release for P&#283;ni&#269;ka et al. (2017) or P&#283;ni&#269;ka et al. (2019) was found. Related solvers from the same research groups include <a href="https://github.com/ctu-mrs/vns-sop">ctu-mrs/vns-sop</a> (Set Orienteering Problem VNS solver by P&#283;ni&#269;ka, Faigl, and Saska) and <a href="https://github.com/comrob/OptimalDTSPN">comrob/OptimalDTSPN</a> (Dubins TSP with neighborhoods by V&aacute;&#328;a, Deckerov&aacute;, and Faigl, Julia, BSD 2-Clause). The visualizer was written from the papers referenced above.</p>
   <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 
@@ -92,8 +104,8 @@
 <script src="js/dubins-core.js?v=20261225q"></script>
 <script src="js/path-to-circle.js?v=20261225q"></script>
 <script src="js/dtspn.js?v=20261225s"></script>
-<script src="js/orienteering.js?v=20261225t"></script>
-<script src="js/orienteering-app.js?v=20261225t"></script>
+<script src="js/orienteering.js?v=20261226k"></script>
+<script src="js/orienteering-app.js?v=20261226k"></script>
 <script src="js/math.js?v=20261225zt"></script>
 <script defer src="js/search.js"></script>
 </body>

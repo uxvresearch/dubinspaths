@@ -45,7 +45,7 @@
   <h2>1. The model</h2>
   <div class="refblock">
   <p class="hint"><strong>Reference:</strong> J. Le Ny, E. Feron, and E. Frazzoli, &ldquo;On the Dubins traveling salesman problem,&rdquo; <em>IEEE Transactions on Automatic Control</em>, 2012. <a href="https://doi.org/10.1109/TAC.2011.2166311">doi:10.1109/TAC.2011.2166311</a></p>
-  <p class="hint also-cited"><strong>Also cited on this page:</strong> K. Savla, E. Frazzoli, and F. Bullo, &ldquo;On the point-to-point and traveling salesperson problems for Dubins&rsquo; vehicle,&rdquo; Proceedings of the American Control Conference, 2005, pp. 786&ndash;791. <a href="https://doi.org/10.1109/acc.2005.1470055">doi:10.1109/acc.2005.1470055</a><br>J. Isaacs and J. Hespanha, &ldquo;Dubins traveling salesman problem with neighborhoods: a graph-based approach,&rdquo; <em>Algorithms</em>, vol. 6, no. 1, pp. 84&ndash;99, 2013. <a href="https://doi.org/10.3390/a6010084">doi:10.3390/a6010084</a></p>
+  <p class="hint also-cited"><strong>Also cited on this page:</strong> K. Savla, E. Frazzoli, and F. Bullo, &ldquo;On the point-to-point and traveling salesperson problems for Dubins&rsquo; vehicle,&rdquo; Proceedings of the American Control Conference, 2005, pp. 786&ndash;791. <a href="https://doi.org/10.1109/acc.2005.1470055">doi:10.1109/acc.2005.1470055</a><br>J. Isaacs and J. Hespanha, &ldquo;Dubins traveling salesman problem with neighborhoods: a graph-based approach,&rdquo; <em>Algorithms</em>, vol. 6, no. 1, pp. 84&ndash;99, 2013. <a href="https://doi.org/10.3390/a6010084">doi:10.3390/a6010084</a><br>R. L. McNeely, R. V. Iyer, and P. R. Chandler, &ldquo;Tour Planning for an Unmanned Air Vehicle Under Wind Conditions,&rdquo; <em>Journal of Guidance, Control, and Dynamics</em>, vol. 30, no. 5, pp. 1299&ndash;1306, 2007. <a href="https://doi.org/10.2514/1.26055">doi:10.2514/1.26055</a></p>
   </div>
   <p>Consider a Dubins car with unit speed and minimum turning radius \(r\), and \(n\) target points in the plane. The kinematics are</p>
   <p>$$ \frac{dx}{dt} = \cos\theta, \quad \frac{dy}{dt} = \sin\theta, \quad \frac{d\theta}{dt} = u, \quad |u| \le 1/r $$</p>
@@ -69,6 +69,10 @@
   <p>A target is often considered visited when the vehicle passes within a sensing radius \(\delta\) of it. The disk option keeps the ETSP order and adds, for each target, eight positions on the circle of radius \(\delta\) to the candidate configurations. Sampling the boundary of each region follows the idea of <a href="https://doi.org/10.3390/a6010084">Isaacs and Hespanha (2013)</a>.</p>
   <h3>Euclidean order</h3>
   <p>The ETSP tour is computed exactly (by the Held&ndash;Karp dynamic program) for \(n \le 12\), in which case its length is a lower bound on the DTSP length for point targets. For \(n \gt 12\) it is obtained by a local search.</p>
+  <h3>Steady wind (trochoid legs)</h3>
+  <p>When an aerial vehicle with constant airspeed \(V = 1\) flies in a steady uniform wind \(w = (w_x, w_y) = (w\cos\psi_w, w\sin\psi_w)\) with \(\|w\| &lt; 1\), its ground-frame motion satisfies</p>
+  <p>$$ \frac{dx}{dt} = \cos\theta + w_x, \quad \frac{dy}{dt} = \sin\theta + w_y, \quad \frac{d\theta}{dt} = u, \quad |u| \le 1/r $$</p>
+  <p>Following McNeely, Iyer, and Chandler (2007), shifting to a frame moving with the wind turns each leg into a standard Dubins path to a moving waypoint \(p_1 - wT\), where the minimum flight time \(T\) solves \(L_{\text{word}}(p_1 - wT) = T\) over the six Dubins words. Constant-rate turns map to trochoid arcs in the ground frame, and wind asymmetry can change both the preferred headings and the optimal visiting order compared to still air. <strong>Simplifications in this demo:</strong> McNeely et al. consider time-varying winds, entry-exit street corridors with prescribed ground-track angles (adjusting the air-relative heading by the wind-correction angle), and exact directed-graph tour search. Here, the optional wind mode assumes planar motion at constant unit airspeed \(V = 1\) in a steady uniform wind capped at \(w/V \le 0.75\), matches continuous air-relative headings across point or disk waypoints, and substitutes the trochoid travel time into the discretized dynamic-programming and local-search heuristics described above.</p>
 
   <h2>3. Interactive visualization</h2>
   <p>Drag a target to move it, click an empty location to add a target, and shift-click a target to remove it.</p>
@@ -102,11 +106,23 @@
         <div class="control">
           <label><input type="checkbox" id="show-euclid" checked> Show Euclidean tour</label>
           <label><input type="checkbox" id="animate"> Animate vehicle</label>
+          <label><span><input type="checkbox" id="wind-mode"> Steady wind (trochoid legs)</span></label>
+        </div>
+        <div id="wind-controls" hidden>
+          <div class="control">
+            <label><span>Wind speed ratio \(w / V\)</span> <span class="val" id="wind-speed-val">0.35</span></label>
+            <input type="range" id="wind-speed" min="0" max="0.75" step="0.01" value="0.35">
+          </div>
+          <div class="control" style="margin-top:12px;">
+            <label><span>Wind direction \(\psi_w\)</span> <span class="val" id="wind-dir-val">0 deg</span></label>
+            <input type="range" id="wind-dir" min="-180" max="180" step="5" value="0">
+          </div>
         </div>
         <div class="readout">
           <div><span class="word" id="word-out">&ndash;</span></div>
-          <div class="len">tour length: <span id="len-out">&ndash;</span></div>
-          <div>Euclidean: <span id="euclid-out">&ndash;</span></div>
+          <div class="len"><span id="metric-label">tour length: </span><span id="len-out">&ndash;</span></div>
+          <div id="ground-len-row" hidden>ground length: <span id="ground-len-out">&ndash;</span></div>
+          <div><span id="euclid-label">Euclidean: </span><span id="euclid-out">&ndash;</span></div>
           <div style="margin-top:8px;">All methods:</div>
           <div>alternating: <span id="t-aa">&ndash;</span></div>
           <div>nearest: <span id="t-nn">&ndash;</span></div>
@@ -138,7 +154,7 @@
 
 
   <h2>4. Reference code</h2>
-  <p>Code: <a href="https://github.com/comrob/OptimalDTSPN">OptimalDTSPN by V&aacute;&#328;a, Deckerov&aacute;, and Faigl</a> (related problem, Julia). The visualizer was written from the paper referenced above.</p>
+  <p>Code: <a href="https://github.com/comrob/OptimalDTSPN">OptimalDTSPN by V&aacute;&#328;a, Deckerov&aacute;, and Faigl</a> (related problem, Julia). No code release by McNeely, Iyer, and Chandler (2007) was found; for single-leg steady-wind trochoid paths, see <a href="https://github.com/castacks/trochoids">castacks/trochoids</a> (C++, BSD 3-Clause Clear). The visualizer was written from the papers referenced above.</p>
   <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 
@@ -150,8 +166,8 @@
 
 <script defer src="js/embed.js?v=20261225x"></script>
 <script src="js/dubins-core.js?v=20261225q"></script>
-<script src="js/dubins-tsp.js?v=20261225q"></script>
-<script src="js/dubins-tsp-app.js?v=20261225q"></script>
+<script src="js/dubins-tsp.js?v=20261226k"></script>
+<script src="js/dubins-tsp-app.js?v=20261226k"></script>
 <script src="js/math.js?v=20261225zt"></script>
 <script defer src="js/search.js"></script>
 </body>
