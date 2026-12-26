@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="Arial, Helvetica, sans-serif">
+<rect width="640" height="360" fill="#faf8f2"/>
+
+<text x="20" y="28" font-size="18" fill="#333">Top view</text>
+<circle cx="56.0" cy="266.5" r="35.5" fill="none" stroke="#999" stroke-width="1.8" stroke-dasharray="5 5"/>
+<path d="M 56.0,127.0 L 59.1,127.0 L 62.2,127.1 L 65.3,127.2 L 68.3,127.3 L 71.4,127.5 L 74.5,127.7 L 77.6,128.0 L 80.6,128.3 L 83.7,128.6 L 86.7,129.0 L 89.8,129.4 L 92.8,129.8 L 95.8,130.3 L 98.8,130.9 L 101.8,131.4 L 104.8,132.0 L 107.8,132.7 L 110.8,133.4 L 113.7,134.1 L 116.7,134.9 L 119.6,135.7 L 122.5,136.5 L 125.4,137.4 L 128.3,138.3 L 131.2,139.2 L 134.1,140.2 L 136.9,141.2 L 139.7,142.3 L 142.5,143.4 L 145.3,144.5 L 148.1,145.7 L 150.9,146.9 L 153.6,148.1 L 156.3,149.4 L 159.1,150.7 L 161.7,152.0 L 164.4,153.4 L 167.0,154.8 L 169.7,156.3 L 172.3,157.7 L 174.8,159.2 L 177.4,160.8 L 179.9,162.4 L 182.4,164.0 L 184.9,165.6 L 187.4,167.3 L 189.8,169.0 L 192.2,170.7 L 194.6,172.5 L 197.0,174.3 L 199.3,176.1 L 201.6,177.9 L 203.9,179.8 L 206.1,181.7 L 208.4,183.7 L 210.6,185.6 L 212.7,187.6 L 214.9,189.6 L 217.0,191.7 L 219.0,193.8 L 221.1,195.9 L 223.1,198.0 L 225.1,200.1 L 227.1,202.3 L 229.0,204.5 L 230.9,206.7 L 232.7,209.0 L 234.6,211.3 L 236.4,213.5 L 238.1,215.9 L 239.8,218.2 L 241.5,220.6 L 243.2,222.9 L 244.8,225.3 L 246.4,227.8 L 248.0,230.2 L 249.5,232.7 L 251.0,235.1 L 252.4,237.6 L 253.8,240.1" fill="none" stroke="#2e6b30" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polygon points="258.7,248.9 247.5,237.4 254.9,233.3" fill="#2e6b30"/>
+<path d="M 56.0,302.0 L 57.8,302.0 L 59.6,301.8 L 61.5,301.6 L 63.2,301.3 L 65.0,300.8 L 66.8,300.3 L 68.5,299.7 L 70.2,299.0 L 71.8,298.3 L 73.5,297.4 L 75.0,296.5 L 76.5,295.5 L 78.0,294.4 L 79.4,293.2 L 80.9,292.1 L 82.3,291.0 L 83.7,289.8 L 85.2,288.7 L 86.6,287.6 L 88.0,286.5 L 89.5,285.3 L 90.9,284.2 L 92.3,283.1 L 93.8,281.9 L 95.2,280.8 L 96.6,279.7 L 98.1,278.6 L 99.5,277.4 L 100.9,276.3 L 102.4,275.2 L 103.8,274.0 L 105.2,272.9 L 106.7,271.8 L 108.1,270.7 L 109.5,269.5 L 111.0,268.4 L 112.4,267.3 L 113.8,266.1 L 115.3,265.0 L 116.7,263.9 L 118.1,262.7 L 119.6,261.6 L 121.0,260.5 L 122.4,259.4 L 123.9,258.2 L 125.3,257.1 L 126.7,256.0 L 128.2,254.8 L 129.6,253.7 L 131.0,252.6 L 132.5,251.5 L 133.9,250.3 L 135.4,249.2 L 136.8,248.1 L 138.2,246.9 L 139.7,245.8 L 141.1,244.7 L 142.5,243.6 L 144.0,242.4 L 145.4,241.3 L 146.8,240.2 L 148.3,239.0 L 149.7,237.9 L 151.1,236.8 L 152.6,235.6 L 154.0,234.5 L 155.4,233.4 L 156.9,232.3 L 158.3,231.1 L 159.7,230.0 L 161.2,228.9 L 162.6,227.7 L 164.0,226.6 L 165.5,225.5 L 166.9,224.4 L 168.3,223.2 L 169.8,222.1 L 171.2,221.0 L 172.6,219.8 L 174.1,218.7 L 175.5,217.6 L 176.9,216.5 L 178.4,215.3 L 179.8,214.2 L 181.2,213.1 L 182.7,211.9 L 184.1,210.8 L 185.5,209.7 L 187.0,208.5 L 188.4,207.4 L 189.9,206.4 L 191.5,205.5 L 193.1,204.6 L 194.8,203.8 L 196.4,203.1 L 198.2,202.5 L 199.9,202.0 L 201.7,201.6 L 203.5,201.3 L 205.3,201.0 L 207.1,200.9 L 208.9,200.8 L 210.8,200.9 L 212.6,201.0 L 214.4,201.2 L 216.2,201.5 L 218.0,202.0 L 219.7,202.5 L 221.4,203.0 L 223.1,203.7 L 224.8,204.5 L 226.4,205.3 L 228.0,206.3 L 229.5,207.3 L 231.0,208.4 L 232.4,209.5 L 233.7,210.8 L 235.0,212.1 L 236.2,213.4 L 237.4,214.9" fill="none" stroke="#a4440f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="56.0" cy="302.0" r="5.5" fill="#2b5d8a"/>
+<path d="M 56.0,302.0 L 82.0,302.0" fill="none" stroke="#2b5d8a" stroke-width="3" stroke-linecap="round"/>
+<polygon points="93.0,302.0 79.0,305.8 79.0,298.2" fill="#2b5d8a"/>
+<circle cx="56.0" cy="127.0" r="5.5" fill="#faf8f2" stroke="#2e6b30" stroke-width="3"/>
+<circle cx="237.4" cy="214.9" r="7.5" fill="#a4440f"/>
+
+<text x="58.0" y="328.0" font-size="16" fill="#2b5d8a" stroke="#faf8f2" stroke-width="4" paint-order="stroke">Start</text>
+<text x="70.0" y="115.0" font-size="16" fill="#2e6b30" stroke="#faf8f2" stroke-width="4" paint-order="stroke">Moving target</text>
+<text x="249.4" y="208.9" font-size="16" fill="#a4440f" stroke="#faf8f2" stroke-width="4" paint-order="stroke">Meet</text>
+<text x="145.0" y="265.5" font-size="15" fill="#a4440f" stroke="#faf8f2" stroke-width="4" paint-order="stroke">Straight leg</text>
+
+<path d="M 304,18 L 304,342" fill="none" stroke="#999" stroke-width="1.5" stroke-dasharray="4 6"/>
+
+<text x="326" y="28" font-size="18" fill="#333">Speed profile</text>
+<path d="M 344,292 L 622,292" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+<polygon points="628,292 616,296 616,288" fill="#333"/>
+<path d="M 344,292 L 344,58" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+<polygon points="344,52 348,64 340,64" fill="#333"/>
+<text x="354" y="66" font-size="16" fill="#333">speed</text>
+<text x="484" y="336" font-size="16" text-anchor="middle" fill="#333">time</text>
+
+<path d="M 344,127.2 L 614,127.2" fill="none" stroke="#888" stroke-width="1.6" stroke-dasharray="6 5"/>
+<text x="614" y="119.2" font-size="15" text-anchor="end" fill="#666" stroke="#faf8f2" stroke-width="4" paint-order="stroke">max speed</text>
+<path d="M 344,209.8 L 614,209.8" fill="none" stroke="#2b5d8a" stroke-width="1.6" stroke-dasharray="6 5"/>
+<text x="612" y="229.8" font-size="15" text-anchor="end" fill="#2b5d8a" stroke="#faf8f2" stroke-width="4" paint-order="stroke">turn speed limit</text>
+
+<path d="M 344.0,189.0 L 596.2,209.8" fill="none" stroke="#2e6b30" stroke-width="2.2" stroke-dasharray="6 5"/>
+<text x="448.6" y="203.0" font-size="14" fill="#2e6b30" stroke="#faf8f2" stroke-width="4" paint-order="stroke">target</text>
+
+<path d="M 344.0,250.8 L 355.0,209.8 L 374.2,209.8 L 396.4,127.2 L 414.9,127.2 L 526.0,209.8 L 596.2,209.8" fill="none" stroke="#a4440f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 596.2,209.8 L 596.2,292" fill="none" stroke="#a4440f" stroke-width="1.8" stroke-dasharray="4 4"/>
+<circle cx="596.2" cy="209.8" r="6.5" fill="#a4440f"/>
+
+<text x="386.3" y="117.2" font-size="15" fill="#a4440f" stroke="#faf8f2" stroke-width="4" paint-order="stroke">faster on straight</text>
+<text x="596.2" y="314" font-size="16" text-anchor="middle" fill="#a4440f" stroke="#faf8f2" stroke-width="4" paint-order="stroke">meet</text>
+</svg>
