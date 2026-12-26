@@ -54,25 +54,18 @@
   <p>where \(d_r\) is the length of the shortest Dubins path between two configurations and the index \(k + 1\) wraps to the first target. The problem is NP-hard (Le Ny, Feron, and Frazzoli, 2012). Le Ny et al. also show that an algorithm that always follows the optimal Euclidean order has an approximation ratio that grows at least linearly with \(n\) in the worst case.</p>
 
   <h2>2. Methods</h2>
-  <p>This section describes the methods available in the visualization. All of them are heuristics, so the returned tour is not guaranteed to be optimal.</p>
-  <h3>Alternating Algorithm</h3>
-  <p>The Alternating Algorithm (<a href="https://doi.org/10.1109/acc.2005.1470055">Savla, Frazzoli, and Bullo, 2005</a>) first computes the Euclidean TSP (ETSP) tour and numbers its edges consecutively. The odd-numbered edges are kept as straight segments, which fixes the headings at their endpoints. The even-numbered edges are replaced by shortest Dubins paths. If \(n\) is odd, the heading at the last target points toward the first target.</p>
+  <p>This section summarizes the heuristics available in the visualization. Because all of them are heuristics, the returned tour is not guaranteed to be optimal.</p>
+  <h3>Alternating Algorithm and nearest neighbor</h3>
+  <p>The Alternating Algorithm (<a href="https://doi.org/10.1109/acc.2005.1470055">Savla, Frazzoli, and Bullo, 2005</a>) computes the Euclidean TSP (ETSP) tour, keeps its odd-numbered edges straight (fixing endpoint headings), and replaces even-numbered edges with shortest Dubins paths. Nearest neighbor (Le Ny et al., 2012) repeatedly moves to the closest unvisited target in Dubins distance over 90 sampled arrival headings, then closes the loop.</p>
   <figure class="method-fig"><img src="img/method/dubins-tsp.svg" alt="A closed tour through six targets that alternates straight edges and curved Dubins paths" width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>In this tour of six targets from the Alternating Algorithm, every other edge of the Euclidean tour is kept straight, and the remaining edges are replaced by shortest Dubins paths.</figcaption></figure>
-  <h3>Nearest neighbor</h3>
-  <p>Starting from the first target, the vehicle moves to the unvisited target that is closest in Dubins distance, with the arrival heading left free (Le Ny et al., 2012). A final Dubins path closes the tour. Here, the free heading is approximated by 90 uniformly spaced values, and the initial heading points toward the closest target.</p>
-  <h3>Heading discretization</h3>
-  <p>Each target is assigned a finite set of headings (here, eight uniformly spaced values and the Alternating Algorithm heading). For a fixed order, the best combination of headings is found by a dynamic program,</p>
+  <h3>Heading discretization and disk neighborhoods</h3>
+  <p>Assigning each target eight uniform headings (plus its Alternating Algorithm heading) yields a dynamic program for a fixed visiting order:</p>
   <p>$$ V_{k+1}(b) = \min_a \left[ V_k(a) + d_r\left(q_{\sigma(k),a}, q_{\sigma(k+1),b}\right) \right] $$</p>
-  <p>where \(a\) and \(b\) index the headings and \(V_k(a)\) is the shortest length from the first target to heading \(a\) at the \(k\)-th target. The program is repeated for every heading at the first target to close the tour. The option &ldquo;Euclidean order&rdquo; applies this step to the ETSP order.</p>
-  <p>The option &ldquo;order and headings&rdquo; also changes the order. Segments of the tour are moved or reversed, and a change is accepted if the dynamic program returns a shorter tour. The search starts from the ETSP and nearest neighbor orders. Le Ny et al. instead convert the discretized problem into an asymmetric TSP and solve it with the LKH solver. The local search used here is a simpler substitute, and its results are not those of the paper.</p>
-  <h3>Disk neighborhoods</h3>
-  <p>A target is often considered visited when the vehicle passes within a sensing radius \(\delta\) of it. The disk option keeps the ETSP order and adds, for each target, eight positions on the circle of radius \(\delta\) to the candidate configurations. Sampling the boundary of each region follows the idea of <a href="https://doi.org/10.3390/a6010084">Isaacs and Hespanha (2013)</a>.</p>
-  <h3>Euclidean order</h3>
-  <p>The ETSP tour is computed exactly (by the Held&ndash;Karp dynamic program) for \(n \le 12\), in which case its length is a lower bound on the DTSP length for point targets. For \(n \gt 12\) it is obtained by a local search.</p>
+  <p>where \(V_k(a)\) is the shortest length to heading \(a\) at the \(k\)-th target, repeated over all starting headings to close the tour. The ETSP order is computed exactly by Held&ndash;Karp for \(n \le 12\) (a lower bound for point targets) and by local search for \(n \gt 12\). The &ldquo;order and headings&rdquo; option applies segment-move and reversal local search from the ETSP and nearest-neighbor orders (a simpler substitute for the LKH solver of Le Ny et al., 2012). The disk option samples positions on each target&rsquo;s radius-\(\delta\) circle (<a href="https://doi.org/10.3390/a6010084">Isaacs and Hespanha, 2013</a>) along the ETSP order.</p>
   <h3>Steady wind (trochoid legs)</h3>
-  <p>When an aerial vehicle with constant airspeed \(V = 1\) flies in a steady uniform wind \(w = (w_x, w_y) = (w\cos\psi_w, w\sin\psi_w)\) with \(\|w\| &lt; 1\), its ground-frame motion satisfies</p>
+  <p>For unit airspeed \(V = 1\) in steady uniform wind \(w = (w_x, w_y)\) with \(\|w\| &lt; 1\), the ground-frame kinematics are</p>
   <p>$$ \frac{dx}{dt} = \cos\theta + w_x, \quad \frac{dy}{dt} = \sin\theta + w_y, \quad \frac{d\theta}{dt} = u, \quad |u| \le 1/r $$</p>
-  <p>Following McNeely, Iyer, and Chandler (2007), shifting to a frame moving with the wind turns each leg into a standard Dubins path to a moving waypoint \(p_1 - wT\), where the minimum flight time \(T\) solves \(L_{\text{word}}(p_1 - wT) = T\) over the six Dubins words. Constant-rate turns map to trochoid arcs in the ground frame, and wind asymmetry can change both the preferred headings and the optimal visiting order compared to still air. <strong>Simplifications in this demo:</strong> McNeely et al. consider time-varying winds, entry-exit street corridors with prescribed ground-track angles (adjusting the air-relative heading by the wind-correction angle), and exact directed-graph tour search. Here, the optional wind mode assumes planar motion at constant unit airspeed \(V = 1\) in a steady uniform wind capped at \(w/V \le 0.75\), matches continuous air-relative headings across point or disk waypoints, and substitutes the trochoid travel time into the discretized dynamic-programming and local-search heuristics described above.</p>
+  <p>Following McNeely, Iyer, and Chandler (2007), transforming to the air-relative frame turns each leg into a Dubins path to the displaced target \(p_1 - wT\), where the minimum time \(T\) solves \(L_{\text{word}}(p_1 - wT) = T\) over all six words and turns map to ground-frame trochoids. <strong>Simplifications in this demo:</strong> McNeely et al. consider time-varying winds, corridor entry-exit ground-track angles, and directed-graph tour search. Here, wind mode assumes steady wind (\(w/V \le 0.75\)) at \(V = 1\), matches air-relative headings across point or disk waypoints (four circle samples per disk in wind), and plugs trochoid times into the heuristics above.</p>
 
   <h2>3. Interactive visualization</h2>
   <p>Drag a target to move it, click an empty location to add a target, and shift-click a target to remove it.</p>
@@ -104,8 +97,8 @@
           <input type="range" id="delta" min="0" max="1.5" step="0.05" value="0.5">
         </div>
         <div class="control">
-          <label><input type="checkbox" id="show-euclid" checked> Show Euclidean tour</label>
-          <label><input type="checkbox" id="animate"> Animate vehicle</label>
+          <label><span><input type="checkbox" id="show-euclid" checked> Show Euclidean tour</span></label>
+          <label><span><input type="checkbox" id="animate"> Animate vehicle</span></label>
           <label><span><input type="checkbox" id="wind-mode"> Steady wind (trochoid legs)</span></label>
         </div>
         <div id="wind-controls" hidden>
@@ -166,7 +159,7 @@
 
 <script defer src="js/embed.js?v=20261225x"></script>
 <script src="js/dubins-core.js?v=20261225q"></script>
-<script src="js/dubins-tsp.js?v=20261226k"></script>
+<script src="js/dubins-tsp.js?v=20261226m"></script>
 <script src="js/dubins-tsp-app.js?v=20261226k"></script>
 <script src="js/math.js?v=20261225zt"></script>
 <script defer src="js/search.js"></script>
