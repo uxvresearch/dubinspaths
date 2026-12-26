@@ -34,7 +34,7 @@
 
 <div class="hero">
   <h1>Variable-speed Dubins TSP</h1>
-  <p class="lede">Minimum-time closed tours for a fixed-wing aircraft that slows down for tight turns and accelerates along wider arcs and straight legs.</p>
+  <p class="lede">Minimum-time closed tours for a fixed-wing aircraft that decelerates for tight turns and accelerates along wider arcs and straight segments.</p>
 </div>
 
 <main>
@@ -45,16 +45,16 @@
   </div>
   <p>Consider a fixed-wing aircraft visiting \(n\) planar targets in a closed tour with variable forward speed \(v \in [v_{\min}, v_{\max}]\), bounded longitudinal acceleration \(a \in [a_{\min}, a_{\max}]\) (with \(a_{\min} < 0 < a_{\max}\)), and maximum bank angle \(\phi_{\max}\) (Ku&ccaron;erov&aacute;, V&aacute;&#328;a, and Faigl, 2021):</p>
   <p>$$ \begin{gathered} \dot{x} = v\cos\theta, \quad \dot{y} = v\sin\theta, \\ \dot{v} = a, \quad |u| = |\dot{\theta}| \le \frac{g\tan\phi_{\max}}{v}. \end{gathered} $$</p>
-  <p>In a coordinated turn at speed \(v\), the minimum turning radius grows quadratically with speed, \(R(v) = v^2 / (g\tan\phi_{\max})\), giving \(R_{\min} = R(v_{\min})\) and \(R_{\max} = R(v_{\max})\). Unlike the constant-speed <a href="dubins-tsp.html">Dubins TSP</a> or the point-to-point <a href="variable-speed.html">variable-speed Dubins car</a> (which allows instantaneous speed jumps), the Variable-Speed TSP (VS-TSP) optimizes the closed tour order, target headings, target speeds, and turn radii simultaneously under finite acceleration limits to minimize total travel time.</p>
+  <p>In a coordinated turn at speed \(v\), the minimum turning radius grows quadratically with speed as \(R(v) = v^2 / (g\tan\phi_{\max})\), with bounds \(R_{\min} = R(v_{\min})\) and \(R_{\max} = R(v_{\max})\). Unlike the constant-speed <a href="dubins-tsp.html">Dubins TSP</a> or the point-to-point <a href="variable-speed.html">variable-speed Dubins car</a> (which allows instantaneous speed changes), the Variable-Speed TSP (VS-TSP) seeks a minimum-time closed tour under finite acceleration limits. The formulation jointly determines the visit order together with the heading, speed, and turning radii between targets.</p>
 
   <h2>2. Method</h2>
   <p>Between consecutive targets, Ku&ccaron;erov&aacute;, V&aacute;&#328;a, and Faigl connect configurations using multi-radius \(\mathrm{CSC}\) Dubins maneuvers (\(\mathrm{LSL}\), \(\mathrm{RSR}\), \(\mathrm{LSR}\), \(\mathrm{RSL}\)) whose first and second turning arcs may have independent radii \(r_1, r_2 \in [R_{\min}, R_{\max}]\) sampled exponentially. On each arc of radius \(r_i\), the speed cannot exceed \(\min\big(v_{\max}, \sqrt{r_i g\tan\phi_{\max}}\big)\), while on the straight segment the aircraft may accelerate up to \(v_{\max}\) and decelerate before the next turn.</p>
-  <figure class="method-fig"><img src="img/method/variable-speed-tsp.svg" alt="A closed tour through four targets showing slow tight orange turns, fast blue straight legs, and a wider dashed constant-max-speed baseline." width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>Slowing down reduces the turning radius at sharp corners (orange), while accelerating on straight legs (blue) cuts total flight time compared with flying at constant speed (dashed).</figcaption></figure>
+  <figure class="method-fig"><img src="img/method/variable-speed-tsp.svg" alt="A closed tour through four targets showing slow tight orange turns, fast blue straight legs, and a wider dashed constant-maximum-speed baseline." width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>Decelerating reduces the turning radius at sharp turns (orange), while accelerating along straight segments (blue) reduces total flight time compared with a constant-speed tour (dashed).</figcaption></figure>
   <p>For each target, heading and speed are discretized into a finite set of candidate states. The tour order is initialized by cheapest insertion and improved by Variable Neighborhood Search (VNS) moves (segment reversals and one-point relocations), while the optimal sequence of target headings and speeds for any candidate order is computed by cyclic dynamic programming over the precomputed leg travel times.</p>
-  <p><strong>Simplifications on this page:</strong> To remain responsive while dragging targets, this page uses \(6\) headings, \(3\) speeds, and \(4\) exponentially spaced turn radii per target (reduced to \(4\) headings and \(3\) radii while dragging), computes each leg&rsquo;s exact bang-cruise-bang travel time analytically, and runs deterministic 2-opt and one-point move local search rather than the paper&rsquo;s randomized multi-window fast-rejection VNS.</p>
+  <p><strong>Simplifications on this page:</strong> For interactive responsiveness during target dragging, the implementation uses \(6\) headings, \(3\) speeds, and \(4\) exponentially spaced turning radii per target (reduced to \(4\) headings and \(3\) radii while dragging). Each leg&rsquo;s exact bang-cruise-bang travel time is computed analytically, and deterministic 2-opt and one-point relocation local search is used rather than the randomized multi-window fast-rejection VNS of Ku&ccaron;erov&aacute; et al.</p>
 
   <h2>3. Interactive visualization</h2>
-  <p>Drag the numbered targets to move them. The variable-speed tour is colored from orange (minimum speed \(v_{\min}\)) to blue (maximum speed \(v_{\max}\)), with its speed profile plotted below. Use the baseline selector to compare against a constant-speed Dubins tour at \(v_{\min}\) or \(v_{\max}\).</p>
+  <p>Drag the numbered targets to reposition them on the plane. The variable-speed tour is colored from orange (minimum speed \(v_{\min}\)) to blue (maximum speed \(v_{\max}\)), and the lower plot shows the resulting speed profile over time. Use the baseline selector to compare the tour against a constant-speed Dubins tour at \(v_{\min}\) or \(v_{\max}\).</p>
 
   <div class="viz-wrap">
     <div class="viz-layout">
@@ -108,7 +108,7 @@
     <tr><td>Speed bounds \([v_{\min}, v_{\max}]\)</td><td>\([30, 67]\,\mathrm{m/s}\) by default</td><td>Ku&ccaron;erov&aacute;, V&aacute;&#328;a, and Faigl (Cessna 172)</td></tr>
     <tr><td>Acceleration \([a_{\min}, a_{\max}]\)</td><td>\([-3, 2]\,\mathrm{m/s^2}\) by default</td><td>Ku&ccaron;erov&aacute;, V&aacute;&#328;a, and Faigl (Cessna 172)</td></tr>
     <tr><td>Turn radius law \(R(v)\)</td><td>\(v^2 / (g\tan\phi_{\max})\) with \(\phi_{\max} = 60^\circ\)</td><td>AcceleratedDubins.jl / Ku&ccaron;erov&aacute; et al.</td></tr>
-    <tr><td>State discretization</td><td>\(6\) headings, \(3\) speeds, \(4\) radii</td><td>chosen for interactive speed</td></tr>
+    <tr><td>State discretization</td><td>\(6\) headings, \(3\) speeds, \(4\) radii</td><td>chosen for interactive responsiveness</td></tr>
   </table>
   </div>
 

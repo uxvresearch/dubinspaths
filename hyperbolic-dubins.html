@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dubins paths on the hyperbolic plane | Dubins Paths Explorer</title>
-<meta name="description" content="Shortest paths with bounded geodesic curvature on the hyperbolic plane, showing the controllability threshold at curvature bound one, with an interactive Poincare disk visualization.">
+<meta name="description" content="Shortest paths with bounded geodesic curvature on the hyperbolic plane and the controllability threshold at curvature bound one, with an interactive Poincare disk visualization.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20261226c">
 <!-- seo -->
 <link rel="canonical" href="https://dubinspaths.com/hyperbolic-dubins.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dubins paths on the hyperbolic plane | Dubins Paths Explorer">
-<meta property="og:description" content="Shortest paths with bounded geodesic curvature on the hyperbolic plane, showing the controllability threshold at curvature bound one, with an interactive Poincare disk visualization.">
+<meta property="og:description" content="Shortest paths with bounded geodesic curvature on the hyperbolic plane and the controllability threshold at curvature bound one, with an interactive Poincare disk visualization.">
 <meta property="og:url" content="https://dubinspaths.com/hyperbolic-dubins.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Dubins paths on the hyperbolic plane", "description": "Shortest paths with bounded geodesic curvature on the hyperbolic plane, showing the controllability threshold at curvature bound one, with an interactive Poincare disk visualization.", "url": "https://dubinspaths.com/hyperbolic-dubins.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Dubins paths on the hyperbolic plane", "description": "Shortest paths with bounded geodesic curvature on the hyperbolic plane and the controllability threshold at curvature bound one, with an interactive Poincare disk visualization.", "url": "https://dubinspaths.com/hyperbolic-dubins.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
 <!-- /seo -->
 </head>
 <body>
@@ -34,7 +34,7 @@
 
 <div class="hero">
   <h1>Dubins paths on the hyperbolic plane</h1>
-  <p class="lede">Shortest paths with bounded geodesic curvature on the hyperbolic plane, where negative Gaussian curvature creates a sharp controllability threshold.</p>
+  <p class="lede">Shortest paths with bounded geodesic curvature on the hyperbolic plane, where negative Gaussian curvature leads to a sharp controllability threshold.</p>
 </div>
 
 <main>
@@ -55,16 +55,16 @@
   <p>The goal is to find the shortest admissible curve connecting a prescribed start configuration \(F_0\) to a target configuration \(F_1\), or to determine that \(F_1\) is not reachable from \(F_0\).</p>
 
   <h2>2. Method</h2>
-  <p>In contrast to the Euclidean plane and the <a href="dubins-sphere.html">sphere</a>, the hyperbolic plane exhibits three distinct geometric regimes depending on how the curvature bound \(\varepsilon\) compares to \(\sqrt{-K} = 1\):</p>
+  <p>In contrast to the Euclidean plane and the <a href="dubins-sphere.html">sphere</a>, the hyperbolic plane has three geometric regimes depending on how the curvature bound \(\varepsilon\) compares to \(\sqrt{-K} = 1\):</p>
   <ul>
     <li>\(\varepsilon \gt 1\): maximum-curvature curves (\(u = \pm\varepsilon\)) are closed hyperbolic circles of hyperbolic radius \(r = \operatorname{arcoth}(\varepsilon)\) and circumference \(2\pi / \sqrt{\varepsilon^2 - 1}\). The system is completely controllable, meaning every pair of configurations can be joined by an admissible path (Mittenhuber; Sigalotti and Chitour), and every shortest path is of type \(\mathrm{CGC}\) (\(\mathrm{LGL}\), \(\mathrm{LGR}\), \(\mathrm{RGL}\), \(\mathrm{RGR}\)) or \(\mathrm{CCC}\) (\(\mathrm{LRL}\), \(\mathrm{RLR}\)), or a subpath thereof (Mittenhuber; Monroy-P&eacute;rez).</li>
-    <li>\(\varepsilon = 1\): maximum-curvature curves are horocycles, which touch the ideal boundary \(\partial_\infty\mathbb{H}^2\) and never close. Complete controllability fails because turning cannot overcome the spreading of geodesics (Sigalotti and Chitour).</li>
+    <li>\(\varepsilon = 1\): maximum-curvature curves are horocycles, which touch the ideal boundary \(\partial_\infty\mathbb{H}^2\) and do not close. Complete controllability fails because turning cannot overcome the spreading of geodesics (Sigalotti and Chitour).</li>
     <li>\(0 \lt \varepsilon \lt 1\): maximum-curvature curves are equidistant curves (hypercycles) at constant hyperbolic distance \(\operatorname{artanh}(\varepsilon)\) from a baseline geodesic. They also escape to \(\partial_\infty\mathbb{H}^2\) without closing, and complete controllability fails.</li>
   </ul>
   <p>For any surface with Gaussian curvature satisfying \(K \le -\varepsilon^2\) (which on \(\mathbb{H}^2\) is precisely \(0 \lt \varepsilon \le 1\)), Sigalotti and Chitour prove via Pontryagin&rsquo;s maximum principle that whenever a target pose lies in the attainable set, every time-optimal trajectory is a concatenation of at most a bang arc, a singular geodesic arc, and a bang arc (Proposition 6.1). Thus, for \(\varepsilon \le 1\), only the four \(\mathrm{CGC}\) types (and their subpaths) can be shortest, and no \(\mathrm{CCC}\) path is needed.</p>
-  <figure class="method-fig"><img src="img/method/hyperbolic-dubins.svg" alt="Two Poincare disk diagrams comparing tight turns where turning circles close and all poses are reachable against gentle turns where turning curves reach the ideal boundary and enclose a limited reachable wedge." width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>Left: when the curvature bound exceeds one, turning curves close into hyperbolic circles and every pose is reachable. Right: at or below one, turning curves escape to the ideal boundary, restricting reachable positions to a wedge and reachable headings to a cone.</figcaption></figure>
+  <figure class="method-fig"><img src="img/method/hyperbolic-dubins.svg" alt="Two Poincare disk diagrams comparing tight turns where turning circles close and all poses are reachable against gentle turns where turning curves reach the ideal boundary and enclose a limited reachable wedge." width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>Left: when the curvature bound exceeds one, turning curves close into hyperbolic circles and every pose is reachable. Right: when the curvature bound is at most one, turning curves escape to the ideal boundary, so that reachable positions lie within a wedge and reachable headings lie within a cone.</figcaption></figure>
   <p>Each constant-curvature segment acts on the frame by a matrix exponential \(\exp(s\,\Omega(u)) \in \mathrm{SO}^+(2,1)\) that leaves the vector \(a(u) = (u, 0, 1)^T\) fixed. Using the invariant inner product \(\langle a(u_1), F_0^{-1} F_1 a(u_3) \rangle_M\), the middle segment length of every \(\mathrm{CGC}\) word (for all \(\varepsilon \gt 0\)) and every \(\mathrm{CCC}\) word (for \(\varepsilon \gt 1\)) is obtained in closed form, followed by the first and last segment lengths. Every candidate is checked directly against the exact target frame \(F_0^{-1} F_1\). Points in \(\mathbb{H}^2\) are displayed in the conformal Poincar&eacute; disk \((x, y) = (X_1, X_2)/(1 + X_0)\), where screen angles equal true hyperbolic headings.</p>
-  <p><strong>Simplifications on this page:</strong> Sigalotti and Chitour characterize unrestricted complete controllability on general complete surfaces of nonpositive curvature, including quotients \(\mathbb{H}^2 / \Gamma\); this page specializes to the simply connected hyperbolic plane \(\mathbb{H}^2\) (\(K \equiv -1\)). The closed-form \(\mathrm{SO}^+(2,1)\) solver was derived for this site from the model and optimal path types. In the interactive disk, start and goal positions are clamped to \(\sqrt{x^2 + y^2} \le 0.92\) (hyperbolic radius about \(3.18\) from the origin) so that hyperboloid entries remain well-conditioned in double precision, and the curvature slider covers \(\varepsilon \in [0.2, 4.0]\).</p>
+  <p><strong>Simplifications on this page:</strong> Sigalotti and Chitour characterize unrestricted complete controllability on general complete surfaces of nonpositive curvature, including quotients \(\mathbb{H}^2 / \Gamma\); here, the problem is restricted to the simply connected hyperbolic plane \(\mathbb{H}^2\) (\(K \equiv -1\)). The closed-form \(\mathrm{SO}^+(2,1)\) solver was derived for this site from the model and optimal path types. In the interactive disk, start and goal positions are clamped to \(\sqrt{x^2 + y^2} \le 0.92\) (hyperbolic radius about \(3.18\) from the origin) so that hyperboloid entries remain well-conditioned in double precision, and the curvature slider ranges over \(\varepsilon \in [0.2, 4.0]\).</p>
 
   <h2>3. Interactive visualization</h2>
   <p>Drag the <strong>start</strong> (blue) and <strong>goal</strong> (plum) markers or their heading handles inside the Poincar&eacute; disk, adjust the curvature bound \(\varepsilon\), or choose a preset. When \(\varepsilon \gt 1\), the dashed blue circles show the start turning circles. When \(\varepsilon \le 1\), the shaded wedge shows all spatially reachable positions, and the green fan at a spatially reachable goal shows the cone of reachable arrival headings. Select Animate to move a vehicle at unit hyperbolic speed along the chosen path.</p>
@@ -79,7 +79,7 @@
             <option value="circles-cgc" selected>Circles, CGC (bound 1.6)</option>
             <option value="circles-ccc">Circles, CCC (bound 2.0)</option>
             <option value="horo-reach">Horocycles, reachable (bound 1.0)</option>
-            <option value="horo-unreach-head">Horocycles, bad heading (bound 1.0)</option>
+            <option value="horo-unreach-head">Horocycles, unreachable heading (bound 1.0)</option>
             <option value="hyper-reach">Hypercycles, reachable (bound 0.6)</option>
             <option value="hyper-unreach-pos">Hypercycles, outside wedge (bound 0.6)</option>
           </select>

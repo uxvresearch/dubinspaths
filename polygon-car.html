@@ -43,25 +43,25 @@
   <div class="refblock">
   <p class="hint"><strong>Reference:</strong> P. Robuffo Giordano and M. Vendittelli, &ldquo;Shortest paths to obstacles for a polygonal Dubins car,&rdquo; <em>IEEE Transactions on Robotics</em>, vol. 25, no. 5, pp. 1184&ndash;1191, 2009. <a href="https://doi.org/10.1109/TRO.2008.2011421">doi:10.1109/TRO.2008.2011421</a></p>
   </div>
-  <p>Consider a Dubins car, i.e., a vehicle that moves forward with unit speed and turns with a radius of at least \(\rho\),</p>
+  <p>Consider a Dubins car (i.e., a vehicle that moves forward with unit speed and turns with a radius of at least \(\rho\)),</p>
   <p>$$ \dot{x} = \cos\theta, \quad \dot{y} = \sin\theta, \quad \dot{\theta} = u, \quad |u| \le \frac{1}{\rho}, $$</p>
   <p>where \((x, y)\) is the position of the midpoint of the rear axle, \(\theta\) is the heading, and \(u\) is the turn rate. The car and the static obstacles \(\mathcal{O}_j\) are polygons, and \(\mathcal{R}(\xi)\) denotes the region occupied by the car at the configuration \(\xi = (x, y, \theta)\). The problem is to find the length of the shortest path from a given configuration \(\xi_i\) to a configuration \(\xi_f\) at which the boundary of \(\mathcal{R}(\xi_f)\) touches an obstacle,</p>
   <p>$$ d(\xi_i) = \min \{ L(\xi_i, \xi_f) : \mathcal{R}(\xi_f) \text{ touches some } \mathcal{O}_j \}, $$</p>
   <p>where \(L\) is the Dubins path length. The length \(d\) is a distance to the obstacles that accounts for both the turning limit and the shape of the car.</p>
 
   <h2>2. Method</h2>
-  <p>Robuffo Giordano and Vendittelli divide the problem into three kinds of contact: a car corner on an obstacle corner, a car corner on an obstacle side, and a car side on an obstacle corner. The distance is the minimum over all pairs of corners and sides. Each candidate path is made of arcs of radius \(\rho\) (C) and straight segments (S). For a path to be optimal, the conditions of Pontryagin&rsquo;s maximum principle must hold at the final configuration. These conditions involve a line \(\mathcal{D}_0\), which contains the straight segment and the points where the turn direction changes:</p>
+  <p>Robuffo Giordano and Vendittelli divide the problem into three types of contact: a car corner on an obstacle corner, a car corner on an obstacle side, and a car side on an obstacle corner. The distance is the minimum over all pairs of corners and sides. Each candidate path consists of circular arcs of radius \(\rho\) (C) and straight segments (S). For a path to be optimal, the conditions of Pontryagin&rsquo;s maximum principle must hold at the final configuration. These conditions involve a line \(\mathcal{D}_0\), which contains the straight segment and the points where the turn direction changes:</p>
   <ul>
     <li>For corner contact, \(\mathcal{D}_0\) passes through the obstacle corner.</li>
     <li>For a car corner on an obstacle side, \(\mathcal{D}_0\) is perpendicular to the obstacle side and passes through the contact point.</li>
     <li>For a car side on an obstacle corner, \(\mathcal{D}_0\) is perpendicular to the car side and passes through the contact point.</li>
   </ul>
-  <p>Together with the contact condition, this gives as many equations as there are unknown arc and segment lengths. The paper shows that CCC paths are never optimal, so only CSC and CC paths remain. On this page, the equations are solved in closed form, and single arcs are solved from the contact condition alone.</p>
+  <p>Together with the contact condition, this gives as many equations as there are unknown arc and segment lengths. Robuffo Giordano and Vendittelli show that CCC paths cannot be optimal, so only CSC and CC paths remain. On this page, the equations are solved in closed form, and single arcs are solved from the contact condition alone.</p>
 
   <figure class="method-fig"><img src="img/method/polygon-car.svg" alt="A rectangular car follows a turn, a straight segment, and a second turn until one of its corners touches the side of an obstacle." width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>The path ends when a corner of the car touches a side of the obstacle. In this case, the straight segment, extended, meets the side at a right angle at the contact point.</figcaption></figure>
 
   <h2>3. Interactive visualization</h2>
-  <p>Drag the black dot to move the start and the blue dot to change the heading. Drag an obstacle to move it, or drag one of its corners to change its shape. The orange path is the shortest one found, and the orange outline is the car at contact. The blue dot on the obstacle marks the contact point, and the dotted gray line is \(\mathcal{D}_0\) (when the path determines it).</p>
+  <p>Drag the black dot to move the start position and the blue dot to change the heading. Drag an obstacle to move it, or drag one of its corners to change its shape. The orange path is the shortest one found, and the orange outline is the car at contact. The blue dot on the obstacle marks the contact point, and the dotted gray line is \(\mathcal{D}_0\) (when defined by the path).</p>
 
   <div class="viz-wrap">
     <div class="viz-layout">

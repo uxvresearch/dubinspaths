@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Paths to a landing point with free heading | Dubins Paths Explorer</title>
-<meta name="description" content="The shortest curvature-bounded path to a point with free final heading, with the path word chosen from the position of the point, an interactive map.">
+<meta name="description" content="The shortest curvature-bounded path to a point with free final heading, where the path word is selected from the position of the point, with an interactive map.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20261226c">
 <!-- seo -->
 <link rel="canonical" href="https://dubinspaths.com/forced-landing.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Paths to a landing point with free heading | Dubins Paths Explorer">
-<meta property="og:description" content="The shortest curvature-bounded path to a point with free final heading, with the path word chosen from the position of the point, an interactive map.">
+<meta property="og:description" content="The shortest curvature-bounded path to a point with free final heading, where the path word is selected from the position of the point, with an interactive map.">
 <meta property="og:url" content="https://dubinspaths.com/forced-landing.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Paths to a landing point with free heading", "description": "The shortest curvature-bounded path to a point with free final heading, with the path word chosen from the position of the point, an interactive map.", "url": "https://dubinspaths.com/forced-landing.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Paths to a landing point with free heading", "description": "The shortest curvature-bounded path to a point with free final heading, where the path word is selected from the position of the point, with an interactive map.", "url": "https://dubinspaths.com/forced-landing.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
 <!-- /seo -->
 </head>
 <body>
@@ -48,7 +48,7 @@
   <p>where \(s\) is the arc length, \((x, y)\) is the position, \(\psi\) is the heading (counterclockwise), and \(u\) is the curvature. The start position \(p\), the start heading \(\psi_0\), and the landing point \(q\) are given. The heading at \(q\) is free, which corresponds to a landing area (e.g., a lake or a sandy area) that may be approached from any direction.</p>
 
   <h2>2. Method</h2>
-  <p>With a free final heading, the shortest path has at most two segments, and it is one of the words LS, RS, LR, or RL (L is a left arc, R a right arc, and S a straight segment). The <a href="free-heading.html">free final heading</a> page computes these candidates and keeps the shortest one. Tian et al. instead select the word from the position of \(q\). Let \(c_L\) and \(c_R\) be the centers of the left and right turning circles at the start. The selected word is</p>
+  <p>With a free final heading, the shortest path has at most two segments, and it is one of the words LS, RS, LR, or RL (L is a left arc, R a right arc, and S a straight segment). On the <a href="free-heading.html">free final heading</a> page, these candidate paths are computed and the shortest one is selected. Tian et al. instead select the word from the position of \(q\). Let \(c_L\) and \(c_R\) be the centers of the left and right turning circles at the start. The selected word is</p>
   <p>$$ \begin{cases} LR, & \|q - c_R\| < \rho, \\ RL, & \|q - c_L\| < \rho, \\ RS, & \text{otherwise, if } \|q - c_R\| \le \|q - c_L\|, \\ LS, & \text{otherwise.} \end{cases} $$</p>
   <p>That is, a point outside both circles is reached by a turn toward its side and a straight segment. A point inside one of the circles cannot be reached in this way, and the aircraft first turns away from it. Only the selected path is then computed.</p>
   <p>For RS, let \(d = \|q - c_R\|\) and let \(\chi(v)\) be the direction angle of a vector \(v\). The straight segment has length \(\sqrt{d^2 - \rho^2}\), and its heading \(\psi_1\) and the turn angle \(\theta\) are</p>
@@ -60,13 +60,13 @@
   <figure class="method-fig"><img src="img/method/forced-landing.svg" alt="Two turning circles at the start, a point outside them reached by a right turn and a straight segment, and a point inside the left circle reached by a right turn followed by a left turn" width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>A point outside both turning circles is reached by a turn toward its side. For a point inside a circle, the path first turns away.</figcaption></figure>
 
   <h3>Simplifications of this page</h3>
-  <p>The model is planar, as in the paper. Altitude, glide ratio, wind, roll dynamics, terrain, and obstacles are not modeled, and so a path shown here may not be reachable by a gliding aircraft. The <a href="engine-out-landing.html">engine-out landing glide</a> and <a href="gliding-dubins.html">gliding Dubins</a> pages consider altitude. The formulas above are rewritten for counterclockwise angles. A point on the line through \(p\) along the start heading is equidistant from the two centers, and RS is shown. The page is for study only and is not intended for flight use.</p>
+  <p>The model is planar, as in the paper. Aircraft altitude, glide ratio, and roll dynamics are not modeled. Wind, terrain, and obstacles are also omitted; thus, a path shown here may not be reachable by a gliding aircraft. Altitude is included on the <a href="engine-out-landing.html">engine-out landing glide</a> and <a href="gliding-dubins.html">gliding Dubins</a> pages. The formulas above are rewritten for counterclockwise angles. A point on the line through \(p\) along the start heading is equidistant from the two centers, and RS is shown. The page is for study only and is not intended for flight use.</p>
 
   <h2>3. Interactive visualization</h2>
-  <p>Drag the landing point (blue). The colors show which word is selected for each position of the point, and the dashed circles are the two turning circles. The selected path is orange. The table lists the shortest path of every word, computed separately, for comparison with the selection.</p>
+  <p>Drag the blue landing point to move the target. The shaded regions indicate which word is selected for each position of the point, the dashed circles mark the two turning circles, and the selected path is drawn in orange. The table lists the shortest path of every word, computed separately, for comparison with the selection.</p>
 
   <div class="hint params" style="border-left:3px solid #c9c4b8;padding-left:12px;margin:12px 0">
-    <strong>Parameters of the default example</strong> (the sliders and the point may change them)
+    <strong>Parameters of the default example</strong> (adjustable using the sliders and the draggable point)
     <ul style="margin:4px 0">
       <li>Start \(p = (0, 0)\), heading along \(+x\), and turning radius \(\rho = 1000\) (the paper states no length unit).</li>
       <li>Landing point \(1000\) to the left of the start, the first point of Example 2.</li>

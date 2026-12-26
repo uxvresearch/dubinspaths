@@ -51,17 +51,17 @@
 
   <h2>2. Method</h2>
   <p>Bhatia and Frazzoli propose a decentralized algorithm that solves the problem to a desired accuracy in finite time. According to the abstract, the communication complexity is quadratic and the space complexity is constant in the team size, and the proof of correctness relies on properties of the shortest path length as a function of the arrival angle. Meyer, Isaiah, and Shima report one of these properties: if the destination is at a distance of at least \(4r\) from the start, then the length of the shortest path is a continuous function of the arrival heading.</p>
-  <figure class="method-fig"><img src="img/method/multi-rendezvous.svg" alt="Three Dubins vehicles starting from different poses and following equal-length paths to a common destination with evenly spaced arrival headings." width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>Three vehicles start from different poses and reach a common destination at the same time with equally spaced arrival headings. The closer vehicle follows a lengthened path so all three paths have the same length.</figcaption></figure>
-  <p><strong>This page does not implement the decentralized algorithm.</strong> The full text of the paper was not available when the page was written. Instead, a centralized search written for this site is used:</p>
+  <figure class="method-fig"><img src="img/method/multi-rendezvous.svg" alt="Three Dubins vehicles starting from different poses and following equal-length paths to a common destination with evenly spaced arrival headings." width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>Three vehicles start from different poses and reach a common destination at the same time with equally spaced arrival headings. The closer vehicle follows a lengthened path so that all three paths have the same length.</figcaption></figure>
+  <p><strong>The decentralized algorithm is not implemented on this page.</strong> The full text of the paper was not available when this page was prepared. Instead, a centralized search written for this site is used:</p>
   <ul>
     <li>For given \(\varphi\) and \(\sigma\), \(T\) is the smallest length that every vehicle can attain. This is at least the longest of the shortest paths. The lengths that one vehicle can attain are taken from Chen, Wang, and Shi (see the <a href="prescribed-length.html">prescribed length</a> page).</li>
-    <li>The rotation \(\varphi\) is sampled every degree, and the best samples are refined by golden-section searches. All permutations \(\sigma\) are checked.</li>
+    <li>For every permutation \(\sigma\), the rotation \(\varphi\) is sampled every degree, and the best samples are refined by golden-section searches.</li>
     <li>Each path is then lengthened to \(T\).</li>
   </ul>
   <p>The search may miss the smallest \(T\) between samples, and collisions between vehicles are not considered.</p>
 
   <h2>3. Interactive visualization</h2>
-  <p>Drag the numbered markers to move the vehicles, the gray handles to change their headings, and the black dot to move the destination. The short dashed lines at the destination mark the arrival headings. The time slider shows the positions of the vehicles along their paths. While a marker is dragged, \(\varphi\) is sampled every four degrees.</p>
+  <p>Drag the numbered markers to move the vehicles, the gray handles to change their headings, and the black dot to move the destination. The short dashed lines at the destination mark the arrival headings. Use the time slider to display the positions of the vehicles along their paths. While a marker is dragged, \(\varphi\) is sampled every four degrees.</p>
 
   <div class="viz-wrap">
     <div class="viz-layout">

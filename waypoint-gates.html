@@ -43,17 +43,17 @@
   <div class="refblock">
   <p class="hint"><strong>Reference:</strong> S. G. Manyam, A. Nayak, and S. Rathinam, &ldquo;G*: A new approach to bounding curvature constrained shortest paths through Dubins gates,&rdquo; <em>Robotics: Science and Systems</em>, 2023. <a href="https://doi.org/10.15607/RSS.2023.XIX.059">doi:10.15607/RSS.2023.XIX.059</a></p>
   </div>
-  <p>Consider a Dubins car, i.e., a vehicle that moves forward with unit speed and turns with a radius of at least \(\rho\),</p>
+  <p>Consider a Dubins car (i.e., a vehicle that moves forward with unit speed and turns with a radius of at least \(\rho\)),</p>
   <p>$$ \begin{gathered} \frac{dx}{ds} = \cos\theta, \quad \frac{dy}{ds} = \sin\theta, \\ \frac{d\theta}{ds} = u, \quad |u| \le \frac{1}{\rho} \end{gathered} $$</p>
   <p>where \(s\) is the arc length, \((x, y)\) is the position, \(\theta\) is the heading, and \(u\) is the curvature. The initial and final configurations are given, and the path may not enter the obstacles. Let \(L^*\) denote the length of the shortest such path. A <a href="obstacles.html">planner</a> that returns a collision-free path gives an upper bound on \(L^*\). A lower bound on \(L^*\) indicates how far that path can be from the shortest one.</p>
 
   <h2>2. Method</h2>
   <p>The method of Manyam, Nayak, and Rathinam, called Gate* (G*), relaxes the problem. A gate is a set of configurations whose position lies on a line segment and whose heading lies in a sector,</p>
   <p>$$ G = \{(x, y, \theta) : (x, y) \in AB,\; \theta \in [\theta_{\min}, \theta_{\max}]\}. $$</p>
-  <p>Here, the segments are the parts of vertical lines that lie outside the obstacles, and each new segment has three gates with sectors of 120 degrees. A feasible path crosses every such line between the initial and final positions, and it does so through one of the gates. The obstacles are then removed between the lines, and the path may jump in position and heading within a gate. The cost of going from gate \(G_i\) to a gate \(G_{i+1}\) on the next line is</p>
+  <p>Here, the segments are the parts of vertical lines that lie outside the obstacles, and each new segment has three gates with sectors of 120 degrees. A feasible path crosses every such line between the initial and final positions, and it does so through one of the gates. The obstacles are then removed between the lines, and the path may jump in position and heading within a gate. The cost of traveling from gate \(G_i\) to a gate \(G_{i+1}\) on the next line is</p>
   <p>$$ c(G_i, G_{i+1}) = \min_{q_i \in G_i, \ q_{i+1} \in G_{i+1}} D(q_i, q_{i+1}), $$</p>
   <p>where \(D\) is the Dubins path length and \(q_i\) is a configuration. This minimization is called the Dubins gate problem. It reduces to the <a href="dubins-interval.html">Dubins interval problem</a> when the segments are points. The least-cost route through the gates from the initial to the final configuration is then a lower bound on \(L^*\).</p>
-  <p>The bound is then refined iteratively as follows. A new line of gates is added at an obstacle that the relaxed path crosses, if the chord length divided by the diameter exceeds \(\tau_i\). A segment is split in half if the position jump exceeds \(\tau_p\), and a sector is split if the heading jump exceeds \(\tau_\theta\).</p>
+  <p>The bound is refined iteratively as follows. A new line of gates is added at an obstacle that the relaxed path crosses, if the chord length divided by the diameter exceeds \(\tau_i\). A segment is split in half if the position jump exceeds \(\tau_p\), and a sector is split if the heading jump exceeds \(\tau_\theta\).</p>
 
   <figure class="method-fig"><img src="img/method/waypoint-gates.svg" alt="Two discs, lines of gates, and a relaxed path that jumps in position at a gate" width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>Gates are placed on vertical lines through the obstacles. The relaxed path may jump within a gate, so its length does not exceed the length of the shortest collision-free path.</figcaption></figure>
 
@@ -67,7 +67,7 @@
   </ul>
 
   <h2>3. Interactive visualization</h2>
-  <p>Drag the discs to move them. The relaxed path is orange and the gate segments are green. A dotted line marks a jump in position, and the short black lines mark the arrival and departure headings at a jump. The relaxed path is not a collision-free path. Move the iteration slider to see how the gates are refined. In the plot, the dashed line is the Dubins path length without obstacles.</p>
+  <p>Drag any disc obstacle to reposition it within the region. The relaxed path is drawn in orange and the gate segments are drawn in green. A dotted line marks a jump in position, and the short black lines mark the arrival and departure headings at a jump. Note that the relaxed path is not a collision-free path. Move the iteration slider to inspect how the gates are refined; in the lower plot, the dashed line shows the Dubins path length without obstacles.</p>
 
   <div class="viz-wrap">
     <div class="viz-layout">
@@ -123,7 +123,7 @@
           <button class="btn secondary" id="reset-btn">Reset configuration</button>
         </div>
         <div class="hint">
-          <p><strong>Fixed values.</strong> From Sec. VI of the paper: \(\tau_i = 0.2\), \(\tau_p = 0.2\) length units, \(\tau_\theta = 15^\circ\), a region of \(16 \times 9\) units, and the choices of \(\rho\) and heading above. From the authors' code: initial position \((0, 4.5)\) and final position \((16, 4.5)\). From Fig. 8 of the paper: three sectors on each new segment. Chosen for this page: lines at least 0.2 units apart, sectors split only if wider than 5 degrees, and at most 60 iterations or about 240 gates.</p>
+          <p><strong>Fixed values:</strong> The thresholds \(\tau_i = 0.2\), \(\tau_p = 0.2\) length units, and \(\tau_\theta = 15^\circ\) in a \(16 \times 9\) region follow Section VI of the paper, along with the selectable values of \(\rho\) and heading. The initial position \((0, 4.5)\) and final position \((16, 4.5)\) are taken from the authors&rsquo; code, and each new segment is partitioned into three heading sectors as in Figure 8 of the paper. For this page, gate lines are kept at least 0.2 units apart, sectors are split only when wider than 5 degrees, and refinement stops at 60 iterations or about 240 gates.</p>
         </div>
       </div>
     </div>

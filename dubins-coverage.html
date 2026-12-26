@@ -43,25 +43,25 @@
   <div class="refblock">
   <p class="hint"><strong>Reference:</strong> J. S. Lewis, W. Edwards, K. Benson, I. Rekleitis, and J. M. O&rsquo;Kane, &ldquo;Semi-boustrophedon coverage with a Dubins vehicle,&rdquo; <em>IEEE/RSJ International Conference on Intelligent Robots and Systems</em>, pp. 5630&ndash;5637, 2017. <a href="https://doi.org/10.1109/IROS.2017.8206451">doi:10.1109/IROS.2017.8206451</a> (<a href="https://par.nsf.gov/servlets/purl/10127555">author manuscript</a>)</p>
   </div>
-  <p>Consider a Dubins car, i.e., a vehicle that moves forward with unit speed and turns with a radius of at least \(\rho\),</p>
+  <p>Consider a Dubins car (i.e., a vehicle that moves forward with unit speed and turns with a radius of at least \(\rho\)),</p>
   <p>$$ \frac{dx}{ds} = \cos\theta, \quad \frac{dy}{ds} = \sin\theta, \quad \frac{d\theta}{ds} = u, \quad |u| \le \frac{1}{\rho} $$</p>
   <p>where \(s\) is the arc length, \((x, y)\) is the position, \(\theta\) is the heading, and \(u\) is the curvature. The vehicle carries a sensor that observes a disk of radius \(\varphi\) centered at its position. Let \(P\) denote a polygonal region, which may have holes or consist of separate parts, and let \(T\) denote the length of the path. A path covers \(P\) if</p>
   <p>$$ \forall\, p \in P \;\; \exists\, s \in [0, T] : \; \| (x(s), y(s)) - p \| \le \varphi. $$</p>
   <p>The objective is a covering path of minimum length. The holes are areas that do not need to be observed, but the vehicle may travel through them. Lewis et al. show that this problem is NP-hard by a reduction from Exact Cover.</p>
 
   <h2>2. Method</h2>
-  <p>Lewis et al. replace the covering problem with a tour over straight passes in four steps. First, \(P\) is divided into cells by the boustrophedon cell decomposition, in which a vertical line sweeps across the region and a new cell begins wherever the line splits or merges. Second, each cell is divided into vertical passes of width at most \(2\varphi\). Third, each pass is given two graph vertices, one for travel up and one for travel down. The weight \(w_{ij}\) of the edge from vertex \(i\) to vertex \(j\) is</p>
+  <p>Lewis et al. replace the covering problem with a tour over straight passes in four steps. First, \(P\) is divided into cells by the boustrophedon cell decomposition, in which a vertical line sweeps across the region and a new cell begins wherever the line splits or merges. Second, each cell is divided into vertical passes of width at most \(2\varphi\). Third, each pass is given two graph vertices, one for upward travel and one for downward travel. The weight \(w_{ij}\) of the edge from vertex \(i\) to vertex \(j\) is</p>
   <p>$$ w_{ij} = D_\rho(q_i^{\text{exit}}, q_j^{\text{entry}}), $$</p>
   <p>where \(D_\rho\) is the <a href="dubins-2d.html">Dubins path</a> length, \(q_i^{\text{exit}}\) is the position and heading at the end of pass \(i\), and \(q_j^{\text{entry}}\) is the position and heading at the start of pass \(j\). Fourth, a shortest cycle that visits exactly one of the two vertices of every pass is sought. This is a generalized traveling salesman problem, which the authors transform into an asymmetric traveling salesman problem and solve heuristically.</p>
-  <p>To shorten the computation, the paper introduces <em>specified directions</em>. In each cell, the direction of the first pass is selected at random, and the direction then alternates from one pass to the next. The other vertex of each pass is deleted, so \(n\) passes give \(n\) vertices instead of \(2n\). The name semi-boustrophedon refers to the fact that back-and-forth patterns appear only where they shorten the tour. The authors report that specified directions gave paths of nearly the same length as the complete graph in less computation time.</p>
-  <p>This page differs from the paper as follows:</p>
+  <p>To reduce computation time, the paper introduces <em>specified directions</em>. In each cell, the direction of the first pass is selected at random, and the direction then alternates from one pass to the next. The other vertex of each pass is deleted, so that \(n\) passes yield \(n\) vertices instead of \(2n\). The name semi-boustrophedon refers to the fact that back-and-forth patterns appear only where they shorten the tour. The authors report that specified directions gave paths of nearly the same length as the complete graph in less computation time.</p>
+  <p>The implementation on this page differs from the paper as follows:</p>
   <ul>
-    <li>The tour is found by a local search (relocation and reversal of pieces of the pass order with random restarts), so it is not guaranteed to be optimal. On the complete graph, the pass directions are optimal for the order found.</li>
-    <li>The ends of each pass are placed so that disks of radius \(\varphi\) cover the part of the cell that belongs to the pass.</li>
+    <li>The tour is found by a local search (relocation and reversal of subsequences of the pass order with random restarts) and is therefore not guaranteed to be optimal. On the complete graph, the pass directions are optimal for the order found.</li>
+    <li>The endpoints of each pass are placed so that disks of radius \(\varphi\) cover the part of the cell that belongs to the pass.</li>
     <li>Of the graph reductions studied in the paper, only specified directions is included.</li>
     <li>The regions are small examples drawn for this site, and turns may leave the region.</li>
   </ul>
-  <p>The <a href="field-coverage.html">field coverage</a> page treats a convex field with a fixed swath order, and the <a href="multi-coverage.html">multiple-vehicle coverage</a> page divides passes among several vehicles.</p>
+  <p>For comparison, <a href="field-coverage.html">field coverage</a> considers a convex field with a fixed swath order, and <a href="multi-coverage.html">multiple-vehicle coverage</a> partitions passes among several vehicles.</p>
 
   <figure class="method-fig"><img src="img/method/dubins-coverage.svg" alt="Vertical passes over a rectangle with a rectangular hole, joined by turns of bounded radius into one closed path" width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>A region with one hole is divided into four cells and then into passes. Dubins paths join the passes into one closed path.</figcaption></figure>
 
