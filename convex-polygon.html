@@ -45,6 +45,7 @@
   <h2>1. The model</h2>
   <div class="refblock">
   <p class="hint"><strong>Reference:</strong> P. K. Agarwal, T. Biedl, S. Lazard, S. Robbins, S. Suri, and S. Whitesides, &ldquo;Curvature-constrained shortest paths in a convex polygon,&rdquo; <em>SIAM Journal on Computing</em>, vol. 31, no. 6, pp. 1814&ndash;1851, 2002. <a href="https://doi.org/10.1137/S0097539700374550">doi:10.1137/S0097539700374550</a> (<a href="https://inria.hal.science/inria-00100887">open copy</a>)</p>
+  <p class="hint also-cited"><strong>Also cited on this page:</strong> H.-K. Ahn, O. Cheong, J. Matou&scaron;ek, and A. Vigneron, &ldquo;Reachability by paths of bounded curvature in a convex polygon,&rdquo; <em>Computational Geometry</em>, vol. 45, no. 1&ndash;2, pp. 21&ndash;32, 2012. <a href="https://doi.org/10.1016/j.comgeo.2011.07.003">doi:10.1016/j.comgeo.2011.07.003</a> (<a href="https://arxiv.org/abs/1008.4244">arXiv:1008.4244</a>)</p>
   </div>
   <p>Consider a Dubins car, i.e., a vehicle that moves forward with unit speed and turns with a radius of at least \(\rho\),</p>
   <p>$$ \frac{dx}{ds} = \cos\theta, \quad \frac{dy}{ds} = \sin\theta, \quad \frac{d\theta}{ds} = u, \quad |u| \le \frac{1}{\rho} $$</p>
@@ -55,6 +56,7 @@
   <figure class="method-fig"><img src="img/method/convex-polygon.svg" alt="A path that stays inside a pentagon and touches two walls, compared with a shorter Dubins path that crosses the boundary" width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>In this example, the Dubins path without walls (dashed) leaves the polygon. The shortest path found inside the polygon (solid) is longer, and two of its arcs touch a wall.</figcaption></figure>
   <p>This page follows the simple algorithm of Section 4 of the paper, which enumerates the candidate paths and returns the shortest one that lies in \(P\). (The paper also gives a faster algorithm, which is not used here.) The candidates on the finite set of circles are compared with a graph search. For the free parameter, the paper solves a set of algebraic equations. Here, the parameter is instead sampled and refined numerically, so a narrow range of feasible values may be missed.</p>
   <p>The analysis in the paper assumes that no two walls are parallel and that no circle of radius \(\rho\) touches three walls. The preset polygons have no parallel walls.</p>
+  <p>The reachable region \(\mathrm{reach}(I)\) from the start pose \(I\) with a free final heading can also be displayed, following Ahn, Cheong, Matou&scaron;ek, and Vigneron. Every reachable point in \(P\) is either directly accessible from the left or right turning disk at \(I\) by a circular arc and a line segment (CS), or reachable after a canonical RL-start or LR-start tangent to a wall followed by a single-direction boundary path of type CSCS (so CCSCS in total). For each reached wall configuration, the reachable set is formed from the filling \(\mathrm{fil}(P)\) of all disks of radius \(\rho\) inside \(P\) together with the extreme boundary-touching disks along the forward wall chain. For display and area estimation, the exact union of candidate disks is evaluated on a grid inside \(P\) rather than tracing the explicit circular-arc boundary arrangement.</p>
 
   <h2>3. Interactive visualization</h2>
   <p>Drag the <strong>start</strong> and <strong>goal</strong> markers to move them, and drag their small handles to change the headings. Drag a <strong>wall</strong> or a <strong>vertex</strong> to change the polygon, which remains convex. The shortest path found is orange, the dashed dark gray path is the shortest path with no walls, and the dashed circles are the turning circles at the two ends. While an item is dragged, the paths with a free parameter are left out.</p>
@@ -78,16 +80,23 @@
         <div class="control">
           <label><input type="checkbox" id="show-open" checked> Show the path with no walls</label>
         </div>
+        <div class="control">
+          <label><span><input type="checkbox" id="show-reach"> Show reachable region from start (Ahn et al., 2012)</span></label>
+        </div>
         <div class="readout">
           <div class="len">length: <span id="len-out">&ndash;</span></div>
           <div>path word: <span class="word" id="word-out">&ndash;</span></div>
           <div>segments: <span id="count-out">&ndash;</span></div>
           <div>length with no walls: <span id="open-out">&ndash;</span></div>
+          <div id="reach-out" hidden style="margin-top:6px;border-top:1px solid var(--panel-border);padding-top:6px;">
+            <div>reachable area: <span id="reach-area">&ndash;</span></div>
+            <div>goal point (free heading): <span id="reach-goal">&ndash;</span></div>
+          </div>
         </div>
         <div class="btn-row">
           <button class="btn secondary" id="reset-btn">Reset configuration</button>
         </div>
-        <p class="hint">The canvas spans \(\pm 6\) length units. In the path word, L is a left turn, R is a right turn, and S is a straight segment.</p>
+        <p class="hint">The canvas spans \(\pm 6\) length units. In the path word, L is a left turn, R is a right turn, and S is a straight segment. When the reachable region overlay is enabled, points reachable from the start with a free final heading are shaded blue and unreachable points are shaded brown.</p>
       </div>
     </div>
   </div>
@@ -110,7 +119,7 @@
   </ul>
 
   <h2>4. Reference code</h2>
-  <p>A code release by the authors was not found.</p>
+  <p>A code release by Agarwal et al. or by Ahn et al. was not found.</p>
 
   <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
@@ -122,8 +131,8 @@
 </footer>
 
 <script defer src="js/embed.js?v=20261225x"></script>
-<script src="js/convex-polygon.js?v=20261225a"></script>
-<script src="js/convex-polygon-app.js?v=20261225a"></script>
+<script src="js/convex-polygon.js?v=20261226j"></script>
+<script src="js/convex-polygon-app.js?v=20261226j"></script>
 <script src="js/math.js?v=20261225zt"></script>
 <script defer src="js/search.js"></script>
 </body>

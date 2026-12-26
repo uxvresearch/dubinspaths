@@ -45,6 +45,7 @@
   <h2>1. The model</h2>
   <div class="refblock">
   <p class="hint"><strong>Reference:</strong> T. Fraichard and A. Scheuer, &ldquo;From Reeds and Shepp&rsquo;s to continuous-curvature paths,&rdquo; <em>IEEE Transactions on Robotics</em>, vol. 20, no. 6, pp. 1025&ndash;1035, 2004. <a href="https://doi.org/10.1109/TRO.2004.833789">doi:10.1109/TRO.2004.833789</a> (<a href="https://inria.hal.science/inria-00000009">open-access copy</a>)<br>E. Bertolazzi and M. Frego, &ldquo;\(G^1\) fitting with clothoids,&rdquo; <em>Mathematical Methods in the Applied Sciences</em>, vol. 38, no. 5, pp. 881&ndash;897, 2015. <a href="https://doi.org/10.1002/mma.3114">doi:10.1002/mma.3114</a></p>
+  <p class="hint also-cited"><strong>Also cited on this page:</strong> H. Choi and E. M. Atkins, &ldquo;Smooth transitions for a turning Dubins vehicle,&rdquo; <em>AIAA Guidance, Navigation, and Control Conference</em>, 2010. <a href="https://doi.org/10.2514/6.2010-7551">doi:10.2514/6.2010-7551</a></p>
   </div>
   <p>A Dubins path switches between zero curvature and the maximum curvature instantaneously, which a vehicle with a finite steering rate cannot follow exactly. Consider instead a forward-moving vehicle with unit speed whose curvature \(\kappa\) is a state,</p>
   <p>$$\begin{gathered} dx/ds = \cos\theta, \quad dy/ds = \sin\theta, \quad d\theta/ds = \kappa, \quad d\kappa/ds = \sigma, \\ |\kappa| \le \kappa_{\max}, \quad |\sigma| \le \sigma_{\max} \end{gathered}$$</p>
@@ -55,6 +56,7 @@
   <figure class="method-fig"><img src="img/method/clothoid.svg" alt="A continuous-curvature path with clothoid segments, and a plot of its curvature against distance." width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>A continuous-curvature path (top) and its curvature (bottom). The curvature changes linearly along each clothoid and has no jumps.</figcaption></figure>
   <p>The shortest candidate is selected, and the curvature is zero at the start and at the goal. These paths are not the shortest paths of the model above. Optimal forward paths that include a line segment contain infinitely many clothoid arcs (Fraichard and Scheuer). Reversals and obstacles are not considered here.</p>
   <p>For comparison, the single clothoid that matches both positions and headings is also computed (the \(G^1\) fit of Bertolazzi and Frego). Its curvature varies linearly from start to goal, and neither \(\kappa_{\max}\) nor \(\sigma_{\max}\) is enforced.</p>
+  <p>The Turning Dubins Vehicle (TDV) smooth-transition planner of Choi and Atkins is also available as an optional mode for cases in which straight flight is not possible. The turning radius \(r(s)\) is constrained to \(r_m \le r(s) \le r_M\) in a single turning direction \(\operatorname{sgn}\dot\psi \in \{+1, -1\}\), where \(r_m = 1/\kappa_{\max}\) is the minimum turning radius and \(r_M > r_m\) is the maximum turning radius. Each alternating sequence connects a circular arc of radius \(r_1 = r_M\) to an arc of radius \(r_2 = r_m\) and back through piecewise-linear radius transitions \(dr/ds = -M_{T21}\) and \(dr/ds = M_{T21}\), so that the curvature \(\kappa(s) = \operatorname{sgn}(\dot\psi)/r(s)\) remains continuous without crossing zero. Following Choi and Atkins, the initial and final circles of radius \(r_1\) are linked along a reference circle \(O_r\) of radius \(r_r\) solved from the horizontal feasibility condition with the minimum feasible number of sequences \(n_m\). Both turning directions and both dual reference circles are evaluated at constant altitude with equal initial and final radius \(r_1 = r_M\); candidates that violate the non-reversal bound \(M_{T21} \ge 2\ln(r_1/r_2)/|\psi_{T21}-\psi_1|\) are omitted.</p>
   <h2>3. Interactive visualization</h2>
   <p>Drag the <strong>start</strong> and <strong>goal</strong> markers to move them, and drag the small handle at each marker to change its heading. The selected continuous-curvature path is orange, the Dubins path with the same maximum curvature is dashed gray, and the single clothoid is green.</p>
 
@@ -87,6 +89,19 @@
         <div class="control">
           <label><input type="checkbox" id="show-all"> Show all candidates</label>
         </div>
+        <div class="control">
+          <label><span><input type="checkbox" id="tdv-mode"> Turning Dubins Vehicle transitions (Choi and Atkins, 2010)</span></label>
+        </div>
+        <div id="tdv-controls" hidden>
+          <div class="control">
+            <label><span>Maximum radius ratio \(r_M / r_m\)</span> <span class="val" id="tdv-ratio-val"></span></label>
+            <input type="range" id="tdv-ratio" data-key="tdvRatio" min="1.2" max="4.0" step="0.05" value="2.5">
+          </div>
+          <div class="control">
+            <label><span>Transition rate \(M_{T21}\)</span> <span class="val" id="tdv-rate-val"></span></label>
+            <input type="range" id="tdv-rate" data-key="tdvRate" min="0.5" max="8.0" step="0.05" value="1.5">
+          </div>
+        </div>
         <div class="readout">
           <div>path word: <span class="word" id="word-out">&ndash;</span></div>
           <div class="len">path length: <span id="len-out">&ndash;</span></div>
@@ -107,7 +122,7 @@
   </div>
 
   <h3>Curvature</h3>
-  <p>The plot shows the curvature of each path as a function of arc length. The dotted lines mark \(\pm\kappa_{\max}\), and values beyond \(\pm 2\kappa_{\max}\) are clipped.</p>
+  <p>The plot shows the curvature of each path as a function of arc length. The dotted lines mark \(\pm\kappa_{\max}\), and values beyond \(\pm 2\kappa_{\max}\) are clipped. In Turning Dubins Vehicle mode, the dashed teal circle on the canvas is the reference circle \(O_r\) and the inner dotted lines on the curvature plot mark \(\pm 1/r_M\).</p>
   <canvas id="chart" style="width:100%;height:220px;border:1px solid var(--panel-border);"></canvas>
 
   <h3>Related work on the same problem</h3>
@@ -119,7 +134,7 @@
   </ul>
 
   <h2>4. Reference code</h2>
-  <p>Code: <a href="https://github.com/hbanzhaf/steering_functions">steering_functions</a> (C++, Apache 2.0) and <a href="https://github.com/ebertolazzi/Clothoids">Clothoids</a> (C++, BSD 2-Clause). The visualizer was written from the paper referenced above.</p>
+  <p>Code: <a href="https://github.com/hbanzhaf/steering_functions">steering_functions</a> (C++, Apache 2.0) and <a href="https://github.com/ebertolazzi/Clothoids">Clothoids</a> (C++, BSD 2-Clause). No code release by Choi and Atkins was found. The visualizer was written from the papers referenced above.</p>
   <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 
@@ -132,8 +147,8 @@
 <script defer src="js/embed.js?v=20261225x"></script>
 <script src="js/dubins-core.js?v=20261225q"></script>
 <script src="js/planar-viz.js?v=20261225q"></script>
-<script src="js/clothoid.js?v=20261225q"></script>
-<script src="js/clothoid-app.js?v=20261225q"></script>
+<script src="js/clothoid.js?v=20261226j"></script>
+<script src="js/clothoid-app.js?v=20261226j"></script>
 <script src="js/math.js?v=20261225zt"></script>
 <script defer src="js/search.js"></script>
 </body>
