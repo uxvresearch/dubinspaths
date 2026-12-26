@@ -6,7 +6,8 @@
 <title>Extensions map | Dubins Paths Explorer</title>
 <meta name="description" content="Extensions of the Dubins path problem (e.g., reverse motion, 3D motion, or multiple vehicles).">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261226c">
+<link rel="stylesheet" href="css/style.css?v=20261226i">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
   .legend { display: flex; gap: 22px; flex-wrap: wrap; margin: 18px 0 28px; font-size: 0.85rem; color: var(--ink-dim); }
   .legend .swatch { display: inline-flex; align-items: center; gap: 7px; }
@@ -34,6 +35,7 @@
       <div class="menu"><button type="button" class="current">More &#9662;</button><div class="drop">
         <a href="mindmap.html" class="current">All planners</a>
         <a href="glossary.html">Glossary</a>
+        <a href="links.html">Links</a>
         <a href="submit.html">Submit a planner or comment</a>
         <a href="about.html">About this site</a>
       </div></div>
@@ -49,7 +51,7 @@
 </div>
 
 <main>
-  <p>Select a family to zoom into its branch, and select a method to open its page. Select the root to zoom out.</p>
+  <p>Select a family to view its methods, and select a method or the 2D Dubins path root to open its page. On wide screens, the families are shown as an interactive tree: selecting a family zooms into its branch, and selecting the root while zoomed in returns to all families.</p>
   <p><button class="btn secondary" id="map-back" type="button" hidden>&larr; All families</button></p>
   <div id="family-map" aria-live="polite"></div>
 <!-- index-list --><noscript><h2>All pages</h2>
@@ -135,7 +137,7 @@
 <li><a href="weighted-dubins.html">Weighted Markov–Dubins problem</a>: Planar paths of bounded curvature with penalties on left and right turns, with an interactive visualization and a reference.</li>
 </ul></noscript><!-- /index-list -->
 </main>
-<script src="js/family-map.js?v=20261226c"></script>
+<script src="js/family-map.js?v=20261226i"></script>
 
 <footer class="site">
   Dubins Paths Explorer &middot; <a href="index.html">home</a> &middot; <a href="dubins-2d.html">Dubins car</a>

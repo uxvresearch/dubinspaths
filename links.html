@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Links | Dubins Paths Explorer</title>
+<meta name="description" content="Selected books, open courses, and software libraries on nonholonomic motion planning, geometric control, and Dubins-type paths.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261226i">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  .links-list {
+    gap: 18px;
+    margin-top: 1em;
+  }
+  .links-list li {
+    overflow-wrap: break-word;
+  }
+  .links-list .desc {
+    margin: 0.25em 0 0;
+    color: var(--ink-dim);
+  }
+  .links-list .meta {
+    margin-top: 0.2em;
+    color: var(--ink-faint);
+  }
+</style>
+<!-- seo -->
+<link rel="canonical" href="https://dubinspaths.com/links.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Links | Dubins Paths Explorer">
+<meta property="og:description" content="Selected books, open courses, and software libraries on nonholonomic motion planning, geometric control, and Dubins-type paths.">
+<meta property="og:url" content="https://dubinspaths.com/links.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Links", "description": "Selected books, open courses, and software libraries on nonholonomic motion planning, geometric control, and Dubins-type paths.", "url": "https://dubinspaths.com/links.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
+<!-- /seo -->
+</head>
+<body>
+
+<header class="site">
+  <div class="site-nav">
+    <a class="brand" href="index.html"><span class="mark">&#9679;</span> Dubins Paths Explorer</a>
+    <nav>
+      <a class="home" href="index.html">&#8962; Home</a>
+      <div class="menu"><button type="button" class="current">More &#9662;</button><div class="drop">
+        <a href="mindmap.html">All planners</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="links.html">Links</a>
+        <a href="links.html" class="current">Links</a>
+        <a href="submit.html">Submit a planner or comment</a>
+        <a href="about.html">About this site</a>
+      </div></div>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Links</h1>
+  <p class="lede">Selected books, open courses, and software libraries for studying nonholonomic motion planning, geometric control, and Dubins-type paths. Suggestions for additional resources may be submitted through the <a href="submit.html">feedback form</a>.</p>
+</div>
+
+<main>
+
+  <h2 id="books">Books</h2>
+  <p>The following books are listed in alphabetical order by the first author's or editor's surname.</p>
+  <ul class="refs links-list">
+    <li>
+      <div class="cite">Agrachev, A. A., and Sachkov, Y. L. (2004). <em>Control Theory from the Geometric Viewpoint</em>. Encyclopaedia of Mathematical Sciences, vol. 87, Springer.</div>
+      <div class="meta">ISBN 978-3-540-21019-1 &middot; DOI: 10.1007/978-3-662-06404-7 &middot; <a href="https://iris.sissa.it/handle/20.500.11767/15709">SISSA catalog record</a></div>
+      <p class="desc">This monograph develops geometric optimal control on smooth manifolds, including Pontryagin's maximum principle, controllability, and sub-Riemannian shortest-path problems.</p>
+    </li>
+    <li>
+      <div class="cite">Beard, R. W., and McLain, T. W. (2012). <em>Small Unmanned Aircraft: Theory and Practice</em>. Princeton University Press.</div>
+      <div class="meta">ISBN 978-0-691-14921-9 &middot; DOI: 10.1515/9781400840601 &middot; <a href="https://doi.org/10.1515/9781400840601">Publisher page</a> &middot; <a href="https://github.com/byu-magicc/mavsim_public">Companion code</a></div>
+      <p class="desc">This textbook covers fixed-wing aircraft kinematics, path following, and Dubins path planning in two and three dimensions.</p>
+    </li>
+    <li>
+      <div class="cite">Bloch, A. M. (2015). <em>Nonholonomic Mechanics and Control</em> (2nd ed.). Interdisciplinary Applied Mathematics, vol. 24, Springer.</div>
+      <div class="meta">ISBN 978-1-4939-3016-6 &middot; DOI: 10.1007/978-1-4939-3017-3 &middot; <a href="https://www.cds.caltech.edu/~marsden/blochbk/mechanics_and_control/about_this_book/">First-edition companion page</a></div>
+      <p class="desc">This text presents the geometric mechanics, stability analysis, and optimal control of mechanical systems subject to nonholonomic velocity constraints.</p>
+    </li>
+    <li>
+      <div class="cite">Bullo, F., and Lewis, A. D. (2005). <em>Geometric Control of Mechanical Systems: Modeling, Analysis, and Design for Simple Mechanical Control Systems</em>. Texts in Applied Mathematics, vol. 49, Springer.</div>
+      <div class="meta">ISBN 978-0-387-22195-3 &middot; DOI: 10.1007/978-1-4899-7276-7 &middot; <a href="https://motion.me.ucsb.edu/book-gcms/">Book website</a></div>
+      <p class="desc">This graduate textbook introduces differential geometry for mechanical systems and covers controllability, nonholonomic constraints, and motion planning on manifolds.</p>
+    </li>
+    <li>
+      <div class="cite">Choset, H., Lynch, K. M., Hutchinson, S., Kantor, G., Burgard, W., Kavraki, L. E., and Thrun, S. (2005). <em>Principles of Robot Motion: Theory, Algorithms, and Implementations</em>. MIT Press.</div>
+      <div class="meta">ISBN 978-0-262-03327-5 &middot; <a href="https://archive.org/details/isbn_9780262033275">Internet Archive record</a></div>
+      <p class="desc">This textbook covers configuration spaces, roadmaps, and sampling-based planners, along with a chapter on nonholonomic and kinematic motion planning.</p>
+    </li>
+    <li>
+      <div class="cite">Kelly, A. (2013). <em>Mobile Robotics: Mathematics, Models, and Methods</em>. Cambridge University Press.</div>
+      <div class="meta">ISBN 978-1-107-03115-9 &middot; DOI: 10.1017/CBO9781139381284 &middot; <a href="https://doi.org/10.1017/CBO9781139381284">Publisher page</a></div>
+      <p class="desc">This text treats wheeled mobile robot kinematics, trajectory generation, and state-lattice motion planning for curvature-constrained vehicles.</p>
+    </li>
+    <li>
+      <div class="cite">Laumond, J.-P. (ed.) (1998). <em>Robot Motion Planning and Control</em>. Lecture Notes in Control and Information Sciences, vol. 229, Springer.</div>
+      <div class="meta">ISBN 978-3-540-76219-5 &middot; DOI: 10.1007/BFb0036069 &middot; <a href="https://www.di.ens.fr/jean-paul.laumond/book.html">Free online edition (ENS)</a></div>
+      <p class="desc">This edited volume collects tutorial chapters on nonholonomic path planning, optimal trajectories for Dubins and Reeds&ndash;Shepp cars, and feedback control of car-like robots.</p>
+    </li>
+    <li>
+      <div class="cite">LaValle, S. M. (2006). <em>Planning Algorithms</em>. Cambridge University Press.</div>
+      <div class="meta">ISBN 978-0-521-86205-9 &middot; DOI: 10.1017/CBO9780511546877 &middot; <a href="https://lavalle.pl/planning/">Free online edition</a> &middot; <a href="https://doi.org/10.1017/CBO9780511546877">Publisher page</a></div>
+      <p class="desc">This textbook covers discrete, sampling-based, and differential-constraint planning, with dedicated sections on the Dubins car, the Reeds&ndash;Shepp car, and nonholonomic steering.</p>
+    </li>
+    <li>
+      <div class="cite">Liberzon, D. (2012). <em>Calculus of Variations and Optimal Control Theory: A Concise Introduction</em>. Princeton University Press.</div>
+      <div class="meta">ISBN 978-0-691-15187-8 &middot; DOI: 10.1515/9781400842643 &middot; <a href="https://liberzon.csl.illinois.edu/teaching/cvoc/">Author's page and PDF</a> &middot; <a href="https://doi.org/10.1515/9781400842643">Publisher page</a></div>
+      <p class="desc">This introductory text derives the Euler&ndash;Lagrange equations, Pontryagin's maximum principle, and dynamic programming conditions used to analyze time-optimal trajectories.</p>
+    </li>
+    <li>
+      <div class="cite">Lynch, K. M., and Park, F. C. (2017). <em>Modern Robotics: Mechanics, Planning, and Control</em>. Cambridge University Press.</div>
+      <div class="meta">ISBN 978-1-107-15630-2 &middot; DOI: 10.1017/9781316661239 &middot; <a href="https://hades.mech.northwestern.edu/index.php/Modern_Robotics">Free preprint and videos</a> &middot; <a href="https://doi.org/10.1017/9781316661239">Publisher page</a></div>
+      <p class="desc">This textbook presents rigid-body kinematics on matrix Lie groups, motion planning algorithms, and nonholonomic wheeled mobile robot models.</p>
+    </li>
+    <li>
+      <div class="cite">Murray, R. M., Li, Z., and Sastry, S. S. (1994). <em>A Mathematical Introduction to Robotic Manipulation</em>. CRC Press.</div>
+      <div class="meta">ISBN 978-0-8493-7981-9 &middot; DOI: 10.1201/9781315136370 &middot; <a href="https://www.cds.caltech.edu/~murray/books/MLS/">Free online edition (Caltech)</a> &middot; <a href="https://doi.org/10.1201/9781315136370">Publisher page</a></div>
+      <p class="desc">This textbook develops rigid-body geometry using Lie groups and Lie algebras and includes a chapter on nonholonomic motion planning and controllability.</p>
+    </li>
+    <li>
+      <div class="cite">Sastry, S. (1999). <em>Nonlinear Systems: Analysis, Stability, and Control</em>. Interdisciplinary Applied Mathematics, vol. 10, Springer.</div>
+      <div class="meta">ISBN 978-0-387-98513-8 &middot; DOI: 10.1007/978-1-4757-3108-8</div>
+      <p class="desc">This graduate text covers nonlinear stability, Lie brackets, and geometric controllability theory needed for analyzing nonholonomic control systems.</p>
+    </li>
+  </ul>
+
+  <h2 id="websites">Websites, courses, and software</h2>
+  <p>The following online courses, tutorials, and open-source libraries are listed in alphabetical order by title.</p>
+  <ul class="refs links-list">
+    <li>
+      <div class="cite"><strong><a href="https://web.casadi.org/">CasADi</a></strong></div>
+      <p class="desc">CasADi is an open-source symbolic framework for automatic differentiation and nonlinear optimization that is used to solve direct optimal control problems for constrained vehicle models.</p>
+    </li>
+    <li>
+      <div class="cite"><strong><a href="https://github.com/ebertolazzi/Clothoids">Clothoids</a></strong></div>
+      <p class="desc">This C++ and MATLAB library by Enrico Bertolazzi contains routines for clothoid curves, continuous-curvature splines, and planar Dubins paths.</p>
+    </li>
+    <li>
+      <div class="cite"><strong><a href="https://www.cs.cmu.edu/~motionplanning/">CMU Robotic Motion Planning (16-735)</a></strong></div>
+      <p class="desc">This course archive by Howie Choset provides lecture slides on configuration spaces, roadmap methods, and sampling-based motion planning.</p>
+    </li>
+    <li>
+      <div class="cite"><strong><a href="https://drake.mit.edu/">Drake</a></strong></div>
+      <p class="desc">This open-source C++ and Python toolbox from MIT is used for dynamical system modeling, numerical trajectory optimization, and controller verification.</p>
+    </li>
+    <li>
+      <div class="cite"><strong><a href="https://github.com/AndrewWalker/Dubins-Curves">Dubins-Curves</a></strong></div>
+      <p class="desc">This C library by Andrew Walker, with Python bindings, computes shortest planar Dubins paths and samples points along them between oriented configurations.</p>
+    </li>
+    <li>
+      <div class="cite"><strong><a href="https://ocw.mit.edu/courses/16-410-principles-of-autonomy-and-decision-making-fall-2010/">MIT Principles of Autonomy and Decision Making (16.410)</a></strong></div>
+      <p class="desc">This MIT OpenCourseWare archive contains lecture notes and assignments on heuristic graph search, motion planning, and decision making for autonomous vehicles.</p>
+    </li>
+    <li>
+      <div class="cite"><strong><a href="https://github.com/ros-navigation/navigation2/tree/main/nav2_smac_planner">Navigation2 (Nav2) Smac Planner</a></strong></div>
+      <p class="desc">This ROS 2 planning package contains Hybrid \(\mathrm{A}^*\) and state-lattice planners configured for Dubins and Reeds&ndash;Shepp motion models.</p>
+    </li>
+    <li>
+      <div class="cite"><strong><a href="https://ompl.kavrakilab.org/">Open Motion Planning Library (OMPL)</a></strong></div>
+      <p class="desc">This open-source C++ and Python library of sampling-based planners includes built-in state spaces for Dubins, Reeds&ndash;Shepp, and three-dimensional Dubins airplane paths (see the <a href="https://ompl.kavrakilab.org/classompl_1_1base_1_1DubinsStateSpace.html">DubinsStateSpace</a> and <a href="https://ompl.kavrakilab.org/classompl_1_1base_1_1ReedsSheppStateSpace.html">ReedsSheppStateSpace</a> references).</p>
+    </li>
+    <li>
+      <div class="cite"><strong><a href="https://porabook.com/">Principles of Robot Autonomy</a></strong></div>
+      <p class="desc">This open-access online textbook, lecture archive, and exercise set from Stanford University covers robot dynamics, trajectory optimization, and motion planning.</p>
+    </li>
+    <li>
+      <div class="cite"><strong><a href="https://atsushisakai.github.io/PythonRobotics/">PythonRobotics</a></strong></div>
+      <p class="desc">This collection of Python reference implementations and animations by Atsushi Sakai includes modules for <a href="https://atsushisakai.github.io/PythonRobotics/modules/5_path_planning/dubins_path/dubins_path.html">Dubins paths</a> and <a href="https://atsushisakai.github.io/PythonRobotics/modules/5_path_planning/reeds_shepp_path/reeds_shepp_path.html">Reeds&ndash;Shepp paths</a>.</p>
+    </li>
+    <li>
+      <div class="cite"><strong><a href="https://github.com/builtrobotics/rsplan">rsplan</a></strong></div>
+      <p class="desc">This pure Python package computes shortest Reeds&ndash;Shepp paths and samples configurations along them for vehicles that move forward and in reverse.</p>
+    </li>
+    <li>
+      <div class="cite"><strong><a href="https://github.com/sbpl/sbpl">Search-Based Planning Library (SBPL)</a></strong></div>
+      <p class="desc">This C++ library is used for graph-search planning on discrete state lattices built from precomputed, kinematically feasible motion primitives.</p>
+    </li>
+    <li>
+      <div class="cite"><strong><a href="https://gieseanw.wordpress.com/2012/10/21/a-comprehensive-step-by-step-tutorial-to-computing-dubins-paths/">Step-by-Step Tutorial to Computing Dubins Paths</a></strong></div>
+      <p class="desc">This worked derivation by Andrew Giese presents the tangent-circle geometry and arc-length formulas for planar CSC and CCC Dubins paths.</p>
+    </li>
+    <li>
+      <div class="cite"><strong><a href="https://underactuated.mit.edu/">Underactuated Robotics (MIT 6.8210)</a></strong></div>
+      <p class="desc">These open course notes, lecture videos, and Python notebooks by Russ Tedrake cover nonlinear dynamics, optimal control, and numerical trajectory optimization.</p>
+    </li>
+  </ul>
+
+</main>
+
+<footer class="site">
+  Dubins Paths Explorer &middot; <a href="index.html">home</a> &middot; <a href="mindmap.html">extensions map</a>
+<div style="margin:16px auto;text-align:center"><a href="https://mapmyvisitors.com/web/1ca8f" title="Visit tracker" target="_blank" rel="noopener"><img data-src="https://mapmyvisitors.com/map.png?d=fUvlu91DDUM05zu-YXgsbx-9x0_EHMPWky8WVrmj2K0&amp;cl=ffffff" alt="World map of site visitors" style="max-width:100%;height:auto"><script>if (location.hostname.endsWith("dubinspaths.com")) document.currentScript.previousElementSibling.src = document.currentScript.previousElementSibling.dataset.src;</script></a><div style="font-size:12px;opacity:.7">Visitor map by MapMyVisitors (receives your IP address)</div></div>
+<p style="text-align:center;margin-left:auto;margin-right:auto">AI disclosure: This website was developed with the help of Claude Code. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
+</footer>
+
+<script src="js/math.js?v=20261225zt"></script>
+<script defer src="js/search.js"></script>
+</body>
+</html>

@@ -47,6 +47,7 @@
 - [Dubins paths in heterogeneous media](https://dubinspaths.com/heterogeneous-media.html): Optimal planar Dubins paths across heterogeneous media: position-varying turn limits (Hérissé and Pepy, 2013) and region-varying forward speeds (Sanfelice and Frazzoli, 2008), with an interactive visualization.
 - [Maneuver automaton motion planning](https://dubinspaths.com/maneuver-automaton.html): Motion planning by chaining symmetry-invariant trim trajectories and finite-time maneuvers for a planar vehicle, following Frazzoli, Dahleh, and Feron (2002), with an interactive visualization.
 - [Speed-varying rendezvous with a moving target](https://dubinspaths.com/moving-goal-rendezvous.html): Minimum-time rendezvous of a variable-speed vehicle with a moving and maneuvering target, matching position, heading, and speed using a Dubins path and a seven-arc speed profile.
+- [Links](https://dubinspaths.com/links.html): Books, courses, and software on nonholonomic motion planning.
 - [Glossary](https://dubinspaths.com/glossary.html): Definitions of terms used on the site, with links to the pages that use them.
 - [Field coverage with headland turns](https://dubinspaths.com/field-coverage.html): Coverage of a convex field with parallel swaths and Dubins or Reeds-Shepp turns in the headland, with an interactive visualization.
 - [Free final heading](https://dubinspaths.com/free-heading.html): Shortest curvature-bounded paths to a point with a free final heading, with an interactive visualization and references.
