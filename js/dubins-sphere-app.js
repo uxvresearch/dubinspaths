@@ -6,6 +6,7 @@
   const COLORS = {
     LGL: '#a4450f', RGR: '#0b5394', LGR: '#2e6b30', RGL: '#6a3d9a', LRL: '#b8860b', RLR: '#c2185b',
     LRLR: '#00796b', RLRL: '#5d4037', LRLRL: '#455a64', RLRLR: '#827717',
+    LG: '#a4450f', RG: '#0b5394', LR: '#b8860b', RL: '#c2185b',
   };
   const IDS = ['radius', 'start-head', 'goal-lat', 'goal-lon', 'goal-head'];
   const DEFAULTS = IDS.map(id => $(id).defaultValue);
@@ -14,6 +15,7 @@
   const rad = d => d * Math.PI / 180;
   // selected is null while the shortest candidate is followed.
   let yaw = rad(30), pitch = rad(20), size = 0, drag = null, selected = null, travel = null, playing = null;
+  let savedFixedRadius = null;
 
   // Returns screen coordinates and whether the point faces the viewer.
   function project(p) {
@@ -87,12 +89,39 @@
     $('play-btn').textContent = 'Animate';
   }
 
+  function syncMode() {
+    const free = $('free-heading').checked;
+    const radEl = $('radius');
+    if (free) {
+      if (parseFloat(radEl.value) > DubinsSphere.FREE_R_MAX) {
+        savedFixedRadius = radEl.value;
+        radEl.value = DubinsSphere.FREE_R_MAX.toFixed(2);
+      }
+      radEl.max = DubinsSphere.FREE_R_MAX.toFixed(2);
+    } else {
+      radEl.max = '0.86';
+      if (savedFixedRadius !== null) {
+        radEl.value = savedFixedRadius;
+        savedFixedRadius = null;
+      }
+    }
+    $('goal-head').disabled = free;
+    $('goal-head-control').style.opacity = free ? '0.45' : '';
+    $('head-row').hidden = !free;
+  }
+
   function draw() {
     const [r, h0, lat, lon, h1] = IDS.map(id => parseFloat($(id).value));
+    const free = $('free-heading').checked;
     $('radius-val').textContent = r.toFixed(2);
-    IDS.slice(1).forEach(id => { $(id + '-val').textContent = $(id).value + ' deg'; });
-    const R0 = DubinsSphere.frame(0, 0, rad(h0)), R1 = DubinsSphere.frame(rad(lat), rad(lon), rad(h1));
-    const sols = DubinsSphere.candidates(R0, R1, r);
+    $('start-head-val').textContent = $('start-head').value + ' deg';
+    $('goal-lat-val').textContent = $('goal-lat').value + ' deg';
+    $('goal-lon-val').textContent = $('goal-lon').value + ' deg';
+    $('goal-head-val').textContent = free ? 'free' : ($('goal-head').value + ' deg');
+    const R0 = DubinsSphere.frame(0, 0, rad(h0));
+    const Xf = [Math.cos(rad(lat)) * Math.cos(rad(lon)), Math.cos(rad(lat)) * Math.sin(rad(lon)), Math.sin(rad(lat))];
+    const R1 = free ? null : DubinsSphere.frame(rad(lat), rad(lon), rad(h1));
+    const sols = free ? DubinsSphere.candidatesFree(R0, Xf, r) : DubinsSphere.candidates(R0, R1, r);
     const chosen = sols.find(s => s.word === selected) || sols[0];
     const showAll = $('show-all').checked;
 
@@ -123,10 +152,20 @@
     }
     $('word-out').textContent = chosen ? chosen.word : '–';
     $('len-out').textContent = chosen ? chosen.cost.toFixed(3) : '–';
+    if (free) {
+      const ah = chosen ? DubinsSphere.headingAt(chosen.Rf, rad(lat), rad(lon)) * 180 / Math.PI : null;
+      $('head-out').textContent = ah !== null ? ah.toFixed(1) + ' deg' : '–';
+    }
     $('seg-out').textContent = chosen
       ? 'arc angles: ' + chosen.angles.map((a, i) => chosen.word[i] + ' ' + (a * 180 / Math.PI).toFixed(1) + ' deg').join(', ')
       : '';
-    marker(R0, 'start'); marker(R1, 'goal');
+    marker(R0, 'start');
+    if (free) {
+      if (chosen) marker(chosen.Rf, 'goal');
+      else dot(Xf, 5, '#1c1c1c');
+    } else {
+      marker(R1, 'goal');
+    }
     if (chosen && travel !== null) {
       const R = along(R0, chosen, r, travel * chosen.cost);
       curve(Array.from({ length: 11 }, (_, i) => ahead(R, 0.012 * i)), '#d32f2f', 3);
@@ -177,11 +216,28 @@
   canvas.addEventListener('pointerup', () => { drag = null; });
   canvas.addEventListener('pointercancel', () => { drag = null; });
 
-  IDS.forEach(id => $(id).addEventListener('input', () => { stop(); draw(); }));
+  IDS.forEach(id => $(id).addEventListener('input', () => {
+    if (id === 'radius') savedFixedRadius = null;
+    stop();
+    draw();
+  }));
+  $('free-heading').addEventListener('change', () => { selected = null; stop(); syncMode(); draw(); });
   $('show-all').addEventListener('change', draw);
   $('play-btn').addEventListener('click', play);
-  Object.keys(EXAMPLES).forEach(id => $(id).addEventListener('click', () => set(EXAMPLES[id])));
-  $('reset-btn').addEventListener('click', () => { $('show-all').checked = true; set(DEFAULTS); });
+  Object.keys(EXAMPLES).forEach(id => $(id).addEventListener('click', () => {
+    $('free-heading').checked = false;
+    savedFixedRadius = null;
+    syncMode();
+    set(EXAMPLES[id]);
+  }));
+  $('reset-btn').addEventListener('click', () => {
+    $('show-all').checked = true;
+    $('free-heading').checked = false;
+    savedFixedRadius = null;
+    syncMode();
+    set(DEFAULTS);
+  });
   window.addEventListener('resize', resize);
+  syncMode();
   resize();
 })();

@@ -22,6 +22,7 @@
       ['gliding-dubins', 'Gliding after loss of thrust'],
       ['dubins-sphere', 'Dubins vehicle on a sphere']]],
     ['Turning and speed', [
+      ['heterogeneous-media', 'Dubins paths in heterogeneous media'],
       ['variable-speed', 'Time-optimal variable speed'],
       ['multiradius', 'Multiple turn radii'],
       ['multispeed', 'Multispeed motion model'],
@@ -29,12 +30,14 @@
       ['asymmetric-dubins', 'Different left and right radii'],
       ['weighted-dubins', 'Weighted turn costs']]],
     ['Reverse and smoothness', [
+      ['elastica', 'Euler elastica paths'],
       ['sharpness-continuous', 'Sharpness-continuous paths'],
       ['minimax-curvature', 'Curves of minimax curvature'],
       ['path-smoothing', 'Path smoothing with Bézier spirals'],
       ['reeds-shepp', 'Forward and reverse motion'],
       ['clothoid', 'Continuous curvature with clothoids']]],
     ['Goals and waypoints', [
+      ['moving-goal-rendezvous', 'Speed-varying rendezvous with a moving target'],
       ['waypoint-gates', 'Lower bounds with Dubins gates'],
       ['forced-landing', 'Forced landing with free heading'],
       ['track-rendezvous', 'Rendezvous on a known track'],
@@ -70,6 +73,7 @@
       ['cooperative-timing', 'Arrival timing: path lengthening'],
       ['prescribed-length', 'Paths of a prescribed length']]],
     ['Wind and obstacles', [
+      ['maneuver-automaton', 'Maneuver automaton motion planning'],
       ['polygon-car', 'Shortest path to obstacles for a polygonal car'],
       ['moving-obstacles', 'Moving obstacles (Hamilton–Jacobi)'],
       ['convex-polygon', 'Path inside a convex polygon'],
