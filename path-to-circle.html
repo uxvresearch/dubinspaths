@@ -51,6 +51,7 @@
   <p>When the final arc and the circle turn in opposite directions, a minimum with all three segments present has a straight segment that is in line with the center of the circle. In this case, the final arc angle \(\phi\) satisfies \(\cos\phi = r/(r + \rho)\), which gives \(\phi = 60^\circ\) or \(300^\circ\) for \(\rho = r\).</p>
   <p>The closed-form solutions of that paper are not used here. For each word and direction, \(\alpha\) is sampled at 720 values, and each local minimum is refined by a golden-section search (50 iterations). Very narrow minima that fall between samples could be missed.</p>
 
+  <figure class="method-fig"><img src="img/method/path-to-circle.svg" alt="The shortest path to a target circle and shortest paths to other arrival points on the circle." width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>For each arrival point the problem is an ordinary Dubins problem. The shortest path to the circle is found by minimizing over the arrival point (counterclockwise arrival is shown).</figcaption></figure>
   <h2>3. Interactive visualization</h2>
   <p>Drag the <strong>start</strong> marker to move it and drag its small handle to change the heading. Drag the <strong>circle</strong> marker to move the target circle. The shortest path is orange and the target circle is green. The plot below the references shows the length of the shortest path to each point of the circle.</p>
 

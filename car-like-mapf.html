@@ -48,6 +48,7 @@
 
   <h2>2. Method</h2>
   <p>Wen, Liu, and Li propose a two-level search called car-like conflict-based search (CL-CBS). The high level searches a binary tree. Each node of the tree holds one path per vehicle and a set of constraints. The node with the smallest total path length is expanded first. If two bodies overlap at time step \(t\), two child nodes are created. In each child, one of the two vehicles must avoid the body of the other during the steps \([t - k, t + k]\), and only that vehicle is replanned. The integer \(k\) allows for an execution delay. The search stops at the first node without overlaps.</p>
+  <figure class="method-fig"><img src="img/method/car-like-mapf.svg" alt="Two crossing vehicle paths that collide when planned separately, and the paths after one vehicle is replanned." width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>Each vehicle is first planned alone, and the two bodies overlap at the crossing (left). One vehicle is then replanned around the other (right).</figcaption></figure>
   <p>The low level is a hybrid-state A* search over position, heading, and time. In one time step a vehicle drives straight, turns left, or turns right, forward or in reverse, or it waits. Turning, reversing, and changing direction carry penalties. Near the goal, the search tries to finish with a Reeds-Shepp path, which is accepted if it satisfies all constraints.</p>
   <p>The version on this page has the following simplifications.</p>
   <ul>

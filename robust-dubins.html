@@ -56,6 +56,8 @@
   <p>When the disturbance is aligned with the motion and has magnitude \(\epsilon\), the values are \(q = 1\) and \(s = 1 + \epsilon\). On an arc of radius \(R_0'\), the required turn rate is then \((1 + \epsilon)^2/R_0' = 1/R_0\), which equals the limit.</p>
   <p>Exact path following requires knowledge of the disturbance. In practice, a feedback path-following law is used. Closed-loop Monte Carlo simulations in the reference suggest that planning with \(R_0'\) gives near-minimum mean final cross-track error for steady disturbances and may be conservative for unsteady disturbances. The reference also treats a known steady wind combined with an unknown disturbance, in which case the same radius is used in the air-relative frame (see <a href="dubins-wind.html">convected Dubins paths</a>).</p>
 
+  <figure class="method-fig"><img src="img/method/robust-dubins.svg" alt="A Dubins path with tight turns and one planned with a larger turn radius" width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>The path is planned with a larger turn radius (here for a disturbance of up to 30% of the airspeed). The difference from the maximum turn rate is then available to counter the disturbance.</figcaption></figure>
+
   <h2>3. Interactive visualization</h2>
   <p>Drag the <strong>start</strong> and <strong>goal</strong> markers to move them, and drag the small handle at each marker to change its heading. The orange path is planned with \(R_0'\) and the gray path with \(R_0\). The arrows show a constant disturbance of magnitude \(\epsilon\).</p>
 

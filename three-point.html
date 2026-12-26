@@ -51,6 +51,7 @@
   <p>A condition at the middle point follows from differentiating the two lengths with respect to \(\theta_m\). Suppose that both legs have a straight segment of nonzero length and that the total length is smooth at the minimum. Then the arc before the middle point and the arc after it have angles with equal cosines. If both arcs turn in opposite directions, both have zero length.</p>
   <p>The polynomial method is not used here. For each of the 36 pairs of Dubins words, \(\theta_m\) is sampled at 720 values, and each local minimum is refined by a golden-section search (50 iterations). Very narrow minima that fall between samples could be missed.</p>
 
+  <figure class="method-fig"><img src="img/method/three-point.svg" alt="A shortest path through a middle point compared with a path that passes the point at another heading" width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>The heading at the middle point is free. The best heading (solid) gives a shorter path than another heading (dashed).</figcaption></figure>
   <h2>3. Interactive visualization</h2>
   <p>Drag the <strong>start</strong> and <strong>end</strong> markers to move them and drag their small handles to change the headings. Drag the <strong>middle</strong> point to move it. The first leg is orange, the second leg is green, and the short black line shows the heading at the middle point.</p>
 

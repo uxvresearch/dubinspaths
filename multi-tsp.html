@@ -51,6 +51,7 @@
   <h2>2. Method</h2>
   <p>This section describes the heuristic used in the visualization. The returned tours are not guaranteed to be optimal.</p>
   <p>Each depot and target is assigned eight uniformly spaced headings, and the arrival and departure headings at a node are equal. For a given visiting order, the best headings are found by the dynamic program used for the <a href="dubins-tsp.html">single-vehicle problem</a>. Targets are first inserted into the tours one at a time, each at the position where the objective increases least. A local search then moves a target, exchanges two targets between vehicles, or reverses part of a tour, and a change is accepted if the objective decreases. The search is repeated from six insertion orders and the best result is kept. Vehicles are assigned to the depots in turn (vehicle 1 to depot A, vehicle 2 to depot B, and so on).</p>
+  <figure class="method-fig"><img src="img/method/multi-tsp.svg" alt="Tours of two vehicles for the two objectives, smallest total length and shortest longest tour." width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>Tours for the same targets and two depots. In this example, the smallest total length leaves one vehicle unused, while the longest-tour objective divides the targets between both vehicles.</figcaption></figure>
   <p>This heuristic differs from that of Nayak and Rathinam (2023), who consider one depot and the longest-tour objective and improve the tours with a variable neighborhood search.</p>
 
   <h2>3. Interactive visualization</h2>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Field coverage with headland turns | Dubins Paths Encyclopedia</title>
+<meta name="description" content="Coverage of a convex field with parallel swaths and Dubins or Reeds-Shepp turns in the headland, with an interactive visualization and Python code.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261226c">
+<!-- seo -->
+<link rel="canonical" href="https://dubinspaths.com/field-coverage.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Field coverage with headland turns | Dubins Paths Encyclopedia">
+<meta property="og:description" content="Coverage of a convex field with parallel swaths and Dubins or Reeds-Shepp turns in the headland, with an interactive visualization and Python code.">
+<meta property="og:url" content="https://dubinspaths.com/field-coverage.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Field coverage with headland turns", "description": "Coverage of a convex field with parallel swaths and Dubins or Reeds-Shepp turns in the headland, with an interactive visualization and Python code.", "url": "https://dubinspaths.com/field-coverage.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Encyclopedia", "url": "https://dubinspaths.com/"}}</script>
+<!-- /seo -->
+</head>
+<body>
+
+<header class="site">
+  <div class="site-nav">
+    <a class="brand" href="index.html"><span class="mark">&#9679;</span> Dubins Paths Encyclopedia</a>
+    <nav>
+      <a class="home" href="index.html">&#8962; Home</a>
+      <div class="menu"><button type="button">More &#9662;</button><div class="drop">
+        <a href="mindmap.html">All planners</a>
+        <a href="curves.html">Geometry of curves</a>
+        <a href="reachable-sets.html">Reachable sets</a>
+        <a href="submit.html">Submit a planner or comment</a>
+        <a href="about.html">About this site</a>
+      </div></div>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Field coverage with headland turns</h1>
+  <p class="lede">Paths that cover a field with parallel passes of a vehicle of given working width and turning radius.</p>
+</div>
+
+<main>
+
+  <h2>1. The model</h2>
+  <p>Consider a vehicle that carries a tool of working width \(w\), turns with a radius of at least \(r\), and must cover a convex field \(F\). A strip of constant width \(h\) along the boundary of \(F\), called the headland, is reserved for turning. The remaining region is the mainland \(M\),</p>
+  <p>$$ M = \{\, p \in F : \operatorname{dist}(p, \partial F) \ge h \,\}. $$</p>
+  <p>The mainland is covered by \(N\) parallel swaths, i.e., straight passes at an angle \(\alpha\) whose centerlines are spaced \(w\) apart. Let \(\ell_i\) denote the length of the \(i\)-th swath along the route, and let \(T_i\) denote the length of the turn from the end of swath \(i\) to the start of swath \(i+1\). The coverage path has length</p>
+  <p>$$ L = \sum_{i=1}^{N} \ell_i + \sum_{i=1}^{N-1} T_i. $$</p>
+  <p>The first sum depends on the swath angle, and the second also depends on the order of the swaths and on the turning radius.</p>
+
+  <h2>2. Method</h2>
+  <p>Mier et al. divide the problem into four steps that are solved in sequence: headland generation, swath generation, route planning, and path planning. First, the field boundary is offset inward by \(h\). Second, the swath angle is found by a brute-force search over discretized angles, here</p>
+  <p>$$ \alpha^* = \arg\min_{\alpha \in \{0^\circ, 1^\circ, \ldots, 359^\circ\}} J(\alpha), $$</p>
+  <p>where \(J\) is the number of swaths \(N\), the total swath length \(\sum_i \ell_i\), or the negative of the coverage fraction</p>
+  <p>$$ C(\alpha) = \frac{\operatorname{area}\left(M \cap \bigcup_i S_i\right)}{\operatorname{area}(M)}, $$</p>
+  <p>where \(S_i\) is the area swept by swath \(i\). Third, the swaths are ordered. The boustrophedon order visits neighboring swaths in sequence, the snake order skips one swath at each turn and returns through the skipped swaths, and the spiral order applies an alternating pattern within clusters of six swaths. The travel direction alternates from one swath to the next. Fourth, each pair of consecutive swaths is joined by a <a href="dubins-2d.html">Dubins path</a> (forward motion only) or a <a href="reeds-shepp.html">Reeds-Shepp path</a> (forward and reverse motion) of radius \(r\). If \(2r > w\), a forward turn between neighboring swaths must first swing away from the next swath, which lengthens the turn. Orders that skip swaths increase the distance between the two ends of a turn.</p>
+  <p>This page differs from the library as follows:</p>
+  <ul>
+    <li>The field is a single convex polygon without obstacles. The current library also treats nonconvex fields through decomposition.</li>
+    <li>Each turn is one Dubins or Reeds-Shepp path between the two swath ends, even if it leaves the field. The number of such turns is reported. Continuous-curvature turns, which are available in the library, are not included.</li>
+    <li>Swaths are ordered by their position across the field, and the route starts on one fixed side.</li>
+    <li>For the coverage fraction, each \(S_i\) is a rectangle that ends where the swath centerline meets the mainland boundary.</li>
+  </ul>
+
+  <figure class="method-fig"><img src="img/method/field-coverage.svg" alt="Parallel passes over a field joined by turns in the headland" width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>Parallel passes cover the mainland in the snake order. Dubins paths in the headland join consecutive passes.</figcaption></figure>
+
+  <h2>3. Interactive visualization</h2>
+  <p>Drag the corners of the field to change its shape; moves that would make the field nonconvex are ignored. The headland is shaded, swaths are blue, and turns are orange, with reverse motion dashed. While a corner is dragged, the swath angle is searched in steps of \(3^\circ\).</p>
+
+  <div class="hint params" style="border-left:3px solid #c9c4b8;padding-left:12px;margin:12px 0">
+    <strong>Parameters of the default example</strong> (sliders and menus may change them)
+    <ul style="margin:4px 0">
+      <li>Working width \(w = 2.5\) m, headland width \(h = 3w = 7.5\) m, and a field of about 1 ha.</li>
+      <li>Minimum turning radius \(r = 2.1\) m (the value given for the robot of the field experiment).</li>
+      <li>Snake order, Dubins turns, and the swath angle that minimizes the number of swaths.</li>
+      <li>Angle step of \(1^\circ\) and spiral clusters of six swaths.</li>
+    </ul>
+    <div><strong>Source:</strong> Mier et al. (2023), Sec. III, for the widths, field area, radius, and cluster size; the authors' code for the angle step. The field shape and the combination of the default choices were chosen for this site.</div>
+  </div>
+
+  <div class="viz-wrap">
+    <div class="viz-layout">
+      <canvas id="canvas"></canvas>
+      <div class="controls">
+        <div class="control">
+          <label><span>Working width \(w\)</span> <span class="val" id="width-val"></span></label>
+          <input type="range" id="width" min="1.5" max="8" step="0.1" value="2.5">
+        </div>
+        <div class="control">
+          <label><span>Headland width \(h\)</span> <span class="val" id="headland-val"></span></label>
+          <input type="range" id="headland" min="0" max="20" step="0.5" value="7.5">
+        </div>
+        <div class="control">
+          <label><span>Turning radius \(r\)</span> <span class="val" id="radius-val"></span></label>
+          <input type="range" id="radius" min="0.5" max="8" step="0.1" value="2.1">
+        </div>
+        <div class="control">
+          <label for="objective">Swath angle chosen by</label>
+          <select id="objective">
+            <option value="coverage">Coverage fraction</option>
+            <option value="manual">Manual setting</option>
+            <option value="count" selected>Number of swaths</option>
+            <option value="length">Total swath length</option>
+          </select>
+        </div>
+        <div class="control">
+          <label><span>Manual swath angle \(\alpha\)</span> <span class="val" id="angle-val"></span></label>
+          <input type="range" id="angle" min="0" max="359" step="1" value="0">
+        </div>
+        <div class="control">
+          <label for="pattern">Swath order</label>
+          <select id="pattern">
+            <option value="boustrophedon">Boustrophedon</option>
+            <option value="snake" selected>Snake</option>
+            <option value="spiral">Spiral</option>
+          </select>
+        </div>
+        <div class="control">
+          <label for="turns">Turn type</label>
+          <select id="turns">
+            <option value="dubins" selected>Dubins</option>
+            <option value="rs">Reeds-Shepp</option>
+          </select>
+        </div>
+        <div class="control">
+          <label><input type="checkbox" id="show-width" checked> Show the swath width</label>
+        </div>
+        <div class="readout">
+          <div class="len">path length: <span id="path-out">&ndash;</span></div>
+          <div>swath length: <span id="swath-out">&ndash;</span></div>
+          <div>turn length: <span id="turn-out">&ndash;</span></div>
+          <div>with turns in place: <span id="inplace-out">&ndash;</span></div>
+          <div style="margin-top:6px;">swath angle: <span id="angle-out">&ndash;</span></div>
+          <div>number of swaths: <span id="count-out">&ndash;</span></div>
+          <div>coverage of mainland: <span id="coverage-out">&ndash;</span></div>
+          <div>mainland / field area: <span id="ratio-out">&ndash;</span></div>
+          <div>turns leaving the field: <span id="outside-out">&ndash;</span></div>
+          <div id="status-out"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn secondary" id="reset-btn">Reset configuration</button>
+        </div>
+        <p class="hint">The canvas spans 150 m, and the grid spacing is 25 m. The length with turns in place joins consecutive swaths by straight segments (i.e., zero turning radius).</p>
+      </div>
+    </div>
+  </div>
+  <p class="hint"><strong>Reference:</strong> G. Mier, J. Valente, and S. de Bruin, &ldquo;Fields2Cover: An open-source coverage path planning library for unmanned agricultural vehicles,&rdquo; <em>IEEE Robotics and Automation Letters</em>, vol. 8, no. 4, pp. 2166&ndash;2172, 2023. <a href="https://doi.org/10.1109/LRA.2023.3248439">doi:10.1109/LRA.2023.3248439</a></p>
+
+  <h2>4. Reference code</h2>
+  <p>The authors' library, <a href="https://github.com/Fields2Cover/Fields2Cover">Fields2Cover</a> (C++ with a Python interface, BSD 3-Clause License), should be used and cited. The Python file below is a smaller, unofficial version for the cases on this page, and parts of it are adapted from the library (the license notice is in the file). It requires the other two files in the same folder.</p>
+  <div class="btn-row">
+    <a class="btn" href="https://github.com/Fields2Cover/Fields2Cover">Fields2Cover on GitHub</a>
+    <a class="btn secondary" href="code/field_coverage.py" download>&darr; field_coverage.py</a>
+    <a class="btn secondary" href="code/dubins_2d.py" download>&darr; dubins_2d.py</a>
+    <a class="btn secondary" href="code/reeds_shepp.py" download>&darr; reeds_shepp.py</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  Dubins Paths Encyclopedia &middot; <a href="index.html">home</a> &middot; <a href="mindmap.html">extensions map</a>
+<div style="margin:16px auto;text-align:center"><a href="https://mapmyvisitors.com/web/1ca8f" title="Visit tracker" target="_blank" rel="noopener"><img data-src="https://mapmyvisitors.com/map.png?d=fUvlu91DDUM05zu-YXgsbx-9x0_EHMPWky8WVrmj2K0&amp;cl=ffffff" alt="World map of site visitors" style="max-width:100%;height:auto"><script>if (location.hostname.endsWith("dubinspaths.com") && !location.search.includes("embed")) document.currentScript.previousElementSibling.src = document.currentScript.previousElementSibling.dataset.src;</script></a><div style="font-size:12px;opacity:.7">Visitor map by MapMyVisitors (receives your IP address)</div></div>
+<p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
+</footer>
+
+<script src="js/embed.js?v=20261225zv"></script>
+<script src="js/dubins-core.js?v=20261225q"></script>
+<script src="js/reeds-shepp.js?v=20261225q"></script>
+<script src="js/field-coverage.js?v=20261225a"></script>
+<script src="js/field-coverage-app.js?v=20261225a"></script>
+<script src="js/math.js?v=20261225zt"></script>
+</body>
+</html>

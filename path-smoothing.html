@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Continuous-curvature path smoothing | Dubins Paths Encyclopedia</title>
+<meta name="description" content="Smoothing of a waypoint path with cubic Bézier spirals under a curvature bound, with an interactive visualization and Python code.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261226c">
+<!-- seo -->
+<link rel="canonical" href="https://dubinspaths.com/path-smoothing.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Continuous-curvature path smoothing | Dubins Paths Encyclopedia">
+<meta property="og:description" content="Smoothing of a waypoint path with cubic Bézier spirals under a curvature bound, with an interactive visualization and Python code.">
+<meta property="og:url" content="https://dubinspaths.com/path-smoothing.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Continuous-curvature path smoothing", "description": "Smoothing of a waypoint path with cubic Bézier spirals under a curvature bound, with an interactive visualization and Python code.", "url": "https://dubinspaths.com/path-smoothing.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Encyclopedia", "url": "https://dubinspaths.com/"}}</script>
+<!-- /seo -->
+</head>
+<body>
+
+<header class="site">
+  <div class="site-nav">
+    <a class="brand" href="index.html"><span class="mark">&#9679;</span> Dubins Paths Encyclopedia</a>
+    <nav>
+      <a class="home" href="index.html">&#8962; Home</a>
+      <div class="menu"><button type="button">More &#9662;</button><div class="drop">
+        <a href="mindmap.html">All planners</a>
+        <a href="curves.html">Geometry of curves</a>
+        <a href="reachable-sets.html">Reachable sets</a>
+        <a href="submit.html">Submit a planner or comment</a>
+        <a href="about.html">About this site</a>
+      </div></div>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Continuous-curvature path smoothing</h1>
+  <p class="lede">The corners of a path through waypoints are replaced by cubic B&eacute;zier spirals, so that the curvature is continuous and bounded.</p>
+</div>
+
+<main>
+
+  <h2>1. The model</h2>
+  <p>Consider an ordered sequence of waypoints \(w_1, \ldots, w_n\) in the plane (e.g., the output of an obstacle-avoidance planner). The straight segments that join them have a corner at each interior waypoint. A vehicle that moves forward with a turning radius of at least \(\rho\) requires a path with curvature</p>
+  <p>$$ |\kappa(s)| \le \kappa_{\max} = \frac{1}{\rho}, $$</p>
+  <p>where \(s\) is the arc length. The smoothed path starts at \(w_1\), ends at \(w_n\), and has continuous position, tangent direction, and curvature (\(G^2\) continuity). It passes near the interior waypoints, but not through them. In contrast, the curvature of a <a href="dubins-2d.html">Dubins path</a> is discontinuous where an arc meets a line.</p>
+
+  <h2>2. Method</h2>
+  <p>The method of Yang and Sukkarieh rounds each corner with two mirror-image cubic B&eacute;zier spirals, i.e., curves whose curvature is monotonic. Let \(\gamma\) denote the turn angle at the waypoint \(w\), let \(\beta = \gamma/2\), and let \(u_1\) and \(u_2\) denote the unit vectors from \(w\) toward the previous and next waypoints. The curve leaves each segment at a distance \(d\) from \(w\), where the smallest \(d\) that satisfies the curvature bound is</p>
+  <p>$$ d = \frac{(c_2+4)^2}{54\,c_3} \, \frac{\sin\beta}{\kappa_{\max} \cos^2\beta} \approx \frac{1.1228 \sin\beta}{\kappa_{\max} \cos^2\beta}. $$</p>
+  <p>The lengths of the control polygon are then proportional to \(d\),</p>
+  <p>$$ h = c_3 d, \quad g = c_2 h, \quad k = \frac{6 h \cos\beta}{c_2 + 4}. $$</p>
+  <p>Next, the control points of the first spiral are</p>
+  <p>$$ B_0 = w + d u_1, \quad B_1 = B_0 - g u_1, \quad B_2 = B_1 - h u_1, \quad B_3 = B_2 + k v, $$</p>
+  <p>and those of the second spiral are</p>
+  <p>$$ E_0 = w + d u_2, \quad E_1 = E_0 - g u_2, \quad E_2 = E_1 - h u_2, \quad E_3 = E_2 - k v, $$</p>
+  <p>where \(v\) is the unit vector from \(B_2\) to \(E_2\). The two spirals meet at \(B_3 = E_3\). The curvature is zero at \(B_0\) and \(E_0\), and it reaches its largest value, \(\kappa_{\max}\), where the spirals meet. Since each control point is given in closed form, no iteration is required.</p>
+
+  <p>The constants are listed below.</p>
+  <table class="words">
+    <tr><th>Constant</th><th>Value</th><th>Source</th></tr>
+    <tr><td>\(c_2 = g/h\)</td><td>\(0.58\), rounded up from \(2(\sqrt{6}-1)/5\)</td><td>Spiral condition of Walton et al., as used by Yang and Sukkarieh</td></tr>
+    <tr><td>\(c_3 = h/d\)</td><td>\((c_2+4)/(7.2364+6) \approx 0.346\)</td><td>Yang and Sukkarieh</td></tr>
+    <tr><td>\((c_2+4)^2/(54 c_3)\)</td><td>\(\approx 1.1228\)</td><td>Yang and Sukkarieh</td></tr>
+    <tr><td>\(\beta\)</td><td>\(\gamma/2\)</td><td>Yang and Sukkarieh</td></tr>
+  </table>
+  <p>The formulas and constants are taken from the authors&rsquo; 2008 conference paper. They have not been compared with the text of the 2010 journal article.</p>
+  <p>This page treats planar paths only, and it omits collision checking, waypoint pruning, and the extension to three dimensions. The smoothed path can leave the straight segments, so a collision-free waypoint path does not guarantee a collision-free smoothed path. In addition, the two corners on a segment may require more than its length. In that case, this page shortens both in proportion, and their curvature then exceeds \(\kappa_{\max}\). This rule is not part of the method.</p>
+
+  <figure class="method-fig"><img src="img/method/path-smoothing.svg" alt="Waypoint path with its corners rounded by B&eacute;zier spirals" width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>Each corner of the waypoint path is rounded by two mirror-image B&eacute;zier spirals (shown in two colors at the first corner). The smoothed path does not pass through the interior waypoints.</figcaption></figure>
+
+  <h2>3. Interactive visualization</h2>
+  <p>Drag the numbered waypoints to move them. The smoothed path is orange, and a corner that exceeds the curvature bound is red. The plot below shows the signed curvature against arc length, with dashed lines at \(\pm\kappa_{\max}\).</p>
+
+  <div class="viz-wrap">
+    <div class="viz-layout">
+      <canvas id="canvas"></canvas>
+      <div class="controls">
+        <div class="control">
+          <label><span>Minimum turning radius \(\rho\)</span> <span class="val" id="radius-val"></span></label>
+          <input type="range" id="radius" min="0.2" max="2.5" step="0.01" value="0.5">
+        </div>
+        <div class="control">
+          <label><input type="checkbox" id="show-polyline" checked> Show the waypoint path</label>
+          <label><input type="checkbox" id="show-control"> Show the control points</label>
+        </div>
+        <div class="readout">
+          <div class="len">path length: <span id="length-out">&ndash;</span></div>
+          <div>curvature bound: <span id="bound-out">&ndash;</span></div>
+          <div>largest curvature: <span id="peak-out">&ndash;</span></div>
+          <div>corners over the bound: <span id="over-out">&ndash;</span></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn secondary" id="add-btn">Add point</button>
+          <button class="btn secondary" id="remove-btn">Remove last point</button>
+          <button class="btn secondary" id="reset-btn">Reset configuration</button>
+        </div>
+        <p class="hint">The canvas spans \(\pm 6\) length units. The vertical axis of the curvature plot is limited to about four times the bound.</p>
+      </div>
+    </div>
+    <canvas id="curvature" style="width:100%;height:180px;margin-top:14px;border:1px solid var(--panel-border);" aria-label="Curvature against arc length"></canvas>
+  </div>
+  <p class="hint"><strong>References:</strong></p>
+  <p class="hint">D. J. Walton, D. S. Meek, and J. M. Ali, &ldquo;Planar \(G^2\) transition curves composed of cubic B&eacute;zier spiral segments,&rdquo; <em>Journal of Computational and Applied Mathematics</em>, 2003. <a href="https://doi.org/10.1016/S0377-0427(03)00435-7">doi:10.1016/S0377-0427(03)00435-7</a></p>
+  <p class="hint">K. Yang and S. Sukkarieh, &ldquo;3D smooth path planning for a UAV in cluttered natural environments,&rdquo; <em>IEEE/RSJ International Conference on Intelligent Robots and Systems</em>, 2008. <a href="https://doi.org/10.1109/IROS.2008.4650637">doi:10.1109/IROS.2008.4650637</a></p>
+  <p class="hint">K. Yang and S. Sukkarieh, &ldquo;An analytical continuous-curvature path-smoothing algorithm,&rdquo; <em>IEEE Transactions on Robotics</em>, 2010. <a href="https://doi.org/10.1109/TRO.2010.2042990">doi:10.1109/TRO.2010.2042990</a></p>
+
+  <h2>4. Reference code</h2>
+  <p>No code released by the authors for this paper was found. A <a href="https://github.com/MithunNallana/path-smoothing">MATLAB implementation by M. Nallana and Balaji C. A.</a> (MIT license) is available from other researchers. The Python file below was written for this site.</p>
+  <div class="btn-row">
+    <a class="btn" href="code/path_smoothing.py" download>&darr; path_smoothing.py</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  Dubins Paths Encyclopedia &middot; <a href="index.html">home</a> &middot; <a href="mindmap.html">extensions map</a>
+<div style="margin:16px auto;text-align:center"><a href="https://mapmyvisitors.com/web/1ca8f" title="Visit tracker" target="_blank" rel="noopener"><img data-src="https://mapmyvisitors.com/map.png?d=fUvlu91DDUM05zu-YXgsbx-9x0_EHMPWky8WVrmj2K0&amp;cl=ffffff" alt="World map of site visitors" style="max-width:100%;height:auto"><script>if (location.hostname.endsWith("dubinspaths.com") && !location.search.includes("embed")) document.currentScript.previousElementSibling.src = document.currentScript.previousElementSibling.dataset.src;</script></a><div style="font-size:12px;opacity:.7">Visitor map by MapMyVisitors (receives your IP address)</div></div>
+<p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
+</footer>
+
+<script src="js/embed.js?v=20261225zv"></script>
+<script src="js/path-smoothing.js?v=20261225"></script>
+<script src="js/path-smoothing-app.js?v=20261225"></script>
+<script src="js/math.js?v=20261225zt"></script>
+</body>
+</html>

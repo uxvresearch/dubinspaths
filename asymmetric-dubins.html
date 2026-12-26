@@ -49,6 +49,7 @@
   <h2>2. Method</h2>
   <p>Bakolas and Tsiotras showed that a shortest path belongs to the same six families as in the Dubins problem (LSL, RSR, LSR, RSL, RLR, and LRL), where each L arc has radius \(r_L\) and each R arc has radius \(r_R\). The synthesis (i.e., which family is shortest for a given goal) differs from the symmetric case.</p>
   <p>Here, each family is solved in closed form. A signed radius is assigned to each segment (positive for L and negative for R). For CSC paths, the straight segment is tangent to the two turning circles. For CCC paths, the middle circle is tangent to the two outer circles, and both of its possible positions are evaluated before the shortest feasible candidate is selected. The regions of optimality derived in the paper are not used.</p>
+  <figure class="method-fig"><img src="img/method/asymmetric-dubins.svg" alt="A right turn, a straight segment, and a left turn, where the right turning circle is larger than the left turning circle" width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>In this example of an RSL path, the straight segment is tangent to two turning circles of different radii.</figcaption></figure>
 
   <h2>3. Interactive visualization</h2>
   <p>Drag the <strong>start</strong> and <strong>goal</strong> markers to move them, and drag the small handle at each marker to change its heading. The selected path is orange, and the dashed gray path is the Dubins path that uses \(r_L\) for both turn directions.</p>

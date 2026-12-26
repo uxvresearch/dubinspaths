@@ -58,6 +58,7 @@
   </ul>
   <p>The earliest feasible arrival time is selected. Each vehicle then takes a path of length at least \(v_{\min}T\), as short as the chosen method provides, and its speed is \(\ell_i/T\). With \(v_{\min} = 1\), the timing is achieved by path length alone. For the last two methods the arrival time is found by an upward search from the largest \(\ell_{m,i}\), and it may be later than with exact lengthening.</p>
 
+  <figure class="method-fig"><img src="img/method/cooperative-timing.svg" alt="One vehicle flies a straight path while a second vehicle adds a detour to a shorter straight path" width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>Vehicle 2 has the shorter of the two shortest paths. Its path is lengthened to match that of vehicle 1, and so both arrive at the same time at the same speed.</figcaption></figure>
   <h2>3. Interactive visualization</h2>
   <p>Drag a <strong>start</strong> or <strong>goal</strong> marker to move it, and drag the small handle to change its heading. Select Play to animate the vehicles along their paths. The case B and case C examples each contain one vehicle with an unreachable interval of lengths.</p>
 

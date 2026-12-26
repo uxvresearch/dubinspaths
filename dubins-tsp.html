@@ -52,6 +52,7 @@
   <p>This section describes the methods available in the visualization. All of them are heuristics, so the returned tour is not guaranteed to be optimal.</p>
   <h3>Alternating Algorithm</h3>
   <p>The Alternating Algorithm (<a href="https://doi.org/10.1109/acc.2005.1470055">Savla, Frazzoli, and Bullo, 2005</a>) first computes the Euclidean TSP (ETSP) tour and numbers its edges consecutively. The odd-numbered edges are kept as straight segments, which fixes the headings at their endpoints. The even-numbered edges are replaced by shortest Dubins paths. If \(n\) is odd, the heading at the last target points toward the first target.</p>
+  <figure class="method-fig"><img src="img/method/dubins-tsp.svg" alt="A closed tour through six targets that alternates straight edges and curved Dubins paths" width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>In this tour of six targets from the Alternating Algorithm, every other edge of the Euclidean tour is kept straight, and the remaining edges are replaced by shortest Dubins paths.</figcaption></figure>
   <h3>Nearest neighbor</h3>
   <p>Starting from the first target, the vehicle moves to the unvisited target that is closest in Dubins distance, with the arrival heading left free (Le Ny et al., 2012). A final Dubins path closes the tour. Here, the free heading is approximated by 90 uniformly spaced values, and the initial heading points toward the closest target.</p>
   <h3>Heading discretization</h3>

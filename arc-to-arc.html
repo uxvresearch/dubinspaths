@@ -51,6 +51,7 @@
   <h2>2. Method</h2>
   <p>For fixed \(\alpha_1\) and \(\alpha_2\), the problem is the usual Dubins problem, with the six words LRL, LSL, LSR, RLR, RSL, and RSR (L and R are left and right arcs of radius \(r\), and S is a straight segment). Manyam and Casbeer derive the optimal solution analytically. In place of that solution, each word is sampled here on a grid of \(181 \times 181\) pairs of angles, and the three best local minima are refined by nested golden-section searches. Very narrow minima that fall between samples could be missed.</p>
 
+  <figure class="method-fig"><img src="img/method/arc-to-arc.svg" alt="Two circular arcs with the shortest path between them and a longer dashed path between two other points" width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>The points where the path leaves one arc and joins the other are free. The shortest path (solid) is much shorter than the path for another choice of points (dashed).</figcaption></figure>
   <h2>3. Interactive visualization</h2>
   <p>Drag the center of an arc to move it, and drag the hollow handles to change its end angles. The arrowhead shows the direction of travel on the arc. A coarser grid is used while an arc is dragged. The shortest path between the two arcs is drawn in orange.</p>
 

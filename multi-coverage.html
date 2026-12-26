@@ -60,6 +60,7 @@
     <li>In DCRC, \(c_{\max}\) is the largest straight-line distance from the start to the middle of a pass. This differs from the expression for \(c_{\max}\) in the pseudocode of the paper.</li>
     <li>In DCAC, the passes are taken from left to right (the order of a breadth-first search from the leftmost pass). The group boundaries minimize the largest estimated length, where travel is measured by straight-line distances. This rule was written for this site.</li>
   </ul>
+  <figure class="method-fig"><img src="img/method/multi-coverage.svg" alt="Parallel passes over a rectangle divided among three vehicles that start and end at a common point" width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>An example of DCRC with three vehicles. One tour over all passes is cut into three consecutive pieces.</figcaption></figure>
 
   <h2>3. Interactive visualization</h2>
   <p>Drag the black dot to move the start and drag the gray handle to change the starting heading. The shaded rectangle is the region of interest. Thick lines are passes, and dashed lines are the Dubins paths between them. The paths may leave the region while turning.</p>

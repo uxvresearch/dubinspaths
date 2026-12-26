@@ -50,6 +50,7 @@
 
   <h2>2. Method</h2>
   <p>Any choice of headings gives a feasible path, and thus an upper bound on \(L^*\). A lower bound follows from a relaxation due to Manyam et al. First, the heading circle is divided into \(m\) equal intervals. At each point, the arrival and departure headings must lie in the same interval, but they need not be equal. Each leg then becomes a <a href="dubins-interval.html">Dubins interval problem</a>, and the best sequence of intervals is found by dynamic programming. Since every feasible path satisfies the relaxed constraints, the resulting length is at most \(L^*\).</p>
+  <figure class="method-fig"><img src="img/method/point-sequence.svg" alt="A path through four points with a heading interval at each point, and the relaxed legs of the lower bound." width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>The solid path gives an upper bound. In the relaxed problem (dashed), the arrival and departure headings at a point must lie in the same interval but need not be equal. Four wide intervals are used here for visibility.</figcaption></figure>
   <p>Here, the interval problems are solved with candidate paths written for this site. For the upper bound, \(m\) sampled headings are considered at each point, and the headings are then refined one at a time by golden-section searches, starting from the best samples and from the interval midpoints. The refinement may stop at a local minimum, so the upper-bound path is not guaranteed to be the shortest path.</p>
 
   <h2>3. Interactive visualization</h2>

@@ -51,6 +51,7 @@
   <p>In a frame that moves with the wind, the vehicle is an ordinary Dubins car and the goal position moves as \(p_1 - wT\), where \(p_1\) is the goal position, \(w\) is the wind vector, and \(T\) is the travel time. Since the airspeed is one, a path of duration \(T\) has length \(T\). Thus, each path word must satisfy</p>
   <p>$$ L_{\text{word}}(p_1 - wT) = T $$</p>
   <p>where \(L_{\text{word}}\) is the length of that word from the start to the displaced goal. The equation is solved numerically (by a scan in \(T\) followed by bisection), and the smallest root over the six words is selected. The ground path is obtained by adding \(wt\) to the air-relative position at time \(t\). The result is the minimum time among the six Dubins words.</p>
+  <figure class="method-fig"><img src="img/method/dubins-wind.svg" alt="A path over the ground that ends at the goal and the corresponding path relative to the air that ends at a goal displaced against the wind" width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>Relative to the air, the path is a Dubins path to a goal that has moved against the wind during the travel time. Adding the wind drift gives the path over the ground.</figcaption></figure>
 
   <h2>3. Interactive visualization</h2>
   <p>Drag the <strong>start</strong> and <strong>goal</strong> markers to move them, and drag the small handle at each marker to change its heading.</p>

@@ -55,6 +55,7 @@
     <li><strong>Medium altitude</strong> (otherwise): an intermediate arc is added so that the horizontal length equals \(H^*\).</li>
   </ul>
   <p>The candidate list also includes other planar words and both placements (start or end) of the helix or arc. Among paths of equal length, the helix or arc is placed at the start for a climb and at the end for a descent. Every path of this model is at least as long as \(\max\{(L^2 + \Delta z^2)^{1/2},\ |\Delta z| / \sin\gamma_{\max}\}\), and this lower bound is listed with each candidate. The shortest candidate does not always attain this bound.</p>
+  <figure class="method-fig"><img src="img/method/dubins-airplane.svg" alt="A climbing path with one full helical turn at the start, followed by a path to the goal." width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>An example of the high altitude case. One full turn is added at the start, and the turn radius is increased so that the climb ends at the goal altitude.</figcaption></figure>
 
   <h2>3. Interactive visualization</h2>
   <p>Drag the view to rotate it, and scroll to zoom. The lower plots show altitude and pitch angle against horizontal distance. The dashed line in the top view is the ground track.</p>

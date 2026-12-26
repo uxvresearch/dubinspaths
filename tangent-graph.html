@@ -58,6 +58,7 @@
   <p>Dijkstra&rsquo;s algorithm then returns the shortest path in the graph. Every segment is checked by computing the exact distance from each obstacle center to the arc or line segment.</p>
   <p><a href="https://doi.org/10.1145/237218.237393">Boissonnat and Lazard (1996)</a> gave a polynomial-time exact algorithm for disjoint convex obstacles whose boundaries consist of line segments and arcs of radius \(r\). The method on this page is simpler than their algorithm because arcs of radius \(r\) appear only at the start and goal (and in the direct Dubins path), and so the path returned is not guaranteed to be the shortest path of bounded curvature.</p>
 
+  <figure class="method-fig"><img src="img/method/tangent-graph.svg" alt="Two circular obstacles with tangent segments between turning circles and obstacles, and the shortest route." width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>Edges of the graph are tangent segments and arcs (tangent segments are drawn in blue). The shortest route in the graph is found with Dijkstra's algorithm.</figcaption></figure>
   <h2>3. Interactive visualization</h2>
   <p>Drag the <strong>start</strong> and <strong>goal</strong> markers to move them, and drag the small handle at each marker to change its heading. Obstacles can be dragged, and a selected obstacle can be resized or removed. The orange curve is the shortest path in the graph, the blue curves are the graph edges, and the dashed circles are the turning circles at the start and goal.</p>
 

@@ -59,6 +59,8 @@
   <h3>Search</h3>
   <p>The start and goal poses are moved to the nearest lattice states, and A* searches the graph with path length as the cost. A primitive is discarded if it leaves the square or comes within the clearance of an obstacle. The collision check uses the exact distance from each obstacle center to each arc and line segment. The heuristic is the obstacle-free Dubins length to the goal, which does not exceed the length of any path in the lattice. The path returned is therefore a shortest path in the graph, but it is in general longer than the shortest curvature-bounded path among the obstacles. The search can also fail when a feasible path exists between the lattice states but cannot be composed from the primitives.</p>
 
+  <figure class="method-fig"><img src="img/method/state-lattice.svg" alt="Motion primitives on a grid and the shortest lattice path around an obstacle" width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>Short paths between grid states (blue) are repeated from state to state. A* joins them into the shortest path on the grid that avoids the obstacle, and a primitive that hits the obstacle (dashed) is discarded.</figcaption></figure>
+
   <h2>3. Interactive visualization</h2>
   <p>Drag the <strong>start</strong> and <strong>goal</strong> markers to move them, and drag the small handle at each marker to change its heading. Drag on empty space to draw an obstacle. Obstacles can be dragged, and a selected obstacle can be resized or removed. The orange curve is the path, the black dots on it are the lattice states where primitives join, and the blue curves are the primitives in the search tree.</p>
 

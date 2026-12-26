@@ -59,6 +59,8 @@
   <p>The low and high cases are implemented as stated in the paper. In the high case, the path menu also includes paths with the circle at the start and with several smaller circles (each of radius at least \(r\)). These paths have the same length and are therefore also time-optimal.</p>
   <p>The medium case is implemented only in part. The paper characterizes these paths using turns, straight segments, and pieces of planar elastica. Instead of the elastica construction, a path of length \(h\) is searched for numerically among four families: a Dubins word with an enlarged turn radius, a turn before or after a Dubins word, a straight segment before or after a Dubins word, and (if needed) a turn and a straight segment before a Dubins word. A path found in this way is time-optimal because its length equals \(h\). In some cases no such path is found. Then the shortest longer path found by the search is shown, which is feasible but has not been shown to be optimal.</p>
 
+  <figure class="method-fig"><img src="img/method/chitsaz.svg" alt="Top views of the path in the three altitude cases" width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>Top views of the three altitude cases. A small climb uses the shortest Dubins path, a medium climb uses a longer path (here with a larger turn radius), and a large climb adds a circle.</figcaption></figure>
+
   <h2>3. Interactive visualization</h2>
   <p>Choose an altitude case or move the sliders. When several paths of the same length are found, select among them with the path menu. Drag the 3D view to rotate it. In the top view, drag the goal marker to move it, or drag the small dot to change the goal heading.</p>
 

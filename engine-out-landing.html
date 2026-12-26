@@ -50,6 +50,7 @@
 
   <h2>2. Method</h2>
   <p>Segal et al. show that without obstacles the glide of least altitude loss between two points is a straight ground track flown at a constant heading and at the airspeed that minimizes \(f_g\). With obstacles, the optimal trajectory consists of such segments between points on the obstacle outlines, and it is found with the A* algorithm. The heuristic is the altitude loss of a direct glide to the landing site.</p>
+  <figure class="method-fig"><img src="img/method/engine-out-landing.svg" alt="Top view of a glide that goes around the end of a hill, with the blocked direct glide shown dashed." width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>The direct glide is blocked by a hill. The path consists of straight glide segments joined at points on the obstacle outline.</figcaption></figure>
   <p>The altitude lost in a turn of \(\Delta\psi\) is then estimated for a turn at the stall speed with bank angle \(\phi\), which is least for \(\phi = 45\) deg,</p>
   <p>$$ \Delta z = \frac{\left( V_{\text{stall}}^4 + V_0^4 \right) |\Delta\psi|}{E V_0^2\, g \sin 2\phi} + \frac{V_2^2 - V_1^2}{2g}, $$</p>
   <p>where \(V_{\text{stall}}\) is the stall speed in straight flight, and \(V_1\) and \(V_2\) are the airspeeds before and after the turn.</p>

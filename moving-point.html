@@ -47,6 +47,7 @@
   <h2>2. Method</h2>
   <p>For each of the six Dubins words, the length \(L(t)\) of the path to the pose of the point at time \(t\) is computed. A rendezvous requires \(L(t) = t\). The time is scanned in steps of 0.02 up to \(t = 60\), and each sign change of \(L(t) - t\) is refined by bisection. Sign changes that are caused by a jump in \(L(t)\) are rejected. The smallest time over the six words is returned. Paths that lengthen the route to arrive on time (e.g., loiter maneuvers) are not considered, and two roots closer than one step could be missed. Manyam et al. (2019) studied this problem; the method on this page is not taken from that paper.</p>
 
+  <figure class="method-fig"><img src="img/method/moving-point.svg" alt="A Dubins car path meeting a point that moves on a circle" width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>The car and the point reach the meeting pose at the same time. Because the car has unit speed, the length of its path equals that time.</figcaption></figure>
   <h2>3. Interactive visualization</h2>
   <p>Drag the <strong>start</strong> marker to move it and drag its small handle to change the heading. Drag the <strong>center</strong> marker to move the circle. The car (blue) and the point (green) move to the rendezvous.</p>
 

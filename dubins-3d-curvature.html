@@ -51,6 +51,7 @@
   <p>The problem is decoupled into two planar Dubins paths (V&aacute;&#328;a et al., 2020). The horizontal path connects the two positions and headings with radius \(r_h = m\,r_{\min}\), \(m \gt 1\). The vertical path connects \((0, z, \gamma)\) at the start to \((L_h, z, \gamma)\) at the goal, where \(L_h\) is the horizontal path length, with radius</p>
   <p>$$r_v = \left(r_{\min}^{-2} - r_h^{-2}\right)^{-1/2}$$</p>
   <p>The curvature of the combined path satisfies \(\kappa^2 = r_v^{-2} + \cos^4\gamma\; r_h^{-2}\) on arcs, which does not exceed \(r_{\min}^{-2}\). Vertical paths with three arcs, or with a pitch angle outside the limits, are rejected. The multiplier \(m\) is then optimized numerically to shorten the path. The result is a heuristic solution and is not proven to be optimal.</p>
+  <figure class="method-fig"><img src="img/method/dubins-3d-curvature.svg" alt="A top view of a horizontal Dubins path and a side view of altitude against distance along that path" width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>The horizontal path is computed first, and its length sets the horizontal distance of the vertical path. The altitude scale of the side view is stretched.</figcaption></figure>
 
   <h2>3. Interactive visualization</h2>
   <p>Drag the view to rotate it, and scroll to zoom. The candidates are the best path found for each horizontal word. Clear the box "Optimize \(m\)" to set the radius multiplier by hand and observe the trade-off between turning and climbing.</p>
