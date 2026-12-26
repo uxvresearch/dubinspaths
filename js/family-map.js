@@ -101,6 +101,13 @@
   // The same tree as an indented list, on request and on narrow screens.
   const list = document.createElement('div'), toggle = document.createElement('button');
   list.className = 'fm-list';
+  const rootItem = document.createElement('p');
+  rootItem.className = 'fm-list-root';
+  const rootLink = document.createElement('a');
+  rootLink.href = 'dubins-2d.html';
+  rootLink.textContent = 'Dubins car (2D)';
+  rootItem.append('Root problem: ', rootLink);
+  list.append(rootItem);
   FAMILIES.forEach(([name, leaves]) => {
     const d = document.createElement('details'), s = document.createElement('summary'), ul = document.createElement('ul');
     s.textContent = name + ' (' + leaves.length + ')';
@@ -167,7 +174,10 @@
     const node = box(230, y, 250, 56, [name], 'fm-family', () => show(open === i ? -1 : i));
     return { y, leaves, trunk, branch, node };
   });
-  box(0, mid, 170, 64, ['Dubins path'], 'fm-root', () => show(-1));
+  const root = box(0, mid, 170, 64, ['Dubins path', '2D car'], 'fm-root', 'dubins-2d.html');
+  root.addEventListener('click', (e) => {
+    if (open >= 0) { e.preventDefault(); show(-1); }
+  });
 
   // Ease the viewBox from the current view to the target.
   function zoom(target) {
@@ -192,6 +202,7 @@
       f.node.classList.toggle('fm-dim', i >= 0 && k !== i);
       f.node.setAttribute('aria-expanded', k === i);
     });
+    root.setAttribute('aria-label', i < 0 ? 'Dubins path: open the 2D Dubins car page' : 'Dubins path: zoom out to all families');
     back.hidden = i < 0;
     if (i < 0) { zoom([-60, -50, 600, 2 * mid + 100]); return; }
     const f = families[i], half = Math.max(f.leaves.length * 35 + 30, 210);
