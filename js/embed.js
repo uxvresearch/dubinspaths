@@ -43,8 +43,10 @@
   for (let e = viz.previousElementSibling; e && e.tagName === 'P'; e = e.previousElementSibling) keep.add(e);
   // the reference and any plots below it, up to the next section
   for (let e = viz.nextElementSibling; e && e.tagName !== 'H2'; e = e.nextElementSibling) keep.add(e);
-  // in this view the reference stays below the visualizer
-  [...main.querySelectorAll(':scope > .refblock')].reverse().forEach(e => { viz.after(e); keep.add(e); });
+  // the short description and the reference go above the visualizer
+  const top = [...document.querySelectorAll('.hero .lede'), ...main.querySelectorAll(':scope > .refblock')];
+  main.prepend(...top);
+  top.forEach(e => keep.add(e));
   [...main.children].forEach(e => { if (!keep.has(e)) hide(e); });
   main.style.margin = '0';
   main.style.padding = '0 2px';
