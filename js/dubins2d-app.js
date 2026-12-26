@@ -136,7 +136,7 @@
       const pts = DubinsCore.samplePath(state.start, best.word, best.tpq, state.r, 0.03);
       drawPath(pts, accent);
       wordOut.textContent = best.word;
-      lenOut.textContent = best.length.toFixed(2) + ' r-units';
+      lenOut.textContent = best.length.toFixed(2) + ' units';
       const letters = best.word.split('');
       segOut.textContent = letters
         .map((l, i) => `${l}:${(l === 'S' ? best.tpq[i] * state.r : best.tpq[i]).toFixed(2)}${l === 'S' ? '' : 'rad'}`)

@@ -126,7 +126,18 @@ const HomotopyClasses = (() => {
       if (kind) condition = 'D';
     }
 
-    const half = (path) => { const pts = sample(p0, path.segs, path.length / 2 || 1); return pts[Math.min(1, pts.length - 1)]; };
+    const half = (path) => {  // point at half the arc length
+      let left = path.length / 2;
+      const segs = [];
+      for (const [type, len] of path.segs) {
+        if (left <= EPS) break;
+        if (len <= EPS) continue;
+        segs.push([type, Math.min(len, left)]);
+        left -= len;
+      }
+      const pts = sample(p0, segs, path.length || 1);
+      return pts[pts.length - 1];
+    };
     const same = (a, b) => Math.abs(a.length - b.length) < 1e-5 && Math.hypot(half(a).x - half(b).x, half(a).y - half(b).y) < 1e-4;
 
     const numbers = [];
