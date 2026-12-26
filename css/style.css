@@ -472,3 +472,6 @@ select, textarea, input[type=text] { background-color: var(--panel); }
 #tabs button:hover { background: var(--accent2-dim); }
 #tabs button[aria-selected="true"], #tabs button[aria-selected="true"]:hover { background: var(--accent); color: #fff; font-weight: 700; }
 #tabs button[aria-selected="true"]::after { content: " \25BC"; font-size: 0.7em; }
+
+#panel-p2p > a.btn { display: inline-block; margin: 0 0 1em; }
+body > p, footer + p { margin-left: auto; margin-right: auto; padding: 0 16px; }
