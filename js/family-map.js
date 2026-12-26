@@ -2,69 +2,69 @@
 // branch and moves the view toward it; the root returns to all families.
 
 (function () {
-  // [page, method, authors and year of the reference on that page]
+  // [page, method]. No author names: each planner page lists its references.
   const FAMILIES = [
     ['3D and sphere', [
-      ['sphere-reeds-shepp', 'Reeds–Shepp vehicle on a sphere', 'Li et al., 2025'],
-      ['csc-3d', '3D CSC paths (all solutions)', 'Baez, Navkar, and Becker, 2024'],
-      ['airplane-wind', 'Dubins airplane in wind', 'Schopferer, 2026'],
-      ['pitch-yaw-dubins', '3D path with pitch and yaw rate limits', 'Kumar et al., 2026'],
-      ['dubins-airplane', 'Dubins airplane with climb limit', 'Owen, Beard, and McLain, 2015'],
-      ['dubins-3d-curvature', '3D path with curvature and pitch limits', 'Váňa et al., 2020'],
-      ['chitsaz', 'Time-optimal Dubins airplane', 'Chitsaz and LaValle, 2007'],
-      ['vana-owen', '3D paths for underwater vehicles', 'Moll, 2024'],
-      ['glider-energy', 'Energy-optimal glider paths', 'Wolek, Cliff, and Woolsey, 2016'],
-      ['soaring-paths', 'Gliding with a quadratic glide polar', 'Wolek and Woolsey, 2016'],
-      ['engine-out-landing', 'Engine-out landing glide', 'Segal, Bar-Gill, and Shimkin, 2023'],
-      ['gliding-dubins', 'Gliding after loss of thrust', 'Atkins et al., 2006'],
-      ['dubins-sphere', 'Dubins vehicle on a sphere', 'Kumar et al., 2025']]],
+      ['sphere-reeds-shepp', 'Reeds–Shepp vehicle on a sphere'],
+      ['csc-3d', '3D CSC paths (all solutions)'],
+      ['airplane-wind', 'Dubins airplane in wind'],
+      ['pitch-yaw-dubins', '3D path with pitch and yaw rate limits'],
+      ['dubins-airplane', 'Dubins airplane with climb limit'],
+      ['dubins-3d-curvature', '3D path with curvature and pitch limits'],
+      ['chitsaz', 'Time-optimal Dubins airplane'],
+      ['vana-owen', '3D paths for underwater vehicles'],
+      ['glider-energy', 'Energy-optimal glider paths'],
+      ['soaring-paths', 'Gliding with a quadratic glide polar'],
+      ['engine-out-landing', 'Engine-out landing glide'],
+      ['gliding-dubins', 'Gliding after loss of thrust'],
+      ['dubins-sphere', 'Dubins vehicle on a sphere']]],
     ['Turning and speed', [
-      ['variable-speed', 'Time-optimal variable speed', 'Wolek, Cliff, and Woolsey, 2016'],
-      ['multiradius', 'Multiple turn radii', 'Kučerová et al., 2020'],
-      ['multispeed', 'Multispeed motion model', 'Wilson et al., 2025'],
-      ['decaying-speed', 'Decaying speed, maximum kinetic energy', 'Wolek et al., 2025'],
-      ['asymmetric-dubins', 'Different left and right radii', 'Bakolas and Tsiotras, 2011'],
-      ['weighted-dubins', 'Weighted turn costs', 'Kumar et al., 2023']]],
+      ['variable-speed', 'Time-optimal variable speed'],
+      ['multiradius', 'Multiple turn radii'],
+      ['multispeed', 'Multispeed motion model'],
+      ['decaying-speed', 'Decaying speed, maximum kinetic energy'],
+      ['asymmetric-dubins', 'Different left and right radii'],
+      ['weighted-dubins', 'Weighted turn costs']]],
     ['Reverse and smoothness', [
-      ['path-smoothing', 'Path smoothing with Bézier spirals', 'Yang and Sukkarieh, 2010'],
-      ['reeds-shepp', 'Forward and reverse motion', 'Reeds and Shepp, 1990'],
-      ['clothoid', 'Continuous curvature with clothoids', 'Fraichard and Scheuer, 2004']]],
+      ['path-smoothing', 'Path smoothing with Bézier spirals'],
+      ['reeds-shepp', 'Forward and reverse motion'],
+      ['clothoid', 'Continuous curvature with clothoids']]],
     ['Goals and waypoints', [
-      ['track-rendezvous', 'Rendezvous on a known track', 'Zheng et al., 2021'],
-      ['free-heading', 'Free final heading', 'Bui et al., 1994'],
-      ['dubins-interval', 'Heading intervals', 'Váňa and Faigl, 2018'],
-      ['three-point', 'Through three points', 'Chen and Shima, 2019'],
-      ['path-to-circle', 'Shortest path to a circle', 'Manyam et al., 2019'],
-      ['path-to-line', 'Shortest path to a line', 'Hota and Ghose, 2009'],
-      ['polygon-exit', 'Minimum time to leave a polygon', 'Weintraub et al., 2025'],
-      ['arc-to-arc', 'Shortest path from arc to arc', 'Manyam and Casbeer, 2023'],
-      ['point-sequence', 'Path through a sequence of points', 'Manyam et al., 2017'],
-      ['moving-circle', 'Shortest path to a moving circle', 'Manyam et al., 2025'],
-      ['moving-point', 'Rendezvous with a moving point', 'Manyam et al., 2019'],
-      ['racetrack-rendezvous', 'Rendezvous on a racetrack path', 'Manyam and Casbeer, 2020'],
-      ['range-fov', 'Range and field of view at the goal', 'Manyam et al., 2025']]],
+      ['track-rendezvous', 'Rendezvous on a known track'],
+      ['free-heading', 'Free final heading'],
+      ['dubins-interval', 'Heading intervals'],
+      ['three-point', 'Through three points'],
+      ['path-to-circle', 'Shortest path to a circle'],
+      ['path-to-line', 'Shortest path to a line'],
+      ['polygon-exit', 'Minimum time to leave a polygon'],
+      ['arc-to-arc', 'Shortest path from arc to arc'],
+      ['point-sequence', 'Path through a sequence of points'],
+      ['moving-circle', 'Shortest path to a moving circle'],
+      ['moving-point', 'Rendezvous with a moving point'],
+      ['racetrack-rendezvous', 'Rendezvous on a racetrack path'],
+      ['range-fov', 'Range and field of view at the goal']]],
     ['Tours', [
-      ['dubins-tsp', 'Dubins traveling salesman problem', 'Le Ny et al., 2012'],
-      ['multi-tsp', 'Multi-vehicle Dubins TSP', 'Nayak and Rathinam, 2023'],
-      ['dtspn', 'TSP with neighborhoods', 'Isaacs and Hespanha, 2013'],
-      ['orbiting-dtsp', 'Orbiting Dubins TSP', 'Wolek et al., 2021'],
-      ['orienteering', 'Dubins orienteering', 'Pěnička et al., 2017']]],
+      ['dubins-tsp', 'Dubins traveling salesman problem'],
+      ['multi-tsp', 'Multi-vehicle Dubins TSP'],
+      ['dtspn', 'TSP with neighborhoods'],
+      ['orbiting-dtsp', 'Orbiting Dubins TSP'],
+      ['orienteering', 'Dubins orienteering']]],
     ['Timing and length', [
-      ['field-coverage', 'Field coverage with headland turns', 'Mier, Valente, and de Bruin, 2023'],
-      ['car-like-mapf', 'Car-like multi-vehicle path finding', 'Wen, Liu, and Li, 2022'],
-      ['simultaneous-arrival', 'Arrival timing: smooth, separated paths', 'Shanmugavel et al., 2010'],
-      ['multi-coverage', 'Coverage with several vehicles', 'Karapetyan et al., 2018'],
-      ['cooperative-timing', 'Arrival timing: path lengthening', 'Chen, Wang, and Shi, 2023'],
-      ['prescribed-length', 'Paths of a prescribed length', 'Chen, Wang, and Shi, 2023']]],
+      ['field-coverage', 'Field coverage with headland turns'],
+      ['car-like-mapf', 'Car-like multi-vehicle path finding'],
+      ['simultaneous-arrival', 'Arrival timing: smooth, separated paths'],
+      ['multi-coverage', 'Coverage with several vehicles'],
+      ['cooperative-timing', 'Arrival timing: path lengthening'],
+      ['prescribed-length', 'Paths of a prescribed length']]],
     ['Wind and obstacles', [
-      ['convex-polygon', 'Path inside a convex polygon', 'Agarwal et al., 2002'],
-      ['dubins-wind', 'Minimum time in uniform wind', 'Techy and Woolsey, 2009'],
-      ['robust-dubins', 'Feasible paths under disturbances', 'Wolek and Woolsey, 2015'],
-      ['hybrid-theta', 'Integral constraints (Hybrid Theta*)', 'Manyam et al., 2025'],
-      ['obstacles', 'Sampling-based planning (RRT*)', 'Karaman and Frazzoli, 2011'],
-      ['rrtx', 'Anytime replanning (RRTX)', 'Otte and Frazzoli, 2016'],
-      ['tangent-graph', 'Tangent graph among obstacles', 'Boissonnat and Lazard, 1996'],
-      ['state-lattice', 'State lattice search', 'Pivtoraiko et al., 2009']]],
+      ['convex-polygon', 'Path inside a convex polygon'],
+      ['dubins-wind', 'Minimum time in uniform wind'],
+      ['robust-dubins', 'Feasible paths under disturbances'],
+      ['hybrid-theta', 'Integral constraints (Hybrid Theta*)'],
+      ['obstacles', 'Sampling-based planning (RRT*)'],
+      ['rrtx', 'Anytime replanning (RRTX)'],
+      ['tangent-graph', 'Tangent graph among obstacles'],
+      ['state-lattice', 'State lattice search']]],
   ];
   // Families and planners are shown in alphabetical order.
   FAMILIES.sort((a, b) => a[0].localeCompare(b[0]));
@@ -85,10 +85,10 @@
   FAMILIES.forEach(([name, leaves]) => {
     const d = document.createElement('details'), s = document.createElement('summary'), ul = document.createElement('ul');
     s.textContent = name + ' (' + leaves.length + ')';
-    leaves.forEach(([page, method, who]) => {
+    leaves.forEach(([page, method]) => {
       const li = document.createElement('li'), a = document.createElement('a');
       a.href = page + '.html'; a.textContent = method;
-      li.append(a, ' (' + who + ')');
+      li.append(a);
       ul.append(li);
     });
     d.open = true;
@@ -139,10 +139,10 @@
     const y = i * GAP;
     const trunk = make('path', { d: curve(170, mid, 230, y) }, links);
     const branch = make('g', { class: 'fm-branch' }, svg);
-    leaves.forEach(([page, method, who], j) => {
+    leaves.forEach(([page, method], j) => {
       const ly = y + (j - (leaves.length - 1) / 2) * 70;
       make('path', { d: curve(480, y, 560, ly) }, branch);
-      const g = box(560, ly, 430, 58, [method, who], 'fm-leaf', page + '.html');
+      const g = box(560, ly, 430, 58, [method], 'fm-leaf', page + '.html');
       branch.append(g);
     });
     const node = box(230, y, 250, 56, [name], 'fm-family', () => show(open === i ? -1 : i));
