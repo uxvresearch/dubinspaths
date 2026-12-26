@@ -73,7 +73,7 @@
     return Array.from({ length: n + 1 }, (_, i) => at(segments, length * i / n));
   }
 
-  // The line D0 of the final path, where the path determines it.
+  // The line D0 of the final path, where defined by the path.
   function d0(res) {
     const moving = res.segments.filter(([, len]) => len > 1e-6);
     if (res.segments.length === 2 || res.segments.length === 3) {
@@ -160,7 +160,7 @@
     if (close(p, tip)) drag = { type: 'heading' };
     else if (close(p, pose)) drag = { type: 'start' };
     else {
-      // A corner of an obstacle changes its shape; its inside moves it.
+      // Dragging an obstacle corner changes its shape, whereas dragging its interior translates it.
       for (let j = 0; j < obstacles.length && !drag; j++) {
         const i = obstacles[j].findIndex((q) => close(p, q));
         if (i >= 0) drag = { type: 'corner', j, i };

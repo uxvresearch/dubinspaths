@@ -241,7 +241,7 @@
     $('seg-out').textContent = active.segments.map((s) => `${s.kind}: ${s.length.toFixed(4)}`).join(', ');
     if (dubinsRef) {
       const diff = tf - dubinsRef.length;
-      const note = diff > 1e-4 ? ' (shorter than tf)' : ' (matches tf)';
+      const note = diff > 1e-4 ? ' (shorter than \\(t_f\\))' : ' (matches \\(t_f\\))';
       $('dubins-out').textContent = `${dubinsRef.length.toFixed(4)} (${dubinsRef.word})${note}`;
     } else {
       $('dubins-out').textContent = '\u2013';

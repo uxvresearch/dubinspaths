@@ -452,7 +452,7 @@
       ctxSharp.setLineDash([]);
       ctxSharp.font = '600 12px serif';
       ctxSharp.fillStyle = '#1c1c1c';
-      ctxSharp.fillText('Sharpness dk/ds (1/m^2) — SC (orange) vs CC clothoid (green)', padL, 14);
+      ctxSharp.fillText('Sharpness dk/ds (1/m^2): SC (orange) vs. CC clothoid (green)', padL, 14);
       ctxSharp.font = '12px serif';
       ctxSharp.fillStyle = '#555555';
       ctxSharp.fillText('arc length: 0 to ' + S.toFixed(1) + ' m', Math.max(padL, w - 155), h - 6);
@@ -503,7 +503,7 @@
       }
       ctxSharp.font = '600 12px serif';
       ctxSharp.fillStyle = '#1c1c1c';
-      ctxSharp.fillText('Normalized steering rate (blue) and steering accel (orange) — limits at +-1', padL, 14);
+      ctxSharp.fillText('Normalized steering rate (blue) and acceleration (orange), limits at +-1', padL, 14);
       ctxSharp.font = '12px serif';
       ctxSharp.fillStyle = '#555555';
       ctxSharp.fillText('arc length: 0 to ' + S.toFixed(1) + ' m', Math.max(padL, w - 155), h - 6);

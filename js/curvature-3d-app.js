@@ -26,7 +26,7 @@
         goal: p07.goal,
         dir: p07.dir,
         r: 1.0,
-        note: 'Sussmann Prop. 2.1 helix endpoints at \\(t = 0.7\\): nonplanarity exceeds \\(t^3 / 8\\), so no CSC path of length \\(\\le 0.7\\) exists. The varying-torsion helicoidal arc is even shorter than the constant-torsion helix (\\(0.700\\)).',
+        note: 'Sussmann Prop. 2.1 helix endpoints at \\(t = 0.7\\): the nonplanarity exceeds \\(t^3 / 8\\), so no CSC path of length \\(\\le 0.7\\) exists. The varying-torsion helicoidal arc is shorter than the constant-torsion helix (\\(0.700\\)).',
       },
       'prop21-10': {
         goal: p10.goal,
@@ -44,7 +44,7 @@
         goal: [0.5, 0.0, 0.5],
         dir: [0.0, wy, -Math.sqrt(1 - wy * wy)],
         r: 1.0,
-        note: 'Nonplanar perturbation of a close planar U-turn: a smooth helicoidal arc with two sharp torsion peaks replaces the planar CCC path and beats 3D CSC.',
+        note: 'Nonplanar perturbation of a close planar U-turn: a smooth helicoidal arc with two sharp torsion peaks replaces the planar CCC path and is shorter than the 3D CSC path.',
       },
       'planar-ccc': {
         goal: [0.5, 0.0, 0.5],
