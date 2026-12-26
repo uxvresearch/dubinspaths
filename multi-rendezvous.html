@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rendezvous of several Dubins vehicles | Dubins Paths Explorer</title>
+<meta name="description" content="Minimum-time rendezvous of several Dubins vehicles with equally spaced arrival headings, with an interactive visualization.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261226c">
+<!-- seo -->
+<link rel="canonical" href="https://dubinspaths.com/multi-rendezvous.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rendezvous of several Dubins vehicles | Dubins Paths Explorer">
+<meta property="og:description" content="Minimum-time rendezvous of several Dubins vehicles with equally spaced arrival headings, with an interactive visualization.">
+<meta property="og:url" content="https://dubinspaths.com/multi-rendezvous.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Rendezvous of several Dubins vehicles", "description": "Minimum-time rendezvous of several Dubins vehicles with equally spaced arrival headings, with an interactive visualization.", "url": "https://dubinspaths.com/multi-rendezvous.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
+<!-- /seo -->
+</head>
+<body>
+
+<header class="site">
+  <div class="site-nav">
+    <a class="brand" href="index.html"><span class="mark">&#9679;</span> Dubins Paths Explorer</a>
+    <nav>
+      <a class="home" href="index.html">&#8962; Home</a>
+      <div class="menu"><button type="button">More &#9662;</button><div class="drop">
+        <a href="mindmap.html">All planners</a>
+        <a href="submit.html">Submit a planner or comment</a>
+        <a href="about.html">About this site</a>
+      </div></div>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Rendezvous of several Dubins vehicles</h1>
+  <p class="lede">Several vehicles with bounded turning radius that reach a common destination at the same time, with equally spaced arrival headings.</p>
+</div>
+
+<main>
+
+  <h2>1. The model</h2>
+  <div class="refblock">
+  <p class="hint"><strong>Reference:</strong> A. Bhatia and E. Frazzoli, &ldquo;Decentralized algorithm for minimum-time rendezvous of Dubins vehicles,&rdquo; <em>American Control Conference</em>, 2008, pp. 1343&ndash;1349. <a href="https://doi.org/10.1109/acc.2008.4586679">doi:10.1109/acc.2008.4586679</a></p>
+  </div>
+  <p>Consider \(n\) Dubins cars that move forward with unit speed and turn with a radius of at least \(r\),</p>
+  <p>$$ \dot{x}_i = \cos\theta_i, \quad \dot{y}_i = \sin\theta_i, \quad \dot{\theta}_i = u_i, \quad |u_i| \le \frac{1}{r}, $$</p>
+  <p>where \((x_i, y_i)\) is the position of vehicle \(i\), \(\theta_i\) is its heading, and \(u_i\) is its turn rate. The vehicles start from given configurations and must reach a common destination at the same time \(T\). Bhatia and Frazzoli also require that the arrival angles of successive team members be equally separated. On this page, the arrival headings are</p>
+  <p>$$ \psi_i = \varphi + \frac{2 \pi \sigma_i}{n}, \qquad i = 1, \ldots, n, $$</p>
+  <p>where \(\varphi\) is a common rotation and \(\sigma\) is a permutation of \(0, \ldots, n - 1\) that assigns the vehicles to the headings. The objective is to choose \(\varphi\) and \(\sigma\) such that \(T\) is as small as possible.</p>
+
+  <h2>2. Method</h2>
+  <p>Bhatia and Frazzoli propose a decentralized algorithm that solves the problem to a desired accuracy in finite time. According to the abstract, the communication complexity is quadratic and the space complexity is constant in the team size, and the proof of correctness relies on properties of the shortest path length as a function of the arrival angle. Meyer, Isaiah, and Shima report one of these properties: if the destination is at a distance of at least \(4r\) from the start, then the length of the shortest path is a continuous function of the arrival heading.</p>
+  <figure class="method-fig"><img src="img/method/multi-rendezvous.svg" alt="Three Dubins vehicles starting from different poses and following equal-length paths to a common destination with evenly spaced arrival headings." width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>Three vehicles start from different poses and reach a common destination at the same time with equally spaced arrival headings. The closer vehicle follows a lengthened path so all three paths have the same length.</figcaption></figure>
+  <p><strong>This page does not implement the decentralized algorithm.</strong> The full text of the paper was not available when the page was written. Instead, a centralized search written for this site is used:</p>
+  <ul>
+    <li>For given \(\varphi\) and \(\sigma\), \(T\) is the smallest length that every vehicle can attain. This is at least the longest of the shortest paths. The lengths that one vehicle can attain are taken from Chen, Wang, and Shi (see the <a href="prescribed-length.html">prescribed length</a> page).</li>
+    <li>The rotation \(\varphi\) is sampled every degree, and the best samples are refined by golden-section searches. All permutations \(\sigma\) are checked.</li>
+    <li>Each path is then lengthened to \(T\).</li>
+  </ul>
+  <p>The search may miss the smallest \(T\) between samples, and collisions between vehicles are not considered.</p>
+
+  <h2>3. Interactive visualization</h2>
+  <p>Drag the numbered markers to move the vehicles, the gray handles to change their headings, and the black dot to move the destination. The short dashed lines at the destination mark the arrival headings. The time slider shows the positions of the vehicles along their paths. While a marker is dragged, \(\varphi\) is sampled every four degrees.</p>
+
+  <div class="viz-wrap">
+    <div class="viz-layout">
+      <canvas id="canvas"></canvas>
+      <div class="controls">
+        <div class="control">
+          <label for="count"><span>Number of vehicles \(n\)</span></label>
+          <select id="count">
+            <option value="2">2</option>
+            <option value="3" selected>3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
+        </div>
+        <div class="control">
+          <label><span>Minimum turning radius \(r\)</span> <span class="val" id="radius-val"></span></label>
+          <input type="range" id="radius" min="0.3" max="2.5" step="0.01" value="1">
+        </div>
+        <div class="control">
+          <label for="mode">Assignment of arrival headings</label>
+          <select id="mode">
+            <option value="best" selected>Best permutation</option>
+            <option value="fixed">In vehicle order</option>
+          </select>
+        </div>
+        <div class="control">
+          <label><span>Time \(t\)</span> <span class="val" id="time-val"></span></label>
+          <input type="range" id="time" min="0" max="1000" step="1" value="0">
+        </div>
+        <div class="readout">
+          <div class="len">rendezvous time \(T\): <span id="time-out">&ndash;</span></div>
+          <div>rotation \(\varphi\): <span id="phi-out">&ndash;</span></div>
+          <div id="table-out"></div>
+          <div style="margin-top:6px;">all distances at least \(4r\): <span id="far-out">&ndash;</span></div>
+        </div>
+        <div class="btn-row"><button class="btn secondary" id="reset-btn">Reset configuration</button></div>
+        <p class="hint">The canvas spans \(\pm 8\) length units.</p>
+      </div>
+    </div>
+  </div>
+  <p class="hint"><strong>Also used:</strong> Y. Meyer, P. Isaiah, and T. Shima, &ldquo;On Dubins paths to intercept a moving target at a given time,&rdquo; <em>IFAC World Congress</em>, pp. 2521&ndash;2526, 2014. <a href="https://doi.org/10.3182/20140824-6-ZA-1003.01473">doi:10.3182/20140824-6-ZA-1003.01473</a>. Z. Chen, K. Wang, and H. Shi, &ldquo;Elongation of curvature-bounded path,&rdquo; <em>Automatica</em>, vol. 151, art. 110936, 2023. <a href="https://doi.org/10.1016/j.automatica.2023.110936">doi:10.1016/j.automatica.2023.110936</a></p>
+
+  <h2>4. Reference code</h2>
+  <p>No code from the authors was found. The visualizer was written from the paper referenced above.</p>
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
+</main>
+
+<footer class="site">
+  Dubins Paths Explorer &middot; <a href="index.html">home</a> &middot; <a href="mindmap.html">extensions map</a>
+<div style="margin:16px auto;text-align:center"><a href="https://mapmyvisitors.com/web/1ca8f" title="Visit tracker" target="_blank" rel="noopener"><img data-src="https://mapmyvisitors.com/map.png?d=fUvlu91DDUM05zu-YXgsbx-9x0_EHMPWky8WVrmj2K0&amp;cl=ffffff" alt="World map of site visitors" style="max-width:100%;height:auto"><script>if (location.hostname.endsWith("dubinspaths.com") && !location.search.includes("embed")) document.currentScript.previousElementSibling.src = document.currentScript.previousElementSibling.dataset.src;</script></a><div style="font-size:12px;opacity:.7">Visitor map by MapMyVisitors (receives your IP address)</div></div>
+<p style="text-align:center;margin-left:auto;margin-right:auto">AI disclosure: This website was developed with the help of Claude Code. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
+</footer>
+
+<script defer src="js/embed.js?v=20261225x"></script>
+<script src="js/dubins-core.js?v=20261225zz"></script>
+<script src="js/cooperative-timing.js?v=20261225zz"></script>
+<script src="js/prescribed-length.js?v=20261225zz"></script>
+<script src="js/multi-rendezvous.js?v=20261225zz"></script>
+<script src="js/multi-rendezvous-app.js?v=20261225zz"></script>
+<script src="js/math.js?v=20261225zt"></script>
+</body>
+</html>

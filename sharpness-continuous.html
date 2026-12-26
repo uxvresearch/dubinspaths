@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sharpness-continuous paths | Dubins Paths Explorer</title>
+<meta name="description" content="Sharpness-continuous Dubins-like paths using cubic curvature transitions and circular arcs under steering angle, rate, and acceleration bounds, with an interactive visualization.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261226c">
+<!-- seo -->
+<link rel="canonical" href="https://dubinspaths.com/sharpness-continuous.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sharpness-continuous paths | Dubins Paths Explorer">
+<meta property="og:description" content="Sharpness-continuous Dubins-like paths using cubic curvature transitions and circular arcs under steering angle, rate, and acceleration bounds, with an interactive visualization.">
+<meta property="og:url" content="https://dubinspaths.com/sharpness-continuous.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Sharpness-continuous paths", "description": "Sharpness-continuous Dubins-like paths using cubic curvature transitions and circular arcs under steering angle, rate, and acceleration bounds, with an interactive visualization.", "url": "https://dubinspaths.com/sharpness-continuous.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
+<!-- /seo -->
+</head>
+<body>
+
+<header class="site">
+  <div class="site-nav">
+    <a class="brand" href="index.html"><span class="mark">&#9679;</span> Dubins Paths Explorer</a>
+    <nav>
+      <a class="home" href="index.html">&#8962; Home</a>
+      <div class="menu"><button type="button">More &#9662;</button><div class="drop">
+        <a href="mindmap.html">All planners</a>
+        <a href="submit.html">Submit a planner or comment</a>
+        <a href="about.html">About this site</a>
+      </div></div>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Sharpness-continuous paths</h1>
+  <p class="lede">Dubins-like paths whose curvature transitions are cubic polynomials rather than clothoids, so both curvature and its derivative (sharpness) are continuous under direct steering angle, rate, and acceleration limits.</p>
+</div>
+
+<main>
+
+  <h2>1. The model</h2>
+  <div class="refblock">
+  <p class="hint"><strong>References:</strong> R. Oliveira, P. F. Lima, M. Cirillo, J. M&aring;rtensson, and B. Wahlberg, &ldquo;Trajectory Generation using Sharpness Continuous Dubins-like Paths with Applications in Control of Heavy-Duty Vehicles,&rdquo; <em>2018 European Control Conference (ECC)</em>, pp. 935&ndash;940, 2018. <a href="https://doi.org/10.23919/ECC.2018.8550279" target="_blank" rel="noopener">doi:10.23919/ECC.2018.8550279</a> (<a href="https://arxiv.org/abs/1801.08995" target="_blank" rel="noopener">arXiv:1801.08995</a>)<br>T. Fraichard and A. Scheuer, &ldquo;From Reeds and Shepp&rsquo;s to continuous-curvature paths,&rdquo; <em>IEEE Transactions on Robotics</em>, vol. 20, no. 6, pp. 1025&ndash;1035, 2004. <a href="https://doi.org/10.1109/TRO.2004.833789" target="_blank" rel="noopener">doi:10.1109/TRO.2004.833789</a></p>
+  </div>
+  <p>A classical Dubins path has jumps in curvature. A <a href="clothoid.html">continuous-curvature (clothoid) path</a> removes those jumps, but its curvature derivative (sharpness) still jumps discontinuously at every clothoid start and end, demanding an infinite steering acceleration. Heavy-duty vehicles with slow steering actuators cannot track such jumps cleanly.</p>
+  <p>Oliveira, Lima, Cirillo, M&aring;rtensson, and Wahlberg consider a kinematic bicycle moving at constant speed \(v\) with wheelbase \(L\), rear-axle position \((x, y)\), heading \(\theta\), and steering angle \(\phi\),</p>
+  <p>$$ \begin{gathered} \dot{x} = v\cos\theta, \qquad \dot{y} = v\sin\theta, \\ \dot{\theta} = v\kappa, \qquad \kappa = \frac{\tan\phi}{L}, \end{gathered} $$</p>
+  <p>subject directly to three steering actuator constraints:</p>
+  <p>$$ |\phi| \le \phi_{\max}, \quad |\dot{\phi}| \le \dot{\phi}_{\max}, \quad |\ddot{\phi}| \le \ddot{\phi}_{\max}. $$</p>
+  <p>A configuration is the four-tuple \(\mathbf{q} = (x, y, \theta, \kappa)\), allowing arbitrary start and goal curvatures in \([-\kappa_{\max}, \kappa_{\max}]\), where \(\kappa_{\max} = \tan(\phi_{\max}) / L\). Defining the sharpness as \(\alpha = d\kappa / ds\), requiring \(\alpha\) to be continuous makes both \(\kappa(s)\) and \(\phi(t)\) continuously differentiable (\(C^1\)), producing a \(G^3\) path that a bounded-acceleration steering actuator can follow.</p>
+
+  <h2>2. Method</h2>
+  <p>In the construction of Oliveira et al., each clothoid in a continuous-curvature turn is replaced by a <em>cubic curvature path</em> \(\kappa(s) = a_3 s^3 + a_2 s^2 + a_1 s + a_0\) on \(s \in [0, s_f]\) satisfying the boundary conditions</p>
+  <p>$$ \begin{gathered} \kappa(0) = \kappa_i, \qquad \alpha(0) = 0, \\ \kappa(s_f) = \kappa_f, \qquad \alpha(s_f) = 0. \end{gathered} $$</p>
+  <p>Zero sharpness at both ends allows cubic transitions to be joined smoothly to circular arcs and straight line segments, which also have zero sharpness. Because \(\dot{\phi}\) scales inversely with \(s_f\) and \(\ddot{\phi}\) scales inversely with \(s_f^2\), the transition length \(s_f\) is scaled by \(\max(\dot{\phi}_{\text{peak}} / \dot{\phi}_{\max},\, \sqrt{\ddot{\phi}_{\text{peak}} / \ddot{\phi}_{\max}})\) so that both steering rate and acceleration bounds hold everywhere along the transition.</p>
+  <p>A <em>sharpness-continuous (SC) turn</em> consists of an entry cubic transition \(\Gamma_{1,2}\) from \(\kappa_s\) to \(\pm\kappa_{\max}\), a circular arc \(\Gamma_{2,3}\) of radius \(\kappa_{\max}^{-1}\), and an exit cubic transition \(\Gamma_{3,4}\) back to zero curvature. Regardless of the arc angle, all departure configurations \(\mathbf{q}_a\) lie on a circle \(\Omega_s\) concentric with the circular arc, with radius \(r_a\) and a fixed angle offset \(\mu_a\) relative to the circle tangent. Applying the same construction in reverse from the goal configuration \(\mathbf{q}_g\) produces a goal circle \(\Omega_f\) of radius \(r_b\) and angle \(\mu_b\). Two SC turns are then joined by a straight line segment from \(\mathbf{q}_a\) to \(\mathbf{q}_b\) using the external or internal tangent between \(\Omega_s\) and \(\Omega_f\).</p>
+  <figure class="method-fig"><img src="img/method/sharpness-continuous.svg" alt="A sharpness-continuous turn-line-turn path with cubic transitions, and plots comparing its smooth curvature and continuous curvature rate against a clothoid." width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>Top: an SC path joins two turns by a straight segment, using cubic-curvature transitions (blue) to enter and leave each circular arc (orange). Bottom: unlike a clothoid (dashed), a cubic transition produces an S-shaped curvature ramp whose curvature rate (sharpness) is continuous and returns to zero at each junction.</figcaption></figure>
+  <p>For forward-only motion, combining left and right SC turns at the start and goal gives four turn-line-turn paths (\(\mathrm{LSL}\), \(\mathrm{LSR}\), \(\mathrm{RSL}\), \(\mathrm{RSR}\)). Allowing both forward and backward turns yields four SC turns at each configuration and \(16\) turn-pair combinations, from which the shortest feasible path is chosen. As \(\dot{\phi}_{\max}\) and \(\ddot{\phi}_{\max}\) grow large, the transition lengths shrink to zero and the SC path converges to the corresponding Dubins path.</p>
+  <p><strong>Simplifications on this page:</strong> Following Section 3.3 and the discussion in Section 6 of Oliveira et al., only pairs of SC turns joined by a straight line segment are constructed; closely spaced poses with no feasible turn-line-turn connection require enabling reversing or moving the endpoints farther apart. Rather than the Euler integration noted in Section 5.2 of the paper, this page integrates cubic curvature segments with composite five-point Gauss&ndash;Legendre quadrature and locates peak steering rate and acceleration by grid search with golden-section refinement. The optional Dubins and continuous-curvature (clothoid) comparison overlays are forward-only paths with zero end curvature and are shown only when \(\kappa_s = \kappa_g = 0\). When reversing is enabled, gear switches occur at zero curvature and zero sharpness, assuming the vehicle stops briefly to change direction.</p>
+
+  <h2>3. Interactive visualization</h2>
+  <p>Drag the <strong>start</strong> (blue) and <strong>goal</strong> (orange) markers or their heading handles, adjust the steering limits and endpoint curvatures, or select a preset. The selected SC path is solid orange (dashed for reverse segments) with open circles at segment junctions. The optional green curve is the continuous-curvature clothoid path of Fraichard and Scheuer with matching \(\kappa_{\max}\) and steering-rate bound \(\sigma_{\max} = \dot{\phi}_{\max} / (v L)\), and the dashed gray curve is the Dubins path.</p>
+
+  <div class="viz-wrap">
+    <div class="viz-layout">
+      <canvas id="canvas" style="touch-action:none;"></canvas>
+      <div class="controls">
+        <div class="control">
+          <label for="preset"><span>Example preset</span></label>
+          <select id="preset">
+            <option value="fig4">Convergence to Dubins (paper Fig. 4 shape)</option>
+            <option value="nonzero">Nonzero end curvatures (mid-turn replan)</option>
+            <option value="default" selected>S-turn maneuver (default)</option>
+            <option value="reverse">Tight reversing maneuver (16 combinations)</option>
+          </select>
+        </div>
+        <div class="control">
+          <label><span>Max steering angle \(\phi_{\max}\)</span> <span class="val" id="phi-max-val"></span></label>
+          <input type="range" id="phi-max" min="0.20" max="0.75" step="0.01" value="0.45">
+        </div>
+        <div class="control">
+          <label><span>Max steering rate \(\dot{\phi}_{\max}\)</span> <span class="val" id="phi-dot-max-val"></span></label>
+          <input type="range" id="phi-dot-max" min="0.12" max="2.50" step="0.01" value="0.45">
+        </div>
+        <div class="control">
+          <label><span>Max steering accel \(\ddot{\phi}_{\max}\)</span> <span class="val" id="phi-ddot-max-val"></span></label>
+          <input type="range" id="phi-ddot-max" min="0.12" max="5.00" step="0.02" value="0.70">
+        </div>
+        <div class="control">
+          <label><span>Start curvature \(\kappa_s / \kappa_{\max}\)</span> <span class="val" id="ks-frac-val"></span></label>
+          <input type="range" id="ks-frac" min="-1" max="1" step="0.05" value="0">
+        </div>
+        <div class="control">
+          <label><span>Goal curvature \(\kappa_g / \kappa_{\max}\)</span> <span class="val" id="kg-frac-val"></span></label>
+          <input type="range" id="kg-frac" min="-1" max="1" step="0.05" value="0">
+        </div>
+        <div class="control">
+          <label style="justify-content:flex-start;gap:6px;"><input type="checkbox" id="allow-reverse"> <span>Allow reversing (16 combinations)</span></label>
+        </div>
+        <div class="control">
+          <label style="justify-content:flex-start;gap:6px;"><input type="checkbox" id="show-dubins" checked> <span>Show Dubins path</span></label>
+        </div>
+        <div class="control">
+          <label style="justify-content:flex-start;gap:6px;"><input type="checkbox" id="show-cc" checked> <span>Show CC-Dubins (clothoid) path</span></label>
+        </div>
+        <div class="control">
+          <label style="justify-content:flex-start;gap:6px;"><input type="checkbox" id="show-circles" checked> <span>Show SC turn circles \(\Omega_s, \Omega_f\)</span></label>
+        </div>
+        <div class="control">
+          <label style="justify-content:flex-start;gap:6px;"><input type="checkbox" id="show-all"> <span>Show all SC candidates</span></label>
+        </div>
+        <div class="readout">
+          <div>path word: <span class="word" id="word-out">&ndash;</span></div>
+          <div class="len">path length: <span id="len-out">&ndash;</span></div>
+          <div>radii: <span id="radii-out">&ndash;</span></div>
+          <div>actuator: <span id="limit-out">&ndash;</span></div>
+          <div id="seg-out" style="margin-top:6px;color:var(--ink-faint);"></div>
+          <div style="margin-top:6px;">Dubins: <span id="dubins-out">&ndash;</span></div>
+          <div>CC-Dubins: <span id="cc-out">&ndash;</span></div>
+        </div>
+        <div class="control">
+          <label><span>SC candidate paths (click to inspect)</span></label>
+          <div id="cand-list" style="max-height:170px;overflow-y:auto;"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn secondary" id="reset-btn">Reset preset</button>
+        </div>
+        <p class="hint">The canvas spans \(\pm 35\,\text{m}\) with wheelbase \(L = 4.0\,\text{m}\) and speed \(v = 5.0\,\text{m/s}\).</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>Curvature, sharpness, and steering profiles</h3>
+  <p>The top plot compares curvature \(\kappa(s)\) against arc length \(s\) (dotted lines mark \(\pm\kappa_{\max}\)). The bottom plot switches between sharpness \(\alpha(s) = d\kappa / ds\)&mdash;where the SC curve is continuous while the clothoid jumps vertically&mdash;and the normalized steering rate \(\dot{\phi} / \dot{\phi}_{\max}\) and acceleration \(\ddot{\phi} / \ddot{\phi}_{\max}\) along the SC path.</p>
+  <canvas id="chart-curv" style="width:100%;height:190px;border:1px solid var(--panel-border);background:var(--panel);"></canvas>
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0 6px;">
+    <label for="plot2-mode" style="font-size:0.88rem;color:var(--ink-dim);">Bottom plot:</label>
+    <select id="plot2-mode" style="font-family:var(--font-body);font-size:0.88rem;padding:4px 8px;background:var(--panel);border:1px solid var(--panel-border);border-radius:4px;max-width:100%;">
+      <option value="actuator">Normalized steering rate and steering acceleration</option>
+      <option value="sharpness" selected>Sharpness (SC continuous vs clothoid jumps)</option>
+    </select>
+  </div>
+  <canvas id="chart-sharp" style="width:100%;height:190px;border:1px solid var(--panel-border);background:var(--panel);"></canvas>
+
+  <h3>Parameters</h3>
+  <div style="overflow-x:auto;max-width:100%;">
+  <table class="words">
+    <tr><th>Parameter</th><th>Default value</th><th>Source</th></tr>
+    <tr><td>Wheelbase \(L\) and speed \(v\)</td><td>\(L = 4.0\,\text{m}\), \(v = 5.0\,\text{m/s}\)</td><td>chosen for heavy-duty vehicle scale on this page</td></tr>
+    <tr><td>Maximum steering angle \(\phi_{\max}\)</td><td>\(0.45\,\text{rad}\) (\(\kappa_{\max} \approx 0.121\,\text{m}^{-1}\), \(R \approx 8.28\,\text{m}\))</td><td>matched to Fig. 5 of Oliveira et al.</td></tr>
+    <tr><td>Steering rate and accel bounds</td><td>\(\dot{\phi}_{\max} = 0.45\,\text{rad/s}\), \(\ddot{\phi}_{\max} = 0.70\,\text{rad/s}^2\)</td><td>chosen for this page (adjustable)</td></tr>
+    <tr><td>Endpoint curvatures \(\kappa_s, \kappa_g\)</td><td>\(0\) by default, adjustable over \([-\kappa_{\max}, \kappa_{\max}]\)</td><td>Oliveira et al., Sec. 2.1 and 5.3</td></tr>
+    <tr><td>Turn-line-turn combinations</td><td>\(4\) forward-only, \(16\) with reversing</td><td>Oliveira et al., Sec. 3.3 and 3.4</td></tr>
+    <tr><td>Equivalent CC-Dubins sharpness</td><td>\(\sigma_{\max} = \dot{\phi}_{\max} / (v L)\)</td><td>peak \(\dot{\phi}\) at \(\kappa = 0\) for comparison with Fraichard and Scheuer</td></tr>
+  </table>
+  </div>
+
+
+  <h2>4. Reference code</h2>
+  <p>No code from the authors was found. The visualizer was written from the paper referenced above.</p>
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
+</main>
+
+<footer class="site">
+  Dubins Paths Explorer &middot; <a href="index.html">home</a> &middot; <a href="mindmap.html">extensions map</a>
+<div style="margin:16px auto;text-align:center"><a href="https://mapmyvisitors.com/web/1ca8f" title="Visit tracker" target="_blank" rel="noopener"><img data-src="https://mapmyvisitors.com/map.png?d=fUvlu91DDUM05zu-YXgsbx-9x0_EHMPWky8WVrmj2K0&amp;cl=ffffff" alt="World map of site visitors" style="max-width:100%;height:auto"><script>if (location.hostname.endsWith("dubinspaths.com") && !location.search.includes("embed")) document.currentScript.previousElementSibling.src = document.currentScript.previousElementSibling.dataset.src;</script></a><div style="font-size:12px;opacity:.7">Visitor map by MapMyVisitors (receives your IP address)</div></div>
+<p style="text-align:center;margin-left:auto;margin-right:auto">AI disclosure: This website was developed with the help of Claude Code. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
+</footer>
+
+<script defer src="js/embed.js?v=20261225x"></script>
+<script src="js/dubins-core.js?v=20261225q"></script>
+<script src="js/clothoid.js?v=20261225q"></script>
+<script src="js/sharpness-continuous.js?v=20261226a"></script>
+<script src="js/sharpness-continuous-app.js?v=20261226a"></script>
+<script src="js/math.js?v=20261225zt"></script>
+</body>
+</html>

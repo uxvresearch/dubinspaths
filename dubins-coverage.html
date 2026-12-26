@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coverage of a region with holes | Dubins Paths Explorer</title>
+<meta name="description" content="Coverage of a polygonal region with holes by a Dubins car, using a cell decomposition and a tour over directed passes, with an interactive visualization.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261226c">
+<!-- seo -->
+<link rel="canonical" href="https://dubinspaths.com/dubins-coverage.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Coverage of a region with holes | Dubins Paths Explorer">
+<meta property="og:description" content="Coverage of a polygonal region with holes by a Dubins car, using a cell decomposition and a tour over directed passes, with an interactive visualization.">
+<meta property="og:url" content="https://dubinspaths.com/dubins-coverage.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Coverage of a region with holes", "description": "Coverage of a polygonal region with holes by a Dubins car, using a cell decomposition and a tour over directed passes, with an interactive visualization.", "url": "https://dubinspaths.com/dubins-coverage.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
+<!-- /seo -->
+</head>
+<body>
+
+<header class="site">
+  <div class="site-nav">
+    <a class="brand" href="index.html"><span class="mark">&#9679;</span> Dubins Paths Explorer</a>
+    <nav>
+      <a class="home" href="index.html">&#8962; Home</a>
+      <div class="menu"><button type="button">More &#9662;</button><div class="drop">
+        <a href="mindmap.html">All planners</a>
+        <a href="submit.html">Submit a planner or comment</a>
+        <a href="about.html">About this site</a>
+      </div></div>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Coverage of a region with holes</h1>
+  <p class="lede">A closed path of bounded curvature whose sensor footprint passes over every point of a polygonal region.</p>
+</div>
+
+<main>
+
+  <h2>1. The model</h2>
+  <div class="refblock">
+  <p class="hint"><strong>Reference:</strong> J. S. Lewis, W. Edwards, K. Benson, I. Rekleitis, and J. M. O&rsquo;Kane, &ldquo;Semi-boustrophedon coverage with a Dubins vehicle,&rdquo; <em>IEEE/RSJ International Conference on Intelligent Robots and Systems</em>, pp. 5630&ndash;5637, 2017. <a href="https://doi.org/10.1109/IROS.2017.8206451">doi:10.1109/IROS.2017.8206451</a> (<a href="https://par.nsf.gov/servlets/purl/10127555">author manuscript</a>)</p>
+  </div>
+  <p>Consider a Dubins car, i.e., a vehicle that moves forward with unit speed and turns with a radius of at least \(\rho\),</p>
+  <p>$$ \frac{dx}{ds} = \cos\theta, \quad \frac{dy}{ds} = \sin\theta, \quad \frac{d\theta}{ds} = u, \quad |u| \le \frac{1}{\rho} $$</p>
+  <p>where \(s\) is the arc length, \((x, y)\) is the position, \(\theta\) is the heading, and \(u\) is the curvature. The vehicle carries a sensor that observes a disk of radius \(\varphi\) centered at its position. Let \(P\) denote a polygonal region, which may have holes or consist of separate parts, and let \(T\) denote the length of the path. A path covers \(P\) if</p>
+  <p>$$ \forall\, p \in P \;\; \exists\, s \in [0, T] : \; \| (x(s), y(s)) - p \| \le \varphi. $$</p>
+  <p>The objective is a covering path of minimum length. The holes are areas that do not need to be observed, but the vehicle may travel through them. Lewis et al. show that this problem is NP-hard by a reduction from Exact Cover.</p>
+
+  <h2>2. Method</h2>
+  <p>Lewis et al. replace the covering problem with a tour over straight passes in four steps. First, \(P\) is divided into cells by the boustrophedon cell decomposition, in which a vertical line sweeps across the region and a new cell begins wherever the line splits or merges. Second, each cell is divided into vertical passes of width at most \(2\varphi\). Third, each pass is given two graph vertices, one for travel up and one for travel down. The weight \(w_{ij}\) of the edge from vertex \(i\) to vertex \(j\) is</p>
+  <p>$$ w_{ij} = D_\rho(q_i^{\text{exit}}, q_j^{\text{entry}}), $$</p>
+  <p>where \(D_\rho\) is the <a href="dubins-2d.html">Dubins path</a> length, \(q_i^{\text{exit}}\) is the position and heading at the end of pass \(i\), and \(q_j^{\text{entry}}\) is the position and heading at the start of pass \(j\). Fourth, a shortest cycle that visits exactly one of the two vertices of every pass is sought. This is a generalized traveling salesman problem, which the authors transform into an asymmetric traveling salesman problem and solve heuristically.</p>
+  <p>To shorten the computation, the paper introduces <em>specified directions</em>. In each cell, the direction of the first pass is selected at random, and the direction then alternates from one pass to the next. The other vertex of each pass is deleted, so \(n\) passes give \(n\) vertices instead of \(2n\). The name semi-boustrophedon refers to the fact that back-and-forth patterns appear only where they shorten the tour. The authors report that specified directions gave paths of nearly the same length as the complete graph in less computation time.</p>
+  <p>This page differs from the paper as follows:</p>
+  <ul>
+    <li>The tour is found by a local search (relocation and reversal of pieces of the pass order with random restarts), so it is not guaranteed to be optimal. On the complete graph, the pass directions are optimal for the order found.</li>
+    <li>The ends of each pass are placed so that disks of radius \(\varphi\) cover the part of the cell that belongs to the pass.</li>
+    <li>Of the graph reductions studied in the paper, only specified directions is included.</li>
+    <li>The regions are small examples drawn for this site, and turns may leave the region.</li>
+  </ul>
+  <p>The <a href="field-coverage.html">field coverage</a> page treats a convex field with a fixed swath order, and the <a href="multi-coverage.html">multiple-vehicle coverage</a> page divides passes among several vehicles.</p>
+
+  <figure class="method-fig"><img src="img/method/dubins-coverage.svg" alt="Vertical passes over a rectangle with a rectangular hole, joined by turns of bounded radius into one closed path" width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>A region with one hole is divided into four cells and then into passes. Dubins paths join the passes into one closed path.</figcaption></figure>
+
+  <h2>3. Interactive visualization</h2>
+  <p>Drag a hole (or, for the separate areas, an area) to move it. Passes are blue with an arrow for the direction of travel, turns are orange, and the dashed green lines are cell boundaries. The blue bands show the area observed along the passes. While a shape is dragged, only the displayed graph is solved, with a shorter search.</p>
+
+  <div class="hint params" style="border-left:3px solid #c9c4b8;padding-left:12px;margin:12px 0">
+    <strong>Parameters of the default example</strong> (sliders and menus may change them)
+    <ul style="margin:4px 0">
+      <li>Sensor radius \(\varphi = 0.50\) and minimum turning radius \(\rho = 0.75\), so that \(\rho / \varphi = 1.5\).</li>
+      <li>A rectangle of 12 by 8 length units with one hole, and specified directions.</li>
+    </ul>
+    <div><strong>Source:</strong> Lewis et al. (2017), Sec. VI-A, use \(\varphi = 10\) in Fig. 7 and \(\rho = 15\) in Fig. 8, which gives the ratio. The units, the regions, and the default choices were chosen for this site.</div>
+  </div>
+
+  <div class="viz-wrap">
+    <div class="viz-layout">
+      <canvas id="canvas"></canvas>
+      <div class="controls">
+        <div class="control">
+          <label style="gap:8px;"><span>Minimum turning radius \(\rho\)</span> <span class="val" id="radius-val"></span></label>
+          <input type="range" id="radius" min="0.2" max="1.5" step="0.05" value="0.75">
+        </div>
+        <div class="control">
+          <label><span>Sensor radius \(\varphi\)</span> <span class="val" id="sensor-val"></span></label>
+          <input type="range" id="sensor" min="0.35" max="1.2" step="0.05" value="0.5">
+        </div>
+        <div class="control">
+          <label for="region">Region</label>
+          <select id="region">
+            <option value="hole" selected>One large hole</option>
+            <option value="separate">Two separate areas</option>
+            <option value="islands">Two small holes</option>
+          </select>
+        </div>
+        <div class="control">
+          <label for="graph">Path shown</label>
+          <select id="graph">
+            <option value="complete">Complete graph</option>
+            <option value="specified" selected>Specified directions</option>
+          </select>
+        </div>
+        <div class="control">
+          <label style="justify-content:flex-start;gap:6px;"><input type="checkbox" id="show-cells" checked> <span>Show cell boundaries</span></label>
+          <label style="justify-content:flex-start;gap:6px;"><input type="checkbox" id="show-sensor" checked> <span>Show the observed area</span></label>
+        </div>
+        <div class="readout">
+          <div>cells: <span id="cells-out">&ndash;</span></div>
+          <div>passes: <span id="count-out">&ndash;</span></div>
+          <div style="margin-top:6px;"><strong>Complete graph</strong></div>
+          <div class="len">path length: <span id="complete-len">&ndash;</span></div>
+          <div>turn length: <span id="complete-turn">&ndash;</span></div>
+          <div>vertices: <span id="complete-vertices">&ndash;</span></div>
+          <div>edges between passes: <span id="complete-edges">&ndash;</span></div>
+          <div>search time: <span id="complete-time">&ndash;</span></div>
+          <div style="margin-top:6px;"><strong>Specified directions</strong></div>
+          <div class="len">path length: <span id="specified-len">&ndash;</span></div>
+          <div>turn length: <span id="specified-turn">&ndash;</span></div>
+          <div>vertices: <span id="specified-vertices">&ndash;</span></div>
+          <div>edges between passes: <span id="specified-edges">&ndash;</span></div>
+          <div>search time: <span id="specified-time">&ndash;</span></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn secondary" id="dirs-btn">New random directions</button>
+          <button class="btn secondary" id="reset-btn">Reset configuration</button>
+        </div>
+        <p class="hint">The path length is the sum of the pass lengths and the turn lengths. The search on this page differs from the solver of the paper, and the specified-directions path is often longer here than the complete-graph path. The search times depend on the computer.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>4. Reference code</h2>
+  <p>No code from the authors was found. The visualizer was written from the paper referenced above.</p>
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
+</main>
+
+<footer class="site">
+  Dubins Paths Explorer &middot; <a href="index.html">home</a> &middot; <a href="mindmap.html">extensions map</a>
+<div style="margin:16px auto;text-align:center"><a href="https://mapmyvisitors.com/web/1ca8f" title="Visit tracker" target="_blank" rel="noopener"><img data-src="https://mapmyvisitors.com/map.png?d=fUvlu91DDUM05zu-YXgsbx-9x0_EHMPWky8WVrmj2K0&amp;cl=ffffff" alt="World map of site visitors" style="max-width:100%;height:auto"><script>if (location.hostname.endsWith("dubinspaths.com") && !location.search.includes("embed")) document.currentScript.previousElementSibling.src = document.currentScript.previousElementSibling.dataset.src;</script></a><div style="font-size:12px;opacity:.7">Visitor map by MapMyVisitors (receives your IP address)</div></div>
+<p style="text-align:center;margin-left:auto;margin-right:auto">AI disclosure: This website was developed with the help of Claude Code. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
+</footer>
+
+<script defer src="js/embed.js?v=20261225x"></script>
+<script src="js/dubins-core.js?v=20261225q"></script>
+<script src="js/dubins-coverage.js?v=20261225a"></script>
+<script src="js/dubins-coverage-app.js?v=20261225a"></script>
+<script src="js/math.js?v=20261225zt"></script>
+</body>
+</html>

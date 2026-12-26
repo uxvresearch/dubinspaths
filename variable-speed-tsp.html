@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Variable-speed Dubins TSP | Dubins Paths Explorer</title>
+<meta name="description" content="Minimum-time closed tour through multiple targets for a curvature-constrained vehicle that varies its speed and turning radius with bounded acceleration.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261226c">
+<!-- seo -->
+<link rel="canonical" href="https://dubinspaths.com/variable-speed-tsp.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Variable-speed Dubins TSP | Dubins Paths Explorer">
+<meta property="og:description" content="Minimum-time closed tour through multiple targets for a curvature-constrained vehicle that varies its speed and turning radius with bounded acceleration.">
+<meta property="og:url" content="https://dubinspaths.com/variable-speed-tsp.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Variable-speed Dubins TSP", "description": "Minimum-time closed tour through multiple targets for a curvature-constrained vehicle that varies its speed and turning radius with bounded acceleration.", "url": "https://dubinspaths.com/variable-speed-tsp.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
+<!-- /seo -->
+</head>
+<body>
+
+<header class="site">
+  <div class="site-nav">
+    <a class="brand" href="index.html"><span class="mark">&#9679;</span> Dubins Paths Explorer</a>
+    <nav>
+      <a class="home" href="index.html">&#8962; Home</a>
+      <div class="menu"><button type="button">More &#9662;</button><div class="drop">
+        <a href="mindmap.html">All planners</a>
+        <a href="submit.html">Submit a planner or comment</a>
+        <a href="about.html">About this site</a>
+      </div></div>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Variable-speed Dubins TSP</h1>
+  <p class="lede">Minimum-time closed tours for a fixed-wing aircraft that slows down for tight turns and accelerates along wider arcs and straight legs.</p>
+</div>
+
+<main>
+
+  <h2>1. The model</h2>
+  <div class="refblock">
+  <p class="hint"><strong>Reference:</strong> K. Ku&ccaron;erov&aacute;, P. V&aacute;&#328;a, and J. Faigl, &ldquo;Variable-Speed Traveling Salesman Problem for Vehicles with Curvature Constrained Trajectories,&rdquo; <em>IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)</em>, pp. 4714&ndash;4719, 2021. <a href="https://doi.org/10.1109/IROS51168.2021.9636762" target="_blank" rel="noopener">doi:10.1109/IROS51168.2021.9636762</a></p>
+  </div>
+  <p>Consider a fixed-wing aircraft visiting \(n\) planar targets in a closed tour with variable forward speed \(v \in [v_{\min}, v_{\max}]\), bounded longitudinal acceleration \(a \in [a_{\min}, a_{\max}]\) (with \(a_{\min} < 0 < a_{\max}\)), and maximum bank angle \(\phi_{\max}\) (Ku&ccaron;erov&aacute;, V&aacute;&#328;a, and Faigl, 2021):</p>
+  <p>$$ \begin{gathered} \dot{x} = v\cos\theta, \quad \dot{y} = v\sin\theta, \\ \dot{v} = a, \quad |u| = |\dot{\theta}| \le \frac{g\tan\phi_{\max}}{v}. \end{gathered} $$</p>
+  <p>In a coordinated turn at speed \(v\), the minimum turning radius grows quadratically with speed, \(R(v) = v^2 / (g\tan\phi_{\max})\), giving \(R_{\min} = R(v_{\min})\) and \(R_{\max} = R(v_{\max})\). Unlike the constant-speed <a href="dubins-tsp.html">Dubins TSP</a> or the point-to-point <a href="variable-speed.html">variable-speed Dubins car</a> (which allows instantaneous speed jumps), the Variable-Speed TSP (VS-TSP) optimizes the closed tour order, target headings, target speeds, and turn radii simultaneously under finite acceleration limits to minimize total travel time.</p>
+
+  <h2>2. Method</h2>
+  <p>Between consecutive targets, Ku&ccaron;erov&aacute;, V&aacute;&#328;a, and Faigl connect configurations using multi-radius \(\mathrm{CSC}\) Dubins maneuvers (\(\mathrm{LSL}\), \(\mathrm{RSR}\), \(\mathrm{LSR}\), \(\mathrm{RSL}\)) whose first and second turning arcs may have independent radii \(r_1, r_2 \in [R_{\min}, R_{\max}]\) sampled exponentially. On each arc of radius \(r_i\), the speed cannot exceed \(\min\big(v_{\max}, \sqrt{r_i g\tan\phi_{\max}}\big)\), while on the straight segment the aircraft may accelerate up to \(v_{\max}\) and decelerate before the next turn.</p>
+  <figure class="method-fig"><img src="img/method/variable-speed-tsp.svg" alt="A closed tour through four targets showing slow tight orange turns, fast blue straight legs, and a wider dashed constant-max-speed baseline." width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>Slowing down reduces the turning radius at sharp corners (orange), while accelerating on straight legs (blue) cuts total flight time compared with flying at constant speed (dashed).</figcaption></figure>
+  <p>For each target, heading and speed are discretized into a finite set of candidate states. The tour order is initialized by cheapest insertion and improved by Variable Neighborhood Search (VNS) moves (segment reversals and one-point relocations), while the optimal sequence of target headings and speeds for any candidate order is computed by cyclic dynamic programming over the precomputed leg travel times.</p>
+  <p><strong>Simplifications on this page:</strong> To remain responsive while dragging targets, this page uses \(6\) headings, \(3\) speeds, and \(4\) exponentially spaced turn radii per target (reduced to \(4\) headings and \(3\) radii while dragging), computes each leg&rsquo;s exact bang-cruise-bang travel time analytically, and runs deterministic 2-opt and one-point move local search rather than the paper&rsquo;s randomized multi-window fast-rejection VNS.</p>
+
+  <h2>3. Interactive visualization</h2>
+  <p>Drag the numbered targets to move them. The variable-speed tour is colored from orange (minimum speed \(v_{\min}\)) to blue (maximum speed \(v_{\max}\)), with its speed profile plotted below. Use the baseline selector to compare against a constant-speed Dubins tour at \(v_{\min}\) or \(v_{\max}\).</p>
+
+  <div class="viz-wrap">
+    <div class="viz-layout">
+      <div style="min-width:0;">
+        <canvas id="canvas" style="touch-action:none;"></canvas>
+        <canvas id="profile" style="width:100%;height:110px;display:block;margin-top:8px" aria-label="Speed profile over time"></canvas>
+      </div>
+      <div class="controls">
+        <div class="control">
+          <label for="baseline"><span>Constant-speed comparison</span></label>
+          <select id="baseline">
+            <option value="fixed_max" selected>Constant max speed</option>
+            <option value="fixed_min">Constant min speed</option>
+            <option value="none">None</option>
+          </select>
+        </div>
+        <div class="control">
+          <label><span>Min speed \(v_{\min}\)</span> <span class="val" id="vmin-val"></span></label>
+          <input type="range" id="vmin" min="20" max="45" step="1" value="30">
+        </div>
+        <div class="control">
+          <label><span>Max speed \(v_{\max}\)</span> <span class="val" id="vmax-val"></span></label>
+          <input type="range" id="vmax" min="50" max="85" step="1" value="67">
+        </div>
+        <div class="control">
+          <label><span>Max acceleration \(a_{\max}\)</span> <span class="val" id="amax-val"></span></label>
+          <input type="range" id="amax" min="1" max="5" step="0.5" value="2">
+        </div>
+        <div class="control">
+          <label><span>Max bank angle \(\phi_{\max}\)</span> <span class="val" id="phimax-val"></span></label>
+          <input type="range" id="phimax" min="35" max="65" step="5" value="60">
+        </div>
+        <div class="readout">
+          <div class="len">variable-speed: <span id="var-out">&ndash;</span></div>
+          <div>fixed \(v_{\min}\): <span id="min-out">&ndash;</span></div>
+          <div>fixed \(v_{\max}\): <span id="max-out">&ndash;</span></div>
+          <div>savings: <span id="gain-out">&ndash;</span></div>
+          <div>turn radii: <span id="radii-out">&ndash;</span></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn secondary" id="reset-btn">Reset configuration</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Parameters</h3>
+  <div style="overflow-x:auto;max-width:100%;">
+  <table class="words">
+    <tr><th>Parameter</th><th>Value</th><th>Source</th></tr>
+    <tr><td>Speed bounds \([v_{\min}, v_{\max}]\)</td><td>\([30, 67]\,\mathrm{m/s}\) by default</td><td>Ku&ccaron;erov&aacute;, V&aacute;&#328;a, and Faigl (Cessna 172)</td></tr>
+    <tr><td>Acceleration \([a_{\min}, a_{\max}]\)</td><td>\([-3, 2]\,\mathrm{m/s^2}\) by default</td><td>Ku&ccaron;erov&aacute;, V&aacute;&#328;a, and Faigl (Cessna 172)</td></tr>
+    <tr><td>Turn radius law \(R(v)\)</td><td>\(v^2 / (g\tan\phi_{\max})\) with \(\phi_{\max} = 60^\circ\)</td><td>AcceleratedDubins.jl / Ku&ccaron;erov&aacute; et al.</td></tr>
+    <tr><td>State discretization</td><td>\(6\) headings, \(3\) speeds, \(4\) radii</td><td>chosen for interactive speed</td></tr>
+  </table>
+  </div>
+
+
+  <h2>4. Reference code</h2>
+  <p><strong>Authors&rsquo; maneuver library (recommended):</strong> <a href="https://github.com/comrob/AcceleratedDubins.jl" target="_blank" rel="noopener">github.com/comrob/AcceleratedDubins.jl</a> (Julia, BSD-2-Clause license, for the underlying multi-radius Dubins maneuvers).</p>
+
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
+</main>
+
+<footer class="site">
+  Dubins Paths Explorer &middot; <a href="index.html">home</a> &middot; <a href="mindmap.html">extensions map</a>
+<div style="margin:16px auto;text-align:center"><a href="https://mapmyvisitors.com/web/1ca8f" title="Visit tracker" target="_blank" rel="noopener"><img data-src="https://mapmyvisitors.com/map.png?d=fUvlu91DDUM05zu-YXgsbx-9x0_EHMPWky8WVrmj2K0&amp;cl=ffffff" alt="World map of site visitors" style="max-width:100%;height:auto"><script>if (location.hostname.endsWith("dubinspaths.com") && !location.search.includes("embed")) document.currentScript.previousElementSibling.src = document.currentScript.previousElementSibling.dataset.src;</script></a><div style="font-size:12px;opacity:.7">Visitor map by MapMyVisitors (receives your IP address)</div></div>
+<p style="text-align:center;margin-left:auto;margin-right:auto">AI disclosure: This website was developed with the help of Claude Code. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
+</footer>
+
+<script defer src="js/embed.js?v=20261225x"></script>
+<script src="js/variable-speed-tsp.js?v=20261225a"></script>
+<script src="js/variable-speed-tsp-app.js?v=20261225a"></script>
+<script src="js/math.js?v=20261225zt"></script>
+</body>
+</html>

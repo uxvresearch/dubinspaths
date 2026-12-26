@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lower bounds with Dubins gates | Dubins Paths Explorer</title>
+<meta name="description" content="Lower bounds on the length of the shortest Dubins path among obstacles using Dubins gates (G*), with an interactive visualization.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261226c">
+<!-- seo -->
+<link rel="canonical" href="https://dubinspaths.com/waypoint-gates.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lower bounds with Dubins gates | Dubins Paths Explorer">
+<meta property="og:description" content="Lower bounds on the length of the shortest Dubins path among obstacles using Dubins gates (G*), with an interactive visualization.">
+<meta property="og:url" content="https://dubinspaths.com/waypoint-gates.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Lower bounds with Dubins gates", "description": "Lower bounds on the length of the shortest Dubins path among obstacles using Dubins gates (G*), with an interactive visualization.", "url": "https://dubinspaths.com/waypoint-gates.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
+<!-- /seo -->
+</head>
+<body>
+
+<header class="site">
+  <div class="site-nav">
+    <a class="brand" href="index.html"><span class="mark">&#9679;</span> Dubins Paths Explorer</a>
+    <nav>
+      <a class="home" href="index.html">&#8962; Home</a>
+      <div class="menu"><button type="button">More &#9662;</button><div class="drop">
+        <a href="mindmap.html">All planners</a>
+        <a href="submit.html">Submit a planner or comment</a>
+        <a href="about.html">About this site</a>
+      </div></div>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Lower bounds with Dubins gates</h1>
+  <p class="lede">Lower bounds on the length of the shortest path of bounded curvature between two configurations in the presence of obstacles.</p>
+</div>
+
+<main>
+
+  <h2>1. The model</h2>
+  <div class="refblock">
+  <p class="hint"><strong>Reference:</strong> S. G. Manyam, A. Nayak, and S. Rathinam, &ldquo;G*: A new approach to bounding curvature constrained shortest paths through Dubins gates,&rdquo; <em>Robotics: Science and Systems</em>, 2023. <a href="https://doi.org/10.15607/RSS.2023.XIX.059">doi:10.15607/RSS.2023.XIX.059</a></p>
+  </div>
+  <p>Consider a Dubins car, i.e., a vehicle that moves forward with unit speed and turns with a radius of at least \(\rho\),</p>
+  <p>$$ \begin{gathered} \frac{dx}{ds} = \cos\theta, \quad \frac{dy}{ds} = \sin\theta, \\ \frac{d\theta}{ds} = u, \quad |u| \le \frac{1}{\rho} \end{gathered} $$</p>
+  <p>where \(s\) is the arc length, \((x, y)\) is the position, \(\theta\) is the heading, and \(u\) is the curvature. The initial and final configurations are given, and the path may not enter the obstacles. Let \(L^*\) denote the length of the shortest such path. A <a href="obstacles.html">planner</a> that returns a collision-free path gives an upper bound on \(L^*\). A lower bound on \(L^*\) indicates how far that path can be from the shortest one.</p>
+
+  <h2>2. Method</h2>
+  <p>The method of Manyam, Nayak, and Rathinam, called Gate* (G*), relaxes the problem. A gate is a set of configurations whose position lies on a line segment and whose heading lies in a sector,</p>
+  <p>$$ G = \{(x, y, \theta) : (x, y) \in AB,\; \theta \in [\theta_{\min}, \theta_{\max}]\}. $$</p>
+  <p>Here, the segments are the parts of vertical lines that lie outside the obstacles, and each new segment has three gates with sectors of 120 degrees. A feasible path crosses every such line between the initial and final positions, and it does so through one of the gates. The obstacles are then removed between the lines, and the path may jump in position and heading within a gate. The cost of going from gate \(G_i\) to a gate \(G_{i+1}\) on the next line is</p>
+  <p>$$ c(G_i, G_{i+1}) = \min_{q_i \in G_i, \ q_{i+1} \in G_{i+1}} D(q_i, q_{i+1}), $$</p>
+  <p>where \(D\) is the Dubins path length and \(q_i\) is a configuration. This minimization is called the Dubins gate problem. It reduces to the <a href="dubins-interval.html">Dubins interval problem</a> when the segments are points. The least-cost route through the gates from the initial to the final configuration is then a lower bound on \(L^*\).</p>
+  <p>The bound is then refined iteratively as follows. A new line of gates is added at an obstacle that the relaxed path crosses, if the chord length divided by the diameter exceeds \(\tau_i\). A segment is split in half if the position jump exceeds \(\tau_p\), and a sector is split if the heading jump exceeds \(\tau_\theta\).</p>
+
+  <figure class="method-fig"><img src="img/method/waypoint-gates.svg" alt="Two discs, lines of gates, and a relaxed path that jumps in position at a gate" width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>Gates are placed on vertical lines through the obstacles. The relaxed path may jump within a gate, so its length does not exceed the length of the shortest collision-free path.</figcaption></figure>
+
+  <h3>Differences from the paper</h3>
+  <ul>
+    <li>The obstacles are discs (the paper also considers convex polygons), and the diameter is used as the size of a disc in the crossing test.</li>
+    <li>The Dubins gate problem is solved here using the fact that, for two vertical segments, the length depends on the positions only through their vertical offset. The offsets to be checked were derived for this page, and a coarse search is added. The paper lists its candidate paths in Table I.</li>
+    <li>The cost of an edge is computed only when the edge lies on the current least-cost route, with the straight-line distance used before that, which does not change the least cost.</li>
+    <li>The bound holds for paths that cross each line of gates within the height of the region.</li>
+    <li>The value at an iteration can be smaller than at the previous one (e.g., after a line is added, the path has a new gate at which to jump). Each value is a lower bound, and the largest one is reported.</li>
+  </ul>
+
+  <h2>3. Interactive visualization</h2>
+  <p>Drag the discs to move them. The relaxed path is orange and the gate segments are green. A dotted line marks a jump in position, and the short black lines mark the arrival and departure headings at a jump. The relaxed path is not a collision-free path. Move the iteration slider to see how the gates are refined. In the plot, the dashed line is the Dubins path length without obstacles.</p>
+
+  <div class="viz-wrap">
+    <div class="viz-layout">
+      <canvas id="canvas" style="aspect-ratio:18/11;height:auto;cursor:grab"></canvas>
+      <div class="controls">
+        <div class="control">
+          <label for="radius"><span>Minimum turning radius \(\rho\)</span></label>
+          <select id="radius">
+            <option value="1">1</option>
+            <option value="2" selected>2</option>
+            <option value="3">3</option>
+          </select>
+        </div>
+        <div class="control">
+          <label for="start-heading">Initial heading</label>
+          <select id="start-heading">
+            <option value="0">0&deg;</option>
+            <option value="90" selected>90&deg;</option>
+            <option value="180">180&deg;</option>
+            <option value="270">270&deg;</option>
+          </select>
+        </div>
+        <div class="control">
+          <label for="goal-heading">Final heading</label>
+          <select id="goal-heading">
+            <option value="0">0&deg;</option>
+            <option value="90" selected>90&deg;</option>
+            <option value="180">180&deg;</option>
+            <option value="270">270&deg;</option>
+          </select>
+        </div>
+        <div class="control">
+          <label><span>Iteration</span> <span class="val" id="iteration-val"></span></label>
+          <input type="range" id="iteration" min="1" max="1" step="1" value="1">
+        </div>
+        <div class="control">
+          <label><input type="checkbox" id="show-gates" checked> Show the gate segments</label>
+        </div>
+        <canvas id="history" style="width:100%;height:90px" aria-label="Value at each iteration"></canvas>
+        <div class="readout">
+          <div class="len">largest lower bound: <span id="best-out">&ndash;</span></div>
+          <div>value at this iteration: <span id="value-out">&ndash;</span></div>
+          <div>without obstacles: <span id="trivial-out">&ndash;</span></div>
+          <div>increase over that length: <span id="gain-out">&ndash;</span></div>
+          <div style="margin-top:6px;">gates: <span id="gates-out">&ndash;</span></div>
+          <div>obstacle crossings above \(\tau_i\): <span id="cuts-out">&ndash;</span></div>
+          <div>largest jumps: <span id="jumps-out">&ndash;</span></div>
+          <div id="status-out" style="margin-top:6px;"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn secondary" id="add-btn">Add disc</button>
+          <button class="btn secondary" id="remove-btn">Remove last disc</button>
+          <button class="btn secondary" id="reset-btn">Reset configuration</button>
+        </div>
+        <div class="hint">
+          <p><strong>Fixed values.</strong> From Sec. VI of the paper: \(\tau_i = 0.2\), \(\tau_p = 0.2\) length units, \(\tau_\theta = 15^\circ\), a region of \(16 \times 9\) units, and the choices of \(\rho\) and heading above. From the authors' code: initial position \((0, 4.5)\) and final position \((16, 4.5)\). From Fig. 8 of the paper: three sectors on each new segment. Chosen for this page: lines at least 0.2 units apart, sectors split only if wider than 5 degrees, and at most 60 iterations or about 240 gates.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2>4. Reference code</h2>
+  <p>The authors&rsquo; code is available at <a href="https://github.com/nykabhishek/G-star">nykabhishek/G-star</a> (MIT license). It calls <a href="https://github.com/manyamgupta/DubinsLineSegToLineSeg">DubinsLineSegToLineSeg</a> for the paths between segments, for which no license file was found. No code from either repository is used here.</p>
+
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
+</main>
+
+<footer class="site">
+  Dubins Paths Explorer &middot; <a href="index.html">home</a> &middot; <a href="mindmap.html">extensions map</a>
+<div style="margin:16px auto;text-align:center"><a href="https://mapmyvisitors.com/web/1ca8f" title="Visit tracker" target="_blank" rel="noopener"><img data-src="https://mapmyvisitors.com/map.png?d=fUvlu91DDUM05zu-YXgsbx-9x0_EHMPWky8WVrmj2K0&amp;cl=ffffff" alt="World map of site visitors" style="max-width:100%;height:auto"><script>if (location.hostname.endsWith("dubinspaths.com") && !location.search.includes("embed")) document.currentScript.previousElementSibling.src = document.currentScript.previousElementSibling.dataset.src;</script></a><div style="font-size:12px;opacity:.7">Visitor map by MapMyVisitors (receives your IP address)</div></div>
+<p style="text-align:center;margin-left:auto;margin-right:auto">AI disclosure: This website was developed with the help of Claude Code. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
+</footer>
+
+<script defer src="js/embed.js?v=20261225x"></script>
+<script src="js/dubins-core.js?v=20261225q"></script>
+<script src="js/free-heading.js?v=20261226q"></script>
+<script src="js/dubins-interval.js?v=20261225q"></script>
+<script src="js/waypoint-gates.js?v=20261225a"></script>
+<script src="js/waypoint-gates-app.js?v=20261225a"></script>
+<script src="js/math.js?v=20261225zt"></script>
+</body>
+</html>

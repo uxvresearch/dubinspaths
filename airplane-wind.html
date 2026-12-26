@@ -39,14 +39,14 @@
 
 <main>
 
-  <p>This page follows Schopferer (2026), which extends the Dubins airplane method by combining trochoidal turns in wind with a point-mass flight performance model. The authors' Python package, <a href="https://github.com/DLR-FT/eduplane">EDuPlane</a> (Apache License 2.0), is the recommended implementation.</p>
+  <p>This page follows Schopferer (2026), which extends the Dubins airplane method by combining trochoidal turns in wind with a point-mass flight performance model. The author&rsquo;s Python package, <a href="https://github.com/DLR-FT/eduplane">EDuPlane</a> (Apache License 2.0), is the recommended implementation.</p>
 
   <h2>1. The model</h2>
   <div class="refblock">
   <h3>References</h3>
   <ul class="refs">
-    <li><div class="cite">S. Schopferer, &ldquo;Extensions to the Dubins airplane method: flight performance constraints in uniform wind,&rdquo; <em>IEEE Transactions on Aerospace and Electronic Systems</em>, 2026. <a href="https://doi.org/10.1109/TAES.2026.3752426">doi:10.1109/TAES.2026.3752426</a> (<a href="https://arxiv.org/abs/2611.08004">free copy, arXiv:2611.08004</a>)</div>
-    <div class="meta">Code by the authors: <a href="https://github.com/DLR-FT/eduplane">DLR-FT/eduplane</a> (Python, Apache License 2.0), <a href="https://doi.org/10.5281/zenodo.24013255">archived version</a></div></li>
+    <li><div class="cite">S. Schopferer, &ldquo;Extensions to the Dubins airplane method: flight performance constraints in uniform wind,&rdquo; <em>IEEE Transactions on Aerospace and Electronic Systems</em>, vol. 62, pp. 22165&ndash;22182, 2026. <a href="https://doi.org/10.1109/TAES.2026.3752426">doi:10.1109/TAES.2026.3752426</a> (<a href="https://arxiv.org/abs/2611.08004">free copy, arXiv:2611.08004</a>)</div>
+    <div class="meta">Code by the author: <a href="https://github.com/DLR-FT/eduplane">DLR-FT/eduplane</a> (Python, Apache License 2.0), <a href="https://doi.org/10.5281/zenodo.24013255">archived version</a></div></li>
     <li><div class="cite">L. Techy and C. A. Woolsey, &ldquo;Minimum-time path planning for unmanned aerial vehicles in steady uniform winds,&rdquo; <em>Journal of Guidance, Control, and Dynamics</em>, vol. 32, no. 6, pp. 1736&ndash;1746, 2009. <a href="https://doi.org/10.2514/1.44580">doi:10.2514/1.44580</a></div></li>
   </ul>
   </div>
@@ -79,7 +79,7 @@
     <li>The tangency conditions of the trochoidal paths are written as one scalar equation in the first switching time, which is solved by sampling and bisection instead of Newton's method.</li>
     <li>Thrust and stall limits are not enforced for the constant climb rate paths. A warning is shown if either limit is exceeded.</li>
   </ul>
-  <p>For the paper's example with circular turns, with the inputs listed in the authors' notebook (turn radius 100 m, path type LSR) and one added turn, the thrust computed here is between 11.1 and 11.4 N, in agreement with the plotted values. The default values below are those of the trochoidal example, converted to the coordinates of this page.</p>
+  <p>For the paper's example with circular turns, with the inputs listed in the author&rsquo;s notebook (turn radius 100 m, path type LSR) and one added turn, the thrust computed here is between 11.1 and 11.4 N, in agreement with the plotted values. The default values below are those of the trochoidal example, converted to the coordinates of this page.</p>
 
   <h2>3. Interactive visualization</h2>
   <p>Drag the view to rotate it, and scroll to zoom. The plots show altitude and air-path angle against ground distance, followed by airspeed, climb rate, thrust, and load factor against time. The dashed line in the top view is the ground track.</p>
@@ -177,7 +177,7 @@
 
 
   <h2>4. Reference code</h2>
-  <p>Authors&rsquo; code: <a href="https://github.com/DLR-FT/eduplane">EDuPlane</a> (Apache 2.0). The visualizer is a simplified, unofficial adaptation of this code.</p>
+  <p>Author&rsquo;s code: <a href="https://github.com/DLR-FT/eduplane">EDuPlane</a> (Apache 2.0). The visualizer is a simplified, unofficial adaptation of this code.</p>
   <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 

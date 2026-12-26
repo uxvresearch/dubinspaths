@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moving obstacles (Hamilton–Jacobi) | Dubins Paths Explorer</title>
+<meta name="description" content="Time-optimal paths for a rectangular simple car among moving obstacles using a time-dependent Hamilton–Jacobi–Bellman equation, with an interactive visualization.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261226c">
+<!-- seo -->
+<link rel="canonical" href="https://dubinspaths.com/moving-obstacles.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Moving obstacles (Hamilton–Jacobi) | Dubins Paths Explorer">
+<meta property="og:description" content="Time-optimal paths for a rectangular simple car among moving obstacles using a time-dependent Hamilton–Jacobi–Bellman equation, with an interactive visualization.">
+<meta property="og:url" content="https://dubinspaths.com/moving-obstacles.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Moving obstacles (Hamilton–Jacobi)", "description": "Time-optimal paths for a rectangular simple car among moving obstacles using a time-dependent Hamilton–Jacobi–Bellman equation, with an interactive visualization.", "url": "https://dubinspaths.com/moving-obstacles.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
+<!-- /seo -->
+</head>
+<body>
+
+<header class="site">
+  <div class="site-nav">
+    <a class="brand" href="index.html"><span class="mark">&#9679;</span> Dubins Paths Explorer</a>
+    <nav>
+      <a class="home" href="index.html">&#8962; Home</a>
+      <div class="menu"><button type="button">More &#9662;</button><div class="drop">
+        <a href="mindmap.html">All planners</a>
+        <a href="submit.html">Submit a planner or comment</a>
+        <a href="about.html">About this site</a>
+      </div></div>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Moving obstacles (Hamilton–Jacobi)</h1>
+  <p class="lede">Time-optimal paths for a rectangular car that can drive forward, reverse, or wait in place while obstacles move along known trajectories.</p>
+</div>
+
+<main>
+
+  <h2>1. The model</h2>
+  <div class="refblock">
+  <p class="hint"><strong>Reference:</strong> C. Parkinson and M. Ceccia, &ldquo;Time-Optimal Paths for Simple Cars with Moving Obstacles in the Hamilton-Jacobi Formulation,&rdquo; <em>2022 American Control Conference (ACC)</em>, pp. 2944&ndash;2949, 2022. <a href="https://doi.org/10.23919/ACC53348.2022.9867667" target="_blank" rel="noopener">doi:10.23919/ACC53348.2022.9867667</a> (<a href="https://arxiv.org/abs/2111.09951" target="_blank" rel="noopener">arXiv:2111.09951</a>)</p>
+  </div>
+  <p>Consider a rectangular simple car moving in a planar domain \(\Omega \subset \mathbb{R}^2\) over a finite time horizon \([0, T]\), while moving obstacles occupy a known time-dependent region \(\Omega_{\mathrm{obs}}(t) \subset \Omega\). Let \((x, y)\) be the center of mass of the car and \(\theta \in [0, 2\pi)\) its heading. The rear axle has length \(2R\) and lies at distance \(d\) behind the center of mass. The kinematics obey (<a href="https://arxiv.org/abs/2111.09951">Parkinson and Ceccia</a>)</p>
+  <p>$$ \dot{x} = v\cos\theta - \omega W d\sin\theta, \quad \dot{y} = v\sin\theta + \omega W d\cos\theta, \quad \dot{\theta} = \omega W $$</p>
+  <p>$$ v \in [-1, 1], \quad \omega \in [-1, 1] $$</p>
+  <p>where \(v\) is the tangential speed, \(\omega\) is the normalized turning rate, and \(W > 0\) is the maximum angular velocity. These equations enforce the nonholonomic constraint \(\dot{y}\cos\theta - \dot{x}\sin\theta = d\dot{\theta}\). When \(d = 0\) and no obstacles are present, the model reduces to the Reeds–Shepp car with minimum turning radius \(1/W\).</p>
+  <p>Let \(C(x, y, \theta) \subset \Omega\) denote the footprint of the car. Given a goal configuration \((x_f, y_f, \theta_f)\), a trajectory is admissible if it satisfies the kinematics, avoids collisions \(C(x(t), y(t), \theta(t)) \cap \Omega_{\mathrm{obs}}(t) = \emptyset\) for all \(t \in [0, T]\), and reaches \((x_f, y_f, \theta_f)\) by time \(T\). The optimal travel-time function \(u(x, y, \theta, t)\) is the minimum remaining time needed to reach \((x_f, y_f, \theta_f)\) starting from \((x, y, \theta)\) at time \(t\) (or \(+\infty\) if no admissible trajectory arrives by \(T\)).</p>
+
+  <h2>2. Method</h2>
+  <p>By the dynamic programming principle, Parkinson and Ceccia derive the time-dependent Hamilton–Jacobi–Bellman (HJB) equation</p>
+  <p>$$ u_t - |u_x\cos\theta + u_y\sin\theta| - W|-d u_x\sin\theta + d u_y\cos\theta + u_\theta| = -1 $$</p>
+  <p>with terminal condition \(u(x, y, \theta, T) = 0\) at \((x_f, y_f, \theta_f)\) and \(+\infty\) elsewhere, boundary condition \(u(x_f, y_f, \theta_f, t) = 0\) for all \(t \in [0, T]\), and obstacle condition \(u(x, y, \theta, t) = +\infty\) whenever \(C(x, y, \theta) \cap \Omega_{\mathrm{obs}}(t) \neq \emptyset\). Because the Hamiltonian is linear in \(v\) and \(\omega\), optimal controls take bang-bang values in \(\{-1, 0, 1\}\); excluding turning in place without translation leaves the seven pairs \((v, \omega) \in \{(\pm 1, \pm 1), (\pm 1, 0), (0, 0)\}\). The \((0, 0)\) control allows the car to stop and wait for a moving obstacle to pass.</p>
+  <p>The PDE is integrated backwards in time from \(t = T\) to \(t = 0\) on a uniform grid in \(\Omega \times [0, 2\pi)\) (periodic in \(\theta\)) using the monotone upwind finite difference scheme of Section III-A with backward Euler stepping under the CFL condition</p>
+  <p>$$ \Delta t\left(\frac{1 + Wd}{\Delta x} + \frac{1 + Wd}{\Delta y} + \frac{W}{\Delta\theta}\right) \le 1. $$</p>
+  <p>Once \(u\) is computed, an optimal trajectory from any initial pose is extracted in milliseconds by the semi-Lagrangian rollout of Section III-B, which interpolates \(u(x, y, \theta, t)\) and selects at each step the admissible control minimizing the remaining travel time at the next state.</p>
+  <figure class="method-fig"><img src="img/method/moving-obstacles.svg" alt="A rectangular car following a time-optimal lane-change path past a moving obstacle shown at earlier and later positions, pausing briefly for the gap to clear." width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>A rectangular car merges behind a moving obstacle (shown at an earlier dashed position and a later solid position), waits briefly for the gap to open, and continues to the goal.</figcaption></figure>
+  <p><strong>Simplifications on this page:</strong> To run interactively in the browser, the grid is coarser (\(31 \times 31 \times 24\) by default, up to \(41 \times 41 \times 32\)) and the horizon \(T\) is shorter than the \(101 \times 101 \times 101\) grid and \(T = 10\) in the paper, which introduces larger first-order upwind diffusion in the travel-time field. The car footprint is modeled as a rectangle of length \(2d\) and width \(2R\) centered at \((x, y)\); box collisions use exact separating-axis tests and sector collisions test nine points on the rectangle. Exact obstacle dimensions and speeds are not printed in the paper and are chosen here to match Figures 2–4 qualitatively. As noted in Section III-A of the paper, \(+\infty\) is represented numerically by a finite cap (\(2T\)).</p>
+
+  <h2>3. Interactive visualization</h2>
+  <p>Drag the <strong>start</strong> marker or its heading handle to re-extract an optimal path immediately from the solved HJB value function. Drag the <strong>goal</strong> marker or handle to recompute the PDE for a new target pose. Press <strong>Animate</strong> or move the time slider to watch the car and obstacles move together. Orange segments drive forward (\(v = 1\)), blue segments drive in reverse (\(v = -1\)), and green dots mark waiting in place (\(v = 0\)).</p>
+
+  <div class="viz-wrap">
+    <div class="viz-layout">
+      <canvas id="canvas" style="touch-action:none;"></canvas>
+      <div class="controls">
+        <div class="control">
+          <label for="scenario">Scenario</label>
+          <select id="scenario">
+            <option value="lane">Lane change</option>
+            <option value="doorways">Moving doorways</option>
+            <option value="none">No obstacles</option>
+            <option value="sectors" selected>Rotating sectors</option>
+          </select>
+        </div>
+        <div class="control">
+          <label><span>Time \(t\)</span> <span class="val" id="time-val"></span></label>
+          <input type="range" id="time-slider" min="0" max="5" step="0.01" value="0">
+        </div>
+        <div class="control">
+          <label><span>Max angular velocity \(W\)</span> <span class="val" id="wmax-val"></span></label>
+          <input type="range" id="wmax" min="2" max="6" step="0.5" value="4">
+        </div>
+        <div class="control">
+          <label><span>Obstacle speed scale</span> <span class="val" id="obs-speed-val"></span></label>
+          <input type="range" id="obs-speed" min="0.5" max="1.5" step="0.05" value="1">
+        </div>
+        <div class="control">
+          <label for="grid-res"><span>Grid resolution \((N_x \times N_y \times N_\theta)\)</span></label>
+          <select id="grid-res">
+            <option value="21x21x16">21 &times; 21 &times; 16 (fast)</option>
+            <option value="31x31x24" selected>31 &times; 31 &times; 24 (default)</option>
+            <option value="41x41x32">41 &times; 41 &times; 32 (finer)</option>
+          </select>
+        </div>
+        <div class="control">
+          <label style="justify-content:flex-start;gap:6px;"><input type="checkbox" id="show-field"> <span>Show travel-time slice \(u(x, y, \theta_0, t)\)</span></label>
+        </div>
+        <div class="readout">
+          <div class="len">travel time: <span id="len-out">&ndash;</span></div>
+          <div>HJB value \(u_0\): <span id="hjb-out">&ndash;</span></div>
+          <div>waiting time: <span id="wait-out">&ndash;</span></div>
+          <div>active control: <span id="ctrl-out">&ndash;</span></div>
+          <div>PDE solve: <span id="solve-out">&ndash;</span></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="play-btn">Animate</button>
+          <button class="btn secondary" id="reset-btn">Reset configuration</button>
+        </div>
+        <p class="hint">The domain is \(\Omega = [-1, 1] \times [-1, 1]\) with dimensionless car parameters \(d = 0.07\) and \(R = 0.04\).</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>Parameters</h3>
+  <table class="words" style="position:relative">
+    <tr><th>Parameter</th><th>Value</th><th>Source</th></tr>
+    <tr><td>Domain \(\Omega\)</td><td>\([-1, 1] \times [-1, 1]\)</td><td>Parkinson and Ceccia, Sec. IV</td></tr>
+    <tr><td>Axle-to-center distance \(d\)</td><td>\(0.07\)</td><td>Parkinson and Ceccia, Sec. IV</td></tr>
+    <tr><td>Rear-axle half-length \(R\)</td><td>\(0.04\)</td><td>Parkinson and Ceccia, Sec. IV</td></tr>
+    <tr><td>Max angular velocity \(W\)</td><td>\(4\) by default</td><td>Parkinson and Ceccia, Sec. IV</td></tr>
+    <tr><td>Grid size and horizon \(T\)</td><td>\(31 \times 31 \times 24\), \(T \in [4, 5.5]\)</td><td>chosen for interactive speed (paper uses \(101^3\), \(T = 10\))</td></tr>
+    <tr><td>Obstacle geometry and speeds</td><td>three scenarios matching Figs. 2–4</td><td>chosen for this page (not printed in the paper)</td></tr>
+  </table>
+
+
+  <h2>4. Reference code</h2>
+  <p>No code from the authors was found. The visualizer was written from the paper referenced above.</p>
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
+</main>
+
+<footer class="site">
+  Dubins Paths Explorer &middot; <a href="index.html">home</a> &middot; <a href="mindmap.html">extensions map</a>
+<div style="margin:16px auto;text-align:center"><a href="https://mapmyvisitors.com/web/1ca8f" title="Visit tracker" target="_blank" rel="noopener"><img data-src="https://mapmyvisitors.com/map.png?d=fUvlu91DDUM05zu-YXgsbx-9x0_EHMPWky8WVrmj2K0&amp;cl=ffffff" alt="World map of site visitors" style="max-width:100%;height:auto"><script>if (location.hostname.endsWith("dubinspaths.com") && !location.search.includes("embed")) document.currentScript.previousElementSibling.src = document.currentScript.previousElementSibling.dataset.src;</script></a><div style="font-size:12px;opacity:.7">Visitor map by MapMyVisitors (receives your IP address)</div></div>
+<p style="text-align:center;margin-left:auto;margin-right:auto">AI disclosure: This website was developed with the help of Claude Code. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
+</footer>
+
+<script defer src="js/embed.js?v=20261225x"></script>
+<script src="js/moving-obstacles.js?v=20261225a"></script>
+<script src="js/moving-obstacles-app.js?v=20261225a"></script>
+<script src="js/math.js?v=20261225zt"></script>
+</body>
+</html>

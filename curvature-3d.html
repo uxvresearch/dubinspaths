@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shortest 3D paths with a curvature bound | Dubins Paths Explorer</title>
+<meta name="description" content="Shortest 3D paths with a prescribed curvature bound (Sussmann, IEEE CDC 1995): helicoidal arcs, 3D CSC paths, and planar CCC paths, with an interactive visualization.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261226c">
+<!-- seo -->
+<link rel="canonical" href="https://dubinspaths.com/curvature-3d.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shortest 3D paths with a curvature bound | Dubins Paths Explorer">
+<meta property="og:description" content="Shortest 3D paths with a prescribed curvature bound (Sussmann, IEEE CDC 1995): helicoidal arcs, 3D CSC paths, and planar CCC paths, with an interactive visualization.">
+<meta property="og:url" content="https://dubinspaths.com/curvature-3d.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Shortest 3D paths with a curvature bound", "description": "Shortest 3D paths with a prescribed curvature bound (Sussmann, IEEE CDC 1995): helicoidal arcs, 3D CSC paths, and planar CCC paths, with an interactive visualization.", "url": "https://dubinspaths.com/curvature-3d.html", "isPartOf": {"@type": "WebSite", "name": "Dubins Paths Explorer", "url": "https://dubinspaths.com/"}}</script>
+<!-- /seo -->
+</head>
+<body>
+
+<header class="site">
+  <div class="site-nav">
+    <a class="brand" href="index.html"><span class="mark">&#9679;</span> Dubins Paths Explorer</a>
+    <nav>
+      <a class="home" href="index.html">&#8962; Home</a>
+      <div class="menu"><button type="button">More &#9662;</button><div class="drop">
+        <a href="mindmap.html">All planners</a>
+        <a href="submit.html">Submit a planner or comment</a>
+        <a href="about.html">About this site</a>
+      </div></div>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Shortest 3D paths with a curvature bound</h1>
+  <p class="lede">Minimum-length curves in three dimensions with prescribed start and goal positions and tangent directions, subject only to a curvature bound, including Sussmann&rsquo;s helicoidal minimizers.</p>
+</div>
+
+<main>
+
+  <h2>1. The model</h2>
+  <div class="refblock">
+  <h3>References</h3>
+  <ul class="refs">
+    <li><div class="cite">H. J. Sussmann, &ldquo;Shortest 3-dimensional paths with a prescribed curvature bound,&rdquo; in <em>Proceedings of the 34th IEEE Conference on Decision and Control (CDC)</em>, vol. 4, New Orleans, LA, Dec. 1995, pp. 3306&ndash;3312. <a href="https://doi.org/10.1109/CDC.1995.478997" target="_blank" rel="noopener">doi:10.1109/CDC.1995.478997</a></div></li>
+    <li><div class="cite">V. M. Baez, N. Navkar, and A. T. Becker, &ldquo;An analytic solution to the 3D CSC Dubins path problem,&rdquo; in <em>IEEE International Conference on Robotics and Automation (ICRA)</em>, 2024, pp. 7157&ndash;7163. <a href="https://doi.org/10.1109/ICRA57147.2024.10611360" target="_blank" rel="noopener">doi:10.1109/ICRA57147.2024.10611360</a> (<a href="https://arxiv.org/abs/2405.08710" target="_blank" rel="noopener">arXiv:2405.08710</a>; used here for the 3D \(\mathrm{CSC}\) candidates)</div></li>
+  </ul>
+  </div>
+  <p>Consider the three-dimensional Markov&ndash;Dubins problem (Sussmann, 1995): find an arc-length-parameterized curve \(x : [0, L] \to \mathbb{R}^3\) of minimum length \(L\) with prescribed initial and terminal positions and unit tangent vectors \((x_0, y_0)\) and \((x_g, y_g)\), such that \(x'\) is absolutely continuous and satisfies the curvature bound \(\|x''(s)\| \le 1/r\) almost everywhere, where \(r &gt; 0\) is the minimum turning radius. By rigid-motion invariance, we place the start at the origin with initial direction \(y_0 = (0, 0, 1)\).</p>
+  <p>Rescaling position and arc length by \(r\) sets the curvature bound to \(1\). Writing \(y(s) = x'(s) \in S^2\), Sussmann formulates the problem as a minimum-time optimal control system on the five-dimensional manifold \(M = \mathbb{R}^3 \times S^2\):</p>
+  <p>$$ x' = y, \qquad y' = y \times w, \qquad w(s) \in \mathbb{B}^3, $$</p>
+  <p>where \(\mathbb{B}^3\) is the closed unit ball in \(\mathbb{R}^3\), so \(\|y'\| = \|y \times w\| \le \|w\| \le 1\). Unlike the <a href="dubins-3d-curvature.html">decoupled pitch-bounded 3D planner</a> on this site, there are no pitch-angle limits, and unlike the <a href="csc-3d.html">3D CSC page</a>, the solution set is not restricted to curve-straight-curve paths.</p>
+
+  <h2>2. Method</h2>
+  <p>In two dimensions, every shortest bounded-curvature path is a concatenation of at most three circular arcs (\(\mathrm{C}\)) and straight line segments (\(\mathrm{S}\)). Reeds and Shepp conjectured that the same holds in three dimensions. Sussmann disproved this conjecture using a scalar measure of <em>nonplanarity</em> for a boundary pair \(P = ((x_0, y_0), (x_g, y_g))\):</p>
+  <p>$$ N(P) = \left|\langle x_g - x_0,\; y_g \times y_0 \rangle\right|. $$</p>
+  <p>For any 3D \(\mathrm{CSC}\) curve of length \(L\) and turning radius \(r\), Sussmann proves \(N(P) \le L^3 / (8 r^2)\) (Proposition 2.2), whereas high-torsion helices of length \(L\) reach nonplanarity arbitrarily close to \(4 L^3 / (\pi^3 r^2)\) for small \(L\) (Proposition 2.1). Because \(\pi^3 &lt; 32\), no \(\mathrm{CSC}\) path can match the length of these spatial curves.</p>
+  <p>Applying Pontryagin&rsquo;s maximum principle directly on the manifold \(\mathbb{R}^3 \times S^2\) (embedding naively in \(\mathbb{R}^6\) gives no information, Remark 3.2), Sussmann proves that every minimizer is either a smooth <strong>helicoidal arc</strong> (\(\mathrm{H}\)) or a concatenation of at most three segments from \(\mathrm{C}, \mathrm{S}, \mathrm{CS}, \mathrm{SC}, \mathrm{CSC}, \mathrm{CCC}\), where any optimal \(\mathrm{CCC}\) path lies in a single plane and has middle arc length in \([\pi r, 2\pi r)\) (Theorem 1).</p>
+  <p>Along a helicoidal arc (with \(r = 1\)), translation and rotation symmetries yield two constant vectors \(\lambda, V \in \mathbb{R}^3\) with \(V \perp y_0\), \(C = \langle \lambda, V \rangle \ne 0\), and \(\nu = \|V\| - \langle \lambda, y_0 \rangle \ge 0\). Defining \(W(s) = V - x(s) \times \lambda\), the extremal satisfies Sussmann&rsquo;s smooth differential equation (Eq. 20):</p>
+  <p>$$ x' = y, \qquad y' = y \times \frac{V - x \times \lambda}{\|V - x \times \lambda\|}. $$</p>
+  <p>Every helicoidal arc has constant maximum curvature \(\kappa \equiv 1/r\) and nonvanishing torsion \(\tau(s) = -C / (r \|W(s)\|^2)\) that satisfies Sussmann&rsquo;s second-order differential equation (Eq. 6, for \(r = 1\)):</p>
+  <p>$$ \tau'' = \frac{3(\tau')^2}{2\tau} - 2\tau^3 + 2\tau - \zeta\,\tau\,|\tau|^{1/2}, \qquad \zeta = \frac{2\nu}{\sqrt{|C|}} \ge 0. $$</p>
+  <p>Every helicoidal arc with \(\zeta &gt; 0\) is a local strict minimizer (Theorem 2). In particular, a constant-torsion circular helix satisfies this condition if and only if \(|\tau| \le 1/r\) (Remark 3.1); helices with larger constant torsion are not locally optimal and are beaten by varying-torsion helicoidal arcs.</p>
+  <figure class="method-fig"><img src="img/method/curvature-3d.svg" alt="A short twisting helicoidal arc in orange compared with a much longer dashed blue curve-straight-curve path between the same 3D start and goal poses." width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>Between nonplanar 3D poses, a smooth helicoidal arc (orange) can connect the start and goal directly, whereas the shortest curve-straight-curve path (dashed blue, with open circles at transitions) must loop far away to align both position and direction.</figcaption></figure>
+  <p><strong>Numerical computation and simplifications on this page:</strong> Sussmann (1995) characterizes all minimizers without providing a numerical boundary-value solver. Here, normalizing \(\|V\| = 1\) gives five shooting unknowns \((\alpha, \lambda_x, \lambda_y, \lambda_z, L)\) for the five-dimensional target \((x_g, y_g) \in \mathbb{R}^3 \times S^2\), which we solve by multi-start Levenberg&ndash;Marquardt shooting on Eq. (20) with adaptive fourth-order Runge&ndash;Kutta integration (using both constant-torsion helix seeds and perturbed planar-\(\mathrm{CCC}\) costate seeds). Every candidate is polished and independently re-integrated at doubled resolution and filtered for \(\nu \ge 0\) and endpoint error \(\le 10^{-6}\). Alongside helicoidal candidates, 3D \(\mathrm{CSC}\) paths are computed with the elimination method of Baez, Navkar, and Becker, and planar \(\mathrm{CCC}\) paths (with middle arc in \([\pi r, 2\pi r)\)) are computed analytically whenever \(N(P) \le 10^{-6} r\). Because numerical shooting is local, a helicoidal minimizer could be missed if none of the starting guesses fall in its basin of attraction, and while dragging a slider a reduced seed set is used before a full solve runs on release.</p>
+
+  <h2>3. Interactive visualization</h2>
+  <p>Select a preset or adjust the goal pose and minimum turning radius \(r\) with the sliders. Drag the 3D view to rotate it and scroll to zoom. The selected candidate is drawn in orange; when enabled, the shortest path from a competing family is drawn as a dashed blue curve and remaining candidates are light gray. The plots below the 3D view show the curvature \(\kappa(s)\) and torsion \(\tau(s)\) along the selected path.</p>
+
+  <div class="viz-wrap">
+    <div class="viz-layout">
+      <div>
+        <canvas id="canvas" aria-label="3D view of shortest bounded-curvature paths"></canvas>
+        <canvas id="profile" style="width:100%;" aria-label="Curvature and torsion profiles along the selected path"></canvas>
+      </div>
+      <div class="controls">
+        <div class="control">
+          <label for="preset">Example preset</label>
+          <select id="preset">
+            <option value="const-torsion">Constant-torsion helix (Remark 3.1, |tau| = 0.6)</option>
+            <option value="long-csc">Long-range 3D pose (3D CSC shortest)</option>
+            <option value="near-ccc">Near-planar U-turn (helicoid smoothing CCC)</option>
+            <option value="planar-ccc">Planar close U-turn (planar CCC)</option>
+            <option value="prop21-07" selected>Sussmann Prop. 2.1 counterexample (t = 0.7)</option>
+            <option value="prop21-10">Sussmann Prop. 2.1 counterexample (t = 1.0)</option>
+            <option value="custom">Custom</option>
+          </select>
+        </div>
+        <div class="control">
+          <label for="solution">Candidate path (sorted by length)</label>
+          <select id="solution"></select>
+        </div>
+        <div class="control">
+          <label style="justify-content:flex-start;gap:6px;"><input type="checkbox" id="show-compare" checked> <span>Show comparison paths</span></label>
+        </div>
+        <div class="control">
+          <label for="view-select">View</label>
+          <select id="view-select">
+            <option value="oblique" selected>3D</option>
+            <option value="side">Side</option>
+            <option value="top">Top</option>
+          </select>
+        </div>
+        <div class="readout" aria-live="polite">
+          <div class="len">shortest found: <span id="best-out">&ndash;</span></div>
+          <div>by family: <span id="families-out">&ndash;</span></div>
+          <div>nonplanarity: <span id="nonplan-out">&ndash;</span></div>
+          <div id="readout" style="white-space:pre-line;margin-top:6px;"></div>
+        </div>
+        <div class="hint" id="message"></div>
+        <div class="control">
+          <label for="gx"><span>Goal \(x\)</span> <span class="val" id="gx-val"></span></label>
+          <input type="range" id="gx" min="-4" max="4" step="0.02" value="0">
+        </div>
+        <div class="control">
+          <label for="gy"><span>Goal \(y\)</span> <span class="val" id="gy-val"></span></label>
+          <input type="range" id="gy" min="-4" max="4" step="0.02" value="0">
+        </div>
+        <div class="control">
+          <label for="gz"><span>Goal \(z\)</span> <span class="val" id="gz-val"></span></label>
+          <input type="range" id="gz" min="-4" max="4" step="0.02" value="1">
+        </div>
+        <div class="control">
+          <label for="gaz"><span>Goal direction, azimuth (deg)</span> <span class="val" id="gaz-val"></span></label>
+          <input type="range" id="gaz" min="-180" max="180" step="1" value="0">
+        </div>
+        <div class="control">
+          <label for="gel"><span>Goal direction, elevation (deg)</span> <span class="val" id="gel-val"></span></label>
+          <input type="range" id="gel" min="-90" max="90" step="1" value="0">
+        </div>
+        <div class="control">
+          <label for="rho"><span>Minimum turning radius \(r\)</span> <span class="val" id="rho-val"></span></label>
+          <input type="range" id="rho" min="0.4" max="2.5" step="0.05" value="1">
+        </div>
+        <div class="btn-row">
+          <button class="btn secondary" id="reset-btn">Reset preset</button>
+        </div>
+        <p class="hint">The start is fixed at the origin with tangent direction \((0, 0, 1)\). All three axes share equal scale.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>Parameters</h3>
+  <table class="words">
+    <tr><th>Parameter</th><th>Value</th><th>Source</th></tr>
+    <tr><td>Allowed minimizer families</td><td>\(\mathrm{H}\), \(\mathrm{CSC}\), planar \(\mathrm{CCC}\), and subsegments</td><td>Sussmann (1995), Theorem 1</td></tr>
+    <tr><td>Planar \(\mathrm{CCC}\) middle arc</td><td>\(\pi r \le L_2 &lt; 2\pi r\) with \(N(P) = 0\)</td><td>Sussmann (1995), Theorem 1 and Sec. 3</td></tr>
+    <tr><td>CSC nonplanarity bound</td><td>\(N(P) \le L^3 / (8 r^2)\)</td><td>Sussmann (1995), Proposition 2.2</td></tr>
+    <tr><td>Constant-torsion optimality bound</td><td>\(|\tau| \le 1/r\) (\(\zeta \ge 0\))</td><td>Sussmann (1995), Remark 3.1</td></tr>
+    <tr><td>Default counterexample</td><td>Prop. 2.1 helix endpoints at \(t = 0.7\), \(r = 1\)</td><td>Sussmann (1995), Proposition 2.1</td></tr>
+    <tr><td>Shooting verification tolerance</td><td>Endpoint residual \(\le 10^{-6}\) at doubled RK4 resolution</td><td>chosen for this page</td></tr>
+  </table>
+
+
+  <h2>4. Reference code</h2>
+  <p>No code from Sussmann (1995) was found. For the 3D \(\mathrm{CSC}\) subproblem, authors&rsquo; code by Baez, Navkar, and Becker is at <a href="https://github.com/aabecker/dubins3D" target="_blank" rel="noopener">github.com/aabecker/dubins3D</a> (Mathematica, no license file listed). The visualizer was written from the papers referenced above.</p>
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
+</main>
+
+<footer class="site">
+  Dubins Paths Explorer &middot; <a href="index.html">home</a> &middot; <a href="mindmap.html">extensions map</a>
+<div style="margin:16px auto;text-align:center"><a href="https://mapmyvisitors.com/web/1ca8f" title="Visit tracker" target="_blank" rel="noopener"><img data-src="https://mapmyvisitors.com/map.png?d=fUvlu91DDUM05zu-YXgsbx-9x0_EHMPWky8WVrmj2K0&amp;cl=ffffff" alt="World map of site visitors" style="max-width:100%;height:auto"><script>if (location.hostname.endsWith("dubinspaths.com") && !location.search.includes("embed")) document.currentScript.previousElementSibling.src = document.currentScript.previousElementSibling.dataset.src;</script></a><div style="font-size:12px;opacity:.7">Visitor map by MapMyVisitors (receives your IP address)</div></div>
+<p style="text-align:center;margin-left:auto;margin-right:auto">AI disclosure: This website was developed with the help of Claude Code. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
+</footer>
+
+<script defer src="js/embed.js?v=20261225x"></script>
+<script src="js/csc-3d.js?v=20261225a"></script>
+<script src="js/curvature-3d.js?v=20261226a"></script>
+<script src="js/curvature-3d-app.js?v=20261226b"></script>
+<script src="js/math.js?v=20261225zt"></script>
+</body>
+</html>

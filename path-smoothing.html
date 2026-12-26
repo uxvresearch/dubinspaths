@@ -42,6 +42,9 @@
   <h2>1. The model</h2>
   <div class="refblock">
   <p class="hint"><strong>References:</strong></p>
+  <p class="hint">D. J. Walton, D. S. Meek, and J. M. Ali, &ldquo;Planar \(G^2\) transition curves composed of cubic B&eacute;zier spiral segments,&rdquo; <em>Journal of Computational and Applied Mathematics</em>, 2003. <a href="https://doi.org/10.1016/S0377-0427(03)00435-7">doi:10.1016/S0377-0427(03)00435-7</a></p>
+  <p class="hint">K. Yang and S. Sukkarieh, &ldquo;3D smooth path planning for a UAV in cluttered natural environments,&rdquo; <em>IEEE/RSJ International Conference on Intelligent Robots and Systems</em>, 2008. <a href="https://doi.org/10.1109/IROS.2008.4650637">doi:10.1109/IROS.2008.4650637</a></p>
+  <p class="hint">K. Yang and S. Sukkarieh, &ldquo;An analytical continuous-curvature path-smoothing algorithm,&rdquo; <em>IEEE Transactions on Robotics</em>, 2010. <a href="https://doi.org/10.1109/TRO.2010.2042990">doi:10.1109/TRO.2010.2042990</a></p>
   </div>
   <p>Consider an ordered sequence of waypoints \(w_1, \ldots, w_n\) in the plane (e.g., the output of an obstacle-avoidance planner). The straight segments that join them have a corner at each interior waypoint. A vehicle that moves forward with a turning radius of at least \(\rho\) requires a path with curvature</p>
   <p>$$ |\kappa(s)| \le \kappa_{\max} = \frac{1}{\rho}, $$</p>
@@ -102,9 +105,6 @@
     </div>
     <canvas id="curvature" style="width:100%;height:180px;margin-top:14px;border:1px solid var(--panel-border);" aria-label="Curvature against arc length"></canvas>
   </div>
-  <p class="hint">D. J. Walton, D. S. Meek, and J. M. Ali, &ldquo;Planar \(G^2\) transition curves composed of cubic B&eacute;zier spiral segments,&rdquo; <em>Journal of Computational and Applied Mathematics</em>, 2003. <a href="https://doi.org/10.1016/S0377-0427(03)00435-7">doi:10.1016/S0377-0427(03)00435-7</a></p>
-  <p class="hint">K. Yang and S. Sukkarieh, &ldquo;3D smooth path planning for a UAV in cluttered natural environments,&rdquo; <em>IEEE/RSJ International Conference on Intelligent Robots and Systems</em>, 2008. <a href="https://doi.org/10.1109/IROS.2008.4650637">doi:10.1109/IROS.2008.4650637</a></p>
-  <p class="hint">K. Yang and S. Sukkarieh, &ldquo;An analytical continuous-curvature path-smoothing algorithm,&rdquo; <em>IEEE Transactions on Robotics</em>, 2010. <a href="https://doi.org/10.1109/TRO.2010.2042990">doi:10.1109/TRO.2010.2042990</a></p>
 
   <h2>4. Reference code</h2>
   <p>Code: <a href="https://github.com/MithunNallana/path-smoothing">path-smoothing by Nallana and Balaji</a> (MATLAB, MIT). The visualizer was written from the paper referenced above.</p>
