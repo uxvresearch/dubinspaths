@@ -12,7 +12,7 @@
       ['chitsaz', 'Time-optimal Dubins airplane', 'Chitsaz and LaValle, 2007'],
       ['vana-owen', '3D paths for underwater vehicles', 'Moll, 2024'],
       ['glider-energy', 'Energy-optimal glider paths', 'Wolek, Cliff, and Woolsey, 2016'],
-      ['soaring-paths', 'Sailplane paths with a quadratic glide polar', 'Wolek and Woolsey, 2016'],
+      ['soaring-paths', 'Gliding with a quadratic glide polar', 'Wolek and Woolsey, 2016'],
       ['engine-out-landing', 'Engine-out landing glide', 'Segal, Bar-Gill, and Shimkin, 2023'],
       ['gliding-dubins', 'Gliding after loss of thrust', 'Atkins et al., 2006'],
       ['dubins-sphere', 'Dubins vehicle on a sphere', 'Kumar et al., 2025']]],
