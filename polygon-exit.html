@@ -56,9 +56,8 @@
   <p>Otherwise, the car turns and then goes straight, and the time is</p>
   <p>$$t_f=\frac{1}{v}\left(R|\theta|+d-R\sin|\theta|\right).$$</p>
   <p>The minimum time to leave the polygon is the smallest \(t_f\) over the edges. Since the polygon is convex, the path to the line with the smallest time does not cross another edge first. If \(\theta=\pm\pi\), turning left and turning right take the same time.</p>
-  <p>This page assumes a convex polygon and sets \(v=1\), so that the time equals the path length.</p>
-
   <figure class="method-fig"><img src="img/method/polygon-exit.svg" alt="Paths from a point in a polygon to several edges, with the fastest one highlighted" width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>For each edge, the car turns toward the edge normal and then, if needed, goes straight. The edge with the smallest time is selected, and paths that would first cross another edge are not drawn.</figcaption></figure>
+  <p><strong>Simplifications on this page:</strong> As in Weintraub et al., the region is restricted to a convex polygon without interior obstacles or wind, and unit speed \(v = 1\) is used so that escape time equals path length. Dragged vertices are constrained to keep the polygon convex and to keep the start strictly inside.</p>
 
   <h2>3. Interactive visualization</h2>
   <p>Drag the <strong>start</strong> marker to move it and drag its small handle to change the heading. Drag a <strong>vertex</strong> to change the polygon, which remains convex. The minimum-time path is orange, and the dashed circles are the two turns of minimum radius at the start. The paths to the other edge lines can cross the boundary before they reach their lines.</p>

@@ -55,6 +55,8 @@
   <p>Both forms have a closed-form construction from the turning circles. For a CS path, the line is tangent to the first turning circle and passes through the goal. For a CC path, the center of the second circle is at a distance \(2\rho\) from the center of the first and \(\rho\) from the goal. All such paths are computed, and the shortest is selected.</p>
 
   <figure class="method-fig"><img src="img/method/free-heading.svg" alt="Two paths to a point: a turn followed by a straight segment, and two turns in opposite directions." width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>The two forms of path. When the goal is close to the start, two opposite turns can give the shortest path (right).</figcaption></figure>
+  <p><strong>Simplifications on this page:</strong> Bui, Boissonnat, Sou&egrave;res, and Laumond (1994) derive the optimal synthesis that partitions the plane into regions according to which path type is shortest. Those region boundaries are not computed here; instead, all feasible CS and CC candidates are evaluated directly from circle geometry and the shortest is selected. Constant unit forward speed, instantaneous curvature switches, and obstacle-free, still-air motion are assumed.</p>
+
   <h2>3. Interactive visualization</h2>
   <p>Drag the <strong>start</strong> and <strong>goal</strong> markers to move them, and drag the small handle at the start to change the initial heading. The goal marker points along the final heading of the shortest path. The selected path is orange, and the dashed gray path is the Dubins path to the same point with the final heading set by the slider.</p>
 

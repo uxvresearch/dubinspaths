@@ -61,6 +61,7 @@
   </ol>
   <figure class="method-fig"><img src="img/method/vana-owen.svg" alt="Top view of a horizontal turning path next to a side view of the climb." width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>The path is computed as two planar Dubins paths, one for the ground track and one for height against distance along the ground.</figcaption></figure>
   <p>The search begins at \(R_h = 1.5\rho\) (the value is doubled until a feasible path is found) and a local search over \(R_h\) then reduces the path length.</p>
+  <p><strong>Simplifications on this page:</strong> The decoupled horizontal-and-vertical Dubins planner of Moll (2024) and OMPL&rsquo;s <code>VanaOwenStateSpace</code> is a heuristic local planner rather than a globally optimal 3D shortest-path solver. In this browser port, symmetric pitch limits \(|\gamma| \le \gamma_{\max}\) are enforced, the start is fixed at the origin with zero yaw, and Boost&rsquo;s root finder is replaced by bisection (high altitude) and a bracketed bisection search capped at 64 iterations (medium altitude). Obstacles, bathymetry, and ocean currents are not modeled.</p>
 
   <h2>3. Interactive visualization</h2>
   <p>Select an example or move the goal with the sliders. The start is at the origin with zero yaw.</p>

@@ -50,10 +50,9 @@
 
   <h2>2. Method</h2>
   <p>Let \(L_w(t)\) denote the length of the Dubins path of word \(w\) from the start to \(\mathbf{q}(t)\). Since the car has unit speed, a rendezvous with one of the six words requires</p>
-  $$L_w(t) = t .$$
-  <p>The time is scanned in steps of \(0.02\) up to \(t = 80\), each sign change of \(L_w(t) - t\) is refined by bisection, and sign changes caused by a jump in \(L_w(t)\) are rejected. The smallest root over the six words is returned. Paths that lengthen the route to arrive on time (e.g., loiter maneuvers) are not considered, and two roots closer than one step could be missed. Manyam and Casbeer (2020) studied this problem, and the numerical method on this page is not the algorithm of that paper.</p>
-
+  <p>$$L_w(t) = t.$$</p>
   <figure class="method-fig"><img src="img/method/racetrack-rendezvous.svg" alt="A Dubins car path meeting a point that moves on a racetrack" width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>The car and the point reach the meeting pose at the same time. Because the car has unit speed, the length of its path equals that time.</figcaption></figure>
+  <p>The time is scanned in steps of \(0.02\) up to \(t = 80\), each sign change of \(L_w(t) - t\) is refined by bisection, and sign changes caused by a jump in \(L_w(t)\) are rejected. The smallest root over the six words is returned. Paths that lengthen the route to arrive on time (e.g., loiter maneuvers) are not considered, and two roots closer than one step could be missed. Manyam and Casbeer (2020) studied this problem, and the numerical method on this page is not the algorithm of that paper.</p>
   <h2>3. Interactive visualization</h2>
   <p>Drag the <strong>start</strong> marker to move it and drag its small handle to change the heading. Drag the <strong>center</strong> marker to move the racetrack. The car (blue) and the point (green) move to the rendezvous.</p>
 
@@ -109,7 +108,7 @@
   </div>
 
   <h2>4. Reference code</h2>
-  <p>No code from the authors was found. The visualizer was written from the paper referenced above.</p>
+  <p>No code from the authors was found. The visualizer uses the numerical search described above.</p>
   <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 

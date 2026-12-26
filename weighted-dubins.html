@@ -44,7 +44,7 @@
 
   <h2>1. The problem</h2>
   <div class="refblock">
-  <p class="hint"><strong>Reference:</strong> D. P. Kumar, S. Darbha, S. G. Manyam, and D. Casbeer, &ldquo;The weighted Markov-Dubins problem,&rdquo; <em>IEEE Robotics and Automation Letters</em>, vol. 8, no. 3, pp. 1563&ndash;1570, 2023. <a href="https://doi.org/10.1109/LRA.2023.3239316">doi:10.1109/LRA.2023.3239316</a> (<a href="https://arxiv.org/abs/2211.06908">arXiv:2211.06908</a>). The summary above follows the arXiv version.</p>
+  <p class="hint"><strong>Reference:</strong> D. P. Kumar, S. Darbha, S. G. Manyam, and D. Casbeer, &ldquo;The weighted Markov-Dubins problem,&rdquo; <em>IEEE Robotics and Automation Letters</em>, vol. 8, no. 3, pp. 1563&ndash;1570, 2023. <a href="https://doi.org/10.1109/LRA.2023.3239316">doi:10.1109/LRA.2023.3239316</a> (<a href="https://arxiv.org/abs/2211.06908">arXiv:2211.06908</a>). The summary on this page follows the arXiv version.</p>
   </div>
   <p>A vehicle moves forward at unit speed from a given position and heading to another. Its turning radius is at least \(r_L\) to the left and \(r_R\) to the right. Kumar, Darbha, Manyam, and Casbeer (2023) minimize the integral</p>
   <p>$$J = \int (1 + \mu_L u_L + \mu_R u_R) \, dt,$$</p>
@@ -65,7 +65,7 @@
   <p>In the notation of the paper, \(\cos\theta = 1/\lambda\), where \(\lambda &gt; 1\) is the constant norm of the position adjoint. As both penalties go to zero, \(\ell\) goes to zero and LSRSL becomes LRL.</p>
 
   <figure class="method-fig"><img src="img/method/weighted-dubins.svg" alt="A shortest path and a penalized path between the same position with opposite headings." width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>Start and goal share a position and have opposite headings. With turn penalties of 1, the path of least cost (RSLSR) is longer than the shortest path but includes straight segments.</figcaption></figure>
-  <h2>3. Computation</h2>
+  <h3>Computation</h3>
   <p>The computation differs from that of the paper and was written for this site.</p>
   <ul>
     <li>Types with at most three segments follow from tangent lines between turning circles (CSC, which includes the one- and two-segment types as zero-length cases) or from two linear equations (SCS).</li>
@@ -76,7 +76,7 @@
     <li>The paper assumes that at least one penalty is positive. Two zero penalties are also accepted here.</li>
   </ul>
 
-  <h2>4. Interactive visualization</h2>
+  <h2>3. Interactive visualization</h2>
   <p>The solid path has the least cost. The dashed path has the least length, with its cost under the same penalties shown for comparison. Drag the <strong>start</strong> and <strong>goal</strong> markers to move them, and drag the gray handles to change their headings. The initial setting is the example of the paper, in which both markers are at the same point.</p>
 
   <div class="hint params" style="border-left:3px solid #c9c4b8;padding-left:12px;margin:12px 0">
@@ -120,8 +120,8 @@
     </div>
   </div>
 
-  <h2>5. Code</h2>
-  <p>The visualizer was written from the paper referenced above.</p>
+  <h2>4. Reference code</h2>
+  <p>No code from the authors was found. The visualizer was written from the paper referenced above.</p>
   <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 

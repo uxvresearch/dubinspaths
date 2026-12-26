@@ -56,9 +56,9 @@
   <p>The Minimum Principle shows that the optimal path consists of straight segments flown at \(v_{\text{stf}}\) and turns at the maximum turn rate. Along the turns denoted \(\mathcal{B}\), the speed depends on the heading,</p>
   <p>$$ v = v_{\text{ms}} - \lambda\cos(\psi - \theta), $$</p>
   <p>where \(\lambda\) and \(\theta\) are constants. Turns at the stall speed or at the minimum sink speed are also extremals. The paper shows that the optimal control belongs to the finite set \(\{\mathcal{BSB}, \mathcal{BBBB}, \mathcal{B}_{\text{ms}}, \mathcal{B}_{\text{stall}}\mathcal{B}_{\text{stall}}\mathcal{B}_{\text{stall}}\mathcal{B}_{\text{stall}}\}\), including shorter sequences, where \(\mathcal{S}\) is a straight segment.</p>
-  <p>For \(\mathcal{BSB}\) paths, \(\lambda = v_{\text{stf}} - v_{\text{ms}}\), and the straight heading is found by a root search in one variable, as in the paper. For paths of turns only, the paper solves a constrained optimization problem in MATLAB. Here, \(\lambda\) is instead scanned over its range, the two remaining angles are found by Newton's method from random starting points, and the best \(\lambda\) is refined. The single turns at the stall speed, which reach only special end states, are not computed. This numerical step was written for this site, and some solutions may be missed.</p>
-  <p>For the endpoints of Figs. 6, 7, and 8, the altitude losses computed here agree with those printed in the figures to within 0.1 m. Wind, lift, roll dynamics, and obstacles are not modeled. The page is for study only and is not intended for flight use.</p>
   <figure class="method-fig"><img src="img/method/soaring-paths.svg" alt="Top view of a glider path with two turns and a straight segment, next to a plot of speed along the path" width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>In this example of a BSB path, the speed changes with the heading during the turns, and the straight segment is flown at the best-glide speed.</figcaption></figure>
+  <p>For \(\mathcal{BSB}\) paths, \(\lambda = v_{\text{stf}} - v_{\text{ms}}\), and the straight heading is found by a root search in one variable, as in the paper. For paths of turns only, the paper solves a constrained optimization problem in MATLAB. Here, \(\lambda\) is instead scanned over its range, the two remaining angles are found by Newton&rsquo;s method from random starting points, and the best \(\lambda\) is refined. Constant stall-speed turns (\(\mathcal{B}_{\text{stall}}\)) are not computed, and turns-only paths beyond \(8 R_{\text{stf}}\) are omitted. This numerical step was written for this site, and some solutions may be missed.</p>
+  <p>For the endpoints of Figs. 6, 7, and 8, the altitude losses computed here agree with those printed in the figures to within 0.1 m. Wind, lift, roll dynamics, and obstacles are not modeled. The page is for study only and is not intended for flight use.</p>
 
   <h2>3. Interactive visualization</h2>
   <p>The sailplane starts at the green point with heading to the right. Drag the blue goal point or use the sliders. Coordinates are in units of the turning radius at the speed to fly, \(R_{\text{stf}}\). The orange path is the selected candidate, and the dashed gray path is the Dubins path flown at \(v_{\text{stf}}\).</p>
@@ -108,7 +108,7 @@
 
   <table class="words">
     <tr><th>Parameter</th><th>Value in use</th><th>Source (Wolek and Woolsey)</th></tr>
-    <tr><td>\(a, b, c\) (speed in km/h, sink rate in m/s)</td><td>0.0002093, &minus;0.0381, 2.3146</td><td>Eq. (27), p. 17 (fit to the DG-1001M motorglider)</td></tr>
+    <tr><td>\(a, b, c\) (speed in km/h, sink rate in m/s)</td><td>\(0.0002093\), \(-0.0381\), \(2.3146\)</td><td>Eq. (27), p. 17 (fit to the DG-1001M motorglider)</td></tr>
     <tr><td>\(v_{\text{stall}}\)</td><td>75.6 km/h</td><td>p. 18 and Table 2</td></tr>
     <tr><td>\(v_{\text{ms}}, v_{\text{stf}}\)</td><td>91.0 and 105.2 km/h</td><td>Table 2, p. 18 (91.1 and 105.2)</td></tr>
     <tr><td>\(u_{\max}\)</td><td id="use-rate"></td><td>\(\pi/15\) rad/s (12 deg/s), p. 18</td></tr>

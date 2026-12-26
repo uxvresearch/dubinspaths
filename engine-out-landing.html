@@ -47,7 +47,7 @@
   <p class="hint"><strong>Reference:</strong> D. Segal, A. Bar-Gill, and N. Shimkin, &ldquo;Altitude-loss optimal glides in engine failure emergencies, accounting for ground obstacles and wind,&rdquo; arXiv:2304.06499, 2023. <a href="https://arxiv.org/abs/2304.06499">arXiv</a> (CC BY 4.0)<br><strong>Related work by the same group:</strong> D. Segal, A. Bar-Gill, and N. Shimkin, &ldquo;Max-range glides in engine cutoff emergencies under severe wind,&rdquo; <em>Journal of Guidance, Control, and Dynamics</em>, 2019, <a href="https://doi.org/10.2514/1.G003681">doi:10.2514/1.G003681</a>; A. Adler, A. Bar-Gill, and N. Shimkin, &ldquo;Optimal flight paths for engine-out emergency landing,&rdquo; <em>Chinese Control and Decision Conference</em>, 2012, <a href="https://doi.org/10.1109/CCDC.2012.6244461">doi:10.1109/CCDC.2012.6244461</a>. The method on this page follows the arXiv paper.</p>
   </div>
   <p>Consider a fixed-wing aircraft without thrust in a constant wind \((W_x, W_y)\). Let \(x\) be east, \(y\) north, \(V\) the airspeed, and \(\psi\) the air heading, so that</p>
-  <p>$$ \dot{X} = V\cos\psi + W_x, \qquad \dot{Y} = V\sin\psi + W_y. $$</p>
+  <p>$$ \dot{x} = V\cos\psi + W_x, \qquad \dot{y} = V\sin\psi + W_y. $$</p>
   <p>Turns are first treated as instantaneous and free of altitude loss. On a straight ground track, let \(W_\parallel\) and \(W_\perp\) be the wind components along and across the track, and \(V_0\) the best-glide airspeed in still air. The altitude lost per unit of distance over the ground is</p>
   <p>$$ f_g(V) = \frac{1}{2 E V_0^2} \, \frac{V^4 + V_0^4}{V \left( \sqrt{V^2 - W_\perp^2} + W_\parallel \right)}, $$</p>
   <p>where \(E\) is the best glide ratio in still air. The airspeed is limited to \(V_{\text{stall}} \le V \le V_{\max}\). The obstacles must be passed with a given height clearance.</p>
@@ -113,11 +113,11 @@
     <tr><td>Zero-lift drag coefficient \(C_{D0}\)</td><td>0.0329</td><td rowspan="5">Segal et al., Appendix C, p. 23 of arXiv version 1</td></tr>
     <tr><td>Induced drag factor \(K\)</td><td>0.0599</td></tr>
     <tr><td>Mass</td><td>907 kg</td></tr>
-    <tr><td>Wing area</td><td>15.9793 m&sup2;</td></tr>
+    <tr><td>Wing area</td><td>\(15.9793\,\mathrm{m}^2\)</td></tr>
     <tr><td>Stall speed \(V_{\text{stall}}\)</td><td>27.27 m/s</td></tr>
     <tr><td>Bank angle of turns</td><td>45 deg</td><td>Appendix B, p. 22</td></tr>
     <tr><td>\(E\) and \(V_0\)</td><td>11.3 and 35.0 m/s</td><td>Computed from the values above</td></tr>
-    <tr><td>Air density, gravity</td><td>1.225 kg/m&sup3;, 9.81 m/s&sup2;</td><td>This site (the paper states a standard sea-level atmosphere)</td></tr>
+    <tr><td>Air density, gravity</td><td>\(1.225\,\mathrm{kg/m}^3\), \(9.81\,\mathrm{m/s}^2\)</td><td>This site (the paper states a standard sea-level atmosphere)</td></tr>
     <tr><td>Maximum airspeed \(V_{\max}\)</td><td>65 m/s</td><td>This site</td></tr>
     <tr><td>Obstacle clearance</td><td id="use-clearance"></td><td>This site</td></tr>
     <tr><td>Obstacles, wind, and altitude</td><td>See the sliders</td><td>This site</td></tr>

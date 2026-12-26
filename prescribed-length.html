@@ -62,6 +62,8 @@
   <p>For example, let the goal lie straight ahead of the start at the distance \(1.5r\). The attainable lengths are approximately \([1.500r, 1.538r]\) and \([7.783r, \infty)\). A path slightly longer than the straight one exists, but a path of length \(4r\) does not.</p>
 
   <figure class="method-fig"><img src="img/method/prescribed-length.svg" alt="A straight shortest path, a longer path between the same points, and a bar showing which lengths are possible." width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>For a goal straight ahead at three turn radii, some lengths slightly above the shortest are attainable, followed by a gap. All lengths beyond the gap are attainable.</figcaption></figure>
+  <p><strong>Simplifications on this page:</strong> For an attainable length \(L &gt; \ell_m\), the displayed path is constructed by the elongation routines shared with the <a href="cooperative-timing.html">cooperative timing</a> page, with a \(10^{-7}r\) forward goal-shift fallback in ill-conditioned degenerate cases. Those constructions were written for this site and have not been proven to produce a valid path for every attainable length; if no construction matches the goal pose and length \(L\) within \(10^{-5}\), no path is drawn.</p>
+
   <h2>3. Interactive visualization</h2>
   <p>Drag the <strong>start</strong> and <strong>goal</strong> markers to move them, and drag the gray handles to change their headings. In the bar below the figure, the green parts are attainable lengths and the red parts are not. The black mark is the selected length \(L\), which is set with the slider or by selecting a point of the bar. The dashed curve is the shortest path.</p>
 

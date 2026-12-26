@@ -57,6 +57,7 @@
   <p>$$ w_{ij} = D_\rho(q_i^{\text{exit}}, q_j^{\text{entry}}), $$</p>
   <p>where \(D_\rho\) is the <a href="dubins-2d.html">Dubins path</a> length, \(q_i^{\text{exit}}\) is the position and heading at the end of pass \(i\), and \(q_j^{\text{entry}}\) is the position and heading at the start of pass \(j\). Fourth, a shortest cycle that visits exactly one of the two vertices of every pass is sought. This is a generalized traveling salesman problem, which the authors transform into an asymmetric traveling salesman problem and solve heuristically.</p>
   <p>To reduce computation time, the paper introduces <em>specified directions</em>. In each cell, the direction of the first pass is selected at random, and the direction then alternates from one pass to the next. The other vertex of each pass is deleted, so that \(n\) passes yield \(n\) vertices instead of \(2n\). The name semi-boustrophedon refers to the fact that back-and-forth patterns appear only where they shorten the tour. The authors report that specified directions gave paths of nearly the same length as the complete graph in less computation time.</p>
+  <figure class="method-fig"><img src="img/method/dubins-coverage.svg" alt="Vertical passes over a rectangle with a rectangular hole, joined by turns of bounded radius into one closed path" width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>A region with one hole is divided into four cells and then into passes. Dubins paths join the passes into one closed path.</figcaption></figure>
   <p>The implementation on this page differs from the paper as follows:</p>
   <ul>
     <li>The tour is found by a local search (relocation and reversal of subsequences of the pass order with random restarts) and is therefore not guaranteed to be optimal. On the complete graph, the pass directions are optimal for the order found.</li>
@@ -65,8 +66,6 @@
     <li>The regions are small examples drawn for this site, and turns may leave the region.</li>
   </ul>
   <p>For comparison, <a href="field-coverage.html">field coverage</a> considers a convex field with a fixed swath order, and <a href="multi-coverage.html">multiple-vehicle coverage</a> partitions passes among several vehicles.</p>
-
-  <figure class="method-fig"><img src="img/method/dubins-coverage.svg" alt="Vertical passes over a rectangle with a rectangular hole, joined by turns of bounded radius into one closed path" width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>A region with one hole is divided into four cells and then into passes. Dubins paths join the passes into one closed path.</figcaption></figure>
 
   <h2>3. Interactive visualization</h2>
   <p>Drag a hole (or, for the separate areas, an area) to move it. Passes are blue with an arrow for the direction of travel, turns are orange, and the dashed green lines are cell boundaries. The blue bands show the area observed along the passes. While a shape is dragged, only the displayed graph is solved, with a shorter search.</p>

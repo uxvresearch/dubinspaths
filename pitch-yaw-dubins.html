@@ -59,9 +59,9 @@
     <li>A plane tangent to both spheres joins spheres of opposite types (inner and outer, or left and right).</li>
     <li>A third sphere joins two spheres of the same type whose centers are within four radii of each other.</li>
   </ul>
-  <p>On each sphere, the path is the shortest <a href="dubins-sphere.html">Dubins path on a sphere</a> with minimum turn radius \(R_pR_y/\sqrt{R_p^2+R_y^2}\). The position and heading at which the path leaves one surface for the next are described by two or three parameters, each of which is sampled at 10 or 15 values. Thus, the result is the shortest path within these three families at the chosen sampling, and it is not claimed to be optimal.</p>
-  <p>This page limits \(R_p\) and \(R_y\) to 30 to 50 m, which keeps the radius on the unit sphere within the range \(\hat r\le\sqrt{3}/2\) for which the candidate paths on a sphere are known.</p>
+  <p>On each sphere, the path is the shortest <a href="dubins-sphere.html">Dubins path on a sphere</a> with minimum turn radius \(R_pR_y/\sqrt{R_p^2+R_y^2}\). The positions and headings where the path leaves one surface for the next are described by three parameters (for a plane or third sphere) or four parameters (for a cylinder), each sampled at 10 or 15 values. Thus, the result is the shortest path within these three families at the chosen sampling, and it is not claimed to be optimal.</p>
   <figure class="method-fig"><img src="img/method/pitch-yaw-dubins.svg" alt="A path that turns on a sphere at the start, follows a cylinder, and turns on a sphere at the goal, next to the unrolled cylinder" width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>An example of two spheres of the same type joined by a cylinder. On the unrolled cylinder, the middle part of the path is a planar Dubins path.</figcaption></figure>
+  <p>This page limits \(R_p\) and \(R_y\) to 30 to 50 m, which keeps the radius on the unit sphere within the range \(\hat r\le\sqrt{3}/2\) for which the candidate paths on a sphere are known.</p>
 
   <h2>3. Interactive visualization</h2>
   <p>Drag to rotate the view and scroll to zoom. The goal position is relative to the start, and \(z\) is up. The short cross lines on the path show the direction of \(\mathbf{Y}\). Great circles of the pitch spheres are blue, and those of the yaw spheres are green. The presets use the positions, headings, and pitch angles of instances in the paper with initial and final roll angles of 0 and 15 degrees. The computation takes a few seconds after a slider is released.</p>
@@ -69,8 +69,8 @@
   <div class="hint params" style="border-left:3px solid #c9c4b8;padding-left:12px;margin:12px 0">
     <strong>Parameters of the default example</strong> (sliders and menus may change them)
     <ul style="margin:4px 0">
-      <li>\(R_{\text{pitch}} = R_{\text{yaw}} = 40\) m.</li>
-      <li>Presets use initial and final roll angles of \(0^\circ\) and \(15^\circ\). The default is "Additional 2".</li>
+      <li>\(R_p = R_y = 40\) m.</li>
+      <li>Presets use initial and final roll angles of \(0^\circ\) and \(15^\circ\). The default is &ldquo;Additional 2&rdquo;.</li>
       <li>10 discretizations per path parameter (the paper uses 15).</li>
     </ul>
     <div><strong>Source:</strong> Kumar et al., Sec. VIII (p. 13 of the arXiv preprint). The &ldquo;Long&rdquo; and &ldquo;Short&rdquo; positions and angles are in Table I of V&aacute;&#328;a et al. (2020).</div>

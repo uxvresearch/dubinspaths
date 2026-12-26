@@ -62,9 +62,9 @@
     (<code>R</code>).
   </p>
 
-  <h2>2. The six candidate path types</h2>
+  <h2>2. Method</h2>
   <p>
-    Dubins showed that a shortest path between <em>any</em> two configurations has one of six forms, each with at most three segments. Applying Pontryagin's Maximum Principle to this problem shows that the optimal control is bang-bang or singular on each segment. That is, each optimal segment is either a straight line (singular
+    Dubins showed that a shortest path between <em>any</em> two configurations has one of six forms, each with at most three segments. Applying Pontryagin&rsquo;s Maximum Principle to this problem shows that the optimal control is bang-bang or singular on each segment. That is, each optimal segment is either a straight line (singular
     control, curvature zero) or a maximum-curvature arc (control saturated
     at one extreme). A path with four or more segments is never strictly shorter than a path with at most three, and so the search is limited to the following words:
   </p>
@@ -85,7 +85,7 @@
   </p>
 
   <figure class="method-fig"><img src="img/method/dubins-2d.svg" alt="A Dubins path made of a right turn, a straight segment, and a left turn between two poses" width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>An example of a shortest path of type RSL. The dashed circles have the minimum turning radius.</figcaption></figure>
-  <h2>3. The closed-form solution</h2>
+  <h3>The closed-form solution</h3>
   <p>
     Normalize the problem by the turning radius \(r\):
     place the start at the origin, and rotate the frame by the bearing \(\theta_0\) of the goal as seen from the start, so that the goal lies on the \(+x\) axis. Then
@@ -99,10 +99,11 @@
   </p>
   <p>$$\begin{gathered} p=\sqrt{2+D^2-2\cos(\alpha-\beta)+2D(\sin\alpha-\sin\beta)},\\[4pt] t=\mathrm{mod}_{2\pi}\!\big(\mathrm{atan2}(\cos\beta-\cos\alpha,\,D+\sin\alpha-\sin\beta)-\alpha\big),\\[4pt] q=\mathrm{mod}_{2\pi}\!\big(\beta-\mathrm{atan2}(\cos\beta-\cos\alpha,\,D+\sin\alpha-\sin\beta)\big) \end{gathered}$$</p>
   <p>
-    with length \(L_{LSL} = (t+p+q)\,r\). The other five words are also solved in closed form without iteration.
+    with length \(L_{\mathrm{LSL}} = (t+p+q)\,r\). The other five words are also solved in closed form without iteration.
   </p>
+  <p><strong>Simplifications on this page:</strong> Dubins (1957) proved the sufficiency of the six path types without giving the closed-form formulas used here. In this visualizer, all six words are evaluated using an unofficial adaptation of Andrew Walker&rsquo;s <code>Dubins-Curves</code> implementation (based on the Shkel and Lumelsky normalization), and the shortest feasible word is selected. Constant unit forward speed, instantaneous curvature switches, and obstacle-free, still-air motion are assumed.</p>
 
-  <h2>4. Interactive visualization</h2>
+  <h2>3. Interactive visualization</h2>
   <p>Drag the <strong>start</strong> and <strong>goal</strong> markers to move them; drag the small handle at each marker to change its heading.</p>
 
   <div class="viz-wrap">
@@ -126,7 +127,7 @@
     </div>
   </div>
 
-  <h2>5. Reference code</h2>
+  <h2>4. Reference code</h2>
   <p>Code: <a href="https://github.com/AndrewWalker/Dubins-Curves">Dubins-Curves by Andrew Walker</a> (C, MIT). The visualizer is an unofficial adaptation of this code.</p>
   <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>

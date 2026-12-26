@@ -49,9 +49,10 @@
   <p>Consider a Dubins car with minimum turning radius \(r\) and a set of targets, each with a disk of radius \(\rho\). The car follows a closed tour that visits at least one point of every disk. An example is a sensor with a range of \(\rho\) that must observe every target.</p>
 
   <h2>2. Method</h2>
-  <p>The visiting order is the shortest closed tour of the disk centers, found from all permutations. Each disk is sampled at its center and at 8 boundary points, with 8 headings at each point. The shortest closed tour over these samples, in that order, is found by dynamic programming. The result is not optimal for the continuous problem, since the positions and headings are sampled and the order does not account for the turning radius. Isaacs and Hespanha (2013) studied this problem; the method on this page is a simple one and is not taken from that paper.</p>
+  <p>The visiting order is the shortest closed tour of the disk centers, found from all permutations. Each disk is sampled at its center and at 8 boundary points, with 8 headings at each point. The shortest closed tour over these samples, in that order, is found by dynamic programming.</p>
 
   <figure class="method-fig"><img src="img/method/dtspn.svg" alt="A closed tour through five disks, with sample points on each disk and the chosen point marked." width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>Each disk is sampled at its center and at 8 boundary points. The tour passes through one sample of each disk (the heading samples are not drawn).</figcaption></figure>
+  <p>The result is not optimal for the continuous problem, since the positions and headings are sampled and the order does not account for the turning radius. Isaacs and Hespanha (2013) studied this problem; the method on this page is a simple one and is not taken from that paper.</p>
   <h2>3. Interactive visualization</h2>
   <p>Drag a target to move it. The tour is recomputed when the target or a slider is released. The dashed tour visits the disk centers in the same order, with its own headings.</p>
 
@@ -79,7 +80,7 @@
   </div>
 
   <h2>4. Reference code</h2>
-  <p>Code: <a href="https://github.com/comrob/gdip">gdip by V&aacute;&#328;a and Faigl</a> (related problem). The visualizer was written from the paper referenced above.</p>
+  <p>Code: <a href="https://github.com/comrob/gdip">gdip by V&aacute;&#328;a and Faigl</a> (related problem). No code from the authors of Isaacs and Hespanha (2013) was found; the visualizer uses the sampled dynamic program described above rather than the algorithm of that paper.</p>
   <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 

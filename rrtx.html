@@ -58,9 +58,8 @@
   <p>$$r_n = \min\left\{ \gamma \left( \frac{\log (n+1)}{n+1} \right)^{1/3}, \; \delta \right\}$$</p>
   <p>where \(n\) is the number of nodes, \(\gamma = 16\), and \(\delta = 3\). Distances between configurations are measured by Dubins length. If \(g(v) - \mathrm{lmc}(v) > \epsilon\), where \(\epsilon = 0.01\), then the neighbors of \(v\) are rewired, and the change in cost is propagated through a priority queue.</p>
   <p>When an obstacle blocks an edge of the tree, the affected node and its descendants are detached from the tree and then reconnected through other neighbors. Blocked edges remain in the graph and are available again after the obstacle has moved away. The planned path consists of a connection from the start to a nearby node, followed by the tree path to the goal. A path is returned as soon as such a connection exists, and it may become shorter as more samples are added. No optimality guarantee is claimed for this implementation.</p>
-  <p>This implementation simplifies the method in that the vehicle remains at the start configuration, each repair is run until the priority queue is empty, and sampling stops at \(3000\) nodes.</p>
-
   <figure class="method-fig"><img src="img/method/rrtx.svg" alt="A planning tree and path before and after a new obstacle blocks the path." width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>A new obstacle blocks the path. The affected part of the tree is detached and reconnected, and a new path is obtained from the existing nodes.</figcaption></figure>
+  <p>This implementation simplifies the method in that the vehicle remains at the start configuration, each repair is run until the priority queue is empty, and sampling stops at \(3000\) nodes.</p>
   <h2>3. Interactive visualization</h2>
   <p>Drag the <strong>start</strong> and <strong>goal</strong> markers to move them, and drag the small handle at each marker to change its heading. Obstacles can be added or dragged, and a selected obstacle can be resized or removed. The orange curve is the current path and the blue curves are the tree. A new tree is built when the goal or the turning radius is changed.</p>
 

@@ -51,7 +51,7 @@
   <p>where \((x, y)\) is the position, \(\theta\) is the heading, and \(u\) is the turn rate. The path must remain in the square \(|x|, |y| \le 6\) and remain at least a distance \(\rho_i + c\) from the center of each circular obstacle \(i\), where \(\rho_i\) is the obstacle radius and \(c\) is a clearance.</p>
   <p>A state lattice restricts the position to a grid with spacing \(h\) and the heading to a finite set of directions. A motion primitive is a short feasible path that begins and ends on lattice states. Since the lattice repeats, the primitives are computed once for each heading and then translated to any grid point. The states and primitives form a directed graph, and planning is a search of this graph.</p>
 
-  <h2>2. Methods</h2>
+  <h2>2. Method</h2>
   <h3>Motion primitives</h3>
   <p>Each primitive is the shortest <a href="dubins-2d.html">Dubins path</a> between two lattice states, and so its curvature does not exceed \(1/r\). Every heading has the following primitives:</p>
   <ul>
@@ -61,9 +61,10 @@
   </ul>
   <p>With 8 headings, the directions are multiples of \(45^\circ\). With 16 headings, the directions to the grid offsets \((2, 1)\) and \((1, 2)\) and their rotations are added, and so the headings are not equally spaced. These primitives are simpler than those of Pivtoraiko et al., whose lattice states can also include curvature and velocity.</p>
   <h3>Search</h3>
-  <p>The start and goal poses are moved to the nearest lattice states, and A* searches the graph with path length as the cost. A primitive is discarded if it leaves the square or comes within the clearance of an obstacle. The collision check uses the exact distance from each obstacle center to each arc and line segment. The heuristic is the obstacle-free Dubins length to the goal, which does not exceed the length of any path in the lattice. The path returned is therefore a shortest path in the graph, but it is in general longer than the shortest curvature-bounded path among the obstacles. The search can also fail when a feasible path exists between the lattice states but cannot be composed from the primitives.</p>
+  <p>The start and goal poses are moved to the nearest lattice states, and A* searches the graph with path length as the cost. A primitive is discarded if it leaves the square or comes within the clearance of an obstacle. The collision check uses the exact distance from each obstacle center to each arc and line segment. The heuristic is the obstacle-free Dubins length to the goal, which does not exceed the length of any path in the lattice.</p>
 
   <figure class="method-fig"><img src="img/method/state-lattice.svg" alt="Motion primitives on a grid and the shortest lattice path around an obstacle" width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>Short paths between grid states (blue) are repeated from state to state. A* joins them into the shortest path on the grid that avoids the obstacle, and a primitive that hits the obstacle (dashed) is discarded.</figcaption></figure>
+  <p>Because the heuristic does not overestimate the remaining length, the path returned is a shortest path in the graph, but it is in general longer than the shortest curvature-bounded path among the obstacles. The search can also fail when a feasible path exists between the lattice states but cannot be composed from the primitives.</p>
 
   <h2>3. Interactive visualization</h2>
   <p>Drag the <strong>start</strong> and <strong>goal</strong> markers to move them, and drag the small handle at each marker to change its heading. Drag on empty space to draw an obstacle. Obstacles can be dragged, and a selected obstacle can be resized or removed. The orange curve is the path, the black dots on it are the lattice states where primitives join, and the blue curves are the primitives in the search tree.</p>
@@ -129,7 +130,7 @@
   <canvas id="prim-canvas" style="display:block;width:100%;max-width:420px;aspect-ratio:1;border:1px solid var(--panel-border);"></canvas>
 
   <h2>4. Reference code</h2>
-  <p>Related code: <a href="https://github.com/ros-navigation/navigation2/tree/main/nav2_smac_planner">Nav2 Smac Planner</a> and <a href="https://github.com/sbpl/sbpl">SBPL</a>. The visualizer was written from the papers referenced above.</p>
+  <p>Related code: <a href="https://github.com/ros-navigation/navigation2/tree/main/nav2_smac_planner">Nav2 Smac Planner</a> and <a href="https://github.com/sbpl/sbpl">SBPL</a>. The visualizer was written from the paper referenced above.</p>
   <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 

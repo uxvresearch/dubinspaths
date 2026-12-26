@@ -73,9 +73,8 @@
     <tr><td>\(\beta\)</td><td>\(\gamma/2\)</td><td>Yang and Sukkarieh</td></tr>
   </table>
   <p>The formulas and constants are taken from the authors&rsquo; 2008 conference paper. They have not been compared with the text of the 2010 journal article.</p>
-  <p>This page treats planar paths only, and it omits collision checking, waypoint pruning, and the extension to three dimensions. The smoothed path can leave the straight segments, so a collision-free waypoint path does not guarantee a collision-free smoothed path. In addition, the two corners on a segment may require more than its length. In that case, this page shortens both in proportion, and their curvature then exceeds \(\kappa_{\max}\). This rule is not part of the method.</p>
-
   <figure class="method-fig"><img src="img/method/path-smoothing.svg" alt="Waypoint path with its corners rounded by B&eacute;zier spirals" width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>Each corner of the waypoint path is rounded by two mirror-image B&eacute;zier spirals (shown in two colors at the first corner). The smoothed path does not pass through the interior waypoints.</figcaption></figure>
+  <p>This page treats planar paths only, and it omits collision checking, waypoint pruning, and the extension to three dimensions. The smoothed path can leave the straight segments, so a collision-free waypoint path does not guarantee a collision-free smoothed path. In addition, the two corners on a segment may require more than its length. In that case, this page shortens both in proportion, and their curvature then exceeds \(\kappa_{\max}\). This rule is not part of the method.</p>
 
   <h2>3. Interactive visualization</h2>
   <p>Drag the numbered waypoints to move them. The smoothed path is orange, and a corner that exceeds the curvature bound is red. The plot below shows the signed curvature against arc length, with dashed lines at \(\pm\kappa_{\max}\).</p>

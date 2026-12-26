@@ -58,9 +58,8 @@
 
   <h2>2. Method</h2>
   <p>The method assigns an independent radius to each of the two turns of a CSC path (LSL, RSR, LSR, or RSL), and the path with the smallest travel time is selected (Ku&#269;erov&aacute; et al.). CCC paths, which may occur only if the two configurations are very close, are not considered by Ku&#269;erov&aacute; et al. The radii are chosen from a discrete set or by numerical optimization, and the result is a heuristic solution of the time-optimal problem.</p>
-  <p>Here, the radii are taken from \(n\) equally spaced values between \(R_{\min}\) and \(R_{\max}\). Each turn is flown at constant speed, and the straight segment accelerates and then decelerates. If the straight segment is too short for the speed change between the two turns, then the faster turn is flown at a reduced speed. This rule and the closed-form segment geometry were not taken from the paper and may differ from the authors&rsquo; code.</p>
-
   <figure class="method-fig"><img src="img/method/multiradius.svg" alt="A path with tight turns and a faster path with two larger turn radii" width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>The two turns have their own radii. In this example the path with larger radii is longer than the path at the minimum radius, but its travel time is smaller.</figcaption></figure>
+  <p>Here, the radii are taken from \(n\) equally spaced values between \(R_{\min}\) and \(R_{\max}\). Each turn is flown at constant speed, and the straight segment accelerates and then decelerates. If the straight segment is too short for the speed change between the two turns, then the faster turn is flown at a reduced speed. This rule and the closed-form segment geometry were not taken from the paper and may differ from the authors&rsquo; code.</p>
 
   <h2>3. Interactive visualization</h2>
   <p>Drag the <strong>start</strong> and <strong>goal</strong> markers to move them, and drag the small handle at each marker to change its heading. The fastest candidate is drawn thick, and the shortest path with both radii equal to \(R_{\min}\) is drawn dashed.</p>
@@ -111,10 +110,10 @@
 
 
 
-  <h2>4. Parameters</h2>
+  <h3>Parameters</h3>
   <p>The maximum bank angle (60 degrees), the maximum speed (67 m/s), and the two radius limits are from Ku&#269;erov&aacute; et al. The default acceleration (\(2.6\ \text{m/s}^2\)) and deceleration (\(4\ \text{m/s}^2\)) are from the examples in the authors&rsquo; repository. Note that Ku&#269;erov&aacute; et al. also list a minimum speed of 30 m/s, but the bank-angle limit above gives a radius of 53.0 m at that speed (the speed at 65.7 m is 33.4 m/s).</p>
 
-  <h2>5. Reference code</h2>
+  <h2>4. Reference code</h2>
   <p>Authors&rsquo; code: <a href="https://github.com/comrob/AcceleratedDubins.jl">AcceleratedDubins.jl</a> (Julia). The visualizer was written from the paper referenced above.</p>
   <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>

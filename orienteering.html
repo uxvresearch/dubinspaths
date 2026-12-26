@@ -49,8 +49,9 @@
   <p>Consider a Dubins car with minimum turning radius \(r\), a depot, and a set of targets, each with a score. The car starts and ends at the depot with a fixed heading, and the tour length may not exceed a budget. The goal is to choose the targets, their order, and the headings that maximize the total score. An example is an aircraft with limited endurance that cannot visit every site.</p>
 
   <h2>2. Method</h2>
-  <p>Each target is assigned 8 headings. A dynamic program over the sets of visited targets finds the best tour over these headings. Among tours with the same score, the shortest is returned. The result is exact for the sampled headings but not for continuous headings, and the computation grows exponentially with the number of targets. P&#283;ni&#269;ka et al. (2017) introduced the Dubins orienteering problem; the method on this page is not taken from that paper.</p>
+  <p>Each target is assigned 8 headings. A dynamic program over the sets of visited targets finds the best tour over these headings, and among tours with the same score, the shortest is returned.</p>
   <figure class="method-fig"><img src="img/method/orienteering.svg" alt="A closed tour from a depot that visits three high-scoring targets and skips three others." width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>The tour length is limited, and only some targets can be visited. The tour shown has the largest total score over the sampled headings.</figcaption></figure>
+  <p>The result is exact for the sampled headings but not for continuous headings, and the computation grows exponentially with the number of targets. P&#283;ni&#269;ka et al. (2017) introduced the Dubins orienteering problem; the method on this page is not taken from that paper.</p>
 
   <h2>3. Interactive visualization</h2>
   <p>Drag a target to move it. The number beside each target is its score. The tour is recomputed when a target or a slider is released.</p>

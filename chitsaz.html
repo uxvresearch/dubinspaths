@@ -45,7 +45,7 @@
 
   <h2>1. The model</h2>
   <div class="refblock">
-  <p class="hint"><strong>Reference:</strong> H. Chitsaz and S. M. LaValle, &ldquo;Time-optimal paths for a Dubins airplane,&rdquo; 46th IEEE Conference on Decision and Control, 2007, pp. 2379&ndash;2384. <a href="https://doi.org/10.1109/cdc.2007.4434966">doi:10.1109/cdc.2007.4434966</a><br><strong>Paper (authors' copy):</strong> <a href="https://lavalle.pl/papers/ChiLav07b.pdf">ChiLav07b.pdf</a><br><strong>Code for this page:</strong> <a href="js/chitsaz.js?v=20261225q">chitsaz.js</a></p>
+  <p class="hint"><strong>Reference:</strong> H. Chitsaz and S. M. LaValle, &ldquo;Time-optimal paths for a Dubins airplane,&rdquo; 46th IEEE Conference on Decision and Control, 2007, pp. 2379&ndash;2384. <a href="https://doi.org/10.1109/cdc.2007.4434966">doi:10.1109/cdc.2007.4434966</a><br><strong>Paper (authors&rsquo; copy):</strong> <a href="https://lavalle.pl/papers/ChiLav07b.pdf">ChiLav07b.pdf</a></p>
   </div>
   <p>The Dubins airplane has a position \((x, y, z)\) and a heading \(\theta\). Its horizontal speed \(V\) is constant, and its vertical speed and turn rate are bounded independently:</p>
   <p>$$dx/dt = V \cos\theta, \quad dy/dt = V \sin\theta, \quad dz/dt = w\,u_z, \quad d\theta/dt = (V/r)\,u_\theta$$</p>
@@ -58,12 +58,11 @@
     <tr><th>Altitude</th><th>Condition</th><th>Path</th></tr>
     <tr><td>Low</td><td>\(h \le D\)</td><td>Shortest Dubins path, with \(|u_z| = h/D\)</td></tr>
     <tr><td>Medium</td><td>\(D \lt h \lt D + 2\pi r\)</td><td>A car path of length \(h\) with \(|u_z| = 1\), when one exists; otherwise a longer path with \(|u_z| \lt 1\)</td></tr>
-    <tr><td>High</td><td>\(h \ge D + 2\pi r\)</td><td>Shortest Dubins path and a circle of radius \((h - D)/2\pi\), with \(|u_z| = 1\)</td></tr>
+    <tr><td>High</td><td>\(h \ge D + 2\pi r\)</td><td>Shortest Dubins path and a circle of radius \((h - D)/(2\pi)\), with \(|u_z| = 1\)</td></tr>
   </table>
+  <figure class="method-fig"><img src="img/method/chitsaz.svg" alt="Top views of the path in the three altitude cases" width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>Top views of the three altitude cases. A small climb uses the shortest Dubins path, a medium climb uses a longer path (here with a larger turn radius), and a large climb adds a circle.</figcaption></figure>
   <p>The low and high cases are implemented as stated in the paper. In the high case, the path menu also includes paths with the circle at the start and with several smaller circles (each of radius at least \(r\)). These paths have the same length and are therefore also time-optimal.</p>
   <p>The medium case is implemented only in part. The paper characterizes these paths using turns, straight segments, and pieces of planar elastica. Instead of the elastica construction, a path of length \(h\) is searched for numerically among four families: a Dubins word with an enlarged turn radius, a turn before or after a Dubins word, a straight segment before or after a Dubins word, and (if needed) a turn and a straight segment before a Dubins word. A path found in this way is time-optimal because its length equals \(h\). In some cases no such path is found. Then the shortest longer path found by the search is shown, which is feasible but has not been shown to be optimal.</p>
-
-  <figure class="method-fig"><img src="img/method/chitsaz.svg" alt="Top views of the path in the three altitude cases" width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>Top views of the three altitude cases. A small climb uses the shortest Dubins path, a medium climb uses a longer path (here with a larger turn radius), and a large climb adds a circle.</figcaption></figure>
 
   <h2>3. Interactive visualization</h2>
   <p>Choose an altitude case or move the sliders. When several paths of the same length are found, select among them with the path menu. Drag the 3D view to rotate it. In the top view, drag the goal marker to move it, or drag the small dot to change the goal heading.</p>
@@ -72,7 +71,7 @@
     <strong>Parameters of the default example</strong> (sliders and menus may change them)
     <ul style="margin:4px 0">
       <li>Horizontal speed \(V = 1\), minimum turn radius \(r = 1\), and \(w/V = 0.3\).</li>
-      <li>Start heading \(0^\circ\); goal \((4, 2)\), heading \(90^\circ\), altitude change \(2.4\).</li>
+      <li>Start \((-2, -1, 0)\), heading \(0^\circ\); goal \((4, 2)\), heading \(90^\circ\), altitude change \(2.4\).</li>
     </ul>
     <div><strong>Source:</strong> The paper takes \(r = 1\) and a maximum altitude rate of \(1\) (Chitsaz and LaValle, Sec. II). The value \(w/V = 0.3\), the start and goal, and the altitude cases were chosen for this site.</div>
   </div>

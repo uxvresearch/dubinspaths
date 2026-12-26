@@ -49,9 +49,10 @@
   <p>Consider a Dubins car with minimum turning radius \(r\). The goal is a straight line with a direction of travel. The car must reach any point of the line with its heading equal to the direction of the line. An example is an aircraft that joins a straight survey leg.</p>
 
   <h2>2. Method</h2>
-  <p>For an arrival point at the distance \(s\) along the line, the problem is the usual Dubins problem. The distance \(s\) is sampled at 801 values within 25 length units of the projection of the start onto the line, and the neighborhoods of the shortest samples are resampled with a spacing of about 0.0006. Arrival points outside of this range are not considered. Hota and Ghose (2009) studied this problem; the method on this page is not taken from that paper.</p>
+  <p>For an arrival point at the distance \(s\) along the line, the problem is the usual Dubins problem.</p>
 
   <figure class="method-fig"><img src="img/method/path-to-line.svg" alt="A shortest Dubins path onto a directed line and two longer paths to other arrival points" width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>The arrival point on the line is free. The shortest path (solid) is compared with the shortest paths to two other arrival points (dashed).</figcaption></figure>
+  <p>The distance \(s\) is sampled at 801 values within 25 length units of the projection of the start onto the line, and the neighborhoods of the shortest samples are resampled with a spacing of about 0.0006. Arrival points outside of this range are not considered. Hota and Ghose (2009) studied this problem; the method on this page is not taken from that paper.</p>
   <h2>3. Interactive visualization</h2>
   <p>Drag the <strong>start</strong> and <strong>line</strong> markers to move them, and drag the gray handles to change their directions.</p>
 
@@ -73,7 +74,7 @@
   </div>
 
   <h2>4. Reference code</h2>
-  <p>No code from the authors was found. The visualizer was written from the paper referenced above.</p>
+  <p>No code from the authors was found. The visualizer uses the numerical search described above.</p>
   <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 

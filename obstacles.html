@@ -71,10 +71,10 @@
         <div class="control">
           <label for="method">Planner</label>
           <select id="method">
+            <option value="hybrid">Hybrid A*</option>
+            <option value="informed">Informed RRT*</option>
             <option value="rrt">RRT</option>
             <option value="rrtstar" selected>RRT*</option>
-            <option value="informed">Informed RRT*</option>
-            <option value="hybrid">Hybrid A*</option>
           </select>
         </div>
         <div class="control">
@@ -132,7 +132,7 @@
 
 
   <h2>4. Reference code</h2>
-  <p>Code: <a href="https://github.com/ompl/ompl">OMPL</a> (C++, BSD 3-Clause). The visualizer was written from the paper referenced above.</p>
+  <p>Code: <a href="https://github.com/ompl/ompl">OMPL</a> (C++, BSD 3-Clause). The visualizer was written from the papers referenced above.</p>
   <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 

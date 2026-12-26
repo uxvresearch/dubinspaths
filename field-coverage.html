@@ -58,6 +58,7 @@
   <p>where \(J\) is the number of swaths \(N\), the total swath length \(\sum_i \ell_i\), or the negative of the coverage fraction</p>
   <p>$$ C(\alpha) = \frac{\operatorname{area}\left(M \cap \bigcup_i S_i\right)}{\operatorname{area}(M)}, $$</p>
   <p>where \(S_i\) is the area swept by swath \(i\). Third, the swaths are ordered. The boustrophedon order visits neighboring swaths in sequence, the snake order skips one swath at each turn and returns through the skipped swaths, and the spiral order applies an alternating pattern within clusters of six swaths. The travel direction alternates from one swath to the next. Fourth, each pair of consecutive swaths is joined by a <a href="dubins-2d.html">Dubins path</a> (forward motion only) or a <a href="reeds-shepp.html">Reeds-Shepp path</a> (forward and reverse motion) of radius \(r\). If \(2r > w\), a forward turn between neighboring swaths must first swing away from the next swath, which lengthens the turn. Orders that skip swaths increase the distance between the two ends of a turn.</p>
+  <figure class="method-fig"><img src="img/method/field-coverage.svg" alt="Parallel passes over a field joined by turns in the headland" width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>Parallel passes cover the mainland in the snake order. Dubins paths in the headland join consecutive passes.</figcaption></figure>
   <p>This page differs from the library as follows:</p>
   <ul>
     <li>The field is a single convex polygon without obstacles. The current library also treats nonconvex fields through decomposition.</li>
@@ -65,8 +66,6 @@
     <li>Swaths are ordered by their position across the field, and the route starts on one fixed side.</li>
     <li>For the coverage fraction, each \(S_i\) is a rectangle that ends where the swath centerline meets the mainland boundary.</li>
   </ul>
-
-  <figure class="method-fig"><img src="img/method/field-coverage.svg" alt="Parallel passes over a field joined by turns in the headland" width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>Parallel passes cover the mainland in the snake order. Dubins paths in the headland join consecutive passes.</figcaption></figure>
 
   <h2>3. Interactive visualization</h2>
   <p>Drag the corners of the field to change its shape; moves that would make the field nonconvex are ignored. The headland is shaded, swaths are blue, and turns are orange, with reverse motion dashed. While a corner is dragged, the swath angle is searched in steps of \(3^\circ\).</p>

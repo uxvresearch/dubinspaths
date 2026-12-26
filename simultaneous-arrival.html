@@ -52,6 +52,7 @@
 
   <h2>2. Method</h2>
   <p>Shanmugavel et al. treat this problem in three phases. First, a flyable path is produced for each vehicle from a Dubins path with clothoid arcs, along which the curvature varies linearly with arc length. Second, the paths are adjusted to satisfy safety constraints. Third, the paths are made equal in length, so that the vehicles arrive together.</p>
+  <figure class="method-fig"><img src="img/method/simultaneous-arrival.svg" alt="Two crossing paths of equal length, with one vehicle taking a wider curved route than its shortest path" width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>Vehicle 2 is given a larger turning radius until both paths have the same length. The dots mark the positions at closest approach, where the required separation is still satisfied.</figcaption></figure>
   <p>The implementation on this page was written for this site from a summary of the method (the full text of the paper was not available), and it differs from the paper as follows.</p>
   <ul>
     <li>The clothoid paths are built with the continuous-curvature turns of Fraichard and Scheuer (see the <a href="clothoid.html">clothoid page</a>), not with the differential-geometric construction of the paper.</li>
@@ -60,8 +61,6 @@
     <li>The search covers a limited set of paths. A failure on this page does not show that no solution exists, and the common length may not be the smallest possible.</li>
   </ul>
   <p>The <a href="cooperative-timing.html">Arrival timing: path lengthening</a> page compares other ways to lengthen Dubins paths.</p>
-
-  <figure class="method-fig"><img src="img/method/simultaneous-arrival.svg" alt="Two crossing paths of equal length, with one vehicle taking a wider curved route than its shortest path" width="640" height="360" loading="lazy" style="max-width:100%;height:auto"><figcaption>Vehicle 2 is given a larger turning radius until both paths have the same length. The dots mark the positions at closest approach, where the required separation is still satisfied.</figcaption></figure>
   <h2>3. Interactive visualization</h2>
   <p>Drag a start or goal marker to move it, and drag the small handle to change its heading. The paths are computed when the marker is released. Dashed lines are the shortest paths, and solid lines are the paths of equal length. Select Play to animate the vehicles.</p>
 
@@ -118,7 +117,7 @@
   </div>
 
   <h2>4. Reference code</h2>
-  <p>No code from the authors was found. The visualizer was written from the paper referenced above.</p>
+  <p>No code from the authors was found. The visualizer was written for this site from a summary of the method, as described above.</p>
   <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 
