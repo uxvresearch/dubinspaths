@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="Arial, Helvetica, sans-serif">
+<rect width="640" height="360" fill="#faf8f2"/>
+<circle cx="340.15" cy="273.83" r="72.17" fill="none" stroke="#999" stroke-width="2" stroke-dasharray="5 6"/>
+<circle cx="449.85" cy="180.00" r="72.17" fill="none" stroke="#999" stroke-width="2" stroke-dasharray="5 6"/>
+<circle cx="340.15" cy="86.17" r="72.17" fill="none" stroke="#999" stroke-width="2" stroke-dasharray="5 6"/>
+<path d="M340.15 201.65 L341.57 201.67 L342.98 201.71 L344.40 201.78 L345.81 201.87 L347.22 202.00 L348.63 202.15 L350.03 202.33 L351.43 202.54 L352.83 202.77 L354.22 203.04 L355.61 203.33 L356.99 203.64 L358.36 203.99 L359.73 204.36 L361.09 204.75 L362.44 205.18 L363.78 205.63 L365.11 206.11 L366.44 206.61 L367.75 207.14 L369.05 207.69 L370.35 208.27 L371.63 208.88 L372.89 209.51 L374.15 210.16 L375.39 210.84 L376.62 211.54 L377.83 212.27 L379.04 213.02 L380.22 213.80 L381.39 214.59 L382.54 215.41 L383.68 216.26 L384.80 217.12 L385.91 218.01 L386.99 218.92 L388.06 219.85 L389.11 220.80 L390.14 221.77 L391.15 222.76 L392.15 223.77 L393.12 224.80 L394.07 225.85 L395.00 226.91" fill="none" stroke="#a4440f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M379.43 212.45 L361.97 212.12 L367.82 199.40 Z" fill="#a4440f" stroke="#a4440f" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M395.00 226.91 L394.08 225.81 L393.17 224.69 L392.29 223.55 L391.44 222.40 L390.60 221.22 L389.79 220.03 L389.01 218.83 L388.25 217.61 L387.51 216.37 L386.80 215.12 L386.11 213.86 L385.45 212.58 L384.81 211.29 L384.20 209.99 L383.62 208.68 L383.06 207.35 L382.52 206.01 L382.02 204.67 L381.54 203.31 L381.09 201.94 L380.67 200.57 L380.27 199.19 L379.90 197.80 L379.56 196.40 L379.25 194.99 L378.96 193.58 L378.71 192.17 L378.48 190.75 L378.28 189.32 L378.11 187.90 L377.96 186.46 L377.85 185.03 L377.76 183.59 L377.71 182.16 L377.68 180.72 L377.68 179.28 L377.71 177.84 L377.76 176.41 L377.85 174.97 L377.96 173.54 L378.11 172.10 L378.28 170.68 L378.48 169.25 L378.71 167.83 L378.96 166.42 L379.25 165.01 L379.56 163.60 L379.90 162.20 L380.27 160.81 L380.67 159.43 L381.09 158.06 L381.54 156.69 L382.02 155.33 L382.52 153.99 L383.06 152.65 L383.62 151.32 L384.20 150.01 L384.81 148.71 L385.45 147.42 L386.11 146.14 L386.80 144.88 L387.51 143.63 L388.25 142.39 L389.01 141.17 L389.79 139.97 L390.60 138.78 L391.44 137.60 L392.29 136.45 L393.17 135.31 L394.08 134.19 L395.00 133.09" fill="none" stroke="#2b5d8a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="11 8"/>
+<path d="M377.58 170.72 L384.74 186.65 L370.74 186.79 Z" fill="#2b5d8a" stroke="#2b5d8a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M395.00 133.09 L394.07 134.15 L393.12 135.20 L392.15 136.23 L391.15 137.24 L390.14 138.23 L389.11 139.20 L388.06 140.15 L386.99 141.08 L385.91 141.99 L384.80 142.88 L383.68 143.74 L382.54 144.59 L381.39 145.41 L380.22 146.20 L379.04 146.98 L377.83 147.73 L376.62 148.46 L375.39 149.16 L374.15 149.84 L372.89 150.49 L371.63 151.12 L370.35 151.73 L369.05 152.31 L367.75 152.86 L366.44 153.39 L365.11 153.89 L363.78 154.37 L362.44 154.82 L361.09 155.25 L359.73 155.64 L358.36 156.01 L356.99 156.36 L355.61 156.67 L354.22 156.96 L352.83 157.23 L351.43 157.46 L350.03 157.67 L348.63 157.85 L347.22 158.00 L345.81 158.13 L344.40 158.22 L342.98 158.29 L341.57 158.33 L340.15 158.35" fill="none" stroke="#a4440f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M361.26 155.91 L372.87 142.86 L378.72 155.58 Z" fill="#a4440f" stroke="#a4440f" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="395.00" cy="226.91" r="7.00" fill="#faf8f2" stroke="#333" stroke-width="3"/>
+<circle cx="395.00" cy="133.09" r="7.00" fill="#faf8f2" stroke="#333" stroke-width="3"/>
+<circle cx="340.15" cy="201.65" r="6.00" fill="#333" stroke="#333" stroke-width="2"/>
+<path d="M340.15 201.65 L370.15 201.65" fill="none" stroke="#333" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M378.15 201.65 L365.35 207.25 L365.35 196.05 Z" fill="#333" stroke="#333" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="340.15" cy="158.35" r="6.00" fill="#333" stroke="#333" stroke-width="2"/>
+<path d="M340.15 158.35 L310.15 158.35" fill="none" stroke="#333" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M302.15 158.35 L314.95 152.75 L314.95 163.95 Z" fill="#333" stroke="#333" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="340.2" y="231.7" font-size="19" text-anchor="middle" fill="#333" stroke="#faf8f2" stroke-width="5" paint-order="stroke">start</text>
+<text x="340.2" y="142.3" font-size="19" text-anchor="middle" fill="#333" stroke="#faf8f2" stroke-width="5" paint-order="stroke">goal</text>
+<path d="M24.00 24.00 L64.00 24.00" fill="none" stroke="#a4440f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="74.0" y="30.0" font-size="19" text-anchor="start" fill="#333" stroke="#faf8f2" stroke-width="5" paint-order="stroke">forward</text>
+<path d="M24.00 52.00 L64.00 52.00" fill="none" stroke="#2b5d8a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="11 8"/>
+<text x="74.0" y="58.0" font-size="19" text-anchor="start" fill="#333" stroke="#faf8f2" stroke-width="5" paint-order="stroke">reverse</text>
+<circle cx="34.00" cy="80.00" r="7.00" fill="#faf8f2" stroke="#333" stroke-width="3"/>
+<text x="74.0" y="86.0" font-size="19" text-anchor="start" fill="#333" stroke="#faf8f2" stroke-width="5" paint-order="stroke">cusp</text>
+</svg>

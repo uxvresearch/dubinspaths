@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="Arial, Helvetica, sans-serif">
+<rect width="640" height="360" fill="#faf8f2"/>
+<path d="M286.25 315.00 L353.75 315.00 L353.75 120.00 L286.25 120.00 Z" fill="#d8d4ca" stroke="#333" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M425.00 116.25 L530.00 116.25 L530.00 48.75 L425.00 48.75 Z" fill="#d8d4ca" stroke="#333" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M57.50 240.00 L582.50 165.00" fill="none" stroke="#999" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 8"/>
+<path d="M57.50 240.00 L286.25 120.00 L353.75 120.00 L582.50 165.00" fill="none" stroke="#a4440f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M180.73 175.35 L169.81 188.99 L163.31 176.59 Z" fill="#a4440f" stroke="#a4440f" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M330.00 120.00 L314.00 127.00 L314.00 113.00 Z" fill="#a4440f" stroke="#a4440f" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M477.94 144.43 L460.89 148.21 L463.59 134.47 Z" fill="#a4440f" stroke="#a4440f" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="286.25" cy="120.00" r="6.00" fill="#faf8f2" stroke="#a4440f" stroke-width="3"/>
+<circle cx="353.75" cy="120.00" r="6.00" fill="#faf8f2" stroke="#a4440f" stroke-width="3"/>
+<circle cx="57.50" cy="240.00" r="8.00" fill="#2f7d32" stroke="#2f7d32" stroke-width="2"/>
+<circle cx="582.50" cy="165.00" r="8.00" fill="#2b5d8a" stroke="#2b5d8a" stroke-width="2"/>
+<text x="57.5" y="272.0" font-size="19" text-anchor="middle" fill="#333" stroke="#faf8f2" stroke-width="5" paint-order="stroke">engine out</text>
+<text x="582.5" y="147.0" font-size="19" text-anchor="middle" fill="#333" stroke="#faf8f2" stroke-width="5" paint-order="stroke">landing site</text>
+<text x="320.0" y="277.5" font-size="19" text-anchor="middle" fill="#333" stroke="#faf8f2" stroke-width="5" paint-order="stroke">hill</text>
+<text x="477.5" y="82.5" font-size="19" text-anchor="middle" fill="#333" stroke="#faf8f2" stroke-width="5" paint-order="stroke">hill</text>
+<path d="M200.00 34.00 L110.00 34.00" fill="none" stroke="#2b5d8a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M95.00 34.00 L111.00 27.00 L111.00 41.00 Z" fill="#2b5d8a" stroke="#2b5d8a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="155.0" y="62.0" font-size="19" text-anchor="middle" fill="#2b5d8a" stroke="#faf8f2" stroke-width="5" paint-order="stroke">wind</text>
+<text x="488.8" y="240.0" font-size="19" text-anchor="middle" fill="#666" stroke="#faf8f2" stroke-width="5" paint-order="stroke">direct glide is blocked</text>
+</svg>
