@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="Arial, Helvetica, sans-serif">
+  <rect width="640" height="360" fill="#faf8f2"/>
+  <!-- Ground plane -->
+  <polygon points="40,295 210,215 600,235 450,335" fill="#efece3" stroke="#c9c3b5" stroke-width="1.5"/>
+  <!-- Extruded building -->
+  <polygon points="280,255 345,245 360,270 295,280" fill="#c7c1b5" stroke="#7d776c" stroke-width="1.2"/>
+  <polygon points="280,255 295,280 295,225 280,200" fill="#b4aea1" stroke="#7d776c" stroke-width="1.2"/>
+  <polygon points="295,280 360,270 360,215 295,225" fill="#9e988c" stroke="#7d776c" stroke-width="1.2"/>
+  <polygon points="280,200 345,190 360,215 295,225" fill="#d5cfc3" stroke="#7d776c" stroke-width="1.2"/>
+
+  <!-- Target 1 visibility volume (left) -->
+  <line x1="150" y1="278" x2="150" y2="145" stroke="#741b47" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <ellipse cx="150" cy="145" rx="58" ry="20" fill="rgba(116,27,71,0.12)" stroke="#741b47" stroke-width="1.6"/>
+  <ellipse cx="150" cy="95" rx="46" ry="15" fill="none" stroke="#741b47" stroke-width="1.1" stroke-dasharray="4,3"/>
+  <circle cx="150" cy="278" r="5" fill="#0b5394"/>
+
+  <!-- Target 2 visibility volume (center-back, rooftop) -->
+  <line x1="322" y1="208" x2="322" y2="95" stroke="#741b47" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <ellipse cx="322" cy="95" rx="54" ry="18" fill="rgba(116,27,71,0.12)" stroke="#741b47" stroke-width="1.6"/>
+  <ellipse cx="322" cy="52" rx="42" ry="13" fill="none" stroke="#741b47" stroke-width="1.1" stroke-dasharray="4,3"/>
+  <circle cx="322" cy="208" r="5" fill="#0b5394"/>
+
+  <!-- Target 3 visibility volume (right) -->
+  <line x1="485" y1="272" x2="485" y2="152" stroke="#741b47" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <ellipse cx="485" cy="152" rx="58" ry="20" fill="rgba(116,27,71,0.12)" stroke="#741b47" stroke-width="1.6"/>
+  <ellipse cx="485" cy="102" rx="46" ry="15" fill="none" stroke="#741b47" stroke-width="1.1" stroke-dasharray="4,3"/>
+  <circle cx="485" cy="272" r="5" fill="#0b5394"/>
+
+  <!-- 3D Dubins airplane closed tour -->
+  <path d="M 184,136 C 235,120 250,104 290,94" fill="none" stroke="#a4440f" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M 352,96 C 405,102 420,130 452,146" fill="none" stroke="#a4440f" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M 516,162 C 565,186 430,220 315,204 C 215,190 92,175 118,150" fill="none" stroke="#a4440f" stroke-width="3.6" stroke-linecap="round"/>
+
+  <!-- Straight-and-level dwell segments inside visibility volumes -->
+  <line x1="118" y1="150" x2="184" y2="136" stroke="#2e6b30" stroke-width="5" stroke-linecap="round"/>
+  <line x1="290" y1="94" x2="352" y2="96" stroke="#2e6b30" stroke-width="5" stroke-linecap="round"/>
+  <line x1="452" y1="146" x2="516" y2="162" stroke="#2e6b30" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Entry/exit nodes -->
+  <circle cx="118" cy="150" r="4" fill="#faf8f2" stroke="#a4440f" stroke-width="2"/>
+  <circle cx="184" cy="136" r="4" fill="#faf8f2" stroke="#a4440f" stroke-width="2"/>
+  <circle cx="290" cy="94" r="4" fill="#faf8f2" stroke="#a4440f" stroke-width="2"/>
+  <circle cx="352" cy="96" r="4" fill="#faf8f2" stroke="#a4440f" stroke-width="2"/>
+  <circle cx="452" cy="146" r="4" fill="#faf8f2" stroke="#a4440f" stroke-width="2"/>
+  <circle cx="516" cy="162" r="4" fill="#faf8f2" stroke="#a4440f" stroke-width="2"/>
+
+  <!-- Plain-word labels (no math) -->
+  <text x="150" y="68" fill="#741b47" text-anchor="middle" font-size="15" stroke="#faf8f2" stroke-width="4" paint-order="stroke">visibility volume</text>
+  <text x="322" y="32" fill="#2e6b30" text-anchor="middle" font-size="15" stroke="#faf8f2" stroke-width="4" paint-order="stroke">level dwell segment</text>
+  <text x="498" y="218" fill="#a4440f" text-anchor="middle" font-size="15" stroke="#faf8f2" stroke-width="4" paint-order="stroke">3D Dubins airplane path</text>
+  <text x="150" y="303" fill="#0b5394" text-anchor="middle" font-size="14" stroke="#faf8f2" stroke-width="4" paint-order="stroke">ground target</text>
+  <text x="352" y="294" fill="#555" text-anchor="middle" font-size="14" stroke="#faf8f2" stroke-width="4" paint-order="stroke">building</text>
+</svg>

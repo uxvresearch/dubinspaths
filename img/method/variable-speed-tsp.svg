@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="Arial, Helvetica, sans-serif">
+  <rect width="640" height="360" fill="#faf8f2"/>
+
+  <!-- Wide constant-max-speed baseline (dashed gray) -->
+  <path d="M 140,260 C 60,260 55,140 160,90 C 260,42 420,42 510,105 C 585,158 565,275 450,290 C 330,305 220,260 140,260" fill="none" stroke="#888" stroke-width="2" stroke-dasharray="7,5"/>
+
+  <!-- Variable-speed tour: tight slow turns (orange) + fast straight/wide legs (blue) -->
+  <!-- Fast straight legs in blue -->
+  <line x1="162" y1="226" x2="368" y2="258" stroke="#0b5394" stroke-width="4.2" stroke-linecap="round"/>
+  <line x1="468" y1="196" x2="462" y2="112" stroke="#0b5394" stroke-width="4.2" stroke-linecap="round"/>
+  <line x1="398" y1="84" x2="220" y2="96" stroke="#0b5394" stroke-width="4.2" stroke-linecap="round"/>
+  <line x1="154" y1="138" x2="132" y2="195" stroke="#0b5394" stroke-width="4.2" stroke-linecap="round"/>
+
+  <!-- Slow tight turns in orange (#a4440f) -->
+  <path d="M 132,195 C 122,222 138,236 162,226" fill="none" stroke="#a4440f" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M 368,258 C 445,270 472,245 468,196" fill="none" stroke="#a4440f" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M 462,112 C 458,82 432,76 398,84" fill="none" stroke="#a4440f" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M 220,96 C 175,100 162,116 154,138" fill="none" stroke="#a4440f" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Targets -->
+  <circle cx="145" cy="224" r="6" fill="#1c1c1c" stroke="#faf8f2" stroke-width="2"/>
+  <circle cx="436" cy="252" r="6" fill="#1c1c1c" stroke="#faf8f2" stroke-width="2"/>
+  <circle cx="448" cy="96" r="6" fill="#1c1c1c" stroke="#faf8f2" stroke-width="2"/>
+  <circle cx="182" cy="108" r="6" fill="#1c1c1c" stroke="#faf8f2" stroke-width="2"/>
+
+  <!-- Plain-word labels (no math) -->
+  <text x="165" y="295" fill="#a4440f" text-anchor="middle" font-size="15">slow tight turn</text>
+  <text x="310" y="64" fill="#0b5394" text-anchor="middle" font-size="15">fast straight segment</text>
+  <text x="485" y="328" fill="#666" text-anchor="middle" font-size="15">constant max speed (dashed)</text>
+</svg>

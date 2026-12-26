@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="Arial, Helvetica, sans-serif">
+<rect width="640" height="360" fill="#faf8f2"/>
+<path d="M 44.0,76.0 L 596.0,76.0 M 44.0,304.0 L 596.0,304.0" fill="none" stroke="#999" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M 50.0,190.0 L 590.0,190.0" fill="none" stroke="#c49a2a" stroke-width="2" stroke-dasharray="10 8"/>
+<rect x="281.2" y="226.5" width="63.8" height="41.0" rx="3" fill="#2b5d8a" fill-opacity="0.14" stroke="#2b5d8a" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="481.8" y="226.5" width="63.8" height="41.0" rx="3" fill="#2b5d8a" fill-opacity="0.82" stroke="#1b3c59" stroke-width="2"/>
+<path d="M 353.0,277.0 L 467.8,277.0" fill="none" stroke="#2b5d8a" stroke-width="2.2" stroke-dasharray="6 4"/>
+<polygon points="473.8,277.0 463.8,272.4 463.8,281.6" fill="#2b5d8a"/>
+<path d="M 149.0,133.0 L 154.7,135.4 L 160.3,138.1 L 165.7,141.1 L 170.9,144.5 L 175.9,148.0 L 180.9,151.6 L 185.9,155.1 L 191.0,158.4 L 196.1,161.6 L 201.3,164.8 L 206.5,168.0 L 211.6,171.3 L 216.6,174.7 L 221.6,178.0 L 226.7,181.4 L 231.8,184.7 L 236.8,188.1 L 241.6,191.7 L 246.3,195.5 L 250.7,199.6 L 255.0,204.0 L 259.1,208.4 L 263.2,212.9 L 267.4,217.3 L 271.6,221.6 L 276.1,225.7 L 280.8,229.6 L 285.7,233.0 L 290.9,236.1 L 296.4,238.7 L 302.1,240.9 L 307.9,242.8 L 313.8,244.4 L 319.8,245.6 L 325.8,246.3 L 331.9,247.0 L 338.1,247.0 L 344.2,247.0 L 350.4,247.0 L 356.4,247.0 L 362.5,247.0 L 368.5,247.0 L 374.6,247.0 L 380.6,247.0 L 386.6,247.0 L 392.7,247.0 L 398.7,247.0 L 404.8,247.0 L 410.8,247.0 L 416.7,247.0 L 422.4,247.0 L 427.6,247.0 L 432.2,247.0 L 436.2,247.0" fill="none" stroke="#a4440f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="335.9" cy="247.0" r="6" fill="#2e6b30" stroke="#faf8f2" stroke-width="2"/>
+<g transform="translate(149.0,133.0) rotate(0.0)">
+  <rect x="-19.0" y="-11.0" width="38.0" height="22.0" rx="2" fill="#d96b27" stroke="#1c1c1c" stroke-width="2"/>
+  <polygon points="17.0,0 5.3,-6.4 5.3,6.4" fill="#1c1c1c"/>
+</g>
+<g transform="translate(241.6,191.7) rotate(38.2)" opacity="0.52">
+  <rect x="-19.0" y="-11.0" width="38.0" height="22.0" rx="2" fill="#d96b27" stroke="#1c1c1c" stroke-width="2"/>
+  <polygon points="17.0,0 5.3,-6.4 5.3,6.4" fill="#1c1c1c"/>
+</g>
+<g transform="translate(436.2,247.0) rotate(0.0)">
+  <rect x="-19.0" y="-11.0" width="38.0" height="22.0" rx="2" fill="#faf8f2" stroke="#a4440f" stroke-width="2" stroke-dasharray="5 3"/>
+  <polygon points="17.0,0 5.3,-6.4 5.3,6.4" fill="#a4440f"/>
+</g>
+<text x="320.0" y="32.0" font-size="18" text-anchor="middle" fill="#333" stroke="#faf8f2" stroke-width="5" paint-order="stroke">time-optimal path past a moving obstacle</text>
+<text x="149.0" y="111.0" font-size="17" text-anchor="middle" fill="#333" stroke="#faf8f2" stroke-width="5" paint-order="stroke">start</text>
+<text x="436.2" y="225.0" font-size="17" text-anchor="middle" fill="#a4440f" stroke="#faf8f2" stroke-width="5" paint-order="stroke">goal</text>
+<text x="275.6" y="112.0" font-size="17" text-anchor="start" fill="#a4440f" stroke="#faf8f2" stroke-width="5" paint-order="stroke">time-optimal path</text>
+<path d="M 331.9,239.0 L 321.9,219.0" fill="none" stroke="#2e6b30" stroke-width="1.6"/>
+<text x="319.9" y="214.0" font-size="16" text-anchor="middle" fill="#2e6b30" stroke="#faf8f2" stroke-width="5" paint-order="stroke">wait for gap</text>
+<text x="517.8" y="211.0" font-size="16" text-anchor="middle" fill="#2b5d8a" stroke="#faf8f2" stroke-width="5" paint-order="stroke">moving obstacle</text>
+<text x="313.1" y="330.0" font-size="16" text-anchor="middle" fill="#2b5d8a" stroke="#faf8f2" stroke-width="5" paint-order="stroke">earlier position</text>
+<text x="507.8" y="330.0" font-size="16" text-anchor="middle" fill="#2b5d8a" stroke="#faf8f2" stroke-width="5" paint-order="stroke">later position</text>
+<text x="413.4" y="297.0" font-size="15" text-anchor="middle" fill="#2b5d8a" stroke="#faf8f2" stroke-width="5" paint-order="stroke">motion</text>
+</svg>

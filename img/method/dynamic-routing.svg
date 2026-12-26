@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="Arial, Helvetica, sans-serif">
+  <rect width="640" height="360" fill="#faf8f2"/>
+  <!-- Workspace rectangle -->
+  <rect x="65" y="45" width="510" height="255" fill="#faf8f2" stroke="#888276" stroke-width="1.8"/>
+
+  <!-- Rows of congruent beads (3 rows x 3 columns) -->
+  <g fill="rgba(11,83,148,0.07)" stroke="#6d8fb0" stroke-width="1.3">
+    <!-- Row 1 -->
+    <path d="M 65,88 Q 150,48 235,88 Q 150,128 65,88 Z"/>
+    <path d="M 235,88 Q 320,48 405,88 Q 320,128 235,88 Z"/>
+    <path d="M 405,88 Q 490,48 575,88 Q 490,128 405,88 Z"/>
+    <!-- Row 2 -->
+    <path d="M 65,173 Q 150,133 235,173 Q 150,213 65,173 Z"/>
+    <path d="M 235,173 Q 320,133 405,173 Q 320,213 235,173 Z"/>
+    <path d="M 405,173 Q 490,133 575,173 Q 490,213 405,173 Z"/>
+    <!-- Row 3 -->
+    <path d="M 65,258 Q 150,218 235,258 Q 150,298 65,258 Z"/>
+    <path d="M 235,258 Q 320,218 405,258 Q 320,298 235,258 Z"/>
+    <path d="M 405,258 Q 490,218 575,258 Q 490,298 405,258 Z"/>
+  </g>
+
+  <!-- Sweeping Dubins path visiting at most one target per bead -->
+  <path d="M 80,258 C 125,258 140,245 162,248 C 205,254 245,260 312,262 C 385,264 435,248 492,250 C 575,252 608,215 568,180 C 520,174 475,180 448,175 C 395,165 345,172 308,162 C 255,158 185,174 140,174 C 65,174 30,130 78,92 C 135,88 185,78 260,86" fill="none" stroke="#a4440f" stroke-width="3.4" stroke-linecap="round"/>
+
+  <!-- Served targets (green) -->
+  <circle cx="162" cy="248" r="5" fill="#2e6b30"/>
+  <circle cx="312" cy="262" r="5" fill="#2e6b30"/>
+  <circle cx="492" cy="250" r="5" fill="#2e6b30"/>
+  <circle cx="448" cy="175" r="5" fill="#2e6b30"/>
+  <circle cx="308" cy="162" r="5" fill="#2e6b30"/>
+
+  <!-- Newly arrived waiting targets (blue) -->
+  <circle cx="348" cy="84" r="6" fill="#0b5394" stroke="#faf8f2" stroke-width="1.5"/>
+  <circle cx="485" cy="95" r="6" fill="#0b5394" stroke="#faf8f2" stroke-width="1.5"/>
+  <circle cx="290" cy="245" r="6" fill="#0b5394" stroke="#faf8f2" stroke-width="1.5"/>
+
+  <!-- Vehicle arrow -->
+  <polygon points="274,87 254,79 258,87 254,95" fill="#a4440f" stroke="#1c1c1c" stroke-width="1.2"/>
+
+  <!-- Plain-word labels (no math) -->
+  <text x="150" y="34" fill="#2b5d8a" text-anchor="middle" font-size="15">bead tiling of service region</text>
+  <text x="485" y="34" fill="#0b5394" text-anchor="middle" font-size="15">waiting targets</text>
+  <text x="200" y="332" fill="#a4440f" text-anchor="middle" font-size="15">periodic Dubins sweep (one target per bead)</text>
+  <text x="500" y="332" fill="#2e6b30" text-anchor="middle" font-size="15">served targets</text>
+</svg>

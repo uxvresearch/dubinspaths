@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="Arial, Helvetica, sans-serif">
+  <rect width="640" height="360" fill="#faf8f2"/>
+
+  <!-- Five monitoring disks -->
+  <g fill="rgba(11,83,148,0.08)" stroke="#6d8fb0" stroke-width="1.5">
+    <circle cx="145" cy="245" r="46"/>
+    <circle cx="330" cy="268" r="46"/>
+    <circle cx="505" cy="182" r="46"/>
+    <circle cx="380" cy="78" r="46"/>
+    <circle cx="170" cy="95" r="46"/>
+  </g>
+
+  <!-- Center-visiting baseline (dashed gray) -->
+  <path d="M 145,245 C 210,275 265,280 330,268 C 415,252 490,235 505,182 C 520,128 450,82 380,78 C 300,74 235,68 170,95 C 115,118 92,220 145,245 Z" fill="none" stroke="#888" stroke-width="1.8" stroke-dasharray="6,5"/>
+
+  <!-- Smooth G1 cubic Bezier tour skimming disk boundaries (#a4440f) -->
+  <path d="M 182,218 C 230,235 280,236 325,224 C 388,208 430,198 460,175 C 478,152 435,126 378,121 C 315,116 262,118 212,116 C 175,134 156,192 182,218 Z" fill="none" stroke="#a4440f" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Control handles at one waypoint to illustrate cubic Bezier tangency -->
+  <line x1="274" y1="234" x2="376" y2="212" stroke="#741b47" stroke-width="1.6"/>
+  <circle cx="274" cy="234" r="3.8" fill="#741b47"/>
+  <circle cx="376" cy="212" r="3.8" fill="#741b47"/>
+
+  <!-- Disk centers (blue) -->
+  <g fill="#0b5394">
+    <circle cx="145" cy="245" r="4.5"/>
+    <circle cx="330" cy="268" r="4.5"/>
+    <circle cx="505" cy="182" r="4.5"/>
+    <circle cx="380" cy="78" r="4.5"/>
+    <circle cx="170" cy="95" r="4.5"/>
+  </g>
+
+  <!-- Chosen disk waypoints -->
+  <g fill="#faf8f2" stroke="#a4440f" stroke-width="2.2">
+    <circle cx="182" cy="218" r="4.5"/>
+    <circle cx="325" cy="224" r="4.5"/>
+    <circle cx="460" cy="175" r="4.5"/>
+    <circle cx="378" cy="121" r="4.5"/>
+    <circle cx="212" cy="116" r="4.5"/>
+  </g>
+
+  <!-- Plain-word labels (no math) -->
+  <text x="150" y="34" fill="#0b5394" text-anchor="middle" font-size="15">monitoring disk</text>
+  <text x="485" y="42" fill="#666" text-anchor="middle" font-size="15">through centers (dashed)</text>
+  <text x="320" y="176" fill="#a4440f" text-anchor="middle" font-size="15">smooth cubic Bezier tour</text>
+  <text x="330" y="340" fill="#741b47" text-anchor="middle" font-size="14">aligned tangent handles</text>
+</svg>
