@@ -38,32 +38,7 @@
     <div id="tabs" role="tablist"></div>
   <div class="control"><label for="family-planner">Planner</label><select id="family-planner"></select></div>
   <div id="panel-p2p">
-  <p class="hint">Drag the markers to move the start and goal and the gray handles to change the headings. Drag elsewhere to rotate the view.</p>
-  <div class="viz-wrap">
-    <div class="viz-layout">
-      <canvas id="canvas"></canvas>
-      <div class="controls">
-        <div class="control"><label for="planner">Planner</label><select id="planner"></select></div>
-        <div class="control" id="radius-control"><label>Turning radius <span class="val" id="radius-val"></span></label><input type="range" id="radius" min="0.3" max="3" step="0.01" value="1.2"></div>
-        <div id="wind-controls">
-          <div class="control"><label>Wind speed / airspeed <span class="val" id="wind-speed-val"></span></label><input type="range" id="wind-speed" min="0" max="0.8" step="0.01" value="0.4"></div>
-          <div class="control"><label>Wind direction <span class="val" id="wind-dir-val"></span></label><input type="range" id="wind-dir" min="-180" max="180" step="1" value="0"></div>
-        </div>
-        <div id="alt-controls">
-          <div class="control"><label>Goal altitude <span class="val" id="goal-alt-val"></span></label><input type="range" id="goal-alt" min="-4" max="4" step="0.1" value="3"></div>
-          <div class="control"><label>Maximum pitch angle <span class="val" id="pitch-max-val"></span></label><input type="range" id="pitch-max" min="5" max="45" step="1" value="15"></div>
-        </div>
-        <div id="sphere-controls">
-          <div class="control"><label>Turn radius (unit sphere) <span class="val" id="sphere-radius-val"></span></label><input type="range" id="sphere-radius" min="0.1" max="0.86" step="0.01" value="0.4"></div>
-        </div>
-        <div class="btn-row"><button class="btn" id="view-top">Top view</button><button class="btn" id="view-3d">3D view</button></div>
-        <div class="readout" id="solutions"></div>
-        <div class="btn-row"><button class="btn" id="all-on">Show all</button><button class="btn" id="only-best">Shortest only</button></div>
-      </div>
-    </div>
     <p><strong>Method.</strong> <span id="info-how"></span></p>
-      <p class="hint"><strong>Fixed values:</strong> <span id="info-params"></span>.</p>
-    </div>
   <p class="hint" data-ref="asymmetric" hidden><strong>Reference:</strong> E. Bakolas and P. Tsiotras, &ldquo;Optimal synthesis of the asymmetric sinistral/dextral Markov&ndash;Dubins problem,&rdquo; <em>Journal of Optimization Theory and Applications</em>, vol. 150, no. 2, pp. 233&ndash;250, 2011. <a href="https://doi.org/10.1007/s10957-011-9841-3">doi:10.1007/s10957-011-9841-3</a></p>
     <p class="hint" data-ref="multispeed" hidden><strong>Reference:</strong> J. P. Wilson, S. Gupta, and T. A. Wettergren, &ldquo;Generalized multispeed Dubins motion model,&rdquo; <em>IEEE Transactions on Robotics</em>, vol. 41, pp. 2861&ndash;2878, 2025. <a href="https://doi.org/10.1109/TRO.2025.3554436">doi:10.1109/TRO.2025.3554436</a> (<a href="https://arxiv.org/abs/2402.01122">preprint</a>)</p>
     <div class="hint" data-ref="reeds-shepp" hidden>
@@ -127,11 +102,35 @@
   </div>
   <p class="hint" data-ref="dubins"><strong>Reference:</strong> L. E. Dubins, &ldquo;On curves of minimal length with a constraint on average curvature, and with prescribed initial and terminal positions and tangents,&rdquo; <em>American Journal of Mathematics</em>, 79(3), 497&ndash;516, 1957. <a href="https://doi.org/10.2307/2372560">doi:10.2307/2372560</a></p>
   <p class="hint" data-ref="wind" hidden><strong>Reference:</strong> L. Techy and C. A. Woolsey, &ldquo;Minimum-time path planning for unmanned aerial vehicles in steady uniform winds,&rdquo; <em>Journal of Guidance, Control, and Dynamics</em>, 2009. <a href="https://doi.org/10.2514/1.44580">doi:10.2514/1.44580</a><br>Code (C++, based on Techy and Woolsey): <a href="https://github.com/robotics-uncc/ConvectedDubins">github.com/robotics-uncc/ConvectedDubins</a></p>
-
+  <p class="hint">Drag the markers to move the start and goal and the gray handles to change the headings. Drag elsewhere to rotate the view.</p>
+  <div class="viz-wrap">
+    <div class="viz-layout">
+      <canvas id="canvas"></canvas>
+      <div class="controls">
+        <div class="control"><label for="planner">Planner</label><select id="planner"></select></div>
+        <div class="control" id="radius-control"><label>Turning radius <span class="val" id="radius-val"></span></label><input type="range" id="radius" min="0.3" max="3" step="0.01" value="1.2"></div>
+        <div id="wind-controls">
+          <div class="control"><label>Wind speed / airspeed <span class="val" id="wind-speed-val"></span></label><input type="range" id="wind-speed" min="0" max="0.8" step="0.01" value="0.4"></div>
+          <div class="control"><label>Wind direction <span class="val" id="wind-dir-val"></span></label><input type="range" id="wind-dir" min="-180" max="180" step="1" value="0"></div>
+        </div>
+        <div id="alt-controls">
+          <div class="control"><label>Goal altitude <span class="val" id="goal-alt-val"></span></label><input type="range" id="goal-alt" min="-4" max="4" step="0.1" value="3"></div>
+          <div class="control"><label>Maximum pitch angle <span class="val" id="pitch-max-val"></span></label><input type="range" id="pitch-max" min="5" max="45" step="1" value="15"></div>
+        </div>
+        <div id="sphere-controls">
+          <div class="control"><label>Turn radius (unit sphere) <span class="val" id="sphere-radius-val"></span></label><input type="range" id="sphere-radius" min="0.1" max="0.86" step="0.01" value="0.4"></div>
+        </div>
+        <div class="btn-row"><button class="btn" id="view-top">Top view</button><button class="btn" id="view-3d">3D view</button></div>
+        <div class="readout" id="solutions"></div>
+        <div class="btn-row"><button class="btn" id="all-on">Show all</button><button class="btn" id="only-best">Shortest only</button></div>
+      </div>
+    </div>
+      <p class="hint"><strong>Fixed values:</strong> <span id="info-params"></span>.</p>
+    </div>
 </div>
   <div id="panel-other" hidden>
     
-    <p class="hint"><a id="family-link" href="#">Open the full page</a> for the model, the method, and the code.</p>
+    <p class="hint"><a id="family-link" href="#">Open the full page</a> for the model and the method.</p>
     <iframe id="family-frame" title="Planner visualizer"></iframe>
   </div>
 
@@ -225,7 +224,7 @@
 <script src="js/home-info.js?v=20261225tx"></script>
 <script src="js/home-viz.js?v=20261225q"></script>
 <script src="js/picker.js?v=20261226c"></script>
-<script src="js/tabs.js?v=20261226r"></script>
+<script src="js/tabs.js?v=20261226s"></script>
 <script src="js/math.js?v=20261225zt"></script>
 </body>
 </html>
