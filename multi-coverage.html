@@ -38,9 +38,11 @@
 </div>
 
 <main>
-  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The problem</h2>
+  <div class="refblock">
+  <p class="hint"><strong>Reference:</strong> N. Karapetyan, J. Moulton, J. S. Lewis, A. Quattrini Li, J. M. O&rsquo;Kane, and I. Rekleitis, &ldquo;Multi-robot Dubins coverage with autonomous surface vehicles,&rdquo; <em>IEEE International Conference on Robotics and Automation</em>, 2018. <a href="https://doi.org/10.1109/icra.2018.8460661">doi:10.1109/icra.2018.8460661</a> (preprint: <a href="https://arxiv.org/abs/1808.02552">arXiv:1808.02552</a>)</p>
+  </div>
   <p>Consider \(k\) identical Dubins cars with minimum turning radius \(r\) and a sensor footprint of width \(s\). The objective is a path for each vehicle, from a common starting point and back to it, such that every point of a region of interest is covered by at least one sensor. The work should be divided evenly, i.e., the longest path should be as short as possible,</p>
   <p>$$ \min_{\pi_1, \ldots, \pi_k} \; \max_{i = 1, \ldots, k} \, c(\pi_i), $$</p>
   <p>where \(\pi_i\) is the path of vehicle \(i\) and \(c(\pi_i)\) is its length. Karapetyan et al. consider this problem for autonomous surface vehicles.</p>
@@ -117,11 +119,11 @@
       </div>
     </div>
   </div>
-  <p class="hint"><strong>Reference:</strong> N. Karapetyan, J. Moulton, J. S. Lewis, A. Quattrini Li, J. M. O&rsquo;Kane, and I. Rekleitis, &ldquo;Multi-robot Dubins coverage with autonomous surface vehicles,&rdquo; <em>IEEE International Conference on Robotics and Automation</em>, 2018. <a href="https://doi.org/10.1109/icra.2018.8460661">doi:10.1109/icra.2018.8460661</a> (preprint: <a href="https://arxiv.org/abs/1808.02552">arXiv:1808.02552</a>)</p>
 
   <h2>4. Reference code</h2>
   <p>The research group of the authors maintains a <a href="https://github.com/AutonomousFieldRoboticsLab/coverage_path_planning">collection of coverage path planning code</a>, and the first author provides <a href="https://github.com/nkarapetyan/coverage_utils">coverage scripts</a>. Neither repository stated a license when this page was written, and no code was copied from them.</p>
 
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 
 <footer class="site">
@@ -130,7 +132,7 @@
 <p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
 </footer>
 
-<script src="js/embed.js?v=20261225zz"></script>
+<script defer src="js/embed.js?v=20261225w"></script>
 <script src="js/dubins-core.js?v=20261225zz"></script>
 <script src="js/multi-coverage.js?v=20261225zz"></script>
 <script src="js/multi-coverage-app.js?v=20261225zz"></script>

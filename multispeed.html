@@ -38,9 +38,11 @@
 </div>
 
 <main>
-  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The model</h2>
+  <div class="refblock">
+  <p class="hint"><strong>Reference:</strong> J. P. Wilson, S. Gupta, and T. A. Wettergren, &ldquo;Generalized multispeed Dubins motion model,&rdquo; <em>IEEE Transactions on Robotics</em>, vol. 41, pp. 2861&ndash;2878, 2025. <a href="https://doi.org/10.1109/TRO.2025.3554436">doi:10.1109/TRO.2025.3554436</a> (<a href="https://arxiv.org/abs/2402.01122">preprint</a>)</p>
+  </div>
   <p>Consider a forward-moving vehicle whose speed \(v\) can be chosen between two limits,</p>
   <p>$$ \frac{dx}{dt} = v\cos\theta, \quad \frac{dy}{dt} = v\sin\theta, \quad \frac{d\theta}{dt} = \omega, \quad v_{\min} \le v \le v_{\max}, \quad |\omega| \le \omega_{\max} $$</p>
   <p>where \((x, y)\) is the position, \(\theta\) is the heading, and \(\omega\) is the turn rate. A turn at speed \(v\) and turn rate \(\omega_{\max}\) has radius \(v/\omega_{\max}\). Thus, a slower turn is tighter. Example applications include ground robots, survey vehicles, and small uncrewed aircraft.</p>
@@ -102,13 +104,13 @@
       </div>
     </div>
   </div>
-  <p class="hint"><strong>Reference:</strong> J. P. Wilson, S. Gupta, and T. A. Wettergren, &ldquo;Generalized multispeed Dubins motion model,&rdquo; <em>IEEE Transactions on Robotics</em>, vol. 41, pp. 2861&ndash;2878, 2025. <a href="https://doi.org/10.1109/TRO.2025.3554436">doi:10.1109/TRO.2025.3554436</a> (<a href="https://arxiv.org/abs/2402.01122">preprint</a>)</p>
 
   <h2>4. Reference code</h2>
   <p><strong>Authors&rsquo; code (recommended):</strong> <a href="https://github.com/LinksLabUConn/GMDM">github.com/LinksLabUConn/GMDM</a> (C++, MIT license).</p>
   <p>The visualizer is an unofficial implementation written for this site. The source files include the MIT notice of the library (Copyright &copy; 2025 LinksLabUConn).</p>
 
 
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 
 <footer class="site">
@@ -117,7 +119,7 @@
 <p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
 </footer>
 
-<script src="js/embed.js?v=20261225zv"></script>
+<script defer src="js/embed.js?v=20261225w"></script>
 <script src="js/dubins-core.js?v=20261225q"></script>
 <script src="js/planar-viz.js?v=20261225q"></script>
 <script src="js/multispeed.js?v=20261225q"></script>

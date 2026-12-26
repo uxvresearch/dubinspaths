@@ -38,9 +38,16 @@
 </div>
 
 <main>
-  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The model</h2>
+  <div class="refblock">
+  <h3>Reference</h3>
+  <ul class="refs">
+    <li><div class="cite">D. P. Kumar, S. Darbha, S. G. Manyam, and D. Casbeer, &ldquo;A new approach to motion planning in 3D for a Dubins vehicle: Special case on a sphere,&rdquo; preprint, 2025. <a href="https://arxiv.org/abs/2504.01215" target="_blank" rel="noopener">arXiv:2504.01215</a></div>
+    <div class="meta">Authors&rsquo; code: <a href="https://github.com/DeepakPrakashKumar/Motion-planning-on-sphere" target="_blank" rel="noopener">DeepakPrakashKumar/Motion-planning-on-sphere</a> (Python)</div></li>
+  </ul>
+  <p class="hint also-cited"><strong>Also cited on this page:</strong> S. Darbha, A. Pavan, R. Kumbakonam, S. Rathinam, D. W. Casbeer, and S. G. Manyam, &ldquo;Optimal geodesic curvature constrained Dubins&rsquo; paths on a sphere,&rdquo; <em>Journal of Optimization Theory and Applications</em>, vol. 197, no. 3, pp. 966&ndash;992, 2023. <a href="https://doi.org/10.1007/s10957-023-02206-3">doi:10.1007/s10957-023-02206-3</a> (<a href="https://arxiv.org/abs/2203.16426">preprint</a>)</p>
+  </div>
   <p>Consider a vehicle that moves at unit speed on the unit sphere. Let \(X\) be its position, \(T\) its unit tangent, and \(N = X \times T\). With arc length \(s\) as the independent variable, the equations of motion are (<a href="https://doi.org/10.1007/s10957-023-02206-3">Darbha et al.</a>; <a href="https://arxiv.org/abs/2203.16426">preprint</a> used for this page)</p>
   <p>$$dX/ds = T, \quad dT/ds = -X + u_g N, \quad dN/ds = -u_g T, \quad |u_g| \le U_{\max}$$</p>
   <p>where \(u_g\) is the geodesic curvature, which is the control input. The problem is to find the shortest path between two configurations \(R = [X\ T\ N]\).</p>
@@ -106,18 +113,13 @@
     </div>
   </div>
 
-  <h3>Reference</h3>
-  <ul class="refs">
-    <li><div class="cite">D. P. Kumar, S. Darbha, S. G. Manyam, and D. Casbeer, &ldquo;A new approach to motion planning in 3D for a Dubins vehicle: Special case on a sphere,&rdquo; preprint, 2025. <a href="https://arxiv.org/abs/2504.01215" target="_blank" rel="noopener">arXiv:2504.01215</a></div>
-    <div class="meta">Authors&rsquo; code: <a href="https://github.com/DeepakPrakashKumar/Motion-planning-on-sphere" target="_blank" rel="noopener">DeepakPrakashKumar/Motion-planning-on-sphere</a> (Python)</div></li>
-  </ul>
 
-  <p class="hint also-cited"><strong>Also cited on this page:</strong> S. Darbha, A. Pavan, R. Kumbakonam, S. Rathinam, D. W. Casbeer, and S. G. Manyam, &ldquo;Optimal geodesic curvature constrained Dubins&rsquo; paths on a sphere,&rdquo; <em>Journal of Optimization Theory and Applications</em>, vol. 197, no. 3, pp. 966&ndash;992, 2023. <a href="https://doi.org/10.1007/s10957-023-02206-3">doi:10.1007/s10957-023-02206-3</a> (<a href="https://arxiv.org/abs/2203.16426">preprint</a>)</p>
 
   <h2>4. Reference code</h2>
   <p><strong>Authors&rsquo; code (recommended):</strong> <a href="https://github.com/DeepakPrakashKumar/Motion-planning-on-sphere">github.com/DeepakPrakashKumar/Motion-planning-on-sphere</a> (Kumar et al.).</p>
   
 
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 
 <footer class="site">
@@ -126,7 +128,7 @@
 <p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
 </footer>
 
-<script src="js/embed.js?v=20261225zv"></script>
+<script defer src="js/embed.js?v=20261225w"></script>
 <script src="js/dubins-sphere.js?v=20261225q"></script>
 <script src="js/dubins-sphere-app.js?v=20261225q"></script>
 <script src="js/math.js?v=20261225zt"></script>

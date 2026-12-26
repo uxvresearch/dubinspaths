@@ -7,7 +7,7 @@
 <meta name="description" content="Dubins paths with an inflated turn radius that remain feasible under a bounded velocity disturbance, with an interactive visualization and references.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20261226c">
-<script src="js/embed.js?v=20261225zv"></script>
+<script defer src="js/embed.js?v=20261225w"></script>
 <!-- seo -->
 <link rel="canonical" href="https://dubinspaths.com/robust-dubins.html">
 <meta property="og:type" content="website">
@@ -39,9 +39,15 @@
 </div>
 
 <main>
-  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The model</h2>
+  <div class="refblock">
+  <h3>Reference</h3>
+  <ul class="refs">
+    <li><div class="cite">A. Wolek and C. Woolsey, &ldquo;Feasible Dubins paths in presence of unknown, unsteady velocity disturbances,&rdquo; <em>Journal of Guidance, Control, and Dynamics</em>, vol. 38, no. 4, pp. 782&ndash;787, 2015. <a href="https://doi.org/10.2514/1.G000629">doi:10.2514/1.G000629</a></div>
+    <div class="meta">Code: <a href="https://github.com/robotics-uncc/RobustDubins">robotics-uncc/RobustDubins</a> (C++, MIT)</div></li>
+  </ul>
+  </div>
   <p>Consider a vehicle with unit airspeed and minimum turning radius \(R_0\) (turn rate limit \(1/R_0\)) subject to an unknown velocity disturbance (e.g., a wind gust) with components \((w_x, w_y)\):</p>
   <p>$$dx/dt = \cos\psi + w_x, \quad dy/dt = \sin\psi + w_y, \quad d\psi/dt = u, \quad |u| \le 1/R_0$$</p>
   <p>where \((x, y)\) is the position, \(\psi\) is the heading, and \(u\) is the turn rate. The disturbance speed is at most \(\epsilon\), where \(\epsilon &lt; 1\) is a known bound (the ratio of the maximum disturbance speed to the airspeed).</p>
@@ -110,11 +116,6 @@
     </div>
   </div>
 
-  <h3>Reference</h3>
-  <ul class="refs">
-    <li><div class="cite">A. Wolek and C. Woolsey, &ldquo;Feasible Dubins paths in presence of unknown, unsteady velocity disturbances,&rdquo; <em>Journal of Guidance, Control, and Dynamics</em>, vol. 38, no. 4, pp. 782&ndash;787, 2015. <a href="https://doi.org/10.2514/1.G000629">doi:10.2514/1.G000629</a></div>
-    <div class="meta">Code: <a href="https://github.com/robotics-uncc/RobustDubins">robotics-uncc/RobustDubins</a> (C++, MIT)</div></li>
-  </ul>
 
   <h3>Required turn rate</h3>
   <p>The plot shows the turn rate required to follow each path in the constant disturbance, divided by the limit \(1/R_0\), for the gray (nominal radius) and orange (selected, inflated radius) paths. Values above the dashed line exceed the limit.</p>
@@ -124,6 +125,7 @@
   <p><strong>Authors&rsquo; code (recommended):</strong> <a href="https://github.com/robotics-uncc/RobustDubins">github.com/robotics-uncc/RobustDubins</a> (C++).</p>
   
 
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 
 <footer class="site">

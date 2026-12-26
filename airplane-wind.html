@@ -38,11 +38,18 @@
 </div>
 
 <main>
-  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <p>This page follows Schopferer (2026), which extends the Dubins airplane method by combining trochoidal turns in wind with a point-mass flight performance model. The authors' Python package, <a href="https://github.com/DLR-FT/eduplane">EDuPlane</a> (Apache License 2.0), is the recommended implementation.</p>
 
   <h2>1. The model</h2>
+  <div class="refblock">
+  <h3>References</h3>
+  <ul class="refs">
+    <li><div class="cite">S. Schopferer, &ldquo;Extensions to the Dubins airplane method: flight performance constraints in uniform wind,&rdquo; <em>IEEE Transactions on Aerospace and Electronic Systems</em>, 2026. <a href="https://doi.org/10.1109/TAES.2026.3752426">doi:10.1109/TAES.2026.3752426</a> (<a href="https://arxiv.org/abs/2611.08004">free copy, arXiv:2611.08004</a>)</div>
+    <div class="meta">Code by the authors: <a href="https://github.com/DLR-FT/eduplane">DLR-FT/eduplane</a> (Python, Apache License 2.0), <a href="https://doi.org/10.5281/zenodo.24013255">archived version</a></div></li>
+    <li><div class="cite">L. Techy and C. A. Woolsey, &ldquo;Minimum-time path planning for unmanned aerial vehicles in steady uniform winds,&rdquo; <em>Journal of Guidance, Control, and Dynamics</em>, vol. 32, no. 6, pp. 1736&ndash;1746, 2009. <a href="https://doi.org/10.2514/1.44580">doi:10.2514/1.44580</a></div></li>
+  </ul>
+  </div>
   <p>Consider an aircraft with horizontal position \((x, y)\), altitude \(h\), and air-relative heading \(\psi\) that flies in a constant horizontal wind of speed \(W\) toward the direction \(\chi_W\). The kinematics are</p>
   <p>$$\begin{aligned} \dot x &= V_{xy}\cos\psi + W\cos\chi_W, \\ \dot y &= V_{xy}\sin\psi + W\sin\chi_W, \\ \dot h &= V\sin\gamma, \end{aligned}$$</p>
   <p>where \(V\) is the airspeed, \(\gamma\) is the air-path angle (positive in a climb), and \(V_{xy} = V\cos\gamma\) is the horizontal airspeed. The course \(\chi\) is the direction of the velocity over the ground, and \(V_{xy} \gt W\) is required. The load factor \(n\), the thrust \(T\), and the drag \(D\) satisfy</p>
@@ -168,17 +175,12 @@
     </div>
   </div>
 
-  <h3>References</h3>
-  <ul class="refs">
-    <li><div class="cite">S. Schopferer, &ldquo;Extensions to the Dubins airplane method: flight performance constraints in uniform wind,&rdquo; <em>IEEE Transactions on Aerospace and Electronic Systems</em>, 2026. <a href="https://doi.org/10.1109/TAES.2026.3752426">doi:10.1109/TAES.2026.3752426</a> (<a href="https://arxiv.org/abs/2611.08004">free copy, arXiv:2611.08004</a>)</div>
-    <div class="meta">Code by the authors: <a href="https://github.com/DLR-FT/eduplane">DLR-FT/eduplane</a> (Python, Apache License 2.0), <a href="https://doi.org/10.5281/zenodo.24013255">archived version</a></div></li>
-    <li><div class="cite">L. Techy and C. A. Woolsey, &ldquo;Minimum-time path planning for unmanned aerial vehicles in steady uniform winds,&rdquo; <em>Journal of Guidance, Control, and Dynamics</em>, vol. 32, no. 6, pp. 1736&ndash;1746, 2009. <a href="https://doi.org/10.2514/1.44580">doi:10.2514/1.44580</a></div></li>
-  </ul>
 
   <h2>4. Reference code</h2>
   <p><strong>Authors' implementation (recommended):</strong> <a href="https://github.com/DLR-FT/eduplane">EDuPlane</a>, Copyright &copy; 2026 DLR e.V. (German Aerospace Center), <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>.</p>
   <p>The visualizer is an unofficial and simplified implementation. Parts of them follow EDuPlane, and the copyright and license notice are included in the source files.</p>
 
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 
 <footer class="site">
@@ -187,7 +189,7 @@
 <p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
 </footer>
 
-<script src="js/embed.js?v=20261225zv"></script>
+<script defer src="js/embed.js?v=20261225w"></script>
 <script src="js/dubins-core.js?v=20261225q"></script>
 <script src="js/airplane-wind.js?v=20261225a"></script>
 <script src="js/dubins3d-view.js?v=20261225q"></script>

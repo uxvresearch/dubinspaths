@@ -38,9 +38,11 @@
 </div>
 
 <main>
-  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The model</h2>
+  <div class="refblock">
+  <p class="hint"><strong>Reference:</strong> M. Pivtoraiko, R. A. Knepper, and A. Kelly, &ldquo;Differentially constrained mobile robot motion planning in state lattices,&rdquo; <em>Journal of Field Robotics</em>, vol. 26, no. 3, pp. 308&ndash;333, 2009. <a href="https://doi.org/10.1002/rob.20285">doi:10.1002/rob.20285</a><br>Code: <a href="https://github.com/ros-navigation/navigation2/tree/main/nav2_smac_planner">Nav2 Smac Planner</a> (state lattice planner; C++, Apache-2.0).</p>
+  </div>
   <p>Consider a Dubins car that moves forward at unit speed with minimum turning radius \(r\):</p>
   <p>$$dx/dt = \cos\theta, \quad dy/dt = \sin\theta, \quad d\theta/dt = u, \quad |u| \le 1/r$$</p>
   <p>where \((x, y)\) is the position, \(\theta\) is the heading, and \(u\) is the turn rate. The path must remain in the square \(|x|, |y| \le 6\) and remain at least a distance \(\rho_i + c\) from the center of each circular obstacle \(i\), where \(\rho_i\) is the obstacle radius and \(c\) is a clearance.</p>
@@ -114,7 +116,6 @@
       </div>
     </div>
   </div>
-  <p class="hint"><strong>Reference:</strong> M. Pivtoraiko, R. A. Knepper, and A. Kelly, &ldquo;Differentially constrained mobile robot motion planning in state lattices,&rdquo; <em>Journal of Field Robotics</em>, vol. 26, no. 3, pp. 308&ndash;333, 2009. <a href="https://doi.org/10.1002/rob.20285">doi:10.1002/rob.20285</a><br>Code: <a href="https://github.com/ros-navigation/navigation2/tree/main/nav2_smac_planner">Nav2 Smac Planner</a> (state lattice planner; C++, Apache-2.0).</p>
 
   <h3>Motion primitives at one state</h3>
   <p>The plot shows the primitives that leave the orange state with the selected heading, for the turning radius, grid spacing, and number of headings chosen above.</p>
@@ -133,6 +134,7 @@
   </ul>
   
 
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 
 <footer class="site">
@@ -141,7 +143,7 @@
 <p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
 </footer>
 
-<script src="js/embed.js?v=20261225zv"></script>
+<script defer src="js/embed.js?v=20261225w"></script>
 <script src="js/dubins-core.js?v=20261225q"></script>
 <script src="js/obstacles.js?v=20261225q"></script>
 <script src="js/state-lattice.js?v=20261225q"></script>

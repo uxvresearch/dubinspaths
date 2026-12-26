@@ -38,9 +38,11 @@
 </div>
 
 <main>
-  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The model</h2>
+  <div class="refblock">
+  <p class="hint"><strong>Reference:</strong> M. Moll, &ldquo;3D Dubins paths for underwater vehicles,&rdquo; OCEANS 2024, Halifax, NS, Canada, 2024. <a href="https://doi.org/10.1109/OCEANS55160.2024.10754581">doi:10.1109/OCEANS55160.2024.10754581</a><br><strong>Code:</strong> <code>VanaOwenStateSpace</code> in <a href="https://github.com/ompl/ompl">OMPL</a> by Mark Moll (BSD 3-clause license, Copyright &copy; 2024, Metron, Inc.). The JavaScript on this page is an unofficial port of that source. The JavaScript file contains the license text.</p>
+  </div>
   <p>Consider a vehicle with unit speed, position \((x, y, z)\), pitch angle \(\gamma\), and yaw (heading) angle \(\psi\). The kinematics are</p>
   <p>$$dx/dt = \cos\gamma \cos\psi, \quad dy/dt = \cos\gamma \sin\psi, \quad dz/dt = \sin\gamma$$</p>
   <p>where \(z\) is the altitude (positive upward). The pitch angle satisfies \(|\gamma| \le \gamma_{\max}\) and \(\rho\) is the minimum turn radius, and a state is \((x, y, z, \gamma, \psi)\).</p>
@@ -140,12 +142,12 @@
       </div>
     </div>
   </div>
-  <p class="hint"><strong>Reference:</strong> M. Moll, &ldquo;3D Dubins paths for underwater vehicles,&rdquo; OCEANS 2024, Halifax, NS, Canada, 2024. <a href="https://doi.org/10.1109/OCEANS55160.2024.10754581">doi:10.1109/OCEANS55160.2024.10754581</a><br><strong>Code:</strong> <code>VanaOwenStateSpace</code> in <a href="https://github.com/ompl/ompl">OMPL</a> by Mark Moll (BSD 3-clause license, Copyright &copy; 2024, Metron, Inc.). The JavaScript on this page is an unofficial port of that source. The JavaScript file contains the license text.</p>
 
   <h2>4. Reference code</h2>
   <p><strong>Original implementation (recommended):</strong> <a href="https://github.com/ompl/ompl/blob/main/src/ompl/base/spaces/src/VanaOwenStateSpace.cpp">VanaOwenStateSpace</a> in the Open Motion Planning Library by Mark Moll, Copyright &copy; 2024 Metron, Inc., BSD 3-Clause License.</p>
   <p>The visualizer is an unofficial port of that source.</p>
 
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 
 <footer class="site">
@@ -154,7 +156,7 @@
 <p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
 </footer>
 
-<script src="js/embed.js?v=20261225zv"></script>
+<script defer src="js/embed.js?v=20261225w"></script>
 <script src="js/dubins-core.js?v=20261225q"></script>
 <script src="js/vana-owen.js?v=20261225q"></script>
 <script src="js/vana-owen-app.js?v=20261225q"></script>

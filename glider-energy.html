@@ -38,9 +38,11 @@
 </div>
 
 <main>
-  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The model</h2>
+  <div class="refblock">
+  <p class="hint"><strong>Reference:</strong> A. Wolek, E. M. Cliff, and C. A. Woolsey, &ldquo;Energy-optimal paths for a glider with speed and load factor controls,&rdquo; <em>Journal of Guidance, Control, and Dynamics</em>, vol. 39, no. 2, pp. 397&ndash;405, 2016. <a href="https://doi.org/10.2514/1.G001345">doi:10.2514/1.G001345</a></p>
+  </div>
   <p>Consider a glider in still air that is viewed from above as a kinematic car with position \((x, y)\), heading \(\psi\), and horizontal distance traveled \(s\). The controls are the speed \(v\), measured in units of the best-glide speed \(\hat{V}\), and the load factor \(n\), i.e., the ratio of lift to weight. Lengths are measured in units of \(\hat{V}^2/g\). The paper gives the equations of motion</p>
   <p>$$ \frac{dx}{ds} = \cos\psi, \quad \frac{dy}{ds} = \sin\psi, \quad \frac{d\psi}{ds} = \frac{c\sqrt{n^2 - 1}}{v^2}, $$</p>
   <p>where \(c \in \{-1, 1\}\) is the sense of the turn. The altitude lost along a path of length \(s_1\) is</p>
@@ -113,11 +115,11 @@
     <tr><td>\(v_{\max}\)</td><td>2 (never active)</td><td>Eq. (19), p. 399</td></tr>
   </table>
 
-  <p class="hint"><strong>Reference:</strong> A. Wolek, E. M. Cliff, and C. A. Woolsey, &ldquo;Energy-optimal paths for a glider with speed and load factor controls,&rdquo; <em>Journal of Guidance, Control, and Dynamics</em>, vol. 39, no. 2, pp. 397&ndash;405, 2016. <a href="https://doi.org/10.2514/1.G001345">doi:10.2514/1.G001345</a></p>
 
   <h2>4. Reference code</h2>
   <p>No code released by the authors for this paper was found.</p>
 
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 
 <footer class="site">
@@ -126,7 +128,7 @@
 <p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
 </footer>
 
-<script src="js/embed.js?v=20261225zv"></script>
+<script defer src="js/embed.js?v=20261225w"></script>
 <script src="js/dubins-core.js"></script>
 <script src="js/glider-energy.js"></script>
 <script src="js/glider-energy-app.js"></script>

@@ -38,9 +38,11 @@
 </div>
 
 <main>
-  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The problem</h2>
+  <div class="refblock">
+  <p class="hint"><strong>Reference:</strong> S. G. Manyam, D. W. Casbeer, A. Von Moll, and I. E. Weintraub, "Dubins path with terminal range and field-of-view constraints," <em>IEEE Control Systems Letters</em>, 2025. <a href="https://doi.org/10.1109/lcsys.2025.3582622">doi:10.1109/lcsys.2025.3582622</a></p>
+  </div>
   <p>Consider a Dubins car with minimum turning radius \(r\) that carries a camera, and a fixed point of interest \(\mathbf{p}\). Let \(\mathbf{x}\) and \(\theta\) denote the position and heading of the car at the end of the path. The camera axis is at the mounting angle \(\beta\) from the heading (counterclockwise), and the field of view has the full angle \(\phi\). The path must end with</p>
   $$d_{\min} \le \lVert \mathbf{p} - \mathbf{x} \rVert \le d_{\max}, \qquad \left| \mathrm{wrap}\big(\lambda - \theta - \beta\big) \right| \le \phi / 2,$$
   <p>where \(d_{\min}\) and \(d_{\max}\) bound the range, \(\lambda\) is the bearing from \(\mathbf{x}\) to \(\mathbf{p}\), and \(\mathrm{wrap}\) maps an angle to \((-\pi, \pi]\). The final position and heading are otherwise free. An example is a camera that must view a landmark from a distance at which the landmark fills enough of the image.</p>
@@ -93,11 +95,11 @@
       </div>
     </div>
   </div>
-  <p class="hint"><strong>Reference:</strong> S. G. Manyam, D. W. Casbeer, A. Von Moll, and I. E. Weintraub, "Dubins path with terminal range and field-of-view constraints," <em>IEEE Control Systems Letters</em>, 2025. <a href="https://doi.org/10.1109/lcsys.2025.3582622">doi:10.1109/lcsys.2025.3582622</a></p>
 
   <h2>4. Reference code</h2>
   <p>No code released by the authors was found.</p>
 
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 
 <footer class="site">
@@ -106,7 +108,7 @@
 <p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
 </footer>
 
-<script src="js/embed.js?v=20261225zv"></script>
+<script defer src="js/embed.js?v=20261225w"></script>
 <script src="js/dubins-core.js?v=20261225zt"></script>
 <script src="js/range-fov.js?v=20261225zt"></script>
 <script src="js/range-fov-app.js?v=20261225zt"></script>

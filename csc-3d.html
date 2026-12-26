@@ -38,9 +38,11 @@
 </div>
 
 <main>
-  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The model</h2>
+  <div class="refblock">
+  <p class="hint"><strong>Reference:</strong> V. M. Baez, N. Navkar, and A. T. Becker, &ldquo;An analytic solution to the 3D CSC Dubins path problem,&rdquo; IEEE International Conference on Robotics and Automation (ICRA), 2024. <a href="https://arxiv.org/abs/2405.08710">arXiv:2405.08710</a></p>
+  </div>
   <p>Consider a vehicle that moves forward in 3D with a turning radius of at least \(r\). The start is at the origin with direction along \(+z\), and the goal is a position \(x_g\) and a unit direction vector \(v_g\). (Any other start can be reduced to this case by a translation and a rotation.) A CSC path is described by five quantities: the angle \(\psi_1\) of the first arc, the angle \(\phi_1\) of its bending plane, the length \(d \ge 0\) of the straight segment, and the corresponding angles \(\psi_2\) and \(\phi_2\) of the second arc. The path length is</p>
   <p>$$ L = r(\psi_1 + \psi_2) + d. $$</p>
   <p>Only CSC paths are computed here. Other path types, such as paths with three curved parts, are not included, and so the shortest CSC path may not be the shortest path.</p>
@@ -126,12 +128,12 @@
       </div>
     </div>
   </div>
-  <p class="hint"><strong>Reference:</strong> V. M. Baez, N. Navkar, and A. T. Becker, &ldquo;An analytic solution to the 3D CSC Dubins path problem,&rdquo; IEEE International Conference on Robotics and Automation (ICRA), 2024. <a href="https://arxiv.org/abs/2405.08710">arXiv:2405.08710</a></p>
 
   <h2>4. Reference code</h2>
   <p><strong>Authors&rsquo; code (recommended):</strong> <a href="https://github.com/aabecker/dubins3D">github.com/aabecker/dubins3D</a> (Mathematica). No license file was found in that repository.</p>
   <p>The visualizer was written for this site from the paper, and it does not use the authors&rsquo; code.</p>
 
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 
 <footer class="site">
@@ -140,7 +142,7 @@
 <p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
 </footer>
 
-<script src="js/embed.js?v=20261225zv"></script>
+<script defer src="js/embed.js?v=20261225w"></script>
 <script src="js/csc-3d.js?v=20261225a"></script>
 <script src="js/csc-3d-app.js?v=20261225a"></script>
 <script src="js/math.js?v=20261225zt"></script>

@@ -38,9 +38,11 @@
 </div>
 
 <main>
-  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The model</h2>
+  <div class="refblock">
+  <p class="hint"><strong>Reference:</strong> D. P. Kumar, S. Darbha, S. G. Manyam, and D. W. Casbeer, &ldquo;A novel model for 3-D motion planning for a generalized Dubins vehicle with pitch and yaw rate constraints,&rdquo; <em>IEEE Transactions on Robotics</em>, vol. 42, pp. 2786&ndash;2805, 2026. <a href="https://doi.org/10.1109/tro.2026.3707233">doi:10.1109/tro.2026.3707233</a> (<a href="https://arxiv.org/abs/2509.24143">preprint</a>)</p>
+  </div>
   <p>Consider a vehicle that moves forward with constant speed, and let \(s\) be the arc length. Its configuration is the position \(\mathbf{X}\) and a frame of unit vectors, where \(\mathbf{T}\) points forward, \(\mathbf{Y}\) to the side (left), and \(\mathbf{U}=\mathbf{T}\times\mathbf{Y}\) normal to the vehicle. The frame does not rotate about \(\mathbf{T}\) (a rotation-minimizing frame), and its equations of motion are</p>
   <p>$$\mathbf{X}'=\mathbf{T},\quad \mathbf{T}'=\kappa_g\mathbf{Y}+\kappa_n\mathbf{U},\quad \mathbf{Y}'=-\kappa_g\mathbf{T},\quad \mathbf{U}'=-\kappa_n\mathbf{T},$$</p>
   <p>where the yaw curvature \(\kappa_g\) and the pitch curvature \(\kappa_n\) are the control inputs, bounded by</p>
@@ -161,12 +163,12 @@
       </div>
     </div>
   </div>
-  <p class="hint"><strong>Reference:</strong> D. P. Kumar, S. Darbha, S. G. Manyam, and D. W. Casbeer, &ldquo;A novel model for 3-D motion planning for a generalized Dubins vehicle with pitch and yaw rate constraints,&rdquo; <em>IEEE Transactions on Robotics</em>, vol. 42, pp. 2786&ndash;2805, 2026. <a href="https://doi.org/10.1109/tro.2026.3707233">doi:10.1109/tro.2026.3707233</a> (<a href="https://arxiv.org/abs/2509.24143">preprint</a>)</p>
 
   <h2>4. Reference code</h2>
   <p><strong>Authors&rsquo; code (recommended):</strong> <a href="https://github.com/DeepakPrakashKumar/3D-Motion-Planning-for-Generalized-Dubins-with-Pitch-Yaw-constraints">github.com/DeepakPrakashKumar/3D-Motion-Planning-for-Generalized-Dubins-with-Pitch-Yaw-constraints</a> (Python, Apache 2.0 license).</p>
   
 
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 
 <footer class="site">
@@ -175,7 +177,7 @@
 <p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
 </footer>
 
-<script src="js/embed.js?v=20261225zv"></script>
+<script defer src="js/embed.js?v=20261225w"></script>
 <script src="js/dubins-core.js?v=20261225q"></script>
 <script src="js/dubins-sphere.js?v=20261225q"></script>
 <script src="js/pitch-yaw-dubins.js?v=20261225q"></script>

@@ -7,7 +7,7 @@
 <meta name="description" content="Shortest paths for a car that drives forward and in reverse, with an interactive visualization and references.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20261226c">
-<script src="js/embed.js?v=20261225zv"></script>
+<script defer src="js/embed.js?v=20261225w"></script>
 <!-- seo -->
 <link rel="canonical" href="https://dubinspaths.com/reeds-shepp.html">
 <meta property="og:type" content="website">
@@ -39,9 +39,15 @@
 </div>
 
 <main>
-  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The model</h2>
+  <div class="refblock">
+  <h3>Reference</h3>
+  <ul class="refs">
+    <li><div class="cite">J. A. Reeds and L. A. Shepp, &ldquo;Optimal paths for a car that goes both forwards and backwards,&rdquo; <em>Pacific Journal of Mathematics</em>, vol. 145, no. 2, pp. 367&ndash;393, 1990. <a href="https://doi.org/10.2140/pjm.1990.145.367">doi:10.2140/pjm.1990.145.367</a></div>
+    <div class="meta">Code: <a href="https://github.com/ompl/ompl/blob/main/src/ompl/base/spaces/src/ReedsSheppStateSpace.cpp">OMPL ReedsSheppStateSpace</a> (C++, BSD 3-Clause)</div></li>
+  </ul>
+  </div>
   <p>Consider a car with unit speed that can drive forward and in reverse. The kinematics are</p>
   <p>$$dx/dt = v \cos\theta, \quad dy/dt = v \sin\theta, \quad d\theta/dt = u, \quad v \in \{-1, +1\}, \quad |u| \le 1/r$$</p>
   <p>where \((x, y)\) is the position, \(\theta\) is the heading, \(v\) is the direction of motion, \(u\) is the turn rate, and \(r\) is the minimum turning radius.</p>
@@ -84,16 +90,12 @@
     </div>
   </div>
 
-  <h3>Reference</h3>
-  <ul class="refs">
-    <li><div class="cite">J. A. Reeds and L. A. Shepp, &ldquo;Optimal paths for a car that goes both forwards and backwards,&rdquo; <em>Pacific Journal of Mathematics</em>, vol. 145, no. 2, pp. 367&ndash;393, 1990. <a href="https://doi.org/10.2140/pjm.1990.145.367">doi:10.2140/pjm.1990.145.367</a></div>
-    <div class="meta">Code: <a href="https://github.com/ompl/ompl/blob/main/src/ompl/base/spaces/src/ReedsSheppStateSpace.cpp">OMPL ReedsSheppStateSpace</a> (C++, BSD 3-Clause)</div></li>
-  </ul>
 
   <h2>4. Reference code</h2>
   <p><strong>Original implementation (recommended):</strong> <a href="https://github.com/ompl/ompl/blob/main/src/ompl/base/spaces/src/ReedsSheppStateSpace.cpp">ReedsSheppStateSpace</a> in the Open Motion Planning Library (OMPL) by Mark Moll, Copyright &copy; 2010 Rice University, BSD 3-Clause License.</p>
   <p>The visualizer is an unofficial port of the base formulas and symmetry transformations in that file.</p>
 
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 
 <footer class="site">

@@ -38,9 +38,11 @@
 </div>
 
 <main>
-  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The model</h2>
+  <div class="refblock">
+  <p class="hint"><strong>Reference:</strong> S. Li, D. P. Kumar, S. Darbha, and Y. Zhou, &ldquo;Time-optimal convexified Reeds–Shepp paths on a sphere,&rdquo; preprint, 2025 (revised 2026). <a href="https://arxiv.org/abs/2504.00966" target="_blank" rel="noopener">arXiv:2504.00966</a></p>
+  </div>
   <p>Consider a vehicle on the unit sphere. Let \(X\) denote its position, \(T\) the unit vector along its heading, and \(N = X \times T\). The equations of motion are (<a href="https://arxiv.org/abs/2504.00966">Li et al.</a>)</p>
   <p>$$ \frac{dX}{dt} = v\,T, \quad \frac{dT}{dt} = -v\,X + u_g N, \quad \frac{dN}{dt} = -u_g T $$</p>
   <p>$$ |v| \le 1, \quad |u_g| \le U_{\max} $$</p>
@@ -125,11 +127,11 @@
     </tbody>
   </table>
 
-  <p class="hint"><strong>Reference:</strong> S. Li, D. P. Kumar, S. Darbha, and Y. Zhou, &ldquo;Time-optimal convexified Reeds–Shepp paths on a sphere,&rdquo; preprint, 2025 (revised 2026). <a href="https://arxiv.org/abs/2504.00966" target="_blank" rel="noopener">arXiv:2504.00966</a></p>
 
   <h2>4. Reference code</h2>
   <p><strong>Authors&rsquo; code (recommended):</strong> <a href="https://github.com/sixuli97/Optimal-Spherical-Convexified-Reeds-Shepp-Paths">github.com/sixuli97/Optimal-Spherical-Convexified-Reeds-Shepp-Paths</a> (Python, Apache License 2.0).</p>
 
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 
 <footer class="site">
@@ -138,7 +140,7 @@
 <p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
 </footer>
 
-<script src="js/embed.js?v=20261225zv"></script>
+<script defer src="js/embed.js?v=20261225w"></script>
 <script src="js/sphere-reeds-shepp.js?v=20261225q"></script>
 <script src="js/sphere-reeds-shepp-app.js?v=20261225q"></script>
 <script src="js/math.js?v=20261225zt"></script>

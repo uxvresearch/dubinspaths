@@ -38,9 +38,11 @@
 </div>
 
 <main>
-  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The model</h2>
+  <div class="refblock">
+  <p class="hint"><strong>Reference:</strong> I. E. Weintraub, A. Von Moll, D. Casbeer, S. G. Manyam, M. Pachter, C. Taylor, and T. Chapman, &ldquo;Min-time escape of a Dubins car from a polygon,&rdquo; <em>American Control Conference</em>, 2025. <a href="https://doi.org/10.23919/ACC63710.2025.11107564">doi:10.23919/ACC63710.2025.11107564</a> (<a href="https://arxiv.org/abs/2410.01589">preprint</a>)</p>
+  </div>
   <p>Consider a Dubins car with constant speed \(v\) and minimum turn radius \(R\),</p>
   <p>$$\dot x = v\cos\psi,\quad \dot y = v\sin\psi,\quad \dot\psi = \frac{v}{R}\,u,\quad |u|\le 1,$$</p>
   <p>where \((x,y)\) is the position, \(\psi\) is the heading, and \(u\) is the control input. The car starts inside a convex polygon, and the problem is to reach the boundary in minimum time. The final position and heading are free. An example is a vehicle that must leave a restricted region as quickly as possible.</p>
@@ -96,7 +98,6 @@
       </div>
     </div>
   </div>
-  <p class="hint"><strong>Reference:</strong> I. E. Weintraub, A. Von Moll, D. Casbeer, S. G. Manyam, M. Pachter, C. Taylor, and T. Chapman, &ldquo;Min-time escape of a Dubins car from a polygon,&rdquo; <em>American Control Conference</em>, 2025. <a href="https://doi.org/10.23919/ACC63710.2025.11107564">doi:10.23919/ACC63710.2025.11107564</a> (<a href="https://arxiv.org/abs/2410.01589">preprint</a>)</p>
 
   <h3>Time against start heading</h3>
   <p>The curve shows the minimum time from the current start position for each start heading.</p>
@@ -105,6 +106,7 @@
   <h2>4. Reference code</h2>
   <p>A code release by the authors was not found.</p>
 
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 
 <footer class="site">
@@ -113,7 +115,7 @@
 <p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
 </footer>
 
-<script src="js/embed.js?v=20261225zv"></script>
+<script defer src="js/embed.js?v=20261225w"></script>
 <script src="js/dubins-core.js?v=20261225q"></script>
 <script src="js/polygon-exit.js?v=20261225q"></script>
 <script src="js/polygon-exit-app.js?v=20261225q"></script>

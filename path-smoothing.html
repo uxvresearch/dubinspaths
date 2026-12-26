@@ -38,9 +38,11 @@
 </div>
 
 <main>
-  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The model</h2>
+  <div class="refblock">
+  <p class="hint"><strong>References:</strong></p>
+  </div>
   <p>Consider an ordered sequence of waypoints \(w_1, \ldots, w_n\) in the plane (e.g., the output of an obstacle-avoidance planner). The straight segments that join them have a corner at each interior waypoint. A vehicle that moves forward with a turning radius of at least \(\rho\) requires a path with curvature</p>
   <p>$$ |\kappa(s)| \le \kappa_{\max} = \frac{1}{\rho}, $$</p>
   <p>where \(s\) is the arc length. The smoothed path starts at \(w_1\), ends at \(w_n\), and has continuous position, tangent direction, and curvature (\(G^2\) continuity). It passes near the interior waypoints, but not through them. In contrast, the curvature of a <a href="dubins-2d.html">Dubins path</a> is discontinuous where an arc meets a line.</p>
@@ -100,7 +102,6 @@
     </div>
     <canvas id="curvature" style="width:100%;height:180px;margin-top:14px;border:1px solid var(--panel-border);" aria-label="Curvature against arc length"></canvas>
   </div>
-  <p class="hint"><strong>References:</strong></p>
   <p class="hint">D. J. Walton, D. S. Meek, and J. M. Ali, &ldquo;Planar \(G^2\) transition curves composed of cubic B&eacute;zier spiral segments,&rdquo; <em>Journal of Computational and Applied Mathematics</em>, 2003. <a href="https://doi.org/10.1016/S0377-0427(03)00435-7">doi:10.1016/S0377-0427(03)00435-7</a></p>
   <p class="hint">K. Yang and S. Sukkarieh, &ldquo;3D smooth path planning for a UAV in cluttered natural environments,&rdquo; <em>IEEE/RSJ International Conference on Intelligent Robots and Systems</em>, 2008. <a href="https://doi.org/10.1109/IROS.2008.4650637">doi:10.1109/IROS.2008.4650637</a></p>
   <p class="hint">K. Yang and S. Sukkarieh, &ldquo;An analytical continuous-curvature path-smoothing algorithm,&rdquo; <em>IEEE Transactions on Robotics</em>, 2010. <a href="https://doi.org/10.1109/TRO.2010.2042990">doi:10.1109/TRO.2010.2042990</a></p>
@@ -108,6 +109,7 @@
   <h2>4. Reference code</h2>
   <p>No code released by the authors for this paper was found. A <a href="https://github.com/MithunNallana/path-smoothing">MATLAB implementation by M. Nallana and Balaji C. A.</a> (MIT license) is available from other researchers.</p>
 
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 
 <footer class="site">
@@ -116,7 +118,7 @@
 <p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
 </footer>
 
-<script src="js/embed.js?v=20261225zv"></script>
+<script defer src="js/embed.js?v=20261225w"></script>
 <script src="js/path-smoothing.js?v=20261225"></script>
 <script src="js/path-smoothing-app.js?v=20261225"></script>
 <script src="js/math.js?v=20261225zt"></script>

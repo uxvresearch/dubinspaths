@@ -38,9 +38,11 @@
 </div>
 
 <main>
-  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The problem</h2>
+  <div class="refblock">
+  <p class="hint"><strong>Reference:</strong> S. G. Manyam, D. W. Casbeer, and C. Taylor, &ldquo;Hybrid Theta*: Motion planning for Dubins vehicles with integral constraints,&rdquo; <em>IEEE Robotics and Automation Letters</em>, 10(2), 1497&ndash;1504, 2025. <a href="https://doi.org/10.1109/LRA.2024.3522786">doi:10.1109/LRA.2024.3522786</a></p>
+  </div>
   <p>Consider a Dubins car with unit speed and minimum turning radius \(\rho\), with position \(p(s)\) and heading \(\theta(s)\) at arc length \(s\). The car travels from a start configuration to a goal configuration. Let \(q(p) \ge 0\) be the rate at which exposure accumulates at the position \(p\), and let \(B\) be the largest exposure that is allowed. The problem is</p>
   <p>$$ \min L \quad \text{subject to} \quad \int_0^L q(p(s))\, ds \le B, $$</p>
   <p>where \(L\) is the path length, subject also to the turning radius and the end configurations. That is, the integral is a constraint and is not added to the cost as a penalty. Manyam, Casbeer, and Taylor study this problem with fire fighting as a motivating example, where the exposure to high heat is limited. On this page, \(q\) models noise around a few locations (e.g., places that a delivery drone should not disturb for long),</p>
@@ -88,11 +90,11 @@
       </div>
     </div>
   </div>
-  <p class="hint"><strong>Reference:</strong> S. G. Manyam, D. W. Casbeer, and C. Taylor, &ldquo;Hybrid Theta*: Motion planning for Dubins vehicles with integral constraints,&rdquo; <em>IEEE Robotics and Automation Letters</em>, 10(2), 1497&ndash;1504, 2025. <a href="https://doi.org/10.1109/LRA.2024.3522786">doi:10.1109/LRA.2024.3522786</a></p>
 
   <h2>4. Reference code</h2>
   <p>The authors' Julia code is at <a href="https://github.com/manyamgupta/HybridThetaStar">github.com/manyamgupta/HybridThetaStar</a>. No license file was found in that repository, so no code is copied from it here.</p>
 
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 
 <footer class="site">
@@ -101,7 +103,7 @@
 <p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
 </footer>
 
-<script src="js/embed.js?v=20261225zz"></script>
+<script defer src="js/embed.js?v=20261225w"></script>
 <script src="js/dubins-core.js?v=20261225zz"></script>
 <script src="js/hybrid-theta.js?v=20261225zz"></script>
 <script src="js/hybrid-theta-app.js?v=20261225zz"></script>

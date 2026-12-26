@@ -38,9 +38,11 @@
 </div>
 
 <main>
-  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The problem</h2>
+  <div class="refblock">
+  <p class="hint"><strong>Reference:</strong> S. G. Manyam, D. W. Casbeer, A. Von Moll, and I. Weintraub, &ldquo;Shortest Dubins path to a moving circle with free final heading,&rdquo; <em>American Control Conference</em>, 2025. <a href="https://doi.org/10.23919/ACC63710.2025.11107508">doi:10.23919/ACC63710.2025.11107508</a></p>
+  </div>
   <p>Consider a Dubins car with unit speed and minimum turning radius \(\rho\), and a circle of radius \(R\) whose center moves with constant velocity,</p>
   <p>$$ c(t) = c_0 + v\,t \begin{bmatrix} \cos\psi \\ \sin\psi \end{bmatrix}, \quad v \lt 1, $$</p>
   <p>where \(c_0\) is the initial center, \(v\) is the speed of the circle, and \(\psi\) is its course. The car must reach a point on the circle as early as possible, and its heading on arrival is free. For example, the circle may be the range within which a moving receiver can be reached by a radio. Let \(D(t)\) denote the length of the shortest path from the initial configuration to the circle centered at \(c(t)\). The arrival time is</p>
@@ -81,11 +83,11 @@
       </div>
     </div>
   </div>
-  <p class="hint"><strong>Reference:</strong> S. G. Manyam, D. W. Casbeer, A. Von Moll, and I. Weintraub, &ldquo;Shortest Dubins path to a moving circle with free final heading,&rdquo; <em>American Control Conference</em>, 2025. <a href="https://doi.org/10.23919/ACC63710.2025.11107508">doi:10.23919/ACC63710.2025.11107508</a></p>
 
   <h2>4. Reference code</h2>
   <p>No code released by the authors for this paper was found.</p>
 
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 
 <footer class="site">
@@ -94,7 +96,7 @@
 <p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
 </footer>
 
-<script src="js/embed.js?v=20261225zz"></script>
+<script defer src="js/embed.js?v=20261225w"></script>
 <script src="js/dubins-core.js?v=20261225zz"></script>
 <script src="js/moving-circle.js?v=20261225zz"></script>
 <script src="js/moving-circle-app.js?v=20261225zz"></script>

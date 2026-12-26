@@ -7,7 +7,7 @@
 <meta name="description" content="Tutorial and interactive visualizer for the 2D Dubins car: the shortest path for a forward-only vehicle with a bounded turning radius, with draggable start/goal and the original references.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20261226c">
-<script src="js/embed.js?v=20261225zv"></script>
+<script defer src="js/embed.js?v=20261225w"></script>
 <!-- seo -->
 <link rel="canonical" href="https://dubinspaths.com/dubins-2d.html">
 <meta property="og:type" content="website">
@@ -39,9 +39,11 @@
 </div>
 
 <main>
-  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The vehicle model</h2>
+  <div class="refblock">
+  <p class="hint"><strong>Reference:</strong> L. E. Dubins, &ldquo;On curves of minimal length with a constraint on average curvature, and with prescribed initial and terminal positions and tangents,&rdquo; <em>American Journal of Mathematics</em>, 79(3), 497&ndash;516, 1957. <a href="https://doi.org/10.2307/2372560">doi:10.2307/2372560</a></p>
+  </div>
   <p>
     A Dubins car is a simple model of a vehicle with a minimum turn radius. The vehicle is a point that moves forward at constant unit speed and is steered by a bounded turn rate. Its configuration is a
     point in \(\mathrm{SE}(2)\): position and heading,
@@ -120,12 +122,12 @@
       </div>
     </div>
   </div>
-  <p class="hint"><strong>Reference:</strong> L. E. Dubins, &ldquo;On curves of minimal length with a constraint on average curvature, and with prescribed initial and terminal positions and tangents,&rdquo; <em>American Journal of Mathematics</em>, 79(3), 497&ndash;516, 1957. <a href="https://doi.org/10.2307/2372560">doi:10.2307/2372560</a></p>
 
   <h2>5. Reference code</h2>
   <p><strong>Original C library (recommended):</strong> <a href="https://github.com/AndrewWalker/Dubins-Curves">dubins-curves</a> by Andrew Walker (MIT License, Copyright &copy; 2008&ndash;2018 Andrew Walker). The visualizer is an unofficial adaptation of its closed-form expressions, and the copyright notice is included in the source file.</p>
   
 
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 
 <footer class="site">

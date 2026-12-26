@@ -38,9 +38,11 @@
 </div>
 
 <main>
-  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The model</h2>
+  <div class="refblock">
+  <p class="hint"><strong>Reference:</strong> G. Mier, J. Valente, and S. de Bruin, &ldquo;Fields2Cover: An open-source coverage path planning library for unmanned agricultural vehicles,&rdquo; <em>IEEE Robotics and Automation Letters</em>, vol. 8, no. 4, pp. 2166&ndash;2172, 2023. <a href="https://doi.org/10.1109/LRA.2023.3248439">doi:10.1109/LRA.2023.3248439</a></p>
+  </div>
   <p>Consider a vehicle that carries a tool of working width \(w\), turns with a radius of at least \(r\), and must cover a convex field \(F\). A strip of constant width \(h\) along the boundary of \(F\), called the headland, is reserved for turning. The remaining region is the mainland \(M\),</p>
   <p>$$ M = \{\, p \in F : \operatorname{dist}(p, \partial F) \ge h \,\}. $$</p>
   <p>The mainland is covered by \(N\) parallel swaths, i.e., straight passes at an angle \(\alpha\) whose centerlines are spaced \(w\) apart. Let \(\ell_i\) denote the length of the \(i\)-th swath along the route, and let \(T_i\) denote the length of the turn from the end of swath \(i\) to the start of swath \(i+1\). The coverage path has length</p>
@@ -143,7 +145,6 @@
       </div>
     </div>
   </div>
-  <p class="hint"><strong>Reference:</strong> G. Mier, J. Valente, and S. de Bruin, &ldquo;Fields2Cover: An open-source coverage path planning library for unmanned agricultural vehicles,&rdquo; <em>IEEE Robotics and Automation Letters</em>, vol. 8, no. 4, pp. 2166&ndash;2172, 2023. <a href="https://doi.org/10.1109/LRA.2023.3248439">doi:10.1109/LRA.2023.3248439</a></p>
 
   <h2>4. Reference code</h2>
   <p>The authors' library, <a href="https://github.com/Fields2Cover/Fields2Cover">Fields2Cover</a> (C++ with a Python interface, BSD 3-Clause License), should be used and cited.</p>
@@ -151,6 +152,7 @@
     <a class="btn" href="https://github.com/Fields2Cover/Fields2Cover">Fields2Cover on GitHub</a>
   </div>
 
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 
 <footer class="site">
@@ -159,7 +161,7 @@
 <p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
 </footer>
 
-<script src="js/embed.js?v=20261225zv"></script>
+<script defer src="js/embed.js?v=20261225w"></script>
 <script src="js/dubins-core.js?v=20261225q"></script>
 <script src="js/reeds-shepp.js?v=20261225q"></script>
 <script src="js/field-coverage.js?v=20261225a"></script>

@@ -38,9 +38,11 @@
 </div>
 
 <main>
-  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The model</h2>
+  <div class="refblock">
+  <p class="hint"><strong>Reference:</strong> L. Wen, Y. Liu, and H. Li, &ldquo;CL-MAPF: Multi-agent path finding for car-like robots with kinematic and spatiotemporal constraints,&rdquo; <em>Robotics and Autonomous Systems</em>, vol. 150, art. 103997, 2022. <a href="https://doi.org/10.1016/j.robot.2021.103997">doi:10.1016/j.robot.2021.103997</a> (preprint: <a href="https://arxiv.org/abs/2011.00441">arXiv:2011.00441</a>)</p>
+  </div>
   <p>Consider \(N\) car-like vehicles (e.g., delivery robots in a warehouse) that can drive forward, drive in reverse, or wait. Vehicle \(i\) has a position \((x_i, y_i)\), a heading \(\theta_i\), a speed \(v_i\), and a minimum turning radius \(R\),</p>
   <p>$$ \dot x_i = v_i \cos\theta_i, \quad \dot y_i = v_i \sin\theta_i, \quad |\dot\theta_i| \le \frac{|v_i|}{R}. $$</p>
   <p>Each vehicle has a rectangular body, a start pose, and a goal pose. Time is divided into steps, and a vehicle remains at its goal after it arrives. The objective is to find one path for each vehicle such that no two bodies overlap and no body meets an obstacle. Wen, Liu, and Li call this problem multi-agent path finding for car-like robots (CL-MAPF).</p>
@@ -113,12 +115,12 @@
       </div>
     </div>
   </div>
-  <p class="hint"><strong>Reference:</strong> L. Wen, Y. Liu, and H. Li, &ldquo;CL-MAPF: Multi-agent path finding for car-like robots with kinematic and spatiotemporal constraints,&rdquo; <em>Robotics and Autonomous Systems</em>, vol. 150, art. 103997, 2022. <a href="https://doi.org/10.1016/j.robot.2021.103997">doi:10.1016/j.robot.2021.103997</a> (preprint: <a href="https://arxiv.org/abs/2011.00441">arXiv:2011.00441</a>)</p>
 
   <h2>4. Reference code</h2>
   <p><strong>Authors' code (recommended):</strong> <a href="https://github.com/APRIL-ZJU/CL-CBS">github.com/APRIL-ZJU/CL-CBS</a> (C++, MIT License), with the benchmark used in the paper.</p>
   <p>The files of this site are an unofficial, simplified version of that code, and they keep its license notice.</p>
 
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 
 <footer class="site">
@@ -127,7 +129,7 @@
 <p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
 </footer>
 
-<script src="js/embed.js?v=20261226r"></script>
+<script defer src="js/embed.js?v=20261225w"></script>
 <script src="js/reeds-shepp.js?v=20261226r"></script>
 <script src="js/car-like-mapf.js?v=20261226r"></script>
 <script src="js/car-like-mapf-app.js?v=20261226r"></script>

@@ -38,9 +38,12 @@
 </div>
 
 <main>
-  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The model</h2>
+  <div class="refblock">
+  <p class="hint"><strong>Reference:</strong> J. Le Ny, E. Feron, and E. Frazzoli, &ldquo;On the Dubins traveling salesman problem,&rdquo; <em>IEEE Transactions on Automatic Control</em>, 2012. <a href="https://doi.org/10.1109/tac.2011.2166311">doi:10.1109/tac.2011.2166311</a></p>
+  <p class="hint also-cited"><strong>Also cited on this page:</strong> K. Savla, E. Frazzoli, and F. Bullo, &ldquo;On the point-to-point and traveling salesperson problems for Dubins&rsquo; vehicle,&rdquo; Proceedings of the American Control Conference, 2005, pp. 786&ndash;791. <a href="https://doi.org/10.1109/acc.2005.1470055">doi:10.1109/acc.2005.1470055</a><br>J. Isaacs and J. Hespanha, &ldquo;Dubins traveling salesman problem with neighborhoods: a graph-based approach,&rdquo; <em>Algorithms</em>, vol. 6, no. 1, pp. 84&ndash;99, 2013. <a href="https://doi.org/10.3390/a6010084">doi:10.3390/a6010084</a></p>
+  </div>
   <p>Consider a Dubins car with unit speed and minimum turning radius \(r\), and \(n\) target points in the plane. The kinematics are</p>
   <p>$$ \frac{dx}{dt} = \cos\theta, \quad \frac{dy}{dt} = \sin\theta, \quad \frac{d\theta}{dt} = u, \quad |u| \le 1/r $$</p>
   <p>where \((x, y)\) is the position, \(\theta\) is the heading, and \(u\) is the turn rate. The Dubins traveling salesman problem (DTSP) is to find the shortest closed path that visits every target. A solution consists of a visiting order \(\sigma\) and a heading \(\theta_i\) at each target, and its length is</p>
@@ -116,7 +119,6 @@
       </div>
     </div>
   </div>
-  <p class="hint"><strong>Reference:</strong> J. Le Ny, E. Feron, and E. Frazzoli, &ldquo;On the Dubins traveling salesman problem,&rdquo; <em>IEEE Transactions on Automatic Control</em>, 2012. <a href="https://doi.org/10.1109/tac.2011.2166311">doi:10.1109/tac.2011.2166311</a></p>
 
   <h3>Comparison</h3>
   <p>The table lists mean tour lengths over 100 random instances with 10 targets, drawn uniformly in a \(10 \times 10\) square (eight headings, \(\delta = 0.5\) for the disks).</p>
@@ -131,12 +133,12 @@
   </table>
   <p>Each column uses a different set of instances. The disk results are not comparable to the lower bound, since the targets are not visited exactly.</p>
 
-  <p class="hint also-cited"><strong>Also cited on this page:</strong> K. Savla, E. Frazzoli, and F. Bullo, &ldquo;On the point-to-point and traveling salesperson problems for Dubins&rsquo; vehicle,&rdquo; Proceedings of the American Control Conference, 2005, pp. 786&ndash;791. <a href="https://doi.org/10.1109/acc.2005.1470055">doi:10.1109/acc.2005.1470055</a><br>J. Isaacs and J. Hespanha, &ldquo;Dubins traveling salesman problem with neighborhoods: a graph-based approach,&rdquo; <em>Algorithms</em>, vol. 6, no. 1, pp. 84&ndash;99, 2013. <a href="https://doi.org/10.3390/a6010084">doi:10.3390/a6010084</a></p>
 
   <h2>4. Reference code</h2>
   <p>The authors&rsquo; solver for the related problem with neighborhoods is at <a href="https://github.com/comrob/OptimalDTSPN">github.com/comrob/OptimalDTSPN</a> (Julia, BSD-2-Clause).</p>
   
 
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 
 <footer class="site">
@@ -145,7 +147,7 @@
 <p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
 </footer>
 
-<script src="js/embed.js?v=20261225zv"></script>
+<script defer src="js/embed.js?v=20261225w"></script>
 <script src="js/dubins-core.js?v=20261225q"></script>
 <script src="js/dubins-tsp.js?v=20261225q"></script>
 <script src="js/dubins-tsp-app.js?v=20261225q"></script>

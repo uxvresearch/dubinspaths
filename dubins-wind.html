@@ -7,7 +7,7 @@
 <meta name="description" content="Dubins paths in a steady, uniform wind, with an interactive visualization and references.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20261226c">
-<script src="js/embed.js?v=20261225zv"></script>
+<script defer src="js/embed.js?v=20261225w"></script>
 <!-- seo -->
 <link rel="canonical" href="https://dubinspaths.com/dubins-wind.html">
 <meta property="og:type" content="website">
@@ -39,9 +39,11 @@
 </div>
 
 <main>
-  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The model</h2>
+  <div class="refblock">
+  <p class="hint"><strong>Reference:</strong> L. Techy and C. A. Woolsey, &ldquo;Minimum-time path planning for unmanned aerial vehicles in steady uniform winds,&rdquo; <em>Journal of Guidance, Control, and Dynamics</em>, 2009. <a href="https://doi.org/10.2514/1.44580">doi:10.2514/1.44580</a><br>Code (C++): <a href="https://github.com/robotics-uncc/ConvectedDubins">github.com/robotics-uncc/ConvectedDubins</a></p>
+  </div>
   <p>Consider a Dubins car with unit airspeed in a wind with components \((w_x, w_y)\) that are constant in time and space, with wind speed less than the airspeed. The ground-frame kinematics are</p>
   <p>$$ \frac{dx}{dt} = \cos\theta + w_x, \quad \frac{dy}{dt} = \sin\theta + w_y, \quad \frac{d\theta}{dt} = u, \quad |u| \le 1/r $$</p>
   <p>where \((x, y)\) is the position, \(\theta\) is the heading, \(u\) is the turn rate, and \(r\) is the turning radius in the air-relative frame.</p>
@@ -94,12 +96,12 @@
       </div>
     </div>
   </div>
-  <p class="hint"><strong>Reference:</strong> L. Techy and C. A. Woolsey, &ldquo;Minimum-time path planning for unmanned aerial vehicles in steady uniform winds,&rdquo; <em>Journal of Guidance, Control, and Dynamics</em>, 2009. <a href="https://doi.org/10.2514/1.44580">doi:10.2514/1.44580</a><br>Code (C++): <a href="https://github.com/robotics-uncc/ConvectedDubins">github.com/robotics-uncc/ConvectedDubins</a></p>
 
   <h2>4. Reference code</h2>
   <p><strong>C++ library based on Techy and Woolsey (recommended):</strong> <a href="https://github.com/robotics-uncc/ConvectedDubins">github.com/robotics-uncc/ConvectedDubins</a> (C++).</p>
   
 
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 
 <footer class="site">

@@ -38,9 +38,11 @@
 </div>
 
 <main>
-  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The model</h2>
+  <div class="refblock">
+  <p class="hint"><strong>Reference:</strong> M. Otte and E. Frazzoli, &ldquo;\(\mathrm{RRT}^{\mathrm{X}}\): Asymptotically optimal single-query sampling-based motion planning with quick replanning,&rdquo; <em>The International Journal of Robotics Research</em>, vol. 35, no. 7, pp. 797&ndash;822, 2016. <a href="https://doi.org/10.1177/0278364915594679">doi:10.1177/0278364915594679</a> (<a href="https://ottelab.com/html_stuff/pdf_files/Otte.Frazzoli.IJRR15.pdf">author copy</a>)</p>
+  </div>
   <p>Consider a Dubins car, i.e., a vehicle that moves forward at unit speed with minimum turning radius \(r\),</p>
   <p>$$\dot{x} = \cos\theta, \quad \dot{y} = \sin\theta, \quad \dot{\theta} = u, \quad |u| \le 1/r$$</p>
   <p>where \((x, y)\) is the position, \(\theta\) is the heading, and \(u\) is the turn rate. The path must connect the start configuration to the goal configuration, remain in the square \(|x|, |y| \le 6\), and remain outside each circular obstacle. The obstacles may change while the path is being planned.</p>
@@ -92,13 +94,13 @@
       </div>
     </div>
   </div>
-  <p class="hint"><strong>Reference:</strong> M. Otte and E. Frazzoli, &ldquo;\(\mathrm{RRT}^{\mathrm{X}}\): Asymptotically optimal single-query sampling-based motion planning with quick replanning,&rdquo; <em>The International Journal of Robotics Research</em>, vol. 35, no. 7, pp. 797&ndash;822, 2016. <a href="https://doi.org/10.1177/0278364915594679">doi:10.1177/0278364915594679</a> (<a href="https://ottelab.com/html_stuff/pdf_files/Otte.Frazzoli.IJRR15.pdf">author copy</a>)</p>
 
   <h2>4. Reference code</h2>
   <p><strong>Authors&rsquo; code (recommended):</strong> Julia implementation by M. Otte (MIT License), <a href="http://ottelab.com/html_stuff/zipped_files/RRTX_code_for_sharing_v0.2.zip">download</a> from the <a href="http://ottelab.com/html_stuff/code.html">author&rsquo;s code page</a>.</p>
   <p><strong>Library:</strong> <a href="https://github.com/ompl/ompl">OMPL</a> includes an \(\mathrm{RRT}^{\mathrm{X}}\) planner for static obstacles (C++, BSD-3-Clause).</p>
   
 
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 
 <footer class="site">
@@ -107,7 +109,7 @@
 <p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
 </footer>
 
-<script src="js/embed.js?v=20261225zv"></script>
+<script defer src="js/embed.js?v=20261225w"></script>
 <script src="js/dubins-core.js?v=20261225q"></script>
 <script src="js/obstacles.js?v=20261225q"></script>
 <script src="js/rrtx.js?v=20261225q"></script>

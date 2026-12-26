@@ -38,9 +38,15 @@
 </div>
 
 <main>
-  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The model</h2>
+  <div class="refblock">
+  <h3>Reference</h3>
+  <ul class="refs">
+    <li><div class="cite">A. Wolek, E. M. Cliff, and C. A. Woolsey, &ldquo;Time-Optimal Path Planning for a Kinematic Car with Variable Speed,&rdquo; <em>Journal of Guidance, Control, and Dynamics</em>, 39(10), 2374&ndash;2390, 2016. <a href="https://doi.org/10.2514/1.G001317">doi:10.2514/1.G001317</a></div>
+    <div class="meta">Author&rsquo;s C++ library (MIT License): <a href="https://github.com/robotics-uncc/VariableSpeedDubins" target="_blank" rel="noopener">github.com/robotics-uncc/VariableSpeedDubins</a></div></li>
+  </ul>
+  </div>
   <p>$$dx/dt = v \cos\psi, \quad dy/dt = v \sin\psi, \quad d\psi/dt = u$$</p>
   <p>$$v_{\min} \le v \le 1, \quad |u| \le u_{\max}, \quad v_{\min} &gt; 0$$</p>
   <p>where \((x, y)\) is the position, \(\psi\) is the heading, \(v\) is the speed (in units such that the maximum speed is one), and \(u\) is the turn rate. The turning radius is \(R = 1/u_{\max}\) at maximum speed and \(r = v_{\min}/u_{\max}\) at minimum speed. The problem is to steer the vehicle from one position and heading to another in minimum time. Since the radius decreases with the speed, the minimum-time path is not, in general, a Dubins path at maximum speed.</p>
@@ -105,16 +111,12 @@
   </div>
 
 
-  <h3>Reference</h3>
-  <ul class="refs">
-    <li><div class="cite">A. Wolek, E. M. Cliff, and C. A. Woolsey, &ldquo;Time-Optimal Path Planning for a Kinematic Car with Variable Speed,&rdquo; <em>Journal of Guidance, Control, and Dynamics</em>, 39(10), 2374&ndash;2390, 2016. <a href="https://doi.org/10.2514/1.G001317">doi:10.2514/1.G001317</a></div>
-    <div class="meta">Author&rsquo;s C++ library (MIT License): <a href="https://github.com/robotics-uncc/VariableSpeedDubins" target="_blank" rel="noopener">github.com/robotics-uncc/VariableSpeedDubins</a></div></li>
-  </ul>
 
   <h2>4. Reference code</h2>
   <p><strong>Authors&rsquo; code (recommended):</strong> <a href="https://github.com/robotics-uncc/VariableSpeedDubins">github.com/robotics-uncc/VariableSpeedDubins</a> (C++). The visualizer is an unofficial implementation written for this site.</p>
   <p>The path types, parameter bounds, and linear constraints follow the C++ library cited above (Copyright &copy; 2019 Artur Wolek, MIT License), and the license notice is included in the source files.</p>
 
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 
 <footer class="site">
@@ -123,7 +125,7 @@
 <p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
 </footer>
 
-<script src="js/embed.js?v=20261225zv"></script>
+<script defer src="js/embed.js?v=20261225w"></script>
 <script src="js/dubins-core.js?v=20261225q"></script>
 <script src="js/variable-speed.js?v=20261225q"></script>
 <script src="js/variable-speed-app.js?v=20261225q"></script>

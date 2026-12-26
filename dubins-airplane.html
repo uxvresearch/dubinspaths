@@ -38,9 +38,15 @@
 </div>
 
 <main>
-  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The model</h2>
+  <div class="refblock">
+  <h3>Reference</h3>
+  <ul class="refs">
+    <li><div class="cite">M. Owen, R. W. Beard, and T. W. McLain, &ldquo;Implementing Dubins airplane paths on fixed-wing UAVs,&rdquo; in <em>Handbook of Unmanned Aerial Vehicles</em>, Springer, Dordrecht, 2015, pp. 1677&ndash;1701. <a href="https://doi.org/10.1007/978-90-481-9707-1_120">doi:10.1007/978-90-481-9707-1_120</a> (<a href="https://scholarsarchive.byu.edu/context/facpub/article/2926/viewcontent/OwenBM14.pdf">free copy, BYU ScholarsArchive</a>)</div>
+    <div class="meta">Code: <a href="https://github.com/ompl/ompl/blob/main/src/ompl/base/spaces/src/OwenStateSpace.cpp">OMPL OwenStateSpace</a> (C++, BSD 3-Clause)</div></li>
+  </ul>
+  </div>
   <p>Consider a vehicle with position \((x, y, z)\) and heading \(\psi\) that moves along its path with flight path angle \(\gamma\):</p>
   <p>$$dx/d\sigma = \cos\psi, \quad dy/d\sigma = \sin\psi, \quad dz/d\sigma = \tan\gamma, \quad d\psi/d\sigma = u$$</p>
   <p>$$|u| \le 1/R_{\min}, \quad |\gamma| \le \gamma_{\max}$$</p>
@@ -125,16 +131,12 @@
     </div>
   </div>
 
-  <h3>Reference</h3>
-  <ul class="refs">
-    <li><div class="cite">M. Owen, R. W. Beard, and T. W. McLain, &ldquo;Implementing Dubins airplane paths on fixed-wing UAVs,&rdquo; in <em>Handbook of Unmanned Aerial Vehicles</em>, Springer, Dordrecht, 2015, pp. 1677&ndash;1701. <a href="https://doi.org/10.1007/978-90-481-9707-1_120">doi:10.1007/978-90-481-9707-1_120</a> (<a href="https://scholarsarchive.byu.edu/context/facpub/article/2926/viewcontent/OwenBM14.pdf">free copy, BYU ScholarsArchive</a>)</div>
-    <div class="meta">Code: <a href="https://github.com/ompl/ompl/blob/main/src/ompl/base/spaces/src/OwenStateSpace.cpp">OMPL OwenStateSpace</a> (C++, BSD 3-Clause)</div></li>
-  </ul>
 
   <h2>4. Reference code</h2>
   <p><strong>OMPL implementation (recommended):</strong> <a href="https://github.com/ompl/ompl/blob/main/src/ompl/base/spaces/src/OwenStateSpace.cpp">OwenStateSpace</a> in the Open Motion Planning Library by Mark Moll, Copyright &copy; 2024 Metron, Inc., BSD 3-Clause License.</p>
   <p>The visualizer is an unofficial implementation whose case structure follows OwenStateSpace, and the license notice is included in the source file.</p>
 
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 
 <footer class="site">
@@ -143,7 +145,7 @@
 <p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
 </footer>
 
-<script src="js/embed.js?v=20261225zv"></script>
+<script defer src="js/embed.js?v=20261225w"></script>
 <script src="js/dubins-core.js?v=20261225q"></script>
 <script src="js/dubins-airplane.js?v=20261225q"></script>
 <script src="js/dubins3d-view.js?v=20261225q"></script>

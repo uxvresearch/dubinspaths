@@ -38,9 +38,12 @@
 </div>
 
 <main>
-  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The model</h2>
+  <div class="refblock">
+  <p class="hint"><strong>Reference:</strong> P. V&aacute;&#328;a and J. Faigl, &ldquo;Optimal solution of the generalized Dubins interval problem,&rdquo; <em>Robotics: Science and Systems XIV</em>, 2018. <a href="https://doi.org/10.15607/rss.2018.xiv.035">doi:10.15607/rss.2018.xiv.035</a></p>
+  <p class="hint also-cited"><strong>Also cited on this page:</strong> S. G. Manyam, S. Rathinam, D. Casbeer, and E. Garcia, &ldquo;Tightly bounding the shortest Dubins paths through a sequence of points,&rdquo; <em>Journal of Intelligent &amp; Robotic Systems</em>, vol. 88, no. 2&ndash;4, pp. 495&ndash;511, 2017. <a href="https://doi.org/10.1007/s10846-016-0459-4">doi:10.1007/s10846-016-0459-4</a></p>
+  </div>
   <p>Consider the Dubins car, a forward-moving vehicle with unit speed and bounded turning rate,</p>
   <p>$$dx/ds = \cos\theta, \quad dy/ds = \sin\theta, \quad d\theta/ds = u, \quad |u| \le 1/\rho$$</p>
   <p>where \(s\) is the arc length, \((x, y)\) is the position, \(\theta\) is the heading, \(u\) is the curvature, and \(\rho\) is the minimum turning radius. The initial and goal positions are given. The initial heading must lie in an interval \(\Theta_1\), and the final heading must lie in an interval \(\Theta_2\). This problem is called the Dubins interval problem. An interval of zero width prescribes the heading, and an interval of 360 degrees leaves it free.</p>
@@ -102,14 +105,13 @@
       </div>
     </div>
   </div>
-  <p class="hint"><strong>Reference:</strong> P. V&aacute;&#328;a and J. Faigl, &ldquo;Optimal solution of the generalized Dubins interval problem,&rdquo; <em>Robotics: Science and Systems XIV</em>, 2018. <a href="https://doi.org/10.15607/rss.2018.xiv.035">doi:10.15607/rss.2018.xiv.035</a></p>
 
-  <p class="hint also-cited"><strong>Also cited on this page:</strong> S. G. Manyam, S. Rathinam, D. Casbeer, and E. Garcia, &ldquo;Tightly bounding the shortest Dubins paths through a sequence of points,&rdquo; <em>Journal of Intelligent &amp; Robotic Systems</em>, vol. 88, no. 2&ndash;4, pp. 495&ndash;511, 2017. <a href="https://doi.org/10.1007/s10846-016-0459-4">doi:10.1007/s10846-016-0459-4</a></p>
 
   <h2>4. Reference code</h2>
   <p><strong>Authors&rsquo; code (recommended):</strong> <a href="https://github.com/comrob/gdip">github.com/comrob/gdip</a> (C++, BSD-2-Clause), which also treats disk regions. Julia wrappers are at <a href="https://github.com/comrob/GeneralizedDubinsIntervalProblem.jl">GeneralizedDubinsIntervalProblem.jl</a> (BSD-2-Clause).</p>
   
 
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 
 <footer class="site">
@@ -118,7 +120,7 @@
 <p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
 </footer>
 
-<script src="js/embed.js?v=20261225zv"></script>
+<script defer src="js/embed.js?v=20261225w"></script>
 <script src="js/dubins-core.js?v=20261225q"></script>
 <script src="js/planar-viz.js?v=20261225q"></script>
 <script src="js/free-heading.js?v=20261226q"></script>

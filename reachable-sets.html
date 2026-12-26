@@ -44,9 +44,11 @@
 </div>
 
 <main>
-  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. Definitions</h2>
+  <div class="refblock">
+<p class="hint also-cited"><strong>Also cited on this page:</strong> D. P. Kumar, S. Darbha, S. G. Manyam, D. Tran, and D. W. Casbeer, &ldquo;Optimal geodesic curvature constrained Dubins&rsquo; path on sphere with free terminal orientation,&rdquo; Ninth Indian Control Conference, 2023, pp. 377&ndash;382. <a href="https://doi.org/10.1109/ICC61519.2023.10441900">doi:10.1109/ICC61519.2023.10441900</a></p>
+  </div>
   <p>Consider a vehicle that starts at a given position and heading, moves at unit speed, and has a minimum turning radius. Two sets of positions are distinguished according to when a position is reached. The set <strong>within time t</strong> contains every position that can be reached at some time between 0 and t, or equivalently every position whose minimum travel time is at most t. The set <strong>at exactly time t</strong> contains the positions that the vehicle can occupy at time t.</p>
   <p>A forward vehicle cannot stop or reverse, so the set at exactly time t is smaller than the set within time t. It is a thin crescent for small t. A vehicle that can reverse can use spare time by driving forward and back along the same arc, and the two sets are then the same.</p>
 
@@ -144,9 +146,9 @@
   toScreen: (x, y) => [320 + 40 * x, 320 - 40 * y]
 });</pre>
 
-<p class="hint also-cited"><strong>Also cited on this page:</strong> D. P. Kumar, S. Darbha, S. G. Manyam, D. Tran, and D. W. Casbeer, &ldquo;Optimal geodesic curvature constrained Dubins&rsquo; path on sphere with free terminal orientation,&rdquo; Ninth Indian Control Conference, 2023, pp. 377&ndash;382. <a href="https://doi.org/10.1109/ICC61519.2023.10441900">doi:10.1109/ICC61519.2023.10441900</a></p>
 
-  </main>
+    <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
+</main>
 
 <footer class="site">
   Dubins Paths Explorer &middot; <a href="index.html">home</a> &middot; <a href="mindmap.html">extensions map</a>

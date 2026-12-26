@@ -7,7 +7,7 @@
 <meta name="description" content="Time-optimal paths for a Dubins airplane (Chitsaz and LaValle, 2007), with an interactive 3D visualization and references.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20261226c">
-<script src="js/embed.js?v=20261225zv"></script>
+<script defer src="js/embed.js?v=20261225w"></script>
 <!-- seo -->
 <link rel="canonical" href="https://dubinspaths.com/chitsaz.html">
 <meta property="og:type" content="website">
@@ -39,9 +39,11 @@
 </div>
 
 <main>
-  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The model</h2>
+  <div class="refblock">
+  <p class="hint"><strong>Reference:</strong> H. Chitsaz and S. M. LaValle, &ldquo;Time-optimal paths for a Dubins airplane,&rdquo; 46th IEEE Conference on Decision and Control, 2007, pp. 2379&ndash;2384. <a href="https://doi.org/10.1109/cdc.2007.4434966">doi:10.1109/cdc.2007.4434966</a><br><strong>Paper (authors' copy):</strong> <a href="https://lavalle.pl/papers/ChiLav07b.pdf">ChiLav07b.pdf</a><br><strong>Code for this page:</strong> <a href="js/chitsaz.js?v=20261225q">chitsaz.js</a></p>
+  </div>
   <p>The Dubins airplane has a position \((x, y, z)\) and a heading \(\theta\). Its horizontal speed \(V\) is constant, and its vertical speed and turn rate are bounded independently:</p>
   <p>$$dx/dt = V \cos\theta, \quad dy/dt = V \sin\theta, \quad dz/dt = w\,u_z, \quad d\theta/dt = (V/r)\,u_\theta$$</p>
   <p>$$|u_z| \le 1, \quad |u_\theta| \le 1$$</p>
@@ -141,12 +143,12 @@
       </div>
     </div>
   </div>
-  <p class="hint"><strong>Reference:</strong> H. Chitsaz and S. M. LaValle, &ldquo;Time-optimal paths for a Dubins airplane,&rdquo; 46th IEEE Conference on Decision and Control, 2007, pp. 2379&ndash;2384. <a href="https://doi.org/10.1109/cdc.2007.4434966">doi:10.1109/cdc.2007.4434966</a><br><strong>Paper (authors' copy):</strong> <a href="https://lavalle.pl/papers/ChiLav07b.pdf">ChiLav07b.pdf</a><br><strong>Code for this page:</strong> <a href="js/chitsaz.js?v=20261225q">chitsaz.js</a></p>
 
   <h2>4. Reference code</h2>
   <p>No code released by the authors was found.</p>
 
-  </main>
+    <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
+</main>
 
 <footer class="site">
   Dubins Paths Explorer &middot; <a href="index.html">home</a> &middot; <a href="mindmap.html">extensions map</a>

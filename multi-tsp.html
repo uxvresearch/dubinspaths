@@ -38,9 +38,11 @@
 </div>
 
 <main>
-  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The model</h2>
+  <div class="refblock">
+  <p class="hint"><strong>Reference:</strong> A. Nayak and S. Rathinam, &ldquo;Heuristics and learning models for Dubins minmax traveling salesman problem,&rdquo; <em>Sensors</em>, 2023. <a href="https://doi.org/10.3390/s23146432">doi:10.3390/s23146432</a></p>
+  </div>
   <p>Consider \(m\) Dubins cars with unit speed and minimum turning radius \(r\), \(D\) depots, and \(n\) target points in the plane. Vehicle \(k\) starts and ends at its assigned depot, and each target is visited by exactly one vehicle. The kinematics of each vehicle are</p>
   <p>$$ \frac{dx}{dt} = \cos\theta, \quad \frac{dy}{dt} = \sin\theta, \quad \frac{d\theta}{dt} = u, \quad |u| \le 1/r $$</p>
   <p>where \((x, y)\) is the position, \(\theta\) is the heading, and \(u\) is the turn rate. Let \(L_k\) denote the length of the shortest closed path of vehicle \(k\) through its depot and its targets, optimized over the visiting order and the headings (\(L_k = 0\) for a vehicle with no targets). The assignment of targets to vehicles is chosen to minimize one of two objectives,</p>
@@ -100,12 +102,12 @@
       </div>
     </div>
   </div>
-  <p class="hint"><strong>Reference:</strong> A. Nayak and S. Rathinam, &ldquo;Heuristics and learning models for Dubins minmax traveling salesman problem,&rdquo; <em>Sensors</em>, 2023. <a href="https://doi.org/10.3390/s23146432">doi:10.3390/s23146432</a></p>
 
   <h2>4. Reference code</h2>
   <p>No public code from the authors of this paper was found.</p>
   
 
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 
 <footer class="site">
@@ -114,7 +116,7 @@
 <p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
 </footer>
 
-<script src="js/embed.js?v=20261225zv"></script>
+<script defer src="js/embed.js?v=20261225w"></script>
 <script src="js/dubins-core.js?v=20261225q"></script>
 <script src="js/dubins-tsp.js?v=20261225q"></script>
 <script src="js/multi-tsp.js?v=20261225q"></script>

@@ -38,9 +38,11 @@
 </div>
 
 <main>
-  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The model</h2>
+  <div class="refblock">
+  <p class="hint"><strong>Reference:</strong> M. Shanmugavel, A. Tsourdos, B. White, and R. &#379;bikowski, &ldquo;Co-operative path planning of multiple UAVs using Dubins paths with clothoid arcs,&rdquo; <em>Control Engineering Practice</em>, vol. 18, no. 9, pp. 1084&ndash;1092, 2010. <a href="https://doi.org/10.1016/j.conengprac.2009.02.010">doi:10.1016/j.conengprac.2009.02.010</a></p>
+  </div>
   <p>Consider several vehicles (e.g., delivery or survey aircraft) that move in the plane at the same constant speed. Vehicle \(i\) has a position \((x_i, y_i)\), a heading \(\theta_i\), and a curvature \(\kappa_i\),</p>
   <p>$$ \frac{dx_i}{ds} = \cos\theta_i, \quad \frac{dy_i}{ds} = \sin\theta_i, \quad \frac{d\theta_i}{ds} = \kappa_i, \quad |\kappa_i| \le \frac{1}{\rho}, \quad \left|\frac{d\kappa_i}{ds}\right| \le \sigma, $$</p>
   <p>where \(s\) is the arc length, \(\rho\) is the minimum turning radius, and \(\sigma\) is the largest rate of change of curvature. Each vehicle has a start pose and a goal pose. The vehicles start at the same time and must arrive at the same time, so that all paths need the same length. The vehicles must also remain at least a distance \(d_s\) apart.</p>
@@ -111,11 +113,11 @@
       </div>
     </div>
   </div>
-  <p class="hint"><strong>Reference:</strong> M. Shanmugavel, A. Tsourdos, B. White, and R. &#379;bikowski, &ldquo;Co-operative path planning of multiple UAVs using Dubins paths with clothoid arcs,&rdquo; <em>Control Engineering Practice</em>, vol. 18, no. 9, pp. 1084&ndash;1092, 2010. <a href="https://doi.org/10.1016/j.conengprac.2009.02.010">doi:10.1016/j.conengprac.2009.02.010</a></p>
 
   <h2>4. Reference code</h2>
   <p>No code released by the authors for this paper was found.</p>
 
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 
 <footer class="site">
@@ -124,7 +126,7 @@
 <p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
 </footer>
 
-<script src="js/embed.js?v=20261226r"></script>
+<script defer src="js/embed.js?v=20261225w"></script>
 <script src="js/clothoid.js?v=20261226r"></script>
 <script src="js/simultaneous-arrival.js?v=20261226r"></script>
 <script src="js/simultaneous-arrival-app.js?v=20261226r"></script>

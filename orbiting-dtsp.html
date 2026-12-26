@@ -38,9 +38,12 @@
 </div>
 
 <main>
-  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The model</h2>
+  <div class="refblock">
+  <p class="hint"><strong>Reference:</strong> A. Wolek, J. McMahon, B. R. Dzikowicz, and B. H. Houston, &ldquo;The Orbiting Dubins Traveling Salesman Problem,&rdquo; <em>Autonomous Robots</em>, 45(1), 31&ndash;49, 2021. <a href="https://doi.org/10.1007/s10514-020-09946-5">doi:10.1007/s10514-020-09946-5</a><br>Authors&rsquo; code (C++): <a href="https://github.com/robotics-uncc/ODTSP">github.com/robotics-uncc/ODTSP</a></p>
+  <p class="hint also-cited"><strong>Also cited on this page:</strong> K. Savla, E. Frazzoli, and F. Bullo, &ldquo;Traveling salesperson problems for the Dubins vehicle,&rdquo; <em>IEEE Transactions on Automatic Control</em>, vol. 53, no. 6, pp. 1378&ndash;1391, 2008. <a href="https://doi.org/10.1109/TAC.2008.925814">doi:10.1109/TAC.2008.925814</a></p>
+  </div>
   <p>Consider a Dubins vehicle with unit speed and minimum turning radius \(R\) that must inspect a set of targets in the plane with a side-looking sensor (e.g., a sonar on an underwater vehicle imaging objects on the seafloor). The kinematics are</p>
   <p>$$ \frac{dx}{dt} = \cos\psi, \quad \frac{dy}{dt} = \sin\psi, \quad \frac{d\psi}{dt} = u, \quad |u| \le 1/R $$</p>
   <p>where \((x, y)\) is the position, \(\psi\) is the heading, and \(u\) is the turn rate. The sensor observes points at a range between \(s_{\min}\) and \(s_{\max}\) and within an angle \(\phi_{\max}\) of the broadside direction, on the port or starboard side. An inspection is a circular arc with center \(c\) and radius \(\rho \ge R\) that subtends a fixed orbit angle \(\Theta\), during which the inspected targets remain in view. The tour joins the orbits by Dubins paths, and it returns to its start. The decision variables are the grouping of targets into orbits, the order of the orbits, and the center, radius, direction, and entry angle of each orbit.</p>
@@ -134,14 +137,13 @@
       </div>
     </div>
   </div>
-  <p class="hint"><strong>Reference:</strong> A. Wolek, J. McMahon, B. R. Dzikowicz, and B. H. Houston, &ldquo;The Orbiting Dubins Traveling Salesman Problem,&rdquo; <em>Autonomous Robots</em>, 45(1), 31&ndash;49, 2021. <a href="https://doi.org/10.1007/s10514-020-09946-5">doi:10.1007/s10514-020-09946-5</a><br>Authors&rsquo; code (C++): <a href="https://github.com/robotics-uncc/ODTSP">github.com/robotics-uncc/ODTSP</a></p>
 
-  <p class="hint also-cited"><strong>Also cited on this page:</strong> K. Savla, E. Frazzoli, and F. Bullo, &ldquo;Traveling salesperson problems for the Dubins vehicle,&rdquo; <em>IEEE Transactions on Automatic Control</em>, vol. 53, no. 6, pp. 1378&ndash;1391, 2008. <a href="https://doi.org/10.1109/TAC.2008.925814">doi:10.1109/TAC.2008.925814</a></p>
 
   <h2>4. Reference code</h2>
   <p><strong>Authors&rsquo; C++ implementation (recommended):</strong> <a href="https://github.com/robotics-uncc/ODTSP">github.com/robotics-uncc/ODTSP</a>. It includes the clustering algorithms, the variants with a current, and the LKH and GLKH solvers. The source files state that the code is in the public domain; the repository also contains third-party packages with their own license terms.</p>
   
 
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 
 <footer class="site">
@@ -150,7 +152,7 @@
 <p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
 </footer>
 
-<script src="js/embed.js?v=20261225zv"></script>
+<script defer src="js/embed.js?v=20261225w"></script>
 <script src="js/dubins-core.js?v=20261225q"></script>
 <script src="js/orbiting-dtsp.js?v=20261225q"></script>
 <script src="js/orbiting-dtsp-app.js?v=20261225q"></script>

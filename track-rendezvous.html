@@ -38,9 +38,12 @@
 </div>
 
 <main>
-  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The problem</h2>
+  <div class="refblock">
+  <p class="hint"><strong>Reference:</strong> Y. Zheng, Z. Chen, X. Shao, and W. Zhao, <em>Automatica</em>, vol. 128, art. 109557, 2021. <a href="https://doi.org/10.1016/j.automatica.2021.109557">doi:10.1016/j.automatica.2021.109557</a> (preprint: <a href="https://arxiv.org/abs/2012.11855">arXiv:2012.11855</a>)</p>
+  <p class="hint also-cited"><strong>Also cited on this page:</strong> Y. Meyer, P. Isaiah, and T. Shima, &ldquo;On Dubins paths to intercept a moving target,&rdquo; <em>Automatica</em>, vol. 53, pp. 256&ndash;263, 2015. <a href="https://doi.org/10.1016/j.automatica.2014.12.039">doi:10.1016/j.automatica.2014.12.039</a></p>
+  </div>
   <p>Consider a Dubins car with unit speed and minimum turning radius \(r\), and a point that moves with constant speed \(v &lt; 1\) on a track. The position \(E(t)\) of the point is known for every time \(t \geq 0\). An example is a delivery robot that meets a cart on its scheduled route. The problem is to find the smallest time \(t_m\) at which the car can be at \(E(t_m)\), with any heading.</p>
   <p>In contrast, the pages for a point on a <a href="moving-point.html">circle</a> or a <a href="racetrack-rendezvous.html">racetrack</a> require the car to arrive with the heading of the motion of the point.</p>
 
@@ -111,13 +114,12 @@
   </div>
   <p>The plot shows \(F(t)\) (blue) and the lengths of the individual paths (light brown). The dashed line is \(t\), and the dot marks \(t_m\). In Case D, the point reaches a turning circle at \(t_m = 2\pi\), where \(F\) jumps down. The meeting path is a longer path of two arcs with length \(2\pi\), whereas \(F(t_m) = \pi/3\).</p>
   <canvas id="plot" style="width:100%;height:300px"></canvas>
-  <p class="hint"><strong>Reference:</strong> Y. Zheng, Z. Chen, X. Shao, and W. Zhao, <em>Automatica</em>, vol. 128, art. 109557, 2021. <a href="https://doi.org/10.1016/j.automatica.2021.109557">doi:10.1016/j.automatica.2021.109557</a> (preprint: <a href="https://arxiv.org/abs/2012.11855">arXiv:2012.11855</a>)</p>
 
-  <p class="hint also-cited"><strong>Also cited on this page:</strong> Y. Meyer, P. Isaiah, and T. Shima, &ldquo;On Dubins paths to intercept a moving target,&rdquo; <em>Automatica</em>, vol. 53, pp. 256&ndash;263, 2015. <a href="https://doi.org/10.1016/j.automatica.2014.12.039">doi:10.1016/j.automatica.2014.12.039</a></p>
 
   <h2>4. Reference code</h2>
   <p>No code released by the authors for this paper was found.</p>
 
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 
 <footer class="site">
@@ -126,7 +128,7 @@
 <p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
 </footer>
 
-<script src="js/embed.js?v=20261225zv"></script>
+<script defer src="js/embed.js?v=20261225w"></script>
 <script src="js/track-rendezvous.js?v=20261225a"></script>
 <script src="js/track-rendezvous-app.js?v=20261225a"></script>
 <script src="js/math.js?v=20261225zt"></script>

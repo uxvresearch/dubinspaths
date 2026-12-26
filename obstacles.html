@@ -38,9 +38,12 @@
 </div>
 
 <main>
-  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The model</h2>
+  <div class="refblock">
+  <p class="hint"><strong>References:</strong> S. Karaman and E. Frazzoli, &ldquo;Sampling-based algorithms for optimal motion planning,&rdquo; <em>The International Journal of Robotics Research</em>, vol. 30, no. 7, pp. 846&ndash;894, 2011. <a href="https://doi.org/10.1177/0278364911406761">doi:10.1177/0278364911406761</a><br>D. Dolgov, S. Thrun, M. Montemerlo, and J. Diebel, &ldquo;Path planning for autonomous vehicles in unknown semi-structured environments,&rdquo; <em>The International Journal of Robotics Research</em>, vol. 29, no. 5, pp. 485&ndash;501, 2010. <a href="https://doi.org/10.1177/0278364909359210">doi:10.1177/0278364909359210</a><br>Code: <a href="https://github.com/ompl/ompl">OMPL</a> (RRT, RRT*, and Informed RRT*; C++, BSD-3-Clause).</p>
+  <p class="hint also-cited"><strong>Also cited on this page:</strong> J. D. Gammell, S. S. Srinivasa, and T. D. Barfoot, &ldquo;Informed RRT*: optimal sampling-based path planning focused via direct sampling of an admissible ellipsoidal heuristic,&rdquo; IEEE/RSJ International Conference on Intelligent Robots and Systems, 2014, pp. 2997&ndash;3004. <a href="https://doi.org/10.1109/IROS.2014.6942976">doi:10.1109/IROS.2014.6942976</a><br>S. M. LaValle and J. J. Kuffner, &ldquo;Randomized kinodynamic planning,&rdquo; <em>The International Journal of Robotics Research</em>, vol. 20, no. 5, pp. 378&ndash;400, 2001. <a href="https://doi.org/10.1177/02783640122067453">doi:10.1177/02783640122067453</a></p>
+  </div>
   <p>Consider a Dubins car that moves forward at unit speed with minimum turning radius \(r\):</p>
   <p>$$ \frac{dx}{dt} = \cos\theta, \quad \frac{dy}{dt} = \sin\theta, \quad \frac{d\theta}{dt} = u, \quad |u| \le 1/r $$</p>
   <p>where \((x, y)\) is the position, \(\theta\) is the heading, and \(u\) is the turn rate. The path must connect the start pose to the goal pose, remain in the square \(|x|, |y| \le 6\), and remain at least a distance \(\rho_i + c\) from the center of each circular obstacle \(i\), where \(\rho_i\) is the obstacle radius and \(c\) is a clearance. In general, the obstacle-free <a href="dubins-2d.html">Dubins path</a> violates these constraints. The planners on this page return feasible paths that are not guaranteed to be the shortest.</p>
@@ -111,18 +114,17 @@
       </div>
     </div>
   </div>
-  <p class="hint"><strong>References:</strong> S. Karaman and E. Frazzoli, &ldquo;Sampling-based algorithms for optimal motion planning,&rdquo; <em>The International Journal of Robotics Research</em>, vol. 30, no. 7, pp. 846&ndash;894, 2011. <a href="https://doi.org/10.1177/0278364911406761">doi:10.1177/0278364911406761</a><br>D. Dolgov, S. Thrun, M. Montemerlo, and J. Diebel, &ldquo;Path planning for autonomous vehicles in unknown semi-structured environments,&rdquo; <em>The International Journal of Robotics Research</em>, vol. 29, no. 5, pp. 485&ndash;501, 2010. <a href="https://doi.org/10.1177/0278364909359210">doi:10.1177/0278364909359210</a><br>Code: <a href="https://github.com/ompl/ompl">OMPL</a> (RRT, RRT*, and Informed RRT*; C++, BSD-3-Clause).</p>
 
   <h3>Path length against iteration</h3>
   <p>The plot shows the length of the best path found by the selected sampling-based planner as the number of iterations increases. It begins at the iteration at which the first path is found.</p>
   <canvas id="chart" style="width:100%;height:170px;border:1px solid var(--panel-border);"></canvas>
 
-  <p class="hint also-cited"><strong>Also cited on this page:</strong> J. D. Gammell, S. S. Srinivasa, and T. D. Barfoot, &ldquo;Informed RRT*: optimal sampling-based path planning focused via direct sampling of an admissible ellipsoidal heuristic,&rdquo; IEEE/RSJ International Conference on Intelligent Robots and Systems, 2014, pp. 2997&ndash;3004. <a href="https://doi.org/10.1109/IROS.2014.6942976">doi:10.1109/IROS.2014.6942976</a><br>S. M. LaValle and J. J. Kuffner, &ldquo;Randomized kinodynamic planning,&rdquo; <em>The International Journal of Robotics Research</em>, vol. 20, no. 5, pp. 378&ndash;400, 2001. <a href="https://doi.org/10.1177/02783640122067453">doi:10.1177/02783640122067453</a></p>
 
   <h2>4. Reference code</h2>
   <p><strong>Library (recommended):</strong> <a href="https://github.com/ompl/ompl">github.com/ompl/ompl</a> (C++, BSD-3-Clause).</p>
   
 
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 
 <footer class="site">
@@ -131,7 +133,7 @@
 <p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
 </footer>
 
-<script src="js/embed.js?v=20261225zv"></script>
+<script defer src="js/embed.js?v=20261225w"></script>
 <script src="js/dubins-core.js?v=20261225q"></script>
 <script src="js/obstacles.js?v=20261225q"></script>
 <script src="js/obstacles-app.js?v=20261225q"></script>

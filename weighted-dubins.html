@@ -38,9 +38,11 @@
 </div>
 
 <main>
-  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The problem</h2>
+  <div class="refblock">
+  <p class="hint"><strong>Reference:</strong> D. P. Kumar, S. Darbha, S. G. Manyam, and D. Casbeer, &ldquo;The weighted Markov-Dubins problem,&rdquo; <em>IEEE Robotics and Automation Letters</em>, vol. 8, no. 3, pp. 1563&ndash;1570, 2023. <a href="https://doi.org/10.1109/LRA.2023.3239316">doi:10.1109/LRA.2023.3239316</a> (<a href="https://arxiv.org/abs/2211.06908">arXiv:2211.06908</a>). The summary above follows the arXiv version.</p>
+  </div>
   <p>A vehicle moves forward at unit speed from a given position and heading to another. Its turning radius is at least \(r_L\) to the left and \(r_R\) to the right. Kumar, Darbha, Manyam, and Casbeer (2023) minimize the integral</p>
   <p>$$J = \int (1 + \mu_L u_L + \mu_R u_R) \, dt,$$</p>
   <p>where \(u_L \in [0, 1/r_L]\) and \(u_R \in [0, 1/r_R]\) are the left and right turn rates, the heading rate is \(u_L - u_R\), and the penalties \(\mu_L\), \(\mu_R\) are not negative. A left turn through the angle \(\phi\) therefore costs \((r_L + \mu_L)\phi\), a right turn costs \((r_R + \mu_R)\phi\), and a straight segment costs its length. One motivation given by the authors is an aircraft that needs additional thrust to hold altitude and airspeed in a turn. With both penalties equal to zero, the problem is the <a href="asymmetric-dubins.html">asymmetric left and right turn problem</a>, and with equal radii it is the <a href="dubins-2d.html">Dubins car</a>.</p>
@@ -114,11 +116,11 @@
       </div>
     </div>
   </div>
-  <p class="hint"><strong>Reference:</strong> D. P. Kumar, S. Darbha, S. G. Manyam, and D. Casbeer, &ldquo;The weighted Markov-Dubins problem,&rdquo; <em>IEEE Robotics and Automation Letters</em>, vol. 8, no. 3, pp. 1563&ndash;1570, 2023. <a href="https://doi.org/10.1109/LRA.2023.3239316">doi:10.1109/LRA.2023.3239316</a> (<a href="https://arxiv.org/abs/2211.06908">arXiv:2211.06908</a>). The summary above follows the arXiv version.</p>
 
   <h2>5. Code</h2>
   <p>Code: written for this site from the paper.</p>
 
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 
 <footer class="site">
@@ -127,7 +129,7 @@
 <p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
 </footer>
 
-<script src="js/embed.js?v=20261225zv"></script>
+<script defer src="js/embed.js?v=20261225w"></script>
 <script src="js/weighted-dubins.js?v=20261225a"></script>
 <script src="js/weighted-dubins-app.js?v=20261225a"></script>
 <script src="js/math.js?v=20261225zt"></script>

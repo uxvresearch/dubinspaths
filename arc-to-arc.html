@@ -38,9 +38,11 @@
 </div>
 
 <main>
-  <p class="hint unofficial">The planner on this page is an unofficial reimplementation that the authors have not checked, and any errors are ours and not theirs. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 
   <h2>1. The model</h2>
+  <div class="refblock">
+  <p class="hint"><strong>Reference:</strong> S. G. Manyam and D. W. Casbeer, &ldquo;On shortest arc-to-arc Dubins path,&rdquo; <em>IEEE International Conference on Robotics and Automation (ICRA)</em>, 2023. <a href="https://doi.org/10.1109/icra48891.2023.10161550">doi:10.1109/icra48891.2023.10161550</a></p>
+  </div>
   <p>Consider a Dubins car, i.e., a vehicle that moves forward with unit speed and turns with a radius of at least \(r\),</p>
   <p>$$ \frac{dx}{ds} = \cos\theta, \quad \frac{dy}{ds} = \sin\theta, \quad \frac{d\theta}{ds} = u, \quad |u| \le \frac{1}{r} $$</p>
   <p>where \(s\) is the arc length, \((x, y)\) is the position, \(\theta\) is the heading, and \(u\) is the curvature. Arc \(i \in \{1, 2\}\) has center \(c_i\), radius \(\rho_i\), and an interval of angles \(A_i\). A point on the arc and the heading tangent to it are</p>
@@ -104,12 +106,12 @@
       </div>
     </div>
   </div>
-  <p class="hint"><strong>Reference:</strong> S. G. Manyam and D. W. Casbeer, &ldquo;On shortest arc-to-arc Dubins path,&rdquo; <em>IEEE International Conference on Robotics and Automation (ICRA)</em>, 2023. <a href="https://doi.org/10.1109/icra48891.2023.10161550">doi:10.1109/icra48891.2023.10161550</a></p>
 
   <h2>4. Reference code</h2>
   <p><strong>Authors&rsquo; code (recommended):</strong> <a href="https://github.com/manyamgupta/Arc-To-Arc-Minimum-Dubins-Path">github.com/manyamgupta/Arc-To-Arc-Minimum-Dubins-Path</a> (Python). The repository does not state a license, so its code is not reproduced here.</p>
   
 
+  <p class="hint unofficial">The planner on this page is an unofficial reimplementation and any errors are ours. Is this your paper? <a href="submit.html">Send a correction or ask for removal</a>.</p>
 </main>
 
 <footer class="site">
@@ -118,7 +120,7 @@
 <p style="text-align:center">AI disclosure: This website was developed with the help of Claude Code. AI can make mistakes. If you find an error or have any other comments, click here to provide <a href="submit.html">feedback</a>.</p>
 </footer>
 
-<script src="js/embed.js?v=20261225zv"></script>
+<script defer src="js/embed.js?v=20261225w"></script>
 <script src="js/dubins-core.js?v=20261225q"></script>
 <script src="js/path-to-circle.js?v=20261225q"></script>
 <script src="js/arc-to-arc.js?v=20261225q"></script>
