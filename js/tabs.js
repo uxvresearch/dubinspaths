@@ -5,7 +5,7 @@
   // tabs also list the planners of the front-page canvas, read from Planners.
   const FAMILIES = [
     { id: '2d', label: '2D', dim: 2, pages: [['clothoid.html', 'Continuous curvature (clothoids)'], ['weighted-dubins.html', 'Weighted turns'], ['diff-drive.html', 'Differential drive']] },
-    { id: '3d', label: '3D', dim: 3, pages: [['gliding-dubins.html', 'Gliding with asymmetric turns'], ['pitch-yaw-dubins.html', '3D Dubins with pitch and yaw rate limits'], ['vana-owen.html', '3D Dubins, underwater']] },
+    { id: '3d', label: '3D', dim: 3, pages: [['engine-out-landing.html', 'Gliding to a landing with wind and obstacles'], ['glider-energy.html', 'Gliding with minimum energy loss'], ['soaring-paths.html', 'Sailplane paths with a quadratic glide polar'], ['gliding-dubins.html', 'Gliding with asymmetric turns'], ['airplane-wind.html', '3D Dubins airplane in wind'], ['pitch-yaw-dubins.html', '3D Dubins with pitch and yaw rate limits'], ['vana-owen.html', '3D Dubins, underwater']] },
     { id: 'waypoints', label: 'Circles and waypoints', pages: [
       ['free-heading.html', 'Free final heading'],
       ['dubins-interval.html', 'Heading intervals'],
@@ -22,7 +22,7 @@
       ['orienteering.html', 'Dubins orienteering'],
       ['orbiting-dtsp.html', 'Orbiting Dubins TSP'],
     ] },
-    { id: 'team', label: 'Multiple vehicles', pages: [['cooperative-timing.html', 'Cooperative timing']] },
+    { id: 'team', label: 'Multiple vehicles', pages: [['cooperative-timing.html', 'Cooperative timing'], ['car-like-mapf.html', 'Car-like multi-vehicle path finding'], ['simultaneous-arrival.html', 'Simultaneous arrival'], ['multi-coverage.html', 'Coverage with several vehicles']] },
   ];
   FAMILIES.sort((a, b) => a.label.localeCompare(b.label));
   FAMILIES.forEach(f => f.pages.sort((a, b) => a[1].localeCompare(b[1])));
@@ -85,7 +85,13 @@
       .forEach(([value, label]) => select.append(new Option(label, value)));
     if (family.id === '2d') select.value = 'dubins';
     load();
+    redraw();
   }
+  const redraw = window.decoratePicker(select, 'Select a planner from the drop-down');
+  const cue = document.createElement('p');
+  cue.className = 'tabs-cue';
+  cue.textContent = 'Choose a category:';
+  bar.before(cue);
   FAMILIES.forEach(family => {
     const b = document.createElement('button');
     b.type = 'button';

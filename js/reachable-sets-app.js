@@ -6,9 +6,9 @@
   canvas.width = canvas.height = SIZE;
 
   const PLANE_T = 10, SPHERE_T = 6;
-  const BG = [14, 16, 32], WHITE = [255, 255, 255];
+  const BG = [250, 248, 242], EDGE = [11, 83, 148];
   // color by minimum time
-  const STOPS = [[0, [252, 231, 130]], [0.25, [245, 130, 80]], [0.5, [190, 70, 150]], [0.75, [95, 90, 200]], [1, [50, 170, 190]]];
+  const STOPS = [[0, [11, 83, 148]], [1, [183, 203, 224]]];   // darker is sooner
   const PALETTE = Array.from({ length: 256 }, (_, i) => {
     const u = i / 255;
     let k = 1;
@@ -64,7 +64,7 @@
           const edge = !faint && i > 0 && j > 0 && i < n - 1 && j < n - 1 &&
             !(T[p - 1] <= t && T[p + 1] <= t && T[p - n] <= t && T[p + n] <= t);
           const band = i < n - 1 && j < n - 1 && (Math.floor(T[p + 1]) !== Math.floor(v) || Math.floor(T[p + n]) !== Math.floor(v));
-          base = edge ? WHITE : PALETTE[Math.min(255, Math.floor(255 * v / PLANE_T))];
+          base = edge ? EDGE : PALETTE[Math.min(255, Math.floor(255 * v / PLANE_T))];
           mix = faint ? 0.28 : edge ? 1 : band ? 0.95 : 0.55 + 0.2 * (v - Math.floor(v));
         }
         d[o] = BG[0] + mix * (base[0] - BG[0]);
@@ -113,38 +113,38 @@
     paintField(g, t, exact());
     ctx.imageSmoothingEnabled = true;
     ctx.drawImage(g.canvas, 0, 0, SIZE, SIZE);
-    if (exact()) RS.paint(ctx, RS.exactTriangles(m, t, 40), scr, 'rgba(245,158,66,0.82)', '#ffffff', 1.6);
+    if (exact()) RS.paint(ctx, RS.exactTriangles(m, t, 40), scr, 'rgba(245,158,66,0.75)', '#a4450f', 1.6);
 
     if ($('fan').checked) {
       for (let i = 0; i < 24; i++) {
         const p = rim(g, i * Math.PI / 12, t), q = RS.minTime(m, p[0], p[1]);
-        if (q.T <= t + 0.2) line(RS.trace(m, q.segs, 0.1), map, 'rgba(255,255,255,0.28)', 1);
+        if (q.T <= t + 0.2) line(RS.trace(m, q.segs, 0.1), map, 'rgba(11,38,70,0.3)', 1);
       }
     }
     const p = rim(g, state.phi, t), q = RS.minTime(m, p[0], p[1]);
     if (q.T <= t + 0.2) {
       const pts = RS.trace(m, q.segs, 0.05);
-      line(pts, map, '#10121f', 7);
-      line(pts, map, '#7cf6e4', 3.5);
-      dot(map(pts[pts.length - 1]), 6, '#7cf6e4');
+      line(pts, map, '#ffffff', 7);
+      line(pts, map, '#a4450f', 3.5);
+      dot(map(pts[pts.length - 1]), 6, '#a4450f');
       $('word-out').textContent = describe(m, q.segs) || '–';
       $('len-out').textContent = q.T.toFixed(2);
     }
     // start, heading along +x
     const o = scr(0, 0);
-    ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#10121f'; ctx.lineWidth = 2;
+    ctx.fillStyle = '#a4450f'; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(o[0] + 13, o[1]); ctx.lineTo(o[0] - 8, o[1] - 8); ctx.lineTo(o[0] - 8, o[1] + 8); ctx.closePath(); ctx.fill(); ctx.stroke();
     if (m.type === 'wind' && value('wind') > 0) {
       const a = value('wind-dir') * Math.PI / 180, len = 30 + 50 * value('wind');
       ctx.save(); ctx.translate(SIZE - 70, 70); ctx.rotate(-a);
-      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3;
+      ctx.strokeStyle = '#444444'; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.moveTo(-len / 2, 0); ctx.lineTo(len / 2, 0); ctx.moveTo(len / 2 - 10, -7); ctx.lineTo(len / 2, 0); ctx.lineTo(len / 2 - 10, 7); ctx.stroke();
       ctx.restore();
     }
     // scale bar: 5 length units
     const k = SIZE / (g.box[1] - g.box[0]);
-    line([[20, SIZE - 20], [20 + 5 * k, SIZE - 20]], p => p, '#ffffff', 2);
-    ctx.fillStyle = '#ffffff'; ctx.font = '16px Georgia, serif'; ctx.fillText('5 units', 20, SIZE - 28);
+    line([[20, SIZE - 20], [20 + 5 * k, SIZE - 20]], p => p, '#444444', 2);
+    ctx.fillStyle = '#444444'; ctx.font = '16px Georgia, serif'; ctx.fillText('5 units', 20, SIZE - 28);
   }
 
   // ---------- sphere ----------
@@ -219,8 +219,8 @@
           const base = PALETTE[Math.min(255, Math.floor(255 * v / SPHERE_T))];
           const band = Math.floor(2 * T[p + 1]) !== Math.floor(2 * v) || Math.floor(2 * T[p + G]) !== Math.floor(2 * v);
           const k = (band ? 1.15 : 0.85) * sh;
-          c = edge ? [255, 255, 255] : [Math.min(255, base[0] * k), Math.min(255, base[1] * k), Math.min(255, base[2] * k)];
-        } else c = [52 * sh, 58 * sh, 92 * sh];
+          c = edge ? EDGE : [Math.min(255, base[0] * k), Math.min(255, base[1] * k), Math.min(255, base[2] * k)];
+        } else c = [226 * sh, 222 * sh, 212 * sh];
       }
       d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 255;
     }
@@ -245,21 +245,21 @@
     if ($('fan').checked) {
       for (let i = 0; i < 24; i++) {
         const q = RS.sphereTime(r, rimPoint(i * Math.PI / 12));
-        if (q.T <= t + 0.1) path(RS.traceSphere(r, q.segs), 'rgba(255,255,255,0.35)', 1);
+        if (q.T <= t + 0.1) path(RS.traceSphere(r, q.segs), 'rgba(11,38,70,0.3)', 1);
       }
     }
     const q = RS.sphereTime(r, rimPoint(state.phi));
     if (q.T <= t + 0.1) {
       const pts = RS.traceSphere(r, q.segs);
-      path(pts, '#10121f', 7);
-      path(pts, '#7cf6e4', 3.5);
-      dot(scr(pts[pts.length - 1].p), 6, '#7cf6e4');
+      path(pts, '#ffffff', 7);
+      path(pts, '#a4450f', 3.5);
+      dot(scr(pts[pts.length - 1].p), 6, '#a4450f');
       $('word-out').textContent = q.segs.filter(s => s[1] > 0.005).map(s => s[0] > 0 ? 'L' : s[0] < 0 ? 'R' : 'G').join(' ') || '–';
       $('len-out').textContent = q.T.toFixed(2);
     }
     if (f[0] > 0) {
-      dot(scr([1, 0, 0]), 7, '#ffffff');
-      path([{ p: [1, 0, 0] }, { p: unit(0, 0.14) }], '#ffffff', 3);
+      dot(scr([1, 0, 0]), 7, '#a4450f');
+      path([{ p: [1, 0, 0] }, { p: unit(0, 0.14) }], '#a4450f', 3);
     }
   }
   // Point at distance s from the start, at angle phi to the left of the heading.

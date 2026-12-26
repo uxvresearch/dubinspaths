@@ -5,11 +5,15 @@
   // [page, method, authors and year of the reference on that page]
   const FAMILIES = [
     ['3D and sphere', [
+      ['airplane-wind', 'Dubins airplane in wind', 'Schopferer, 2026'],
       ['pitch-yaw-dubins', '3D path with pitch and yaw rate limits', 'Kumar et al., 2026'],
       ['dubins-airplane', 'Dubins airplane with climb limit', 'Owen, Beard, and McLain, 2015'],
       ['dubins-3d-curvature', '3D path with curvature and pitch limits', 'Váňa et al., 2020'],
       ['chitsaz', 'Time-optimal Dubins airplane', 'Chitsaz and LaValle, 2007'],
       ['vana-owen', '3D paths for underwater vehicles', 'Moll, 2024'],
+      ['glider-energy', 'Energy-optimal glider paths', 'Wolek, Cliff, and Woolsey, 2016'],
+      ['soaring-paths', 'Sailplane paths with a quadratic glide polar', 'Wolek and Woolsey, 2016'],
+      ['engine-out-landing', 'Engine-out landing glide', 'Segal, Bar-Gill, and Shimkin, 2023'],
       ['gliding-dubins', 'Gliding after loss of thrust', 'Atkins et al., 2006'],
       ['dubins-sphere', 'Dubins vehicle on a sphere', 'Kumar et al., 2025']]],
     ['Turning and speed', [
@@ -43,6 +47,9 @@
       ['orbiting-dtsp', 'Orbiting Dubins TSP', 'Wolek et al., 2021'],
       ['orienteering', 'Dubins orienteering', 'Pěnička et al., 2017']]],
     ['Timing and length', [
+      ['car-like-mapf', 'Car-like multi-vehicle path finding', 'Wen, Liu, and Li, 2022'],
+      ['simultaneous-arrival', 'Simultaneous arrival', 'Shanmugavel et al., 2010'],
+      ['multi-coverage', 'Coverage with several vehicles', 'Karapetyan et al., 2018'],
       ['cooperative-timing', 'Cooperative timing by path elongation', 'Chen, Wang, and Shi, 2023'],
       ['prescribed-length', 'Paths of a prescribed length', 'Chen, Wang, and Shi, 2023']]],
     ['Wind and obstacles', [

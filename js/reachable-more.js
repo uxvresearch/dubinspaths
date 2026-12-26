@@ -52,4 +52,5 @@
     choose();
   }, true);
   choose();
+  window.decoratePicker(select, 'Select a vehicle model from the drop-down');
 })();
