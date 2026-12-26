@@ -8,7 +8,7 @@
 
   P['airplane-owen'] = {
     dim: 3,
-    label: 'Dubins airplane (Owen, Beard, McLain)',
+    label: 'Dubins airplane with climb limit',
     solutions(start, goal, r, wind, o) {
       const p0 = pose(start, 0), p1 = pose(goal, o.z);
       return bestPerWord(DubinsAirplane.candidates(p0, p1, r, o.gmax)).map(c => ({
@@ -20,7 +20,7 @@
 
   P['curvature-pitch'] = {
     dim: 3,
-    label: '3D curvature and pitch (V\u00e1\u0148a et al.)',
+    label: '3D curvature and pitch limits',
     solutions(start, goal, r, wind, o) {
       const p0 = pose(start, 0), p1 = pose(goal, o.z);
       return Dubins3DCurvature.candidates(p0, p1, r, -o.gmax, o.gmax).map(c => ({
@@ -32,7 +32,7 @@
 
   P['airplane-time'] = {
     dim: 3,
-    label: 'Dubins airplane, time-optimal (Chitsaz, LaValle)',
+    label: 'Dubins airplane, time-optimal',
     solutions(start, goal, r, wind, o) {
       const p0 = pose(start, 0), p1 = pose(goal, o.z);
       const res = Chitsaz.solve(p0, p1, r, Math.tan(o.gmax));
@@ -52,7 +52,7 @@
   P.sphere = {
     dim: 3,
     sphere: true,
-    label: 'Dubins on a sphere (Darbha et al.)',
+    label: 'Dubins on a sphere',
     solutions(start, goal, r) {
       const S = window.DubinsSphere;
       const R0 = S.frame(start.lat, start.lon, start.th), R1 = S.frame(goal.lat, goal.lon, goal.th);
